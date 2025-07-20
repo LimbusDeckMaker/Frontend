@@ -8,7 +8,7 @@ export default function DeckBuildingCard({
 }: {
   onClick?: () => void;
   url: string;
-  useCase: "출전" | "서포트" | null;
+  useCase: "편성" | "서포트" | null;
 }) {
   const cardUrl = url;
 
