@@ -1,20 +1,24 @@
 "use client";
-import passiveSchema from "./passiveSchema.json";
 import Image from "next/image";
 import useGetEngName from "@/hooks/useGetEngName";
 
-type Passive = {
-  name: string;
-  prop: string;
-  poss: number;
-  posstype: string;
-  passdescription?: string;
-};
-
-export default function DeckBuildingPassive() {
+export interface PassiveData {
+  skillName: string;
+  resource: string;
+  resourceNum: number;
+  activeCond: string;
+  effect?: string;
+  skillType: string;
+}
+export default function DeckBuildingPassive({
+  passives,
+}: {
+  passives: PassiveData[];
+}) {
   const getEngName = useGetEngName();
-  const passives: Passive[] = passiveSchema.pass2;
-
+  if (!passives) {
+    return null;
+  }
   return (
     <div className="flex flex-col gap-4">
       <div className="text-primary-100 text-xl sm:text-2xl md:text-3xl">
@@ -22,14 +26,14 @@ export default function DeckBuildingPassive() {
       </div>
       <div className="flex flex-col gap-2 bg-primary-400 text-white p-2 rounded-lg">
         {passives.map((p, idx) => {
-          const resourceEngName = getEngName(p.prop);
+          const resourceEngName = getEngName(p.resource);
 
           return (
             <div
               key={idx}
               className="border border-primary-200 p-2 flex justify-between items-center gap-2"
             >
-              <div className="text-lg font-sansLight">{p.name}</div>
+              <div className="text-lg font-sansLight">{p.skillName}</div>
               <div className="flex items-center justify-center gap-2 font-sansLight">
                 <Image
                   src={`/assets/resource/${resourceEngName}.webp`}
@@ -40,8 +44,8 @@ export default function DeckBuildingPassive() {
                   quality={10}
                   loading="lazy"
                 />
-                <span className="m-0 leading-none">{p.poss}</span>
-                <span className="m-0 leading-none">{p.posstype}</span>
+                <span className="m-0 leading-none">{p.resourceNum}</span>
+                <span className="m-0 leading-none">{p.activeCond}</span>
               </div>
             </div>
           );

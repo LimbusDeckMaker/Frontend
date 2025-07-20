@@ -10,6 +10,15 @@ import {
   EgoInfoDto,
 } from "@/interfaces/search";
 
+// UseCase에 "사용X"를 포함하도록 타입 확장
+export type UseCase = "편성" | "서포트" | null;
+export interface SelectionData {
+  selectedIdentity: IdentityListInfoDto | null;
+  selectedEgos: EgoInfoDto[];
+  useCase: UseCase;
+  orderIndex: number | null;
+}
+
 interface CardModalProps {
   searchData: SearchResponse;
   idx: number;
@@ -24,13 +33,6 @@ interface CardModalProps {
     selectedEgos: EgoInfoDto[];
   }) => void;
   initialSelection?: SelectionData;
-}
-
-interface SelectionData {
-  selectedIdentity: IdentityListInfoDto | null;
-  selectedEgos: EgoInfoDto[];
-  useCase: "편성" | "서포트" | "사용X";
-  orderIndex: number | null;
 }
 
 // grade → 이미지 맵핑
@@ -60,22 +62,24 @@ export default function CardModal({
     orderIndex: null,
   },
 }: CardModalProps) {
-  const [selectedIdentityObj, setSelectedIdentityObj] = useState(
-    initialSelection.selectedIdentity
-  );
-  const [selectedEgosObjs, setSelectedEgosObjs] = useState(
+  const [selectedIdentityObj, setSelectedIdentityObj] =
+    useState<IdentityListInfoDto | null>(initialSelection.selectedIdentity);
+  const [selectedEgosObjs, setSelectedEgosObjs] = useState<EgoInfoDto[]>(
     initialSelection.selectedEgos
   );
 
-  const [activeTab, setActiveTab] = useState<"편성" | "서포트" | "사용X">(
-    initialSelection.useCase
-  );
+  // activeTab 타입에 "사용X" 포함
+  const [activeTab, setActiveTab] = useState<UseCase>(initialSelection.useCase);
   const [orderIndex, setOrderIndex] = useState<number | null>(
     initialSelection.orderIndex
   );
-  function handleTab(tab: "편성" | "서포트" | "사용X") {
+
+  // handleTab 시 "사용X"도 허용
+  function handleTab(tab: UseCase) {
     setActiveTab(tab);
-    if (tab !== "편성") setOrderIndex(null);
+    if (tab !== "편성") {
+      setOrderIndex(null);
+    }
   }
 
   const handleBackgroundClick = (
@@ -98,19 +102,18 @@ export default function CardModal({
       "";
     const imgUrl = encodeURI(raw);
 
+    // "사용X" 선택 시 useCase와 orderIndex에 null 전달
     onClose(
       selectedIdentityObj.identityId,
       imgUrl,
-      // activeTab 이 "사용X"면 null, 아니면 "편성"|"서포트"
-      activeTab === "사용X" ? null : activeTab,
-      // 편성순서는 "편성"일 때만, 아니면 null
+      activeTab === null ? null : activeTab,
       activeTab === "편성" ? orderIndex : null
     );
   };
 
   const handleIdentitySelect = (identityName: string) => {
     const obj =
-      searchData!.identityListInfoDto.find(
+      searchData.identityListInfoDto.find(
         (i) => i.identityName === identityName
       ) || null;
     const newSelection =
@@ -123,7 +126,7 @@ export default function CardModal({
   };
 
   const handleEgoSelect = (egoName: string, grade: number | string) => {
-    const obj = searchData!.egoListInfoDto.find(
+    const obj = searchData.egoListInfoDto.find(
       (e) => e.name === egoName && e.grade === grade
     );
     if (!obj) return;
@@ -185,9 +188,9 @@ export default function CardModal({
                   서포트
                 </button>
                 <button
-                  onClick={() => handleTab("사용X")}
+                  onClick={() => handleTab(null)}
                   className={`w-[60px] h-[20px] text-xs md:w-[76px] md:h-[25px] md:text-sm rounded-lg font-medium bg-gray-400 text-white border-2 ${
-                    activeTab === "사용X" ? "bg-gray-900" : "border-transparent"
+                    activeTab === null ? "bg-gray-900" : "border-transparent"
                   }`}
                 >
                   사용X

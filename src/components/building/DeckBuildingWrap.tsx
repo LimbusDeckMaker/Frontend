@@ -1,12 +1,12 @@
 "use client";
-import { useRef, useState } from "react";
+import { useRef, useState, useMemo } from "react";
 import { Button, Input, Tooltip } from "@material-tailwind/react";
 import { LuSearch } from "react-icons/lu";
 import styles from "./DeckBuildingWrap.module.css";
 import DeckBuildingCard from "./DeckBuildingCard";
-import DeckBuildingPassive from "./DeckBuildingPassive";
+import DeckBuildingPassive, { PassiveData } from "./DeckBuildingPassive";
 import DeckBuildingResource from "./DeckBuildingResource";
-import CardModal from "./CardModal";
+import CardModal, { SelectionData } from "./CardModal";
 import defaultUrl from "./defaultUrl.json";
 import { postDeck } from "@/api/deckBuilding.api";
 import { getSearch } from "@/api/search.api";
@@ -24,13 +24,6 @@ interface CardData {
   orderIndex: number | null;
 }
 
-interface SelectionData {
-  selectedIdentity: IdentityListInfoDto | null;
-  selectedEgos: EgoInfoDto[];
-  useCase: "편성" | "서포트" | "사용X";
-  orderIndex: number | null;
-}
-
 export default function DeckBuildingWrap() {
   const [cards, setCards] = useState<CardData[]>(defaultUrl);
   const [searchData, setSearchData] = useState<SearchResponse | null>(null);
@@ -40,9 +33,40 @@ export default function DeckBuildingWrap() {
   const [modalSelection, setModalSelection] = useState<SelectionData>({
     selectedIdentity: null,
     selectedEgos: [],
-    useCase: "사용X",
+    useCase: null,
     orderIndex: null,
   });
+  const [selectionArray, setSelectionArray] = useState<
+    (SelectionData | null)[]
+  >(() => Array(12).fill(null));
+
+  const supportSelections: PassiveData[] = useMemo(() => {
+    const raw = selectionArray
+      .filter(
+        (sel): sel is SelectionData => sel !== null && sel.useCase === "서포트"
+      )
+      .flatMap((sel) => sel.selectedIdentity?.identitySkillLevelInfos ?? [])
+      .flatMap((lvl) => lvl.identitySkillInfos)
+      .filter((info) => info.skillType === "SUPPORT_PASSIVE")
+      .map((info): PassiveData => {
+        const [resName, possNum] = Object.entries(
+          info.resource as Record<string, number>
+        )[0];
+        return {
+          skillName: info.skillName,
+          resource: resName,
+          resourceNum: possNum,
+          activeCond: info.activeCond ?? "",
+          effect: info.effect,
+          skillType: info.skillType,
+        };
+      });
+
+    // dedupe by skillName
+    return raw.filter(
+      (v, i, a) => a.findIndex((t) => t.skillName === v.skillName) === i
+    );
+  }, [selectionArray]);
 
   // 드래그 스크롤용
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -180,7 +204,7 @@ export default function DeckBuildingWrap() {
                       setModalSelection({
                         selectedIdentity: selId,
                         selectedEgos: selEgos,
-                        useCase: card.useCase === null ? "사용X" : card.useCase,
+                        useCase: card.useCase === null ? null : card.useCase,
                         orderIndex: card.orderIndex,
                       });
 
@@ -194,32 +218,18 @@ export default function DeckBuildingWrap() {
             selectedIdx !== null &&
             searchData &&
             (() => {
-              const def = defaultUrl[selectedIdx];
-              const selId =
-                searchData.identityListInfoDto.find(
-                  (i: IdentityListInfoDto) => i.identityId === def.id
-                ) || null;
-              const selEgos = searchData.egoListInfoDto.filter((e) =>
-                def.ego.includes(e.id)
-              );
-
               return (
                 <CardModal
                   searchData={searchData}
                   onSelectionChange={(data) => {
                     // 1) 저장
-                    setModalSelection({
-                      selectedIdentity: selId,
-                      selectedEgos: selEgos,
-                      useCase: def.useCase === null ? "사용X" : def.useCase,
-                      orderIndex: def.orderIndex,
-                    });
-                    // 2) 바로 로그
-                    const currentSelection = {
-                      identity: data.selectedIdentity,
-                      egos: data.selectedEgos,
-                    };
-                    console.log("모달에서 바로 선택된 정보:", currentSelection);
+                    setModalSelection((prev) => ({
+                      ...prev,
+                      // data 에 담긴 최신 선택값으로만 덮어씌웁니다
+                      selectedIdentity: data.selectedIdentity,
+                      selectedEgos: data.selectedEgos,
+                    }));
+                    console.log("모달에서 바로 선택된 정보:", data);
                   }}
                   initialSelection={modalSelection}
                   onClose={(identityId, imgUrl, useCase, orderIndex) => {
@@ -227,7 +237,7 @@ export default function DeckBuildingWrap() {
                     if (!identityId) return;
                     setCards((prev) => {
                       const next = [...prev];
-                      next[selectedIdx] = {
+                      next[selectedIdx!] = {
                         id: identityId,
                         url: imgUrl,
                         ego: modalSelection.selectedEgos.map((e) => e.id),
@@ -236,18 +246,22 @@ export default function DeckBuildingWrap() {
                       };
                       return next;
                     });
-                    const finalSelection = {
-                      identity: modalSelection.selectedIdentity,
-                      egos: modalSelection.selectedEgos,
+
+                    const finalSelection: SelectionData = {
+                      selectedIdentity: modalSelection.selectedIdentity,
+                      selectedEgos: modalSelection.selectedEgos,
                       useCase,
                       orderIndex,
                     };
-                    console.log(
-                      `카드 ${selectedIdx} 최종 선택 →`,
-                      finalSelection
-                    );
+                    if (selectedIdx != null) {
+                      setSelectionArray((prev) => {
+                        const next = [...prev];
+                        next[selectedIdx] = finalSelection;
+                        return next;
+                      });
+                    }
                   }}
-                  idx={0}
+                  idx={selectedIdx!}
                 />
               );
             })()}
@@ -256,7 +270,7 @@ export default function DeckBuildingWrap() {
 
       <div className="mt-4 flex flex-col md:flex-row gap-4">
         <div className="w-full md:w-1/2">
-          <DeckBuildingPassive />
+          <DeckBuildingPassive passives={supportSelections} />
         </div>
         <div className="w-full md:w-1/2">
           <DeckBuildingResource />
