@@ -7,9 +7,14 @@ import DeckBuildingCard from "./DeckBuildingCard";
 import DeckBuildingPassive from "./DeckBuildingPassive";
 import DeckBuildingResource from "./DeckBuildingResource";
 import CardModal from "./CardModal";
-import defaultCardUrls from "@/constants/defaultUrl.json";
+import defaultCardUrls from "./defaultUrl.json";
 import { postDeck } from "@/api/deckBuilding.api";
-import { IdentityListInfoDto, EgoInfoDto } from "@/interfaces/search";
+import { getSearch } from "@/api/search.api";
+import {
+  IdentityListInfoDto,
+  EgoInfoDto,
+  SearchResponse,
+} from "@/interfaces/search";
 
 interface CardData {
   id: number;
@@ -24,6 +29,7 @@ interface SelectionData {
 
 export default function DeckBuildingWrap() {
   const [cards, setCards] = useState<CardData[]>(defaultCardUrls);
+  const [searchData, setSearchData] = useState<SearchResponse | null>(null);
   const [uuid, setUuid] = useState("");
   const [openModal, setOpenModal] = useState(false);
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
@@ -153,7 +159,9 @@ export default function DeckBuildingWrap() {
               url={card.url}
               onClick={
                 !openModal
-                  ? () => {
+                  ? async () => {
+                      const data = await getSearch(idx + 1);
+                      setSearchData(data);
                       setSelectedIdx(idx);
                       setOpenModal(true);
                     }
@@ -161,16 +169,36 @@ export default function DeckBuildingWrap() {
               }
             />
           ))}
-          {openModal && selectedIdx !== null && (
+          {openModal && selectedIdx !== null && searchData && (
             <CardModal
+              searchData={searchData}
               onSelectionChange={(data) => {
                 setModalSelection(data);
               }}
               idx={selectedIdx}
-              onClose={(identityId, imgUrl) => {
+              initialSelection={{
+                selectedIdentity:
+                  searchData.identityListInfoDto.find(
+                    (i) => i.identityId === cards[selectedIdx].id
+                  ) || null,
+                selectedEgos: searchData.egoListInfoDto.filter((e) =>
+                  cards[selectedIdx].ego.includes(e.id)
+                ),
+              }}
+              onClose={() => {
                 setCards((prev) => {
                   const next = [...prev];
-                  next[selectedIdx] = { id: identityId, url: imgUrl };
+                  next[selectedIdx] = {
+                    id: modalSelection.selectedIdentity?.identityId ?? 0,
+                    url: modalSelection.selectedIdentity
+                      ? encodeURI(
+                          modalSelection.selectedIdentity.afterZoomImage ||
+                            modalSelection.selectedIdentity.beforeZoomImage ||
+                            ""
+                        )
+                      : "",
+                    ego: modalSelection.selectedEgos.map((e) => e.id),
+                  };
                   return next;
                 });
                 setOpenModal(false);

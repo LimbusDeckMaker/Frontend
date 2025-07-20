@@ -26,7 +26,8 @@ export default function DeckBuildingCard({
           width={150}
           height={250}
           draggable={false}
-          className="rounded-lg shadow-lg object-cover w-full h-full"
+          className="rounded-lg shadow-lg object-cover"
+          style={{ width: 150, height: 250 }}
         />
       </div>
     </div>

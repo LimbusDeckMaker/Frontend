@@ -1,18 +1,17 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { getSearch } from "@/api/search.api";
 import {
   SearchResponse,
   IdentityListInfoDto,
   EgoInfoDto,
 } from "@/interfaces/search";
-import defaultCardUrls from "@/constants/defaultUrl.json";
 
 interface CardModalProps {
+  searchData: SearchResponse;
   idx: number;
   onClose: (identityId: number, imgUrl: string) => void;
   onSelectionChange: (data: {
@@ -44,12 +43,12 @@ const egoGradeImg: { [key: string]: string } = {
 };
 
 export default function CardModal({
+  searchData,
   idx,
   onClose,
   onSelectionChange,
   initialSelection,
 }: CardModalProps) {
-  const [searchData, setSearchData] = useState<SearchResponse | null>(null);
   const [selectedIdentityObj, setSelectedIdentityObj] =
     useState<IdentityListInfoDto | null>(
       initialSelection?.selectedIdentity || null
@@ -65,7 +64,16 @@ export default function CardModal({
     e: React.MouseEvent<HTMLDivElement, MouseEvent>
   ) => {
     if (e.target === e.currentTarget) {
-      onClose();
+      onClose(
+        selectedIdentityObj?.identityId ?? 0,
+        selectedIdentityObj
+          ? encodeURI(
+              selectedIdentityObj.afterZoomImage ||
+                selectedIdentityObj.beforeZoomImage ||
+                ""
+            )
+          : ""
+      );
     }
   };
 
@@ -107,32 +115,6 @@ export default function CardModal({
     });
   };
 
-  useEffect(() => {
-    const fetchSearch = async () => {
-      try {
-        const data = await getSearch(idx + 1);
-        setSearchData(data);
-        const { id: defaultId, ego: defaultEgoIds } = defaultCardUrls[idx];
-        const preIdentity =
-          data.identityListInfoDto.find(
-            (i: IdentityListInfoDto) => i.identityId === defaultId
-          ) || null;
-        setSelectedIdentityObj(preIdentity);
-        const preEgos = data.egoListInfoDto.filter((e: EgoInfoDto) =>
-          defaultEgoIds.includes(e.id)
-        );
-        setSelectedEgosObjs(preEgos);
-        onSelectionChange({
-          selectedIdentity: preIdentity,
-          selectedEgos: preEgos,
-        });
-      } catch (err) {
-        console.error("Error fetching identity detail:", err);
-      }
-    };
-    fetchSearch();
-  }, [idx]);
-
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-primary-500 bg-opacity-50"
@@ -150,9 +132,10 @@ export default function CardModal({
                     return;
                   }
                   // afterZoomImage 우선, 없으면 beforeZoomImage
-                  const imgUrl =
+                  const raw =
                     selectedIdentityObj.afterZoomImage ||
                     selectedIdentityObj.beforeZoomImage;
+                  const imgUrl = raw ? encodeURI(raw) : "";
                   onClose(selectedIdentityObj.identityId, imgUrl);
                 }}
                 className="text-gray-600 hover:text-gray-800 text-2xl font-bold"
