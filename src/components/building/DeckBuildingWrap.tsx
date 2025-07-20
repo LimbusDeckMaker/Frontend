@@ -7,7 +7,7 @@ import DeckBuildingCard from "./DeckBuildingCard";
 import DeckBuildingPassive from "./DeckBuildingPassive";
 import DeckBuildingResource from "./DeckBuildingResource";
 import CardModal from "./CardModal";
-import defaultCardUrls from "./defaultUrl.json";
+import defaultUrl from "./defaultUrl.json";
 import { postDeck } from "@/api/deckBuilding.api";
 import { getSearch } from "@/api/search.api";
 import {
@@ -20,23 +20,28 @@ interface CardData {
   id: number;
   url: string;
   ego: number[];
+  useCase: "출전" | "서포트" | null;
+  orderIndex: number | null;
 }
 
 interface SelectionData {
   selectedIdentity: IdentityListInfoDto | null;
   selectedEgos: EgoInfoDto[];
+  useCase: "출전" | "서포트" | "사용X";
+  orderIndex: number | null;
 }
 
 export default function DeckBuildingWrap() {
-  const [cards, setCards] = useState<CardData[]>(defaultCardUrls);
+  const [cards, setCards] = useState<CardData[]>(defaultUrl);
   const [searchData, setSearchData] = useState<SearchResponse | null>(null);
   const [uuid, setUuid] = useState("");
   const [openModal, setOpenModal] = useState(false);
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
-
   const [modalSelection, setModalSelection] = useState<SelectionData>({
     selectedIdentity: null,
     selectedEgos: [],
+    useCase: "사용X",
+    orderIndex: null,
   });
 
   // 드래그 스크롤용
@@ -157,54 +162,95 @@ export default function DeckBuildingWrap() {
             <DeckBuildingCard
               key={`${card.id}-${idx}`}
               url={card.url}
+              useCase={card.useCase}
               onClick={
                 !openModal
                   ? async () => {
                       const data = await getSearch(idx + 1);
                       setSearchData(data);
                       setSelectedIdx(idx);
+                      const card = cards[idx];
+                      const selId =
+                        data.identityListInfoDto.find(
+                          (i: IdentityListInfoDto) => i.identityId === card.id
+                        ) || null;
+                      const selEgos = data.egoListInfoDto.filter(
+                        (e: EgoInfoDto) => card.ego.includes(e.id)
+                      );
+                      setModalSelection({
+                        selectedIdentity: selId,
+                        selectedEgos: selEgos,
+                        useCase: card.useCase === null ? "사용X" : card.useCase,
+                        orderIndex: card.orderIndex,
+                      });
+
                       setOpenModal(true);
                     }
                   : undefined
               }
             />
           ))}
-          {openModal && selectedIdx !== null && searchData && (
-            <CardModal
-              searchData={searchData}
-              onSelectionChange={(data) => {
-                setModalSelection(data);
-              }}
-              idx={selectedIdx}
-              initialSelection={{
-                selectedIdentity:
-                  searchData.identityListInfoDto.find(
-                    (i) => i.identityId === cards[selectedIdx].id
-                  ) || null,
-                selectedEgos: searchData.egoListInfoDto.filter((e) =>
-                  cards[selectedIdx].ego.includes(e.id)
-                ),
-              }}
-              onClose={() => {
-                setCards((prev) => {
-                  const next = [...prev];
-                  next[selectedIdx] = {
-                    id: modalSelection.selectedIdentity?.identityId ?? 0,
-                    url: modalSelection.selectedIdentity
-                      ? encodeURI(
-                          modalSelection.selectedIdentity.afterZoomImage ||
-                            modalSelection.selectedIdentity.beforeZoomImage ||
-                            ""
-                        )
-                      : "",
-                    ego: modalSelection.selectedEgos.map((e) => e.id),
-                  };
-                  return next;
-                });
-                setOpenModal(false);
-              }}
-            />
-          )}
+          {openModal &&
+            selectedIdx !== null &&
+            searchData &&
+            (() => {
+              const def = defaultUrl[selectedIdx];
+              const selId =
+                searchData.identityListInfoDto.find(
+                  (i: IdentityListInfoDto) => i.identityId === def.id
+                ) || null;
+              const selEgos = searchData.egoListInfoDto.filter((e) =>
+                def.ego.includes(e.id)
+              );
+
+              return (
+                <CardModal
+                  searchData={searchData}
+                  onSelectionChange={(data) => {
+                    // 1) 저장
+                    setModalSelection({
+                      selectedIdentity: selId,
+                      selectedEgos: selEgos,
+                      useCase: def.useCase === null ? "사용X" : def.useCase,
+                      orderIndex: def.orderIndex,
+                    });
+                    // 2) 바로 로그
+                    const currentSelection = {
+                      identity: data.selectedIdentity,
+                      egos: data.selectedEgos,
+                    };
+                    console.log("모달에서 바로 선택된 정보:", currentSelection);
+                  }}
+                  initialSelection={modalSelection}
+                  onClose={(identityId, imgUrl, useCase, orderIndex) => {
+                    setOpenModal(false);
+                    if (!identityId) return;
+                    setCards((prev) => {
+                      const next = [...prev];
+                      next[selectedIdx] = {
+                        id: identityId,
+                        url: imgUrl,
+                        ego: modalSelection.selectedEgos.map((e) => e.id),
+                        useCase,
+                        orderIndex,
+                      };
+                      return next;
+                    });
+                    const finalSelection = {
+                      identity: modalSelection.selectedIdentity,
+                      egos: modalSelection.selectedEgos,
+                      useCase,
+                      orderIndex,
+                    };
+                    console.log(
+                      `카드 ${selectedIdx} 최종 선택 →`,
+                      finalSelection
+                    );
+                  }}
+                  idx={0}
+                />
+              );
+            })()}
         </div>
       </div>
 

@@ -13,7 +13,12 @@ import {
 interface CardModalProps {
   searchData: SearchResponse;
   idx: number;
-  onClose: (identityId: number, imgUrl: string) => void;
+  onClose: (
+    identityId: number,
+    imgUrl: string,
+    useCase: "출전" | "서포트" | null,
+    orderIndex: number | null
+  ) => void;
   onSelectionChange: (data: {
     selectedIdentity: IdentityListInfoDto | null;
     selectedEgos: EgoInfoDto[];
@@ -24,6 +29,8 @@ interface CardModalProps {
 interface SelectionData {
   selectedIdentity: IdentityListInfoDto | null;
   selectedEgos: EgoInfoDto[];
+  useCase: "출전" | "서포트" | "사용X";
+  orderIndex: number | null;
 }
 
 // grade → 이미지 맵핑
@@ -44,37 +51,61 @@ const egoGradeImg: { [key: string]: string } = {
 
 export default function CardModal({
   searchData,
-  idx,
   onClose,
   onSelectionChange,
-  initialSelection,
+  initialSelection = {
+    selectedIdentity: null,
+    selectedEgos: [],
+    useCase: "출전",
+    orderIndex: null,
+  },
 }: CardModalProps) {
-  const [selectedIdentityObj, setSelectedIdentityObj] =
-    useState<IdentityListInfoDto | null>(
-      initialSelection?.selectedIdentity || null
-    );
-  const [selectedEgosObjs, setSelectedEgosObjs] = useState<EgoInfoDto[]>(
-    initialSelection?.selectedEgos || []
+  const [selectedIdentityObj, setSelectedIdentityObj] = useState(
+    initialSelection.selectedIdentity
   );
+  const [selectedEgosObjs, setSelectedEgosObjs] = useState(
+    initialSelection.selectedEgos
+  );
+
   const [activeTab, setActiveTab] = useState<"출전" | "서포트" | "사용X">(
-    "출전"
+    initialSelection.useCase
   );
+  const [orderIndex, setOrderIndex] = useState<number | null>(
+    initialSelection.orderIndex
+  );
+  function handleTab(tab: "출전" | "서포트" | "사용X") {
+    setActiveTab(tab);
+    if (tab !== "출전") setOrderIndex(null);
+  }
 
   const handleBackgroundClick = (
     e: React.MouseEvent<HTMLDivElement, MouseEvent>
   ) => {
-    if (e.target === e.currentTarget) {
-      onClose(
-        selectedIdentityObj?.identityId ?? 0,
-        selectedIdentityObj
-          ? encodeURI(
-              selectedIdentityObj.afterZoomImage ||
-                selectedIdentityObj.beforeZoomImage ||
-                ""
-            )
-          : ""
-      );
+    if (e.target === e.currentTarget) confirm();
+  };
+  const confirm = () => {
+    if (!selectedIdentityObj) {
+      toast.error("먼저 Identity를 선택해주세요");
+      return;
     }
+    if (activeTab === "출전" && orderIndex == null) {
+      toast.error("편성순서를 선택해주세요");
+      return;
+    }
+    const raw =
+      selectedIdentityObj.afterZoomImage ||
+      selectedIdentityObj.beforeZoomImage ||
+      "";
+    const imgUrl = encodeURI(raw);
+
+    onClose(
+      selectedIdentityObj.identityId,
+      imgUrl,
+      // activeTab 이 "사용X"면 null, 아니면 "출전"|"서포트"
+      activeTab === "사용X" ? null : activeTab,
+      // 편성순서는 "출전"일 때만, 아니면 null
+      activeTab === "출전" ? orderIndex : null
+    );
   };
 
   const handleIdentitySelect = (identityName: string) => {
@@ -126,18 +157,7 @@ export default function CardModal({
           <div className="bg-primary-450 border-2 border-primary-400">
             <div className="flex justify-end px-2">
               <button
-                onClick={() => {
-                  if (!selectedIdentityObj) {
-                    toast("먼저 Identity를 선택해주세요");
-                    return;
-                  }
-                  // afterZoomImage 우선, 없으면 beforeZoomImage
-                  const raw =
-                    selectedIdentityObj.afterZoomImage ||
-                    selectedIdentityObj.beforeZoomImage;
-                  const imgUrl = raw ? encodeURI(raw) : "";
-                  onClose(selectedIdentityObj.identityId, imgUrl);
-                }}
+                onClick={confirm}
                 className="text-gray-600 hover:text-gray-800 text-2xl font-bold"
               >
                 &times;
@@ -147,7 +167,7 @@ export default function CardModal({
               {/* 상단 탭 네비게이션 */}
               <div className="flex gap-1 md:gap-2 mb-4 justify-start px-2">
                 <button
-                  onClick={() => setActiveTab("출전")}
+                  onClick={() => handleTab("출전")}
                   className={`w-[60px] h-[20px] text-xs md:w-[76px] md:h-[25px] md:text-sm rounded-lg font-medium bg-yellow-400 text-primary-200 border-2 ${
                     activeTab === "출전"
                       ? "bg-yellow-600"
@@ -157,7 +177,7 @@ export default function CardModal({
                   출전
                 </button>
                 <button
-                  onClick={() => setActiveTab("서포트")}
+                  onClick={() => handleTab("서포트")}
                   className={`w-[60px] h-[20px] text-xs md:w-[76px] md:h-[25px] md:text-sm rounded-lg font-medium bg-red-600 text-white border-2 ${
                     activeTab === "서포트" ? "bg-red-900" : "border-transparent"
                   }`}
@@ -165,7 +185,7 @@ export default function CardModal({
                   서포트
                 </button>
                 <button
-                  onClick={() => setActiveTab("사용X")}
+                  onClick={() => handleTab("사용X")}
                   className={`w-[60px] h-[20px] text-xs md:w-[76px] md:h-[25px] md:text-sm rounded-lg font-medium bg-gray-400 text-white border-2 ${
                     activeTab === "사용X" ? "bg-gray-900" : "border-transparent"
                   }`}
@@ -174,7 +194,13 @@ export default function CardModal({
                 </button>
                 {activeTab === "출전" && (
                   <div className="ml-auto w-[120px] md:w-[150px]">
-                    <select className="bg-primary-400 text-xs md:text-sm py-1 px-2 rounded">
+                    <select
+                      className="bg-primary-400 text-xs md:text-sm py-1 px-2 rounded"
+                      value={orderIndex ?? ""}
+                      onChange={(e) =>
+                        setOrderIndex(e.target.value ? +e.target.value : null)
+                      }
+                    >
                       <option value="">편성순서</option>
                       {Array.from({ length: 12 }, (_, i) => (
                         <option key={i + 1} value={i + 1}>
