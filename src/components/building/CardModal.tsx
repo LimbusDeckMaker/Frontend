@@ -16,7 +16,7 @@ interface CardModalProps {
   onClose: (
     identityId: number,
     imgUrl: string,
-    useCase: "출전" | "서포트" | null,
+    useCase: "편성" | "서포트" | null,
     orderIndex: number | null
   ) => void;
   onSelectionChange: (data: {
@@ -29,7 +29,7 @@ interface CardModalProps {
 interface SelectionData {
   selectedIdentity: IdentityListInfoDto | null;
   selectedEgos: EgoInfoDto[];
-  useCase: "출전" | "서포트" | "사용X";
+  useCase: "편성" | "서포트" | "사용X";
   orderIndex: number | null;
 }
 
@@ -56,7 +56,7 @@ export default function CardModal({
   initialSelection = {
     selectedIdentity: null,
     selectedEgos: [],
-    useCase: "출전",
+    useCase: "편성",
     orderIndex: null,
   },
 }: CardModalProps) {
@@ -67,15 +67,15 @@ export default function CardModal({
     initialSelection.selectedEgos
   );
 
-  const [activeTab, setActiveTab] = useState<"출전" | "서포트" | "사용X">(
+  const [activeTab, setActiveTab] = useState<"편성" | "서포트" | "사용X">(
     initialSelection.useCase
   );
   const [orderIndex, setOrderIndex] = useState<number | null>(
     initialSelection.orderIndex
   );
-  function handleTab(tab: "출전" | "서포트" | "사용X") {
+  function handleTab(tab: "편성" | "서포트" | "사용X") {
     setActiveTab(tab);
-    if (tab !== "출전") setOrderIndex(null);
+    if (tab !== "편성") setOrderIndex(null);
   }
 
   const handleBackgroundClick = (
@@ -88,7 +88,7 @@ export default function CardModal({
       toast.error("먼저 Identity를 선택해주세요");
       return;
     }
-    if (activeTab === "출전" && orderIndex == null) {
+    if (activeTab === "편성" && orderIndex == null) {
       toast.error("편성순서를 선택해주세요");
       return;
     }
@@ -101,10 +101,10 @@ export default function CardModal({
     onClose(
       selectedIdentityObj.identityId,
       imgUrl,
-      // activeTab 이 "사용X"면 null, 아니면 "출전"|"서포트"
+      // activeTab 이 "사용X"면 null, 아니면 "편성"|"서포트"
       activeTab === "사용X" ? null : activeTab,
-      // 편성순서는 "출전"일 때만, 아니면 null
-      activeTab === "출전" ? orderIndex : null
+      // 편성순서는 "편성"일 때만, 아니면 null
+      activeTab === "편성" ? orderIndex : null
     );
   };
 
@@ -167,14 +167,14 @@ export default function CardModal({
               {/* 상단 탭 네비게이션 */}
               <div className="flex gap-1 md:gap-2 mb-4 justify-start px-2">
                 <button
-                  onClick={() => handleTab("출전")}
+                  onClick={() => handleTab("편성")}
                   className={`w-[60px] h-[20px] text-xs md:w-[76px] md:h-[25px] md:text-sm rounded-lg font-medium bg-yellow-400 text-primary-200 border-2 ${
-                    activeTab === "출전"
+                    activeTab === "편성"
                       ? "bg-yellow-600"
                       : "border-transparent"
                   }`}
                 >
-                  출전
+                  편성
                 </button>
                 <button
                   onClick={() => handleTab("서포트")}
@@ -192,7 +192,7 @@ export default function CardModal({
                 >
                   사용X
                 </button>
-                {activeTab === "출전" && (
+                {activeTab === "편성" && (
                   <div className="ml-auto w-[120px] md:w-[150px]">
                     <select
                       className="bg-primary-400 text-xs md:text-sm py-1 px-2 rounded"

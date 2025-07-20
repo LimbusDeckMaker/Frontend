@@ -20,14 +20,14 @@ interface CardData {
   id: number;
   url: string;
   ego: number[];
-  useCase: "출전" | "서포트" | null;
+  useCase: "편성" | "서포트" | null;
   orderIndex: number | null;
 }
 
 interface SelectionData {
   selectedIdentity: IdentityListInfoDto | null;
   selectedEgos: EgoInfoDto[];
-  useCase: "출전" | "서포트" | "사용X";
+  useCase: "편성" | "서포트" | "사용X";
   orderIndex: number | null;
 }
 
