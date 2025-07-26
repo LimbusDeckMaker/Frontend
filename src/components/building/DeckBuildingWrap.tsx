@@ -25,6 +25,7 @@ export interface CardData {
   orderIndex: number | null;
   resources: number[];
   types: number[];
+  egoResources: string[];
 }
 
 export default function DeckBuildingWrap() {
@@ -190,6 +191,7 @@ export default function DeckBuildingWrap() {
               url={card.url}
               identityName={card.identityName}
               useCase={card.useCase}
+              egoResources={card.egoResources}
               onClick={
                 !openModal
                   ? async () => {
@@ -250,6 +252,18 @@ export default function DeckBuildingWrap() {
                           modalSelection.selectedIdentity?.resources ?? [],
 
                         types: modalSelection.selectedIdentity?.types ?? [],
+                        egoResources: [
+                          "ZAYIN",
+                          "TETH",
+                          "HE",
+                          "WAW",
+                          "ALEPH",
+                        ].map((grade) => {
+                          const ego = modalSelection.selectedEgos.find(
+                            (e) => e.grade === grade
+                          );
+                          return ego ? ego.egoskills[0].resource : "";
+                        }),
                       };
                       return next;
                     });
