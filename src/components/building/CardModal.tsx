@@ -92,10 +92,10 @@ export default function CardModal({
       toast.error("먼저 Identity를 선택해주세요");
       return;
     }
-    if (activeTab === "편성" && orderIndex == null) {
-      toast.error("편성순서를 선택해주세요");
-      return;
-    }
+    // if (activeTab === "편성" && orderIndex == null) {
+    //   toast.error("편성순서를 선택해주세요");
+    //   return;
+    // }
     const raw =
       selectedIdentityObj.afterZoomImage ||
       selectedIdentityObj.beforeZoomImage ||
@@ -195,7 +195,7 @@ export default function CardModal({
                 >
                   사용X
                 </button>
-                {activeTab === "편성" && (
+                {/* {activeTab === "편성" && (
                   <div className="ml-auto w-[120px] md:w-[150px]">
                     <select
                       className="bg-primary-400 text-xs md:text-sm py-1 px-2 rounded"
@@ -212,7 +212,7 @@ export default function CardModal({
                       ))}
                     </select>
                   </div>
-                )}
+                )} */}
               </div>
             </div>
 

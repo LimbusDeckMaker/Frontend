@@ -18,6 +18,7 @@ import {
 
 interface CardData {
   id: number;
+  identityName: string;
   url: string;
   ego: number[];
   useCase: "편성" | "서포트" | null;
@@ -186,6 +187,7 @@ export default function DeckBuildingWrap() {
             <DeckBuildingCard
               key={`${card.id}-${idx}`}
               url={card.url}
+              identityName={card.identityName}
               useCase={card.useCase}
               onClick={
                 !openModal
@@ -225,11 +227,9 @@ export default function DeckBuildingWrap() {
                     // 1) 저장
                     setModalSelection((prev) => ({
                       ...prev,
-                      // data 에 담긴 최신 선택값으로만 덮어씌웁니다
                       selectedIdentity: data.selectedIdentity,
                       selectedEgos: data.selectedEgos,
                     }));
-                    console.log("모달에서 바로 선택된 정보:", data);
                   }}
                   initialSelection={modalSelection}
                   onClose={(identityId, imgUrl, useCase, orderIndex) => {
@@ -239,11 +239,14 @@ export default function DeckBuildingWrap() {
                       const next = [...prev];
                       next[selectedIdx!] = {
                         id: identityId,
+                        identityName:
+                          modalSelection.selectedIdentity?.identityName ?? "",
                         url: imgUrl,
                         ego: modalSelection.selectedEgos.map((e) => e.id),
                         useCase,
                         orderIndex,
                       };
+                      console.log("next", next);
                       return next;
                     });
 
