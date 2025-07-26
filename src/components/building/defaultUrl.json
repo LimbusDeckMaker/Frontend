@@ -4,6 +4,8 @@
     "identityName": "LCB 수감자",
     "url": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/LCB 수감자/10101_normal_info.webp",
     "ego": [55],
+    "resources": [0, 0, 1, 0, 3, 0, 2],
+    "types": [2, 1, 0],
     "orderIndex": null,
     "useCase": null
   },
@@ -12,6 +14,8 @@
     "identityName": "LCB 수감자",
     "url": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/LCB 수감자/10201_normal_info.webp",
     "ego": [5],
+    "resources": [0, 0, 2, 1, 0, 3, 0],
+    "types": [0, 1, 2],
     "orderIndex": null,
     "useCase": null
   },
@@ -20,6 +24,8 @@
     "identityName": "LCB 수감자",
     "url": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/LCB 수감자/10301_normal_info.webp",
     "ego": [1],
+    "resources": [0, 3, 0, 1, 0, 0, 2],
+    "types": [0, 3, 0],
     "orderIndex": null,
     "useCase": null
   },
@@ -28,6 +34,8 @@
     "identityName": "LCB 수감자",
     "url": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/LCB 수감자/10401_normal_info.webp",
     "ego": [44],
+    "resources": [0, 2, 0, 3, 0, 1, 0],
+    "types": [3, 0, 0],
     "orderIndex": null,
     "useCase": null
   },
@@ -36,6 +44,8 @@
     "identityName": "LCB 수감자",
     "url": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/LCB 수감자/10501_normal_info.webp",
     "ego": [29],
+    "resources": [0, 0, 3, 0, 1, 2, 0],
+    "types": [0, 0, 3],
     "orderIndex": null,
     "useCase": null
   },
@@ -44,6 +54,8 @@
     "identityName": "LCB 수감자",
     "url": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/LCB 수감자/10601_normal_info.webp",
     "ego": [19],
+    "resources": [0, 1, 2, 0, 0, 3, 0],
+    "types": [1, 0, 2],
     "orderIndex": null,
     "useCase": null
   },
@@ -52,6 +64,8 @@
     "identityName": "LCB 수감자",
     "url": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/LCB 수감자/10701_normal_info.webp",
     "ego": [14],
+    "resources": [2, 1, 0, 0, 0, 0, 3],
+    "types": [0, 0, 3],
     "orderIndex": null,
     "useCase": null
   },
@@ -60,6 +74,8 @@
     "identityName": "LCB 수감자",
     "url": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/LCB 수감자/10801_normal_info.webp",
     "ego": [24],
+    "resources": [3, 0, 0, 2, 1, 0, 0],
+    "types": [0, 0, 3],
     "orderIndex": null,
     "useCase": null
   },
@@ -68,6 +84,8 @@
     "identityName": "LCB 수감자",
     "url": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/LCB 수감자/10901_normal_info.webp",
     "ego": [39],
+    "resources": [1, 0, 0, 3, 0, 2, 0],
+    "types": [3, 0, 0],
     "orderIndex": null,
     "useCase": null
   },
@@ -76,6 +94,8 @@
     "identityName": "LCB 수감자",
     "url": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/LCB 수감자/11001_normal_info.webp",
     "ego": [50],
+    "resources": [2, 0, 0, 0, 0, 3, 1],
+    "types": [3, 0, 0],
     "orderIndex": null,
     "useCase": null
   },
@@ -84,6 +104,8 @@
     "identityName": "LCB 수감자",
     "url": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/LCB 수감자/11101_normal_info.webp",
     "ego": [34],
+    "resources": [0, 0, 3, 0, 1, 2, 0],
+    "types": [1, 2, 0],
     "orderIndex": null,
     "useCase": null
   },
@@ -92,6 +114,8 @@
     "identityName": "LCB 수감자",
     "url": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/LCB 수감자/11201_normal_info.webp",
     "ego": [10],
+    "resources": [0, 0, 1, 2, 3, 0, 0],
+    "types": [1, 2, 0],
     "orderIndex": null,
     "useCase": null
   }

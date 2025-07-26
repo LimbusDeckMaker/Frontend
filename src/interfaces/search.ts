@@ -18,6 +18,8 @@ export interface IdentityListInfoDto {
   afterProfileImage: string;
   afterZoomImage: string | null;
   beforeZoomImage: string;
+  resources: number[];
+  types: number[];
   identitySkillLevelInfos: SkillLevelInfo[];
 }
 

@@ -16,13 +16,15 @@ import {
   SearchResponse,
 } from "@/interfaces/search";
 
-interface CardData {
+export interface CardData {
   id: number;
   identityName: string;
   url: string;
   ego: number[];
   useCase: "편성" | "서포트" | null;
   orderIndex: number | null;
+  resources: number[];
+  types: number[];
 }
 
 export default function DeckBuildingWrap() {
@@ -63,7 +65,6 @@ export default function DeckBuildingWrap() {
         };
       });
 
-    // dedupe by skillName
     return raw.filter(
       (v, i, a) => a.findIndex((t) => t.skillName === v.skillName) === i
     );
@@ -245,8 +246,11 @@ export default function DeckBuildingWrap() {
                         ego: modalSelection.selectedEgos.map((e) => e.id),
                         useCase,
                         orderIndex,
+                        resources:
+                          modalSelection.selectedIdentity?.resources ?? [],
+
+                        types: modalSelection.selectedIdentity?.types ?? [],
                       };
-                      console.log("next", next);
                       return next;
                     });
 
@@ -276,7 +280,7 @@ export default function DeckBuildingWrap() {
           <DeckBuildingPassive passives={supportSelections} />
         </div>
         <div className="w-full md:w-1/2">
-          <DeckBuildingResource />
+          <DeckBuildingResource cards={cards} />
         </div>
       </div>
     </div>
