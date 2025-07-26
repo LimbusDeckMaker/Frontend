@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import useGetEngName from "@/hooks/useGetEngName";
+import { CardData } from "./DeckBuildingWrap";
 
 export interface PassiveData {
   skillName: string;
@@ -12,10 +13,21 @@ export interface PassiveData {
 }
 export default function DeckBuildingPassive({
   passives,
+  cards,
 }: {
   passives: PassiveData[];
+  cards: CardData[];
 }) {
   const getEngName = useGetEngName();
+  const resourcesImg = ["분노", "색욕", "나태", "탐식", "오만", "우울", "질투"];
+  const resourceTotals = cards
+    .filter((card) => card.useCase === "편성")
+    .reduce((acc: number[], card) => {
+      card.resources.forEach((num, idx) => {
+        acc[idx] = (acc[idx] || 0) + num;
+      });
+      return acc;
+    }, []);
   if (!passives) {
     return null;
   }
@@ -26,6 +38,10 @@ export default function DeckBuildingPassive({
       </div>
       <div className="flex flex-col gap-2 bg-primary-400 text-white p-2 rounded-lg">
         {passives.map((p, idx) => {
+          const resIdx = resourcesImg.findIndex((r) => r === p.resource);
+          const total = resourceTotals[resIdx] ?? 0;
+          const colorClass =
+            total >= p.resourceNum ? "text-light-blue-200" : "text-red-300";
           const resourceEngName = getEngName(p.resource);
 
           return (
@@ -33,7 +49,9 @@ export default function DeckBuildingPassive({
               key={idx}
               className="border border-primary-200 p-2 flex justify-between items-center gap-2"
             >
-              <div className="text-lg font-sansLight">{p.skillName}</div>
+              <div className="text-lg font-sansLight flex-1 min-w-0 truncate">
+                {p.skillName}
+              </div>
               <div className="flex items-center justify-center gap-2 font-sansLight">
                 <Image
                   src={`/assets/resource/${resourceEngName}.webp`}
@@ -44,7 +62,9 @@ export default function DeckBuildingPassive({
                   quality={10}
                   loading="lazy"
                 />
-                <span className="m-0 leading-none">{p.resourceNum}</span>
+                <span className={`m-0 leading-none ${colorClass}`}>
+                  {total} / {p.resourceNum}
+                </span>
                 <span className="m-0 leading-none">{p.activeCond}</span>
               </div>
             </div>
