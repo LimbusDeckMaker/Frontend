@@ -32,11 +32,12 @@ export default function DeckBuildingPassive({
     return null;
   }
   return (
-    <div className="flex flex-col gap-4">
-      <div className="text-primary-100 text-xl sm:text-2xl md:text-3xl">
+    <div className="flex flex-col gap-1 sm:gap-2 md:gap-4">
+      <div className="text-primary-100 text-lg sm:text-xl md:text-2xl lg:text-3xl">
         패시브
       </div>
-      <div className="flex flex-col gap-2 bg-primary-400 text-white p-2 rounded-lg">
+      <div className="flex flex-col gap-1 sm:gap-2 md:gap-3 bg-primary-400 text-white p-1 sm:p-2 md:p-3 rounded-lg">
+        {" "}
         {passives.map((p, idx) => {
           const resIdx = resourcesImg.findIndex((r) => r === p.resource);
           const total = resourceTotals[resIdx] ?? 0;
@@ -47,9 +48,9 @@ export default function DeckBuildingPassive({
           return (
             <div
               key={idx}
-              className="border border-primary-200 p-2 flex justify-between items-center gap-2"
+              className="border border-primary-200 p-1 sm:p-2 md:p-3 flex justify-between items-center gap-1 sm:gap-2 md:gap-3"
             >
-              <div className="text-lg font-sansLight flex-1 min-w-0 truncate">
+              <div className="text-sm sm:text-base md:text-lg lg:text-xl font-sansLight flex-1 min-w-0 truncate">
                 {p.skillName}
               </div>
               <div className="flex items-center justify-center gap-2 font-sansLight">
@@ -62,10 +63,14 @@ export default function DeckBuildingPassive({
                   quality={10}
                   loading="lazy"
                 />
-                <span className={`m-0 leading-none ${colorClass}`}>
+                <span
+                  className={`m-0 leading-none text-xs sm:text-sm md:text-base ${colorClass}`}
+                >
                   {total} / {p.resourceNum}
                 </span>
-                <span className="m-0 leading-none">{p.activeCond}</span>
+                <span className="m-0 leading-none text-xs sm:text-sm md:text-base">
+                  {p.activeCond}
+                </span>
               </div>
             </div>
           );

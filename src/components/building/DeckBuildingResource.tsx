@@ -23,11 +23,11 @@ export default function DeckBuildingResource({ cards }: { cards: CardData[] }) {
   );
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="text-primary-100 text-xl sm:text-2xl md:text-3xl">
+    <div className="flex flex-col gap-1 sm:gap-2 md:gap-4">
+      <div className="text-primary-100 text-lg sm:text-xl md:text-2xl lg:text-3xl">
         죄악 자원
       </div>
-      <div className="flex flex-row gap-4 flex-wrap">
+      <div className="flex flex-row gap-2 sm:gap-4 flex-wrap">
         {resourcesImg.map((resource, idx) => {
           const resourceEngName = getEngName(resource);
           const total = resourcesTotals[idx];
@@ -57,10 +57,10 @@ export default function DeckBuildingResource({ cards }: { cards: CardData[] }) {
         })}
       </div>
 
-      <div className="text-primary-100 text-xl sm:text-2xl md:text-3xl">
+      <div className="text-primary-100 text-lg sm:text-xl md:text-2xl lg:text-3xl">
         공격 유형
       </div>
-      <div className="flex flex-row gap-4 flex-wrap">
+      <div className="flex flex-row gap-2 sm:gap-4 flex-wrap">
         {resistanceImg.map((src, idx) => {
           const total = typesTotals[idx];
           const stateClass =
