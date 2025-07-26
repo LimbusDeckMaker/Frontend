@@ -130,18 +130,26 @@ export default function CardModal({
       (e) => e.name === egoName && e.grade === grade
     );
     if (!obj) return;
-    const already = selectedEgosObjs.some((e) => e.grade === grade);
-    if (!selectedEgosObjs.some((e) => e.id === obj.id) && already) {
-      toast.warn("같은 grade는 하나만 선택할 수 있습니다!", {
-        position: "top-right",
-        autoClose: 3000,
-      });
-      return;
-    }
     const exists = selectedEgosObjs.some((e) => e.id === obj.id);
-    const newList = exists
-      ? selectedEgosObjs.filter((e) => e.id !== obj.id)
-      : [...selectedEgosObjs, obj];
+    if (exists && grade === "ZAYIN") {
+      const zayinCount = selectedEgosObjs.filter(
+        (e) => e.grade === "ZAYIN"
+      ).length;
+      if (zayinCount <= 1) {
+        toast.error("ZAYIN 등급 에고는 최소 하나 선택해야 합니다!");
+        return;
+      }
+    }
+
+    let newList;
+    if (exists) {
+      // 이미 선택된 항목 클릭 시 해제
+      newList = selectedEgosObjs.filter((e) => e.id !== obj.id);
+    } else {
+      // 다른 동일 grade가 있으면 그걸 제거하고 새로 추가
+      newList = selectedEgosObjs.filter((e) => e.grade !== grade);
+      newList.push(obj);
+    }
     setSelectedEgosObjs(newList);
     onSelectionChange({
       selectedIdentity: selectedIdentityObj,
