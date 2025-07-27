@@ -12,12 +12,9 @@ export interface CreateDeckRequest {
 }
 
 export interface CreateDeckResponse {
-  success: boolean;
-  data: {
-    name: string;
-    deckList: DeckListItem[];
-  };
-  message?: string;
+  deckKey: string;
+  limbusDeckKeyList: string[];
+  uuid: string;
 }
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
