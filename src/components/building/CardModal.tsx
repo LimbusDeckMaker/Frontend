@@ -116,11 +116,11 @@ export default function CardModal({
       searchData.identityListInfoDto.find(
         (i) => i.identityName === identityName
       ) || null;
-    const newSelection =
-      selectedIdentityObj?.identityName === identityName ? null : obj;
-    setSelectedIdentityObj(newSelection);
+    if (!obj) return;
+
+    setSelectedIdentityObj(obj);
     onSelectionChange({
-      selectedIdentity: newSelection,
+      selectedIdentity: obj,
       selectedEgos: selectedEgosObjs,
     });
   };

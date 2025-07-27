@@ -34,7 +34,7 @@ const Header = () => {
   }, [location]);
 
   return (
-    <Navbar className="mx-auto max-w-full px-4 md:px-16 py-3 rounded-none border-none bg-primary-400">
+    <Navbar className="mx-auto max-w-full px-4 md:px-16 py-3 rounded-none border-none bg-primary-400 overflow-visible relative z-50">
       <div className="md:h-14 flex items-center justify-between text-blue-gray-900">
         <div className="flex gap-2 items-center">
           <Link href="/">
@@ -56,7 +56,7 @@ const Header = () => {
           </Typography>
         </div>
 
-        <div className="hidden md:block">
+        <div className="hidden md:block relative overflow-visible">
           <NavList setIsNavOpen={setOpenNav} />
         </div>
         <IconButton

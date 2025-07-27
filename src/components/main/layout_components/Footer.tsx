@@ -32,7 +32,7 @@ const Footer = () => {
             아트워크, 정보, 애셋의 권리와 저작권은 해당 저작권자의 소유입니다.
           </Typography>
         </div>
-        <div className="hidden md:flex mb-14">
+        {/* <div className="hidden md:flex mb-14">
           <ul className="mt-2 mb-2 flex flex-col gap-2 md:mb-0 md:mt-0 md:flex-row md:items-center md:gap-6">
             {nav.map((item) => (
               <Typography
@@ -45,7 +45,7 @@ const Footer = () => {
               </Typography>
             ))}
           </ul>
-        </div>
+        </div> */}
       </div>
 
       <div className="flex justify-between items-center mt-4">

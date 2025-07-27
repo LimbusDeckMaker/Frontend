@@ -1,8 +1,24 @@
 [
-  { "title": "인격", "link": "/identity" },
-  { "title": "에고", "link": "/ego" },
-  { "title": "서포트패시브", "link": "/passive" },
-  { "title": "리세 티어표", "link": "/tier" },
-  { "title": "키워드별 인격", "link": "/keyword" },
-  { "title": "내 인격 분류", "link": "/deck" }
+  {
+    "category": "인게임 정보",
+    "links": [
+      { "title": "인격", "link": "/identity" },
+      { "title": "에고", "link": "/ego" },
+      { "title": "서포트패시브", "link": "/passive" }
+    ]
+  },
+  {
+    "category": "인격 티어표",
+    "links": [
+      { "title": "리세 티어표", "link": "/tier" },
+      { "title": "키워드별 인격", "link": "/keyword" }
+    ]
+  },
+  {
+    "category": "보유 인격",
+    "links": [
+      { "title": "내 인격 분류", "link": "/deck" },
+      { "title": "덱 만들기", "link": "/building" }
+    ]
+  }
 ]
