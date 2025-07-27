@@ -31,7 +31,7 @@ const NavList: React.FC<NavListProps> = ({ setIsNavOpen }) => {
     setOpenCategory(null);
   };
 
-  // 외부 클릭 감지
+  // 외부 클릭 시 드롭다운 닫기
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -41,7 +41,6 @@ const NavList: React.FC<NavListProps> = ({ setIsNavOpen }) => {
         setOpenCategory(null);
       }
     };
-
     document.addEventListener("mousedown", handleClickOutside);
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
@@ -51,7 +50,9 @@ const NavList: React.FC<NavListProps> = ({ setIsNavOpen }) => {
   return (
     <ul
       ref={containerRef}
-      className="mt-2 mb-2 flex flex-col gap-2 md:mb-0 md:mt-0 md:flex-row md:items-center md:gap-6 overflow-visible"
+      className="mt-2 mb-2 flex flex-col gap-2
+                 md:mb-0 md:mt-0 md:flex-row md:items-center md:gap-6
+                 overflow-visible"
     >
       {navCategories.map(({ category, links }) => (
         <li key={category} className="relative overflow-visible">
@@ -72,25 +73,30 @@ const NavList: React.FC<NavListProps> = ({ setIsNavOpen }) => {
           </button>
 
           {openCategory === category && (
-            <ul className="absolute top-full left-0 mt-1 w-max bg-primary-400 shadow-lg rounded-lg z-50">
+            <ul className="absolute top-full left-1/2 transform -translate-x-1/2 w-max bg-primary-400 shadow-lg rounded-lg z-50">
               {links.map(({ title, link }) => {
                 const isActive = pathname === link;
                 return (
                   <li key={title} onClick={handleLinkClick}>
                     <Link href={link} legacyBehavior>
                       <a>
-                        <Typography
-                          className={`
-                            block px-4 py-2 whitespace-nowrap text-base md:text-sm font-sansBold
-                            ${
-                              isActive
-                                ? "text-white"
-                                : "text-primary-100 hover:bg-primary-100 hover:text-primary-300 rounded"
-                            }
-                          `}
-                        >
-                          {title}
-                        </Typography>
+                        <div className="px-4 py-2 w-full">
+                          <div className="px-2 py-1 w-full group hover:bg-primary-100 rounded-full flex justify-center">
+                            <Typography
+                              as="span"
+                              className={`
+                                block text-base md:text-sm font-sansBold
+                                ${
+                                  isActive
+                                    ? "text-white"
+                                    : "text-primary-100 group-hover:text-primary-400"
+                                }
+                              `}
+                            >
+                              {title}
+                            </Typography>
+                          </div>
+                        </div>
                       </a>
                     </Link>
                   </li>

@@ -2,8 +2,6 @@
 
 import React from "react";
 import { Typography } from "@material-tailwind/react";
-import Link from "next/link";
-import nav from "@/constants/nav.json";
 import PrivacyPolicy from "@/components/main/layout_components/PrivacyPolicy";
 import Image from "next/image";
 
@@ -61,35 +59,6 @@ const Footer = () => {
         />
 
         <div className="flex items-center">
-          {/* <div className="p-1 font-light text-xs md:text-sm text-primary-100">
-            <Typography
-              variant="small"
-              className="p-1 font-light text-xs md:text-sm text-primary-100 cursor-pointer"
-              placeholder=""
-            >
-              <a
-                href="https://new-m.pay.naver.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                후원하기 네이버페이: baslimbus
-              </a>
-            </Typography>
-            <Typography
-              variant="small"
-              className="p-1 font-light text-xs md:text-sm text-primary-100 cursor-pointer"
-              placeholder=""
-            >
-              <a
-                href="https://toon.at/donate/breadandsoup"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                후원하기(투네이션)
-              </a>
-            </Typography>
-          </div> */}
-
           <div className="p-1 font-light text-xs md:text-sm text-primary-100">
             <PrivacyPolicy />
           </div>
