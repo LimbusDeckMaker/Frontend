@@ -1,2 +1,2 @@
 compatibility_date = "2025-07-27"
-compatibility_flags = ["nodejs_compat_populate_process_env"]
+compatibility_flags = ["nodejs_compat"]
