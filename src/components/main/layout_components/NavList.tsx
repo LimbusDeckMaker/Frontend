@@ -61,7 +61,9 @@ const NavList: React.FC<NavListProps> = ({ setIsNavOpen }) => {
             onClick={() => handleCategoryClick(category)}
             className="p-1 text-primary-100 inline-block group relative"
           >
-            <Typography className="font-sansBold">{category}</Typography>
+            <Typography className="font-bold text-xl md:text-base">
+              {category}
+            </Typography>
             <span
               className="
                 absolute bottom-0 left-0 w-full h-0.5 bg-primary-200
