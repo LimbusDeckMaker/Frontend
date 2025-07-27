@@ -6,7 +6,8 @@ import DeckBuildingCard from "./DeckBuildingCard";
 import DeckBuildingPassive, { PassiveData } from "./DeckBuildingPassive";
 import DeckBuildingResource from "./DeckBuildingResource";
 import CardModal, { SelectionData } from "./CardModal";
-import defaultUrl from "./defaultUrl.json";
+// import defaultUrl from "./defaultUrl.json";
+import defaultUrl from "./defaultUrl";
 import { postDeck, getDeck } from "@/api/deckBuilding.api";
 import { getSearch } from "@/api/search.api";
 import {
