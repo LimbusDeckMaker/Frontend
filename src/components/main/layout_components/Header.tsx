@@ -32,7 +32,8 @@ const Header = () => {
 
   return (
     <Navbar className="mx-auto max-w-full px-4 md:px-16 py-3 rounded-none border-none bg-primary-400 overflow-visible relative z-50">
-      <div className="md:h-14 flex items-center justify-between text-blue-gray-900">
+      <div className="w-full max-w-7xl mx-auto md:h-14 flex items-center justify-between text-blue-gray-900">
+        {" "}
         <div className="flex gap-2 items-center">
           <Link href="/">
             <Image
@@ -52,12 +53,10 @@ const Header = () => {
             단테의 빵과 수프
           </Typography>
         </div>
-
         {/* 데스크탑 네비 */}
         <div className="hidden md:block">
           <NavList setIsNavOpen={setOpenNav} />
         </div>
-
         {/* 모바일 햄버거 버튼 */}
         <IconButton
           variant="text"
