@@ -2,8 +2,6 @@
 
 import React from "react";
 import { Typography } from "@material-tailwind/react";
-import Link from "next/link";
-import nav from "@/constants/nav.json";
 import PrivacyPolicy from "@/components/main/layout_components/PrivacyPolicy";
 import Image from "next/image";
 
@@ -32,7 +30,7 @@ const Footer = () => {
             아트워크, 정보, 애셋의 권리와 저작권은 해당 저작권자의 소유입니다.
           </Typography>
         </div>
-        <div className="hidden md:flex mb-14">
+        {/* <div className="hidden md:flex mb-14">
           <ul className="mt-2 mb-2 flex flex-col gap-2 md:mb-0 md:mt-0 md:flex-row md:items-center md:gap-6">
             {nav.map((item) => (
               <Typography
@@ -45,7 +43,7 @@ const Footer = () => {
               </Typography>
             ))}
           </ul>
-        </div>
+        </div> */}
       </div>
 
       <div className="flex justify-between items-center mt-4">
@@ -61,35 +59,6 @@ const Footer = () => {
         />
 
         <div className="flex items-center">
-          {/* <div className="p-1 font-light text-xs md:text-sm text-primary-100">
-            <Typography
-              variant="small"
-              className="p-1 font-light text-xs md:text-sm text-primary-100 cursor-pointer"
-              placeholder=""
-            >
-              <a
-                href="https://new-m.pay.naver.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                후원하기 네이버페이: baslimbus
-              </a>
-            </Typography>
-            <Typography
-              variant="small"
-              className="p-1 font-light text-xs md:text-sm text-primary-100 cursor-pointer"
-              placeholder=""
-            >
-              <a
-                href="https://toon.at/donate/breadandsoup"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                후원하기(투네이션)
-              </a>
-            </Typography>
-          </div> */}
-
           <div className="p-1 font-light text-xs md:text-sm text-primary-100">
             <PrivacyPolicy />
           </div>

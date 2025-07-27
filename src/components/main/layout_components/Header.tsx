@@ -1,40 +1,37 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import {
-  Navbar,
-  Typography,
-  IconButton,
-  Collapse,
-} from "@material-tailwind/react";
+import { Navbar, Typography, IconButton } from "@material-tailwind/react";
 import { HiMenuAlt3, HiOutlineX } from "react-icons/hi";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import NavList from "./NavList";
+import NavListMobile from "./NavListMobile";
 
 const Header = () => {
   const [openNav, setOpenNav] = useState(false);
   const location = useRouter();
 
-  const handleWindowResize = () =>
-    window.innerWidth >= 640 && setOpenNav(false);
-
+  // 데스크탑으로 리사이즈 시 자동 닫기
   useEffect(() => {
-    window.addEventListener("resize", handleWindowResize);
-
-    return () => {
-      window.removeEventListener("resize", handleWindowResize);
-    };
+    const handler = () => window.innerWidth >= 640 && setOpenNav(false);
+    window.addEventListener("resize", handler);
+    return () => window.removeEventListener("resize", handler);
   }, []);
 
+  // 라우팅 시 닫기
   useEffect(() => {
-    // 페이지 이동 시 nav바를 닫음
     setOpenNav(false);
   }, [location]);
 
+  // (선택) 백드롭 스크롤 잠금
+  useEffect(() => {
+    document.body.style.overflow = openNav ? "hidden" : "";
+  }, [openNav]);
+
   return (
-    <Navbar className="mx-auto max-w-full px-4 md:px-16 py-3 rounded-none border-none bg-primary-400">
+    <Navbar className="mx-auto max-w-full px-4 md:px-16 py-3 rounded-none border-none bg-primary-400 overflow-visible relative z-50">
       <div className="md:h-14 flex items-center justify-between text-blue-gray-900">
         <div className="flex gap-2 items-center">
           <Link href="/">
@@ -56,25 +53,33 @@ const Header = () => {
           </Typography>
         </div>
 
+        {/* 데스크탑 네비 */}
         <div className="hidden md:block">
           <NavList setIsNavOpen={setOpenNav} />
         </div>
+
+        {/* 모바일 햄버거 버튼 */}
         <IconButton
           variant="text"
-          className="ml-auto h-6 w-6 text-inherit hover:bg-transparent focus:bg-transparent active:bg-transparent md:hidden"
+          className="md:hidden h-6 w-6 text-primary-100 hover:bg-transparent"
           ripple={false}
-          onClick={() => setOpenNav(!openNav)}
+          onClick={() => setOpenNav((prev) => !prev)}
         >
-          {openNav ? (
-            <HiOutlineX size={20} className="text-primary-100" />
-          ) : (
-            <HiMenuAlt3 size={20} className="text-primary-100" />
-          )}
+          {openNav ? <HiOutlineX size={20} /> : <HiMenuAlt3 size={20} />}
         </IconButton>
       </div>
-      <Collapse open={openNav}>
-        <NavList setIsNavOpen={setOpenNav} />
-      </Collapse>
+
+      {/* 모바일 사이드 메뉴 */}
+      {openNav && (
+        <div
+          className="
+       fixed inset-y-0 right-0 w-64
+       shadow-lg z-50 md:hidden
+     "
+        >
+          <NavListMobile onClose={() => setOpenNav(false)} />
+        </div>
+      )}
     </Navbar>
   );
 };

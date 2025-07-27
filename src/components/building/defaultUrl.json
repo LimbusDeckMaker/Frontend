@@ -6,8 +6,8 @@
     "ego": [55],
     "resources": [0, 0, 1, 0, 3, 0, 2],
     "types": [2, 1, 0],
-    "orderIndex": null,
-    "useCase": null,
+    "orderIndex": 1,
+    "useCase": "편성",
     "egoResources": ["나태", "", "", "", ""]
   },
   {
@@ -17,8 +17,8 @@
     "ego": [5],
     "resources": [0, 0, 2, 1, 0, 3, 0],
     "types": [0, 1, 2],
-    "orderIndex": null,
-    "useCase": null,
+    "orderIndex": 2,
+    "useCase": "편성",
     "egoResources": ["오만", "", "", "", ""]
   },
   {
@@ -28,8 +28,8 @@
     "ego": [1],
     "resources": [0, 3, 0, 1, 0, 0, 2],
     "types": [0, 3, 0],
-    "orderIndex": null,
-    "useCase": null,
+    "orderIndex": 3,
+    "useCase": "편성",
     "egoResources": ["색욕", "", "", "", ""]
   },
   {
@@ -39,8 +39,8 @@
     "ego": [44],
     "resources": [0, 2, 0, 3, 0, 1, 0],
     "types": [3, 0, 0],
-    "orderIndex": null,
-    "useCase": null,
+    "orderIndex": 4,
+    "useCase": "편성",
     "egoResources": ["색욕", "", "", "", ""]
   },
   {
@@ -50,8 +50,8 @@
     "ego": [29],
     "resources": [0, 0, 3, 0, 1, 2, 0],
     "types": [0, 0, 3],
-    "orderIndex": null,
-    "useCase": null,
+    "orderIndex": 5,
+    "useCase": "편성",
     "egoResources": ["오만", "", "", "", ""]
   },
   {
@@ -61,8 +61,8 @@
     "ego": [19],
     "resources": [0, 1, 2, 0, 0, 3, 0],
     "types": [1, 0, 2],
-    "orderIndex": null,
-    "useCase": null,
+    "orderIndex": 6,
+    "useCase": "편성",
     "egoResources": ["우울", "", "", "", ""]
   },
   {
@@ -72,8 +72,8 @@
     "ego": [14],
     "resources": [2, 1, 0, 0, 0, 0, 3],
     "types": [0, 0, 3],
-    "orderIndex": null,
-    "useCase": null,
+    "orderIndex": 7,
+    "useCase": "편성",
     "egoResources": ["질투", "", "", "", ""]
   },
   {
@@ -83,8 +83,8 @@
     "ego": [24],
     "resources": [3, 0, 0, 2, 1, 0, 0],
     "types": [0, 0, 3],
-    "orderIndex": null,
-    "useCase": null,
+    "orderIndex": 8,
+    "useCase": "편성",
     "egoResources": ["우울", "", "", "", ""]
   },
   {
@@ -94,8 +94,8 @@
     "ego": [39],
     "resources": [1, 0, 0, 3, 0, 2, 0],
     "types": [3, 0, 0],
-    "orderIndex": null,
-    "useCase": null,
+    "orderIndex": 9,
+    "useCase": "편성",
     "egoResources": ["오만", "", "", "", ""]
   },
   {
@@ -105,8 +105,8 @@
     "ego": [50],
     "resources": [2, 0, 0, 0, 0, 3, 1],
     "types": [3, 0, 0],
-    "orderIndex": null,
-    "useCase": null,
+    "orderIndex": 10,
+    "useCase": "편성",
     "egoResources": ["탐식", "", "", "", ""]
   },
   {
@@ -116,8 +116,8 @@
     "ego": [34],
     "resources": [0, 0, 3, 0, 1, 2, 0],
     "types": [1, 2, 0],
-    "orderIndex": null,
-    "useCase": null,
+    "orderIndex": 11,
+    "useCase": "편성",
     "egoResources": ["오만", "", "", "", ""]
   },
   {
@@ -127,8 +127,8 @@
     "ego": [10],
     "resources": [0, 0, 1, 2, 3, 0, 0],
     "types": [1, 2, 0],
-    "orderIndex": null,
-    "useCase": null,
+    "orderIndex": 12,
+    "useCase": "편성",
     "egoResources": ["나태", "", "", "", ""]
   }
 ]
