@@ -131,7 +131,6 @@ export default function DeckBuildingWrap() {
               const egoForGrade = matchedEgos.find((e) => e.grade === grade);
               return egoForGrade?.egoskills?.[0]?.resource ?? "";
             });
-            console.log("egoResources", egoResources);
             return {
               id: identity.identityId,
               identityName: identity.identityName,
