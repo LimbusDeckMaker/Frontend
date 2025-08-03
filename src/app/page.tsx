@@ -1,10 +1,9 @@
 import React from "react";
 import MainCarousel from "@/components/main/MainCarousel";
 import MenuCard from "@/components/main/MenuCard";
+import Notice from "@/components/main/Notice";
 import SiteButton from "@/components/main/SiteButton";
 import Donation from "@/components/main/Donation";
-import ApplyForm from "@/components/main/ApplyForm";
-import Toss from "@/components/main/Toss";
 import { FaSquareXTwitter, FaSquareYoutube } from "react-icons/fa6";
 import Image from "next/image";
 // import Skeleton from "@/components/main/Skeleton";
@@ -28,40 +27,44 @@ export default function Home() {
       <div className="w-full mx-auto">
         <MainCarousel />
       </div>
+      {/* 메뉴 카드 */}
+      <div className="my-6 grid grid-cols-2 h-28 sm:flex sm:justify-between w-full sm:h-14 md:h-14 lg:h-20 gap-2 md:gap-4">
+        {menu.map((menu, index) => {
+          const isNew = menu.isNew;
+          return isNew && <MenuCard menu={menu} key={index} />;
+        })}
+      </div>
+      {/* 공지사항 */}
+      <div className="w-full mx-auto flex flex-col sm:flex-row gap-3 mb-8">
+        <div className="w-full sm:w-1/2">
+          <Notice />
+        </div>
+        <div className="w-full sm:w-1/2">
+          <MenuCard menu={menu[6]} />
+        </div>
+      </div>
+      <div className="relative p-8 pt-16 flex overflow-hidden flex-col sm:flex-row gap-3 bg-[#E5AB48] rounded-md">
+        {/* 빵 데코레이션 3 줄 */}
+        <div className="absolute -top-4 sm:-top-2 left-0 w-2/5 md:h-16 h-12 opacity-50 rounded-2xl bg-primary-100 z-10 -rotate-[30deg]"></div>
+        <div className="absolute -top-4 sm:-top-2 left-1/3 w-2/5 md:h-16 h-12 opacity-50 rounded-2xl bg-primary-100 z-10 -rotate-[30deg]"></div>
+        <div className="absolute -top-4 sm:-top-2 left-2/3 w-2/5 md:h-16 h-12 opacity-50 rounded-2xl bg-primary-100 z-10 -rotate-[30deg]"></div>
+        <h3 className="absolute whitespace-nowrap z-20 top-4 left-1/2 -translate-x-1/2 text-2xl font-sans text-primary-300">
+          단빵숲 도와주기
+        </h3>
+        <div className="flex-1  z-20">
+          <Donation type="Bread" />
+        </div>
+        <div className="flex-1 z-20">
+          <Donation type="Toss" />
+        </div>
+      </div>
+
       <div className="flex flex-col-reverse md:flex-row justify-between gap-3 md:gap-10">
         {/* YoutubePlay가 화면의 60%를 차지하게 설정 */}
-        <div className="w-full md:w-3/5">
+        <div className="w-full p-8 bg-primary-300 rounded-md">
           <YoutubePlay />
         </div>
         {/* NewsCard가 나머지 40%를 차지하게 설정 */}
-
-        <div className="w-full md:w-2/5 flex flex-col gap-3 md:gap-6 ">
-          <div className="basis-3/5">
-            <MenuCard menu={menu[4]} />
-          </div>
-
-          {/* ApplyForm이 전체의 40% 차지 */}
-          <div className="basis-2/5">
-            <ApplyForm />
-          </div>
-          <div className="flex flex-row gap-3">
-            <div className="flex-1">
-              <Donation />
-            </div>
-            <div className="flex-1">
-              <Toss />
-            </div>
-          </div>
-          {/* <Suspense fallback={<Skeleton />}>
-            <NewsCard />
-          </Suspense> */}
-        </div>
-      </div>
-      <div className="flex justify-between w-full h-20 md:h-28 lg:h-40 gap-2 md:gap-4">
-        <MenuCard menu={menu[0]} />
-        <MenuCard menu={menu[1]} />
-        <MenuCard menu={menu[2]} />
-        <MenuCard menu={menu[3]} />
       </div>
       <div className="flex gap-6 mx-auto">
         <SiteButton
@@ -97,11 +100,21 @@ const menu = [
     image:
       "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/LCB 수감자/10301_normal.webp",
     link: "/identity",
+    isNew: true,
   },
   {
     name: "에고 도감",
     image: "https://dvc5zchnvfexa.cloudfront.net/오티스/EGO/마탄/21108_cg.webp",
     link: "/ego",
+    isNew: true,
+  },
+  {
+    name: "내 인격 분류",
+    isNew: true,
+  },
+  {
+    name: "빵칭코",
+    isNew: true,
   },
   {
     name: "리세마라 티어표",
@@ -117,8 +130,10 @@ const menu = [
   },
   {
     name: "림북스 바로가기",
+    subTitle: "인게임에서의 감동을 다시 한 번",
     image:
       "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/N사 E.G.O::흉탄/10113_normal.webp",
     link: "https://noita0130.github.io/LimBooks/",
+    isLimBooks: true,
   },
 ];
