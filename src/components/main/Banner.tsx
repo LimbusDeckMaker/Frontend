@@ -17,7 +17,7 @@ const Banner = ({
   linkText,
 }: BannerProps) => {
   return (
-    <div className="relative h-28 md:h-72 lg:h-96 w-full font-sans md:font-sansBold">
+    <div className="relative h-36 md:h-72 lg:h-96 w-full font-sans md:font-sansBold">
       {/* 배경 이미지 대체 */}
       <div className="absolute inset-0 -z-10">
         <Image
@@ -30,19 +30,21 @@ const Banner = ({
         />
       </div>
       {/* 오버레이 */}
-      <div className="absolute inset-0 bg-black bg-opacity-50">
-        <div className="z-10 flex items-center justify-start h-full pl-10">
+      <div className="absolute inset-0 bg-black bg-opacity-50 pl-12 pr-12 md:pl-24 md:pr-24">
+        <div className="z-10 flex items-center justify-start h-full pl-10 pr-10">
           <div className="text-white">
-            <span className="text-xs md:text-xl">{spanText}</span>
-            <h1 className="text-md md:text-4xl font-bold mb-3 md:mb-8">
+            <span className="text-[0.5rem] font-sans font-medium md:text-sm leading-none">{spanText}</span>
+            <h1 className="text-md md:text-3xl font-bold mb-3 md:mb-8 leading-none max-h-8 md:max-h-32 overflow-hidden">
               {headingText}
             </h1>
-            <Link
-              href={linkPath}
-              className="px-2 md:px-4 pt-2 md:pt-3 pb-1 md:pb-2 border border-white text-xs md:text-sm font-sans hover:animate-pulse"
-            >
-              {linkText}
-            </Link>
+            <div className="text-right">
+              <Link
+                href={linkPath}
+                className="px-2 bg-white bg-opacity-50 md:px-4 pt-1 md:pt-3 pb-1 md:pb-2 border border-white text-[0.5rem] md:text-sm font-sans rounded-lg hover:bg-white hover:text-primary-300 transition-all duration-200 text-white whitespace-nowrap"
+              >
+                {linkText}
+              </Link>
+            </div>
           </div>
         </div>
       </div>

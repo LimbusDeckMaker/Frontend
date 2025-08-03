@@ -7,19 +7,35 @@ const MainCarousel = () => {
   return (
     <Carousel
       placeholder=""
-      className=""
+      className="w-full h-full min-w-80"
       navigation={({ setActiveIndex, activeIndex, length }) => (
         <div className="absolute bottom-4 left-2/4  flex -translate-x-2/4 gap-2">
           {new Array(length).fill("").map((_, i) => (
             <span
               key={i}
-              className={`block h-1 cursor-pointer rounded-2xl transition-all content-[''] ${
+              className={`block h-[2px] cursor-pointer rounded-2xl transition-all content-[''] ${
                 activeIndex === i ? "w-8 bg-white" : "w-4 bg-white/50"
               }`}
               onClick={() => setActiveIndex(i)}
             />
           ))}
         </div>
+      )}
+      prevArrow={({ handlePrev }) => (
+        <button 
+          onClick={handlePrev} 
+          className="absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-white/30 hover:bg-white rounded-full p-3 w-12 h-12 flex items-center justify-center transition-all duration-200 group"
+        >
+          <Arrow handlePrev={handlePrev} />
+        </button>
+      )}
+      nextArrow={({ handleNext }) => (
+        <button 
+          onClick={handleNext} 
+          className="absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-white/30 hover:bg-white rounded-full p-3 w-12 h-12 flex items-center justify-center transition-all duration-200 group"
+        >
+          <Arrow handleNext={handleNext} />
+        </button>
       )}
     >
       {/* 업데이트 */}
@@ -48,6 +64,35 @@ const MainCarousel = () => {
         linkText="리세 티어표 바로가기"
       /> */}
     </Carousel>
+  );
+};
+
+interface ArrowProps {
+  handlePrev?: () => void;
+  handleNext?: () => void;
+}
+
+const Arrow = ({ handlePrev, handleNext }: ArrowProps) => {
+  // handlePrev가 있으면 왼쪽 화살표, handleNext가 있으면 오른쪽 화살표
+  const isLeftArrow = !!handlePrev;
+  
+  return (
+    <svg
+      width="32"
+      height="40"
+      viewBox={isLeftArrow ? "3 0 24 32" : "-3 0 24 32"}
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="text-white group-hover:text-primary-300 transition-colors duration-200"
+    >
+      <path
+        d={isLeftArrow ? "M18 26L8 16L18 6" : "M6 26L16 16L6 6"}
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 };
 
