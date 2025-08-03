@@ -25,19 +25,19 @@ const MainCarousel = () => {
       {/* 업데이트 */}
 
       <Banner
-        imageUrl="https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/로보토미 E.G.O::사랑과 증오의 이름으로/10312_gacksung.webp"
-        spanText="200살 할머니의 위험 찬란한 마법소녀 도전기!"
-        headingText="로보토미 E.G.O::사랑과 증오의 이름으로 돈키호테 추가"
-        linkPath="/identity/153"
+        imageUrl="https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/T사 3등급 강력징수직 직원/11113_gacksung.webp"
+        spanText="변론은 31초. 기준은 T사 중앙 시계탑을 기준. 그 이상은 허락하지 않겠다."
+        headingText="T사 3등급 강력징수직 직원 오티스 추가"
+        linkPath="/identity/154"
         linkText="인격 정보 바로가기"
       />
-      <Banner
+      {/* <Banner
         imageUrl="https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/로보토미 E.G.O::눈물로 벼려낸 검/10913_gacksung.webp"
         spanText="자, 봤지? 난 믿어주면… [배신]하지 않아"
         headingText="로보토미 E.G.O::눈물로 벼려낸 검 로쟈 추가"
         linkPath="/identity/152"
         linkText="인격 정보 바로가기"
-      />
+      /> */}
       {/* 신규 기능 */}
       {/* 발푸밤 리세 홍보 */}
       {/* <Banner
