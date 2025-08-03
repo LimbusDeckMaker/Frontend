@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import ApplyForm from "./ApplyForm";
+// import ApplyForm from "./ApplyForm";
 
 interface NoticeItem {
   date: string;
@@ -28,7 +28,7 @@ const Notice = () => {
       link: "notice/250000",
     },
   ];
-  const noticeLink = "notice";
+  //   const noticeLink = "notice";
 
   return (
     <div className="bg-transparent rounded-lg text-white mb-4">
@@ -58,25 +58,8 @@ const Notice = () => {
         ))}
       </div>
 
-      <div className="space-y-1 mt-8">
-        {notices.map((notice, index) => (
-          <Link
-            href={notice.link || ""}
-            key={index}
-            className="flex items-start gap-3 rounded-md bg-black/10 hover:bg-black/20 transition-colors cursor-pointer"
-          >
-            <span className="text-primary-100 text-sm font-medium whitespace-nowrap">
-              {notice.date}
-            </span>
-            <p className="text-primary-100 text-sm md:text-base leading-relaxed flex-1 truncate">
-              {notice.title}
-            </p>
-          </Link>
-        ))}
-      </div>
-
       {/* 더보기 버튼 */}
-      <div className="mt-4 text-left">
+      {/* <div className="mt-4 text-left">
         <Link
           href={noticeLink}
           className="text-amber-300 text-sm hover:text-amber-200 transition-colors border-b border-amber-300 hover:border-amber-200"
@@ -84,7 +67,7 @@ const Notice = () => {
           더 많은 공지 보기
         </Link>
       </div>
-      <ApplyForm />
+      <ApplyForm /> */}
     </div>
   );
 };

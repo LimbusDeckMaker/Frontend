@@ -11,6 +11,7 @@ interface Menu {
   link?: string;
   isNew?: boolean;
   isLimBooks?: boolean;
+  disabled?: boolean;
 }
 
 const MenuCard = ({ menu }: { menu: Menu }) => {
@@ -49,6 +50,18 @@ const MenuCard = ({ menu }: { menu: Menu }) => {
 };
 
 const NewMenuCard = ({ menu }: { menu: Menu }) => {
+  if (menu.disabled) {
+    return (
+      <div className="relative rounded-lg w-full h-full overflow-hidden bg-primary-200">
+        <Image
+          src={"assets/menu/disabled.png"}
+          alt={"공사중"}
+          layout="fill"
+          objectFit="cover"
+        />
+      </div>
+    );
+  }
   return (
     <Link
       href={menu.link || ""}
