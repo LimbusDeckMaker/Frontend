@@ -22,19 +22,19 @@ const MainCarousel = () => {
         </div>
       )}
       prevArrow={({ handlePrev }) => (
-        <button 
-          onClick={handlePrev} 
-          className="absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-white/30 hover:bg-white rounded-full p-3 w-12 h-12 flex items-center justify-center transition-all duration-200 group"
+        <button
+          onClick={handlePrev}
+          className="absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-white/30 hover:bg-white rounded-full p-3 w-12 h-12 flex items-center justify-center transition-all duration-200 group hidden md:flex"
         >
           <Arrow handlePrev={handlePrev} />
         </button>
       )}
       nextArrow={({ handleNext }) => (
-        <button 
-          onClick={handleNext} 
-          className="absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-white/30 hover:bg-white rounded-full p-3 w-12 h-12 flex items-center justify-center transition-all duration-200 group"
+        <button
+          onClick={handleNext}
+          className="absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-white/30 hover:bg-white rounded-full p-3 w-12 h-12 flex items-center justify-center transition-all duration-200 group hidden md:flex"
         >
-          <Arrow handleNext={handleNext} />
+          <Arrow />
         </button>
       )}
     >
@@ -42,8 +42,9 @@ const MainCarousel = () => {
 
       <Banner
         imageUrl="https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/로보토미 E.G.O::사랑과 증오의 이름으로/10312_gacksung.webp"
-        spanText="200살 할머니의 위험 찬란한 마법소녀 도전기!"
+        spanText="200살 할머니의 \n위험 찬란한 마법소녀 도전기!"
         headingText="로보토미 E.G.O::사랑과 증오의 이름으로 돈키호테 추가"
+        realeasedText="돈키호테 출시"
         linkPath="/identity/153"
         linkText="인격 정보 바로가기"
       />
@@ -51,6 +52,7 @@ const MainCarousel = () => {
         imageUrl="https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/로보토미 E.G.O::눈물로 벼려낸 검/10913_gacksung.webp"
         spanText="자, 봤지? 난 믿어주면… [배신]하지 않아"
         headingText="로보토미 E.G.O::눈물로 벼려낸 검 로쟈 추가"
+        realeasedText="로쟈 출시"
         linkPath="/identity/152"
         linkText="인격 정보 바로가기"
       />
@@ -69,13 +71,12 @@ const MainCarousel = () => {
 
 interface ArrowProps {
   handlePrev?: () => void;
-  handleNext?: () => void;
 }
 
-const Arrow = ({ handlePrev, handleNext }: ArrowProps) => {
-  // handlePrev가 있으면 왼쪽 화살표, handleNext가 있으면 오른쪽 화살표
+const Arrow = ({ handlePrev }: ArrowProps) => {
+  // handlePrev가 있으면 왼쪽 화살표 없으면 오른쪽 화살표
   const isLeftArrow = !!handlePrev;
-  
+
   return (
     <svg
       width="32"
