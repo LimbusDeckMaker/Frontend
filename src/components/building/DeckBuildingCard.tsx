@@ -49,8 +49,12 @@ export default function DeckBuildingCard({
             className="rounded-lg shadow-lg object-cover w-full h-auto"
           />
 
-          <div className="absolute bottom-2 left-2 right-2 z-20">
-            <span className="block text-center truncate bg-primary-500 bg-opacity-50 text-white text-xs px-1 py-0.5 rounded">
+          <div className="absolute inset-0 rounded-lg pointer-events-none">
+            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/100 to-transparent rounded-b-lg" />
+          </div>
+
+          <div className="absolute bottom-2 right-[15px] z-20 max-w-[80%]">
+            <span className="block break-words whitespace-normal text-right text-amber-400 text-base px-1 py-0.5 rounded">
               {identityName}
             </span>
           </div>
