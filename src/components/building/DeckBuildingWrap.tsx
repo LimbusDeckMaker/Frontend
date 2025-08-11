@@ -270,6 +270,7 @@ export default function DeckBuildingWrap() {
                 identityName={card.identityName}
                 useCase={card.useCase}
                 egoResources={card.egoResources}
+                index={idx}
                 onClick={
                   !openModal
                     ? async () => {

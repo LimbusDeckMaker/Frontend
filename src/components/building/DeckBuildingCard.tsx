@@ -7,12 +7,14 @@ export default function DeckBuildingCard({
   identityName,
   useCase,
   egoResources,
+  index,
 }: {
   onClick?: () => void;
   url: string;
   identityName: string;
   useCase: "편성" | "서포트" | null;
   egoResources: string[];
+  index: number;
 }) {
   const opacityClass =
     useCase === null
@@ -40,6 +42,25 @@ export default function DeckBuildingCard({
 
       <div className={`${opacityClass} flex flex-col items-center`}>
         <div className="relative w-full">
+          <div className="absolute top-2 right-2 z-20 rounded-full">
+            {/* 번짐 배경 (작고 진하게, 원형 유지) */}
+            <div
+              className="absolute inset-[-6px] -z-10 rounded-full overflow-hidden"
+              style={{
+                background:
+                  "radial-gradient(circle at 65% 40%, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.7) 60%, transparent 85%)",
+                filter: "blur(4px)",
+              }}
+            />
+            <Image
+              src={`/assets/profile/logo/${index + 1}.webp`}
+              alt="Logo"
+              width={27}
+              height={27}
+              className="rounded-full"
+            />
+          </div>
+
           <Image
             src={url}
             alt="Deck Building Card"
