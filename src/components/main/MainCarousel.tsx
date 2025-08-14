@@ -25,10 +25,10 @@ const MainCarousel = () => {
       {/* 업데이트 */}
 
       <Banner
-        imageUrl="https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/T사 3등급 강력징수직 직원/11113_gacksung.webp"
-        spanText="변론은 31초. 기준은 T사 중앙 시계탑을 기준. 그 이상은 허락하지 않겠다."
-        headingText="T사 3등급 강력징수직 직원 오티스 추가"
-        linkPath="/identity/154"
+        imageUrl="https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/홍원 군주/10613_gacksung.webp"
+        spanText="내가 [홍원](을)를 다스리는 유일한 군주다."
+        headingText="홍원 군주 홍루 추가"
+        linkPath="/identity/155"
         linkText="인격 정보 바로가기"
       />
       {/* <Banner
