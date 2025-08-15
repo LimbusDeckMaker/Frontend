@@ -25,7 +25,7 @@ export default function DeckBuildingCard({
 
   return (
     <div
-      className="relative w-[100px] sm:w-[125px] md:w-[150px] shrink-0 cursor-pointer transition-transform duration-200"
+      className="relative w-full sm:w-[125px] md:w-[150px] shrink-0 cursor-pointer transform transition-transform duration-200 hover:scale-105"
       onClick={(e) => {
         e.stopPropagation();
         onClick?.();
@@ -33,7 +33,7 @@ export default function DeckBuildingCard({
       role="button"
     >
       {useCase === "서포트" && (
-        <div className="absolute left-1/2 -translate-x-1/2 top-[25%] z-10 pointer-events-none">
+        <div className="absolute left-1/2 -translate-x-1/2 sm:top-[25%] top-auto sm:bottom-auto bottom-8 z-10 pointer-events-none">
           <div className="relative inline-block">
             <span
               aria-hidden
@@ -64,10 +64,9 @@ export default function DeckBuildingCard({
       )}
 
       <div className={`${opacityClass} flex flex-col items-center`}>
-        {/* 이미지 부분만 확대 */}
-        <div className="relative w-full group">
+        <div className="relative w-full">
           <div className="absolute top-2 right-2 z-20 rounded-full">
-            {/* 번짐 배경 */}
+            {/* 번짐 배경 (작고 진하게, 원형 유지) */}
             <div
               className="absolute inset-[-6px] -z-10 rounded-full overflow-hidden"
               style={{
@@ -85,23 +84,22 @@ export default function DeckBuildingCard({
             />
           </div>
 
-          <div className="overflow-hidden rounded-lg">
-            <Image
-              src={url}
-              alt="Deck Building Card"
-              width={150}
-              height={250}
-              draggable={false}
-              className="rounded-lg shadow-lg object-cover w-full h-auto transition-transform duration-200 group-hover:scale-105"
-            />
-          </div>
+          <Image
+            src={url}
+            alt="Deck Building Card"
+            width={150}
+            height={250}
+            draggable={false}
+            className="rounded-lg shadow-lg object-cover w-full sm:h-auto h-[100px] transition-transform duration-200 group-hover:scale-105"
+            style={{ objectPosition: "center 40%" }}
+          />
 
           <div className="absolute inset-0 rounded-lg pointer-events-none">
             <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/100 to-transparent rounded-b-lg" />
           </div>
 
           <div className="absolute bottom-2 right-[15px] z-20 max-w-[80%]">
-            <span className="block break-words whitespace-normal text-right text-amber-400 text-base px-1 py-0.5 rounded">
+            <span className="hidden sm:block break-words whitespace-normal text-right text-amber-400 text-base px-1 py-0.5 rounded">
               {identityName}
             </span>
           </div>

@@ -106,6 +106,47 @@ export default function DeckBuildingWrap() {
     el.scrollLeft = scrollLeftRef.current - walk;
   };
 
+  // cards.map(...) 대신 재사용할 렌더 함수
+  const renderCard = (card: CardData, idx: number) => (
+    <DeckBuildingCard
+      key={`${card.id}-${idx}`}
+      url={card.url}
+      identityName={card.identityName}
+      useCase={card.useCase}
+      egoResources={card.egoResources}
+      index={idx}
+      onClick={
+        !openModal
+          ? async () => {
+              const data = await getSearch(idx + 1);
+              setSearchData(data);
+              setSelectedIdx(idx);
+
+              const selId =
+                data.identityListInfoDto.find(
+                  (i: IdentityListInfoDto) => i.identityId === card.id
+                ) || null;
+              const selEgos = data.egoListInfoDto.filter((e: EgoInfoDto) =>
+                card.ego.includes(e.id)
+              );
+
+              setModalSelection({
+                selectedIdentity: selId,
+                selectedEgos: selEgos,
+                useCase: card.useCase === null ? null : card.useCase,
+                orderIndex: card.orderIndex,
+              });
+
+              setOpenModal(true);
+            }
+          : undefined
+      }
+    />
+  );
+
+  // 한 번만 만들어 재사용
+  const cardItems = useMemo(() => cards.map(renderCard), [cards, openModal]);
+
   useEffect(() => {
     const fetchDeck = async () => {
       const storedUuid = localStorage.getItem("deckUuid");
@@ -244,128 +285,89 @@ export default function DeckBuildingWrap() {
           <Spinner className="w-8 h-8 text-primary-200" />
         </div>
       ) : (
-        <div
-          ref={scrollRef}
-          className={`${styles.scrollXTouch} ${
-            dragging ? styles.dragging : ""
-          }`}
-          onMouseDown={(e) => {
-            if (!openModal) onMouseDown(e);
-          }}
-          onMouseLeave={() => {
-            if (!openModal) onMouseUpOrLeave();
-          }}
-          onMouseUp={() => {
-            if (!openModal) onMouseUpOrLeave();
-          }}
-          onMouseMove={(e) => {
-            if (!openModal) onMouseMove(e);
-          }}
-        >
-          <div className="grid w-max grid-cols-6 grid-rows-2 gap-4 pt-2 mx-auto">
-            {cards.map((card, idx) => (
-              <DeckBuildingCard
-                key={`${card.id}-${idx}`}
-                url={card.url}
-                identityName={card.identityName}
-                useCase={card.useCase}
-                egoResources={card.egoResources}
-                index={idx}
-                onClick={
-                  !openModal
-                    ? async () => {
-                        const data = await getSearch(idx + 1);
-                        setSearchData(data);
-                        setSelectedIdx(idx);
-                        const card = cards[idx];
-                        const selId =
-                          data.identityListInfoDto.find(
-                            (i: IdentityListInfoDto) => i.identityId === card.id
-                          ) || null;
-                        const selEgos = data.egoListInfoDto.filter(
-                          (e: EgoInfoDto) => card.ego.includes(e.id)
-                        );
-                        setModalSelection({
-                          selectedIdentity: selId,
-                          selectedEgos: selEgos,
-                          useCase: card.useCase === null ? null : card.useCase,
-                          orderIndex: card.orderIndex,
-                        });
-
-                        setOpenModal(true);
-                      }
-                    : undefined
-                }
-              />
-            ))}
-            {openModal &&
-              selectedIdx !== null &&
-              searchData &&
-              (() => {
-                return (
-                  <CardModal
-                    searchData={searchData}
-                    onSelectionChange={(data) => {
-                      // 1) 저장
-                      setModalSelection((prev) => ({
-                        ...prev,
-                        selectedIdentity: data.selectedIdentity,
-                        selectedEgos: data.selectedEgos,
-                      }));
-                    }}
-                    initialSelection={modalSelection}
-                    onClose={(identityId, imgUrl, useCase, orderIndex) => {
-                      setOpenModal(false);
-                      if (!identityId) return;
-                      setCards((prev) => {
-                        const next = [...prev];
-                        next[selectedIdx!] = {
-                          id: identityId,
-                          identityName:
-                            modalSelection.selectedIdentity?.identityName ?? "",
-                          url: imgUrl,
-                          ego: modalSelection.selectedEgos.map((e) => e.id),
-                          useCase,
-                          orderIndex,
-                          resources:
-                            modalSelection.selectedIdentity?.resources ?? [],
-
-                          types: modalSelection.selectedIdentity?.types ?? [],
-                          egoResources: [
-                            "ZAYIN",
-                            "TETH",
-                            "HE",
-                            "WAW",
-                            "ALEPH",
-                          ].map((grade) => {
-                            const ego = modalSelection.selectedEgos.find(
-                              (e) => e.grade === grade
-                            );
-                            return ego ? ego.egoskills[0].resource : "";
-                          }),
-                        };
-                        return next;
-                      });
-
-                      const finalSelection: SelectionData = {
-                        selectedIdentity: modalSelection.selectedIdentity,
-                        selectedEgos: modalSelection.selectedEgos,
-                        useCase,
-                        orderIndex,
-                      };
-                      if (selectedIdx != null) {
-                        setSelectionArray((prev) => {
-                          const next = [...prev];
-                          next[selectedIdx] = finalSelection;
-                          return next;
-                        });
-                      }
-                    }}
-                    idx={selectedIdx!}
-                  />
-                );
-              })()}
+        <div>
+          {" "}
+          <div className="grid grid-cols-2 grid-rows-6 gap-4 pt-2 sm:hidden">
+            {cardItems}
           </div>
+          <div
+            ref={scrollRef}
+            className={`hidden sm:block ${styles.scrollXTouch} ${
+              dragging ? styles.dragging : ""
+            }`}
+            onMouseDown={(e) => {
+              if (!openModal) onMouseDown(e);
+            }}
+            onMouseLeave={() => {
+              if (!openModal) onMouseUpOrLeave();
+            }}
+            onMouseUp={() => {
+              if (!openModal) onMouseUpOrLeave();
+            }}
+            onMouseMove={(e) => {
+              if (!openModal) onMouseMove(e);
+            }}
+          >
+            <div className="grid grid-cols-6 grid-rows-2 w-max gap-4 pt-2 mx-auto">
+              {cardItems}
+            </div>
+          </div>
+          {openModal && selectedIdx !== null && searchData && (
+            <CardModal
+              searchData={searchData}
+              initialSelection={modalSelection}
+              idx={selectedIdx}
+              onSelectionChange={(data) => {
+                setModalSelection((prev) => ({
+                  ...prev,
+                  selectedIdentity: data.selectedIdentity,
+                  selectedEgos: data.selectedEgos,
+                }));
+              }}
+              onClose={(identityId, imgUrl, useCase, orderIndex) => {
+                setOpenModal(false);
+                if (!identityId) return;
+
+                // 카드 정보 반영
+                setCards((prev) => {
+                  const next = [...prev];
+                  next[selectedIdx] = {
+                    id: identityId,
+                    identityName:
+                      modalSelection.selectedIdentity?.identityName ?? "",
+                    url: imgUrl,
+                    ego: modalSelection.selectedEgos.map((e) => e.id),
+                    useCase,
+                    orderIndex,
+                    resources: modalSelection.selectedIdentity?.resources ?? [],
+                    types: modalSelection.selectedIdentity?.types ?? [],
+                    egoResources: ["ZAYIN", "TETH", "HE", "WAW", "ALEPH"].map(
+                      (grade) => {
+                        const ego = modalSelection.selectedEgos.find(
+                          (e) => e.grade === grade
+                        );
+                        return ego ? ego.egoskills[0].resource : "";
+                      }
+                    ),
+                  };
+                  return next;
+                });
+
+                // 선택값 배열에도 저장
+                const finalSelection: SelectionData = {
+                  selectedIdentity: modalSelection.selectedIdentity,
+                  selectedEgos: modalSelection.selectedEgos,
+                  useCase,
+                  orderIndex,
+                };
+                setSelectionArray((prev) => {
+                  const next = [...prev];
+                  next[selectedIdx] = finalSelection;
+                  return next;
+                });
+              }}
+            />
+          )}
         </div>
       )}
 
