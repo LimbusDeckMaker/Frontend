@@ -25,7 +25,7 @@ export default function DeckBuildingCard({
 
   return (
     <div
-      className="relative w-full sm:w-[125px] md:w-[150px] shrink-0 cursor-pointer transform transition-transform duration-200 hover:scale-105"
+      className="relative w-full sm:w-[125px] md:w-[150px] shrink-0 cursor-pointer"
       onClick={(e) => {
         e.stopPropagation();
         onClick?.();
@@ -64,7 +64,7 @@ export default function DeckBuildingCard({
       )}
 
       <div className={`${opacityClass} flex flex-col items-center`}>
-        <div className="relative w-full">
+        <div className="relative w-full rounded-lg overflow-hidden shadow-lg">
           <div className="absolute top-2 right-2 z-20 rounded-full">
             {/* 번짐 배경 (작고 진하게, 원형 유지) */}
             <div
@@ -90,11 +90,11 @@ export default function DeckBuildingCard({
             width={150}
             height={250}
             draggable={false}
-            className="rounded-lg shadow-lg object-cover w-full sm:h-auto h-[100px] transition-transform duration-200 group-hover:scale-105"
+            className="object-cover w-full sm:h-auto h-[100px] transition-transform duration-200 hover:scale-105 origin-center"
             style={{ objectPosition: "center 40%" }}
           />
 
-          <div className="absolute inset-0 rounded-lg pointer-events-none">
+          <div className="absolute inset-0  pointer-events-none">
             <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/100 to-transparent rounded-b-lg" />
           </div>
 
