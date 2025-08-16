@@ -238,7 +238,7 @@ export default function DeckBuildingWrap() {
   };
 
   return (
-    <div>
+    <div className="flex flex-col">
       <div className="flex justify-between w-full">
         <span className="text-3xl lg:text-4xl whitespace-nowrap hidden lg:block pr-2">
           덱 빌딩
@@ -371,13 +371,9 @@ export default function DeckBuildingWrap() {
         </div>
       )}
 
-      <div className="mt-4 flex flex-col md:flex-row gap-4">
-        <div className="w-full md:w-1/2">
-          <DeckBuildingPassive passives={supportSelections} cards={cards} />
-        </div>
-        <div className="w-full md:w-1/2">
-          <DeckBuildingResource cards={cards} />
-        </div>
+      <div className="flex flex-col gap-4 my-12 gap-10">
+        <DeckBuildingResource cards={cards} />
+        <DeckBuildingPassive passives={supportSelections} cards={cards} />
       </div>
     </div>
   );
