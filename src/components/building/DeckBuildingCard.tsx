@@ -33,7 +33,7 @@ export default function DeckBuildingCard({
       role="button"
     >
       {useCase === "서포트" && (
-        <div className="absolute left-1/2 -translate-x-1/2 sm:top-[25%] top-auto sm:bottom-auto bottom-8 z-10 pointer-events-none">
+        <div className="absolute left-1/2 -translate-x-1/2 sm:top-[25%] top-auto sm:bottom-auto bottom-11 z-10 pointer-events-none">
           <div className="relative inline-block">
             <span
               aria-hidden
