@@ -10,7 +10,6 @@ import {
   EgoInfoDto,
 } from "@/interfaces/search";
 
-// UseCase에 "사용X"를 포함하도록 타입 확장
 export type UseCase = "편성" | "서포트" | null;
 export interface SelectionData {
   selectedIdentity: IdentityListInfoDto | null;
@@ -35,14 +34,12 @@ interface CardModalProps {
   initialSelection?: SelectionData;
 }
 
-// grade → 이미지 맵핑
 const gradeImg = [
   `/assets/common/1.webp`,
   `/assets/common/2.webp`,
   `/assets/common/3.webp`,
 ];
 
-// ego grade → 이미지 맵핑
 const egoGradeImg: { [key: string]: string } = {
   ZAYIN: `/assets/common/ZAYIN.webp`,
   HE: `/assets/common/HE.webp`,
@@ -92,17 +89,12 @@ export default function CardModal({
       toast.error("먼저 Identity를 선택해주세요");
       return;
     }
-    // if (activeTab === "편성" && orderIndex == null) {
-    //   toast.error("편성순서를 선택해주세요");
-    //   return;
-    // }
     const raw =
       selectedIdentityObj.afterZoomImage ||
       selectedIdentityObj.beforeZoomImage ||
       "";
     const imgUrl = encodeURI(raw);
-
-    // "사용X" 선택 시 useCase와 orderIndex에 null 전달
+    
     onClose(
       selectedIdentityObj.identityId,
       imgUrl,

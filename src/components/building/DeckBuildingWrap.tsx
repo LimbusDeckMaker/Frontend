@@ -371,7 +371,7 @@ export default function DeckBuildingWrap() {
         </div>
       )}
 
-      <div className="flex flex-col gap-4 my-12 gap-10">
+      <div className="flex flex-col my-12 gap-10">
         <DeckBuildingResource cards={cards} />
         <DeckBuildingPassive passives={supportSelections} cards={cards} />
       </div>
