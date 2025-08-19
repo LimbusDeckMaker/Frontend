@@ -46,31 +46,66 @@ export default function DeckBuildingWrap() {
   const [isLoadingDeck, setIsLoadingDeck] = useState(false);
   const [isPostingDeck, setIsPostingDeck] = useState(false);
 
-  const supportSelections: PassiveData[] = useMemo(() => {
-    const raw = selectionArray
-      .filter(
-        (sel): sel is SelectionData => sel !== null && sel.useCase === "서포트"
-      )
-      .flatMap((sel) => sel.selectedIdentity?.identitySkillLevelInfos ?? [])
-      .flatMap((lvl) => lvl.identitySkillInfos)
-      .filter((info) => info.skillType === "SUPPORT_PASSIVE")
-      .map((info): PassiveData => {
-        const [resName, possNum] = Object.entries(
-          info.resource as Record<string, number>
-        )[0];
-        return {
-          skillName: info.skillName,
-          resource: resName,
-          resourceNum: possNum,
-          activeCond: info.activeCond ?? "",
-          effect: info.effect,
-          skillType: info.skillType,
-        };
-      });
+  // 편성 PASSIVE
+  const lineupSelections: PassiveData[][] = useMemo(() => {
+    return [0, 1].map((levelIdx) => {
+      const raw = selectionArray
+        .filter(
+          (sel): sel is SelectionData => sel !== null && sel.useCase === "편성"
+        )
+        .flatMap(
+          (sel) =>
+            sel.selectedIdentity?.identitySkillLevelInfos?.[levelIdx]
+              ?.identitySkillInfos ?? []
+        )
+        .filter((info) => info.skillType === "PASSIVE")
+        .map((info): PassiveData => {
+          const entries = Object.entries(
+            info.resource as Record<string, number>
+          );
+          const [resName, possNum] = entries[0] ?? ["", 0];
+          return {
+            skillName: info.skillName,
+            resource: resName,
+            resourceNum: possNum,
+            activeCond: info.activeCond ?? "",
+            effect: info.effect,
+            skillType: info.skillType,
+          };
+        });
+      return raw;
+    });
+  }, [selectionArray]);
 
-    return raw.filter(
-      (v, i, a) => a.findIndex((t) => t.skillName === v.skillName) === i
-    );
+  // 서포트 PASSIVE
+  const supportSelections: PassiveData[][] = useMemo(() => {
+    return [0, 1].map((levelIdx) => {
+      const raw = selectionArray
+        .filter(
+          (sel): sel is SelectionData =>
+            sel !== null && sel.useCase === "서포트"
+        )
+        .flatMap(
+          (sel) =>
+            sel.selectedIdentity?.identitySkillLevelInfos?.[levelIdx]
+              ?.identitySkillInfos ?? []
+        )
+        .filter((info) => info.skillType === "SUPPORT_PASSIVE")
+        .map((info): PassiveData => {
+          const [resName, possNum] = Object.entries(
+            info.resource as Record<string, number>
+          )[0];
+          return {
+            skillName: info.skillName,
+            resource: resName,
+            resourceNum: possNum,
+            activeCond: info.activeCond ?? "",
+            effect: info.effect,
+            skillType: info.skillType,
+          };
+        });
+      return raw;
+    });
   }, [selectionArray]);
 
   // 드래그 스크롤용
@@ -239,28 +274,11 @@ export default function DeckBuildingWrap() {
 
   return (
     <div className="flex flex-col">
-      <div className="flex justify-between w-full">
+      <div className="flex  w-full">
         <span className="text-3xl lg:text-4xl whitespace-nowrap hidden lg:block pr-2">
           덱 빌딩
         </span>
-        <div className="flex gap-2">
-          <Tooltip
-            className="bg-primary-500 text-primary-100 text-xs"
-            content={<span>편성코드 추출</span>}
-          >
-            <Button
-              className="min-w-[60px] flex items-center justify-center gap-2 bg-primary-400 px-2 md:px-4 py-0 md:py-1 font-sansLight text-sm md:text-base text-white hover:bg-primary-300 rounded"
-              placeholder={undefined}
-              onClick={handleExtract}
-            >
-              {isPostingDeck ? (
-                <Spinner className="w-5 h-5 text-white" />
-              ) : (
-                <span className="pt-1 whitespace-nowrap">추출</span>
-              )}
-            </Button>
-          </Tooltip>
-
+        <div className="flex items-center gap-2">
           <div className="relative flex w-full gap-2 md:w-max">
             <Input
               value={uuid}
@@ -270,7 +288,7 @@ export default function DeckBuildingWrap() {
               className="!border-none placeholder:text-primary-100 text-white focus:!border-primary-300 !focus:ring-0 !focus:outline-none !focus:ring-0 !focus:ring-offset-0 !focus:ring-offset-transparent !focus:border-transparent !focus:ring-transparent"
               containerProps={{
                 className:
-                  "min-w-[100px] md:min-w-[200px] !bg-primary-400 !rounded-full !pt-1 !h-8 md:!h-10",
+                  "min-w-[100px] md:min-w-[200px] !bg-primary-400 !rounded-2xl !pt-1 !h-8 md:!h-10",
               }}
               labelProps={{
                 className: "before:content-none after:content-none",
@@ -278,6 +296,22 @@ export default function DeckBuildingWrap() {
               crossOrigin={undefined}
             />
           </div>
+          <Tooltip
+            className="bg-primary-500 text-primary-100 text-xs"
+            content={<span>편성코드 추출</span>}
+          >
+            <Button
+              className="min-w-[60px] h-8 md:h-10 self-center flex items-center justify-center
+             bg-primary-400 text-primary-200 px-2 md:px-4 !py-0 hover:bg-primary-300 rounded-2xl"
+              onClick={handleExtract}
+            >
+              {isPostingDeck ? (
+                <Spinner className="w-5 h-5 text-white" />
+              ) : (
+                <span className="text-lg md:text-xl ">코드 생성</span>
+              )}
+            </Button>
+          </Tooltip>
         </div>
       </div>
       {isLoadingDeck ? (
@@ -373,7 +407,11 @@ export default function DeckBuildingWrap() {
 
       <div className="flex flex-col my-12 gap-10">
         <DeckBuildingResource cards={cards} />
-        <DeckBuildingPassive passives={supportSelections} cards={cards} />
+        <DeckBuildingPassive
+          passives={supportSelections}
+          lineupPassives={lineupSelections}
+          cards={cards}
+        />
       </div>
     </div>
   );
