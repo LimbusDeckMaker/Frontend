@@ -53,26 +53,31 @@ export default function DeckBuildingWrap() {
         .filter(
           (sel): sel is SelectionData => sel !== null && sel.useCase === "편성"
         )
-        .flatMap(
-          (sel) =>
+        .flatMap((sel) => {
+          const infos =
             sel.selectedIdentity?.identitySkillLevelInfos?.[levelIdx]
-              ?.identitySkillInfos ?? []
-        )
-        .filter((info) => info.skillType === "PASSIVE")
-        .map((info): PassiveData => {
-          const entries = Object.entries(
-            info.resource as Record<string, number>
-          );
-          const [resName, possNum] = entries[0] ?? ["", 0];
-          return {
-            skillName: info.skillName,
-            resource: resName,
-            resourceNum: possNum,
-            activeCond: info.activeCond ?? "",
-            effect: info.effect,
-            skillType: info.skillType,
-          };
+              ?.identitySkillInfos ?? [];
+
+          return infos
+            .filter((info) => info.skillType === "PASSIVE")
+            .map((info): PassiveData => {
+              const entries = Object.entries(
+                info.resource as Record<string, number>
+              );
+              const [resName, possNum] = entries[0] ?? ["", 0];
+
+              return {
+                sinnerName: sel.selectedIdentity?.sinnerName ?? "",
+                skillName: info.skillName,
+                resource: resName,
+                resourceNum: possNum,
+                activeCond: info.activeCond ?? "",
+                effect: info.effect,
+                skillType: info.skillType,
+              };
+            });
         });
+
       return raw;
     });
   }, [selectionArray]);
@@ -85,25 +90,31 @@ export default function DeckBuildingWrap() {
           (sel): sel is SelectionData =>
             sel !== null && sel.useCase === "서포트"
         )
-        .flatMap(
-          (sel) =>
+        .flatMap((sel) => {
+          const infos =
             sel.selectedIdentity?.identitySkillLevelInfos?.[levelIdx]
-              ?.identitySkillInfos ?? []
-        )
-        .filter((info) => info.skillType === "SUPPORT_PASSIVE")
-        .map((info): PassiveData => {
-          const [resName, possNum] = Object.entries(
-            info.resource as Record<string, number>
-          )[0];
-          return {
-            skillName: info.skillName,
-            resource: resName,
-            resourceNum: possNum,
-            activeCond: info.activeCond ?? "",
-            effect: info.effect,
-            skillType: info.skillType,
-          };
+              ?.identitySkillInfos ?? [];
+
+          return infos
+            .filter((info) => info.skillType === "SUPPORT_PASSIVE")
+            .map((info): PassiveData => {
+              const entries = Object.entries(
+                info.resource as Record<string, number>
+              );
+              const [resName, possNum] = entries[0] ?? ["", 0];
+
+              return {
+                sinnerName: sel.selectedIdentity?.sinnerName ?? "",
+                skillName: info.skillName,
+                resource: resName,
+                resourceNum: possNum,
+                activeCond: info.activeCond ?? "",
+                effect: info.effect,
+                skillType: info.skillType,
+              };
+            });
         });
+
       return raw;
     });
   }, [selectionArray]);
@@ -407,11 +418,16 @@ export default function DeckBuildingWrap() {
 
       <div className="flex flex-col my-12 gap-10">
         <DeckBuildingResource cards={cards} />
-        <DeckBuildingPassive
-          passives={supportSelections}
-          lineupPassives={lineupSelections}
-          cards={cards}
-        />
+        <div className="flex flex-col gap-2">
+          <div className="text-primary-300 text-right">
+            ※패시브 클릭 시 상세정보를 확인할 수 있습니다.
+          </div>
+          <DeckBuildingPassive
+            supportPassives={supportSelections}
+            passives={lineupSelections}
+            cards={cards}
+          />
+        </div>
       </div>
     </div>
   );
