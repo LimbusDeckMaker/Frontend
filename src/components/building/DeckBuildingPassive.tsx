@@ -5,6 +5,9 @@ import { Button } from "@material-tailwind/react";
 import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
 import useGetEngName from "@/hooks/useGetEngName";
 import { CardData } from "./DeckBuildingWrap";
+import sinnersData from "@/constants/sinners.json";
+import ModalLayout from "@/ui/ModalLayout";
+import KeywordHighlighted from "@/components/detail/KeywordHighlighted";
 
 export interface PassiveData {
   sinnerName: string;
@@ -27,6 +30,10 @@ export default function DeckBuildingPassive({
 }) {
   const getEngName = useGetEngName();
   const resourcesImg = ["분노", "색욕", "나태", "탐식", "오만", "우울", "질투"];
+  const [openModal, setOpenModal] = useState(false);
+  const [selectedPassive, setSelectedPassive] = useState<PassiveData | null>(
+    null
+  );
 
   const [levelIdxLineup, setLevelIdxLineup] = useState<number>(0);
   const [levelIdxSupport, setLevelIdxSupport] = useState<number>(0);
@@ -65,17 +72,24 @@ export default function DeckBuildingPassive({
           const colorClass =
             total >= p.resourceNum ? "text-light-blue-200" : "text-red-300";
           const resourceEngName = getEngName(p.resource);
-          const sinnerEngName = getEngName(p.sinnerName); // ✅ 추가
+          const sinnerIdx =
+            sinnersData.findIndex((s) => s.name === p.sinnerName) + 1;
 
           return (
             <div
               key={`${p.skillName}-${idx}`}
-              className="bg-primary-400 px-2 flex justify-between items-center gap-1 sm:gap-2 md:gap-3 rounded-full"
+              className="bg-primary-400 px-2 flex justify-between items-center gap-1 sm:gap-2 md:gap-3 rounded-full cursor-pointer"
+              onClick={() => {
+                setSelectedPassive(p);
+                setOpenModal(true);
+              }}
+              role="button"
+              tabIndex={0}
             >
               {/* 좌측: 로고 + 스킬명 */}
               <div className="text-sm sm:text-base md:text-lg lg:text-xl font-sansLight flex-1 min-w-0 truncate flex items-center gap-2">
                 <Image
-                  src={`/assets/profile/logo/${sinnerEngName}.webp`}
+                  src={`/assets/profile/logo/${sinnerIdx}.webp`}
                   alt={p.sinnerName}
                   className="inline-block w-5 h-5 sm:w-6 sm:h-6 rounded-full"
                   width={64}
@@ -154,6 +168,75 @@ export default function DeckBuildingPassive({
         </div>
         {renderList(supportLv)}
       </div>
+
+      <ModalLayout isOpen={openModal} onClose={() => setOpenModal(false)}>
+        {selectedPassive &&
+          (() => {
+            const resIdx = resourcesImg.findIndex(
+              (r) => r === selectedPassive.resource
+            );
+            const total = resIdx >= 0 ? resourceTotals[resIdx] ?? 0 : 0;
+            const resourceEngName = getEngName(selectedPassive.resource);
+            const sinnerIdx =
+              sinnersData.findIndex(
+                (s) => s.name === selectedPassive.sinnerName
+              ) + 1;
+            const colorClass =
+              total >= selectedPassive.resourceNum
+                ? "text-light-blue-200"
+                : "text-red-300";
+
+            return (
+              <div className="space-y-3">
+                {/* 상단: 로고 + 스킬명 + resource 영역 */}
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <div className="shrink-0 w-7 h-7 rounded-full bg-primary-450 grid place-items-center">
+                      <Image
+                        src={`/assets/profile/logo/${sinnerIdx}.webp`}
+                        alt={selectedPassive.sinnerName}
+                        className="block w-6 h-6 rounded-full"
+                        width={64}
+                        height={64}
+                        quality={10}
+                        loading="lazy"
+                      />
+                    </div>
+                    <span className="truncate font-sans text-lg sm:text-xl text-primary-100  align-middle whitespace-nowrap">
+                      {selectedPassive.skillName}
+                    </span>
+                  </div>
+
+                  {/* 자원 아이콘 + 수치 + 발동 조건 (resource 영역) */}
+                  <div className="flex items-center gap-2 mr-8">
+                    <Image
+                      src={`/assets/resource/${resourceEngName}.webp`}
+                      alt={resourceEngName}
+                      className="block h-6 w-auto" // inline-block -> block
+                      width={1024}
+                      height={1024}
+                      quality={10}
+                      loading="lazy"
+                    />
+                    <span
+                      className={`text-sm leading-none align-middle ${colorClass}`}
+                    >
+                      {total} / {selectedPassive.resourceNum}
+                    </span>
+                    <span className="text-sm leading-none align-middle text-primary-100">
+                      {selectedPassive.activeCond}
+                    </span>
+                  </div>
+                </div>
+
+                {/* 하단: 효과 */}
+                <div className="bg-primary-450 text-white p-3 rounded-xl [&_*]:!font-sans">
+                  <KeywordHighlighted text={selectedPassive.effect ?? ""} />
+                </div>
+              </div>
+            );
+          })()}
+      </ModalLayout>
     </div>
   );
 }
