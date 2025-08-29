@@ -25,19 +25,19 @@ const MainCarousel = () => {
       {/* 업데이트 */}
 
       <Banner
-        imageUrl="https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/홍원 군주/10613_gacksung.webp"
-        spanText="내가 [홍원](을)를 다스리는 유일한 군주다."
-        headingText="홍원 군주 홍루 추가"
-        linkPath="/identity/155"
+        imageUrl="https://dvc5zchnvfexa.cloudfront.net/이상/Identity/흑수 - 오 필두/10114_gaksung.webp"
+        spanText="이것이[말]의 행진이요."
+        headingText="흑수 - 오 필두 이상 추가"
+        linkPath="/identity/157"
         linkText="인격 정보 바로가기"
       />
-      {/* <Banner
-        imageUrl="https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/로보토미 E.G.O::눈물로 벼려낸 검/10913_gacksung.webp"
-        spanText="자, 봤지? 난 믿어주면… [배신]하지 않아"
-        headingText="로보토미 E.G.O::눈물로 벼려낸 검 로쟈 추가"
-        linkPath="/identity/152"
+      <Banner
+        imageUrl="https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/흑수 - 유/11013_gaksung.webp"
+        spanText="아직 못 뽑아서 대사를 모름"
+        headingText="흑수 - 유 싱클레어 추가"
+        linkPath="/identity/156"
         linkText="인격 정보 바로가기"
-      /> */}
+      />
       {/* 신규 기능 */}
       {/* 발푸밤 리세 홍보 */}
       {/* <Banner

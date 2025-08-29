@@ -11,7 +11,7 @@ const walpurgisON = false;
 const previousSeasonIds = [123, 124, 125, 126, 127, 128, 130, 134, 138];
 
 // 이번 시즌 추출 및 자판기 획득 불가(전 시즌 이벤트 인격)
-const previousEvent = [140, 133, 135, 136, 141]; // 멀파우, 멀히스, 탐루, 유슈
+const previousEvent = [140, 133, 135, 136, 141, 156]; // 멀파우, 멀히스, 탐루, 유슈, 묘슈, 묘티스, 닭싱
 
 const TierCard = ({ data, isSync }: { data: TierData; isSync: boolean }) => {
   const isWalpurgis = walpurgisIds.includes(data.id);
