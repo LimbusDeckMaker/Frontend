@@ -417,7 +417,10 @@ export default function DeckBuildingWrap() {
       )}
 
       <div className="flex flex-col my-12 gap-10">
-        <DeckBuildingResource cards={cards} />
+        <DeckBuildingResource
+          cards={cards}
+          selectedEgos={selectionArray.map((sel) => sel?.selectedEgos ?? [])}
+        />
         <div className="flex flex-col gap-2">
           <div className="text-primary-300 text-right">
             ※패시브 클릭 시 상세정보를 확인할 수 있습니다.
