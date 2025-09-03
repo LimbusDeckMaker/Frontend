@@ -3,18 +3,20 @@ import Image from "next/image";
 import { useState } from "react";
 import useGetEngName from "@/hooks/useGetEngName";
 import { CardData } from "./DeckBuildingWrap";
-import { EgoInfoDto } from "@/interfaces/search";
+import { EgoInfoDto, IdentityListInfoDto } from "@/interfaces/search";
 import ModalLayout from "@/ui/ModalLayout";
 
 export default function DeckBuildingResource({
   cards,
+  selectedIdentity,
   selectedEgos,
 }: {
   cards: CardData[];
+  selectedIdentity: IdentityListInfoDto[][];
   selectedEgos: EgoInfoDto[][];
 }) {
+  console.log(selectedIdentity);
   console.log(selectedEgos);
-
   const getEngName = useGetEngName();
 
   const resourcesImg = ["분노", "색욕", "나태", "탐식", "오만", "우울", "질투"];
@@ -127,14 +129,41 @@ export default function DeckBuildingResource({
       </div>
 
       {/* 공격 유형 모달 */}
+      {/* 공격 유형 모달 */}
       <ModalLayout
         isOpen={openModal === "types"}
         onClose={() => setOpenModal(null)}
         className="max-w-2xl"
       >
-        <div>
-          <div className="text-lg text-primary-100 font-sansBold mb-4">
-            공격 유형
+        <div className="text-primary-100">
+          <div className="gap-3 bg-primary-450 py-2 px-4 rounded-xl inline-flex items-center">
+            <div className="text-lg font-sansBold">공격 유형</div>
+            <div className="flex flex-row gap-2 sm:gap-4 flex-wrap">
+              {resistanceImg.map((src, idx) => {
+                const total = typesTotals[idx];
+                const stateClass =
+                  total === 0
+                    ? "opacity-50"
+                    : total >= 10
+                    ? "[text-shadow:0_0_8px_currentColor]"
+                    : "";
+                return (
+                  <div key={src} className="flex items-center gap-1">
+                    <Image
+                      src={src}
+                      alt={`resistance-${idx}`}
+                      className="inline-block w-auto h-6"
+                      width={24}
+                      height={24}
+                      quality={80}
+                      loading="lazy"
+                      draggable={false}
+                    />
+                    <span className={stateClass}>{total}</span>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </ModalLayout>
@@ -145,8 +174,41 @@ export default function DeckBuildingResource({
         onClose={() => setOpenModal(null)}
         className="max-w-2xl"
       >
-        <div className="text-lg text-primary-100 font-sansBold mb-4">
-          죄악 자원
+        <div className="text-primary-100">
+          <div className="gap-3 bg-primary-450 py-2 px-4 rounded-xl inline-flex justify-center">
+            <div className="text-lg font-sansBold">죄악 자원</div>
+            <div className="flex flex-row gap-2 sm:gap-4 flex-wrap">
+              {resourcesImg.map((resource, idx) => {
+                const resourceEngName = getEngName(resource);
+                const total = resourcesTotals[idx];
+                const stateClass =
+                  total === 0
+                    ? "opacity-50"
+                    : total >= 10
+                    ? "[text-shadow:0_0_8px_currentColor]"
+                    : "";
+
+                return (
+                  <div
+                    key={resourceEngName}
+                    className="flex items-center gap-1"
+                  >
+                    <Image
+                      src={`/assets/resource/${resourceEngName}.webp`}
+                      alt={resourceEngName}
+                      className="inline-block w-auto h-6"
+                      width={24}
+                      height={24}
+                      quality={80}
+                      loading="lazy"
+                      draggable={false}
+                    />
+                    <span className={stateClass}>{total}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </ModalLayout>
     </>
