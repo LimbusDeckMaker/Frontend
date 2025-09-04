@@ -20,12 +20,14 @@ export interface CardData {
   id: number;
   identityName: string;
   url: string;
+  afterProfileImage: string;
   ego: number[];
   useCase: "편성" | "서포트" | null;
   orderIndex: number | null;
   resources: number[];
   types: number[];
   egoResources: string[];
+  sinnerName: string;
 }
 
 export default function DeckBuildingWrap() {
@@ -222,6 +224,7 @@ export default function DeckBuildingWrap() {
             return {
               id: identity.identityId,
               identityName: identity.identityName,
+              afterProfileImage: identity.afterProfileImage,
               url: identity.afterZoomImage ?? identity.beforeZoomImage,
               ego: matchedEgos.map((e) => e.id),
               useCase: "편성",
@@ -229,6 +232,7 @@ export default function DeckBuildingWrap() {
               resources: identity.resources,
               types: identity.types,
               egoResources,
+              sinnerName: identity.sinnerName,
             };
           }
         );
@@ -380,6 +384,8 @@ export default function DeckBuildingWrap() {
                     id: identityId,
                     identityName:
                       modalSelection.selectedIdentity?.identityName ?? "",
+                    afterProfileImage:
+                      modalSelection.selectedIdentity?.afterProfileImage ?? "",
                     url: imgUrl,
                     ego: modalSelection.selectedEgos.map((e) => e.id),
                     useCase,
@@ -394,6 +400,8 @@ export default function DeckBuildingWrap() {
                         return ego ? ego.egoskills[0].resource : "";
                       }
                     ),
+                    sinnerName:
+                      modalSelection.selectedIdentity?.sinnerName ?? "",
                   };
                   return next;
                 });

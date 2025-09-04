@@ -1,7 +1,7 @@
 // components/ModalLayout.tsx
 "use client";
 
-import { useEffect, PropsWithChildren } from "react";
+import { useEffect, PropsWithChildren, useRef } from "react";
 import { createPortal } from "react-dom";
 import { FaTimes } from "react-icons/fa";
 
@@ -17,6 +17,8 @@ export default function ModalLayout({
   className,
   children,
 }: PropsWithChildren<ModalLayoutProps>) {
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+
   // ESC로 닫기
   useEffect(() => {
     if (!isOpen) return;
@@ -31,22 +33,25 @@ export default function ModalLayout({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[1000] flex items-center justify-center"
+      className="fixed inset-0 z-[1000] flex items-center justify-center p-4"
       aria-modal="true"
       role="dialog"
     >
-      {/* 배경 오버레이 (필요시 투명도 조절 가능) */}
+      {/* 배경 오버레이 */}
       <div
         className="absolute inset-0 bg-black/40"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      {/* 모달 박스 */}
+      {/* 모달 박스: 75% 뷰포트 제한, 내부 스크롤을 위한 flex 컨테이너 */}
       <div
-        className={`relative bg-primary-400 rounded-2xl shadow-xl w-full max-w-3xl mx-4 ${
-          className ?? ""
-        }`}
+        className={`
+          relative bg-primary-400 rounded-2xl shadow-xl w-full
+          md:max-w-[75vw] max-w-[90vw] max-h-[75vh] mx-auto overflow-hidden
+          flex flex-col min-h-0
+          ${className ?? ""}
+        `}
       >
         {/* 닫기 버튼 */}
         <button
@@ -58,8 +63,10 @@ export default function ModalLayout({
           <FaTimes className="text-primary-100 w-3 h-5" />
         </button>
 
-        {/* 콘텐츠 영역 */}
-        <div className="p-4">{children}</div>
+        {/* 콘텐츠 영역: 내부만 세로 스크롤 */}
+        <div className="p-4 overflow-y-auto flex-1 min-h-0 scrollbar-hide">
+          {children}
+        </div>
       </div>
     </div>,
     document.body

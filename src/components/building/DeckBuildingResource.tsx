@@ -5,6 +5,7 @@ import useGetEngName from "@/hooks/useGetEngName";
 import { CardData } from "./DeckBuildingWrap";
 import { EgoInfoDto, IdentityListInfoDto } from "@/interfaces/search";
 import ModalLayout from "@/ui/ModalLayout";
+import sinnersData from "@/constants/sinners.json";
 
 export default function DeckBuildingResource({
   cards,
@@ -15,8 +16,6 @@ export default function DeckBuildingResource({
   selectedIdentity: IdentityListInfoDto[][];
   selectedEgos: EgoInfoDto[][];
 }) {
-  console.log(selectedIdentity);
-  console.log(selectedEgos);
   const getEngName = useGetEngName();
 
   const resourcesImg = ["분노", "색욕", "나태", "탐식", "오만", "우울", "질투"];
@@ -129,15 +128,15 @@ export default function DeckBuildingResource({
       </div>
 
       {/* 공격 유형 모달 */}
-      {/* 공격 유형 모달 */}
       <ModalLayout
         isOpen={openModal === "types"}
         onClose={() => setOpenModal(null)}
-        className="max-w-2xl"
+        className="!max-w-[400px] md:!max-w-[400px]"
       >
-        <div className="text-primary-100">
-          <div className="gap-3 bg-primary-450 py-2 px-4 rounded-xl inline-flex items-center">
-            <div className="text-lg font-sansBold">공격 유형</div>
+        <div className="text-primary-100 space-y-4">
+          {/* 합계(기존 표시 유지) */}
+          <div className="gap-3 bg-primary-450 py-2 px-2 w-full rounded-xl inline-flex content-between items-center">
+            <div className="text-base md:text-lg font-sansBold">공격 유형</div>
             <div className="flex flex-row gap-2 sm:gap-4 flex-wrap">
               {resistanceImg.map((src, idx) => {
                 const total = typesTotals[idx];
@@ -148,7 +147,7 @@ export default function DeckBuildingResource({
                     ? "[text-shadow:0_0_8px_currentColor]"
                     : "";
                 return (
-                  <div key={src} className="flex items-center gap-1">
+                  <div key={`sum-${src}`} className="flex items-center gap-1">
                     <Image
                       src={src}
                       alt={`resistance-${idx}`}
@@ -160,6 +159,92 @@ export default function DeckBuildingResource({
                       draggable={false}
                     />
                     <span className={stateClass}>{total}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 카드별 상세 */}
+          <div className=" rounded-xl">
+            <div className="flex flex-col space-y-3 gap-2">
+              {arrangedCards.map((card) => {
+                const typeCounts = card.types ?? [0, 0, 0]; // [slash, pierce, blunt]
+                const sinnerIdx =
+                  sinnersData.findIndex((s) => s.name === card.sinnerName) + 1;
+                return (
+                  <div
+                    key={`types-row-${card.id}-${card.identityName}`}
+                    className="flex flex-col rounded-xl overflow-hidden"
+                  >
+                    {/* identity 이름 */}
+                    <div className="min-w-0 mr-3 flex items-center gap-3 bg-primary-300 px-4 py-2 w-full">
+                      <div className="bg-primary-450 rounded-lg p-1 flex items-center justify-center">
+                        <Image
+                          src={`/assets/profile/logo/${sinnerIdx}.webp`}
+                          alt={card.sinnerName}
+                          className="block w-6 h-6 rounded-full"
+                          width={64}
+                          height={64}
+                          quality={10}
+                          loading="lazy"
+                        />
+                      </div>
+                      <div className="truncate ">{card.identityName}</div>
+                    </div>
+
+                    <div className="flex flex-row content-between gap-3 sm:gap-4 flex-wrap bg-primary-450 py-3 w-full justify-center">
+                      <Image
+                        src={card.afterProfileImage}
+                        alt={card.sinnerName}
+                        className="block w-10 h-10 rounded-full"
+                        width={64}
+                        height={64}
+                        quality={10}
+                        loading="lazy"
+                      />
+
+                      <div className="flex gap-5">
+                        {resistanceImg.map((src, idx) => {
+                          const n = typeCounts[idx] ?? 0;
+                          const stateClass =
+                            n === 0
+                              ? "opacity-50"
+                              : n >= 10
+                              ? "[text-shadow:0_0_8px_currentColor]"
+                              : "";
+
+                          const label = `${idx + 1}skill`;
+
+                          return (
+                            <div
+                              key={`types-cell-${card.id}-${idx}`}
+                              className="flex flex-col items-center gap-1"
+                            >
+                              {/* 상단 라벨 */}
+                              <span className=" leading-none opacity-80">
+                                {label}
+                              </span>
+
+                              {/* 아이콘 + 수치 */}
+                              <div className="flex items-center gap-1">
+                                <Image
+                                  src={src}
+                                  alt={`resistance-${idx}`}
+                                  className="inline-block w-auto h-6"
+                                  width={24}
+                                  height={24}
+                                  quality={80}
+                                  loading="lazy"
+                                  draggable={false}
+                                />
+                                <span className={stateClass}>{n}</span>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
                   </div>
                 );
               })}
