@@ -2,19 +2,17 @@
 import Image from "next/image";
 import { useState } from "react";
 import useGetEngName from "@/hooks/useGetEngName";
-import { CardData } from "./DeckBuildingWrap";
+import { CardData, EgoCardData } from "./DeckBuildingWrap";
 import { EgoInfoDto, IdentityListInfoDto } from "@/interfaces/search";
 import ModalLayout from "@/ui/ModalLayout";
 import sinnersData from "@/constants/sinners.json";
 
 export default function DeckBuildingResource({
   cards,
-  selectedIdentity,
-  selectedEgos,
+  egoCards,
 }: {
   cards: CardData[];
-  selectedIdentity: IdentityListInfoDto[][];
-  selectedEgos: EgoInfoDto[][];
+  egoCards: EgoCardData[][];
 }) {
   const getEngName = useGetEngName();
 
@@ -25,7 +23,16 @@ export default function DeckBuildingResource({
     "/assets/attackType/infoAttackType/blunt_small.webp",
   ];
 
-  const arrangedCards = cards.filter((card) => card.useCase === "편성");
+  const arrangedPairs = cards
+    .map((card, idx) => ({ card, idx }))
+    .filter(({ card }) => card.useCase === "편성");
+
+  const arrangedCards: CardData[] = arrangedPairs.map(({ card }) => card);
+
+  const arrangedEgoCards: EgoCardData[][] = arrangedPairs.map(
+    ({ idx }) => egoCards[idx] ?? []
+  );
+
   const resourcesTotals = resourcesImg.map((_, idx) =>
     arrangedCards.reduce((sum, card) => sum + (card.resources?.[idx] ?? 0), 0)
   );
@@ -33,11 +40,10 @@ export default function DeckBuildingResource({
     arrangedCards.reduce((sum, card) => sum + (card.types?.[idx] ?? 0), 0)
   );
 
-  // 'types' = 공격 유형 모달, 'resources' = 죄악 자원 모달
   const [openModal, setOpenModal] = useState<null | "types" | "resources">(
     null
   );
-
+  console.log(egoCards, arrangedEgoCards);
   return (
     <>
       <div className="flex flex-col md:flex-row gap-4">
@@ -178,8 +184,8 @@ export default function DeckBuildingResource({
                     className="flex flex-col rounded-xl overflow-hidden"
                   >
                     {/* identity 이름 */}
-                    <div className="min-w-0 mr-3 flex items-center gap-3 bg-primary-300 px-4 py-2 w-full">
-                      <div className="bg-primary-450 rounded-lg p-1 flex items-center justify-center">
+                    <div className="min-w-0 mr-3 flex items-center gap-3 bg-primary-300 px-2 py-1 w-full">
+                      <div className="bg-primary-450 rounded-lg p-1 flex items-center justify-center ">
                         <Image
                           src={`/assets/profile/logo/${sinnerIdx}.webp`}
                           alt={card.sinnerName}
@@ -193,7 +199,7 @@ export default function DeckBuildingResource({
                       <div className="truncate ">{card.identityName}</div>
                     </div>
 
-                    <div className="flex flex-row content-between gap-3 sm:gap-4 flex-wrap bg-primary-450 py-3 w-full justify-center">
+                    <div className="flex flex-row gap-3 sm:gap-4 bg-primary-450 py-3 w-full px-2 items-center">
                       <Image
                         src={card.afterProfileImage}
                         alt={card.sinnerName}
@@ -203,8 +209,7 @@ export default function DeckBuildingResource({
                         quality={10}
                         loading="lazy"
                       />
-
-                      <div className="flex gap-5">
+                      <div className="flex-1 flex justify-center gap-5">
                         {resistanceImg.map((src, idx) => {
                           const n = typeCounts[idx] ?? 0;
                           const stateClass =
@@ -259,7 +264,7 @@ export default function DeckBuildingResource({
         onClose={() => setOpenModal(null)}
         className="max-w-2xl"
       >
-        <div className="text-primary-100">
+        <div className="text-primary-100 space-y-4">
           <div className="gap-3 bg-primary-450 py-2 px-4 rounded-xl inline-flex justify-center">
             <div className="text-lg font-sansBold">죄악 자원</div>
             <div className="flex flex-row gap-2 sm:gap-4 flex-wrap">
@@ -289,6 +294,160 @@ export default function DeckBuildingResource({
                       draggable={false}
                     />
                     <span className={stateClass}>{total}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 카드별 상세 (죄악 자원) */}
+          <div className=" rounded-xl">
+            <div className="flex flex-col space-y-3 gap-2">
+              {arrangedCards.map((card, idx) => {
+                const sinnerIdx =
+                  sinnersData.findIndex((s) => s.name === card.sinnerName) + 1;
+
+                return (
+                  <div
+                    key={`resources-row-${card.id}-${card.identityName}`}
+                    className="flex flex-col rounded-xl overflow-hidden"
+                  >
+                    {/* identity 이름 */}
+                    <div className="min-w-0 mr-3 flex items-center gap-3 bg-primary-300 px-2 py-1 w-full">
+                      <div className="bg-primary-450 rounded-lg p-1 flex items-center justify-center ">
+                        <Image
+                          src={`/assets/profile/logo/${sinnerIdx}.webp`}
+                          alt={card.sinnerName}
+                          className="block w-6 h-6 rounded-full"
+                          width={64}
+                          height={64}
+                          quality={10}
+                          loading="lazy"
+                        />
+                      </div>
+                      <div className="truncate ">{card.identityName}</div>
+
+                      {/* 오른쪽 끝: 해당 카드의 자원 표시 (cnt >= 1만), 개수 내림차순 정렬 */}
+                      <div className="ml-auto flex justify-end gap-4 flex-wrap">
+                        {(() => {
+                          const sorted = (card.resources ?? [])
+                            .map((cnt, idx) => ({ cnt, idx }))
+                            .filter(({ cnt }) => cnt && cnt > 0)
+                            // cnt 내림차순(3,2,1 ...) → 같으면 idx 오름차순으로 안정 정렬
+                            .sort((a, b) => b.cnt - a.cnt || a.idx - b.idx);
+
+                          return sorted.map(({ cnt, idx }) => {
+                            const resourceKorean = resourcesImg[idx]; // ex) "분노"
+                            const resourceEng = getEngName(resourceKorean); // 아이콘 파일명
+                            const stateClass =
+                              cnt >= 10
+                                ? "[text-shadow:0_0_8px_currentColor]"
+                                : "";
+
+                            return (
+                              <div
+                                key={`res-cell-${card.id}-${idx}`}
+                                className="flex items-center gap-1"
+                              >
+                                <Image
+                                  src={`/assets/resource/${resourceEng}.webp`}
+                                  alt={resourceEng}
+                                  className="inline-block w-auto h-6"
+                                  width={24}
+                                  height={24}
+                                  quality={80}
+                                  loading="lazy"
+                                  draggable={false}
+                                />
+                                <span className={stateClass}>{cnt}</span>
+                              </div>
+                            );
+                          });
+                        })()}
+                      </div>
+                    </div>
+                    {/* 프로필(왼쪽 고정) + 자원(가운데) */}
+                    <div className="flex flex-row gap-3 sm:gap-4 bg-primary-450 py-3 w-full px-2 items-center">
+                      <div className="flex flex-col gap-2 w-full">
+                        {arrangedEgoCards[idx].map((ego, egoIdx) => (
+                          <div
+                            key={`ego-row-${card.id}-${ego.id}`}
+                            className={`flex gap-2 items-center ${
+                              egoIdx !== arrangedEgoCards[idx].length - 1
+                                ? "border-b border-primary-300 pb-2 mb-2"
+                                : ""
+                            }`}
+                          >
+                            <Image
+                              src={ego.zoomImage}
+                              alt={ego.name ?? "EGO"}
+                              className="block w-10 h-10 rounded-full"
+                              width={64}
+                              height={64}
+                              quality={10}
+                              loading="lazy"
+                              draggable={false}
+                            />
+                            <div>
+                              {/* 등급 + 이름 */}
+                              <div className="flex gap-2 items-center">
+                                <Image
+                                  src={`/assets/common/${ego.grade}.webp`}
+                                  className="h-6 w-auto"
+                                  width={40} // 원본 비율 계산을 위한 값
+                                  height={40}
+                                  alt="ego grade"
+                                  loading="lazy"
+                                />
+                                <div>{ego.name}</div>
+                              </div>
+
+                              {/* 자원 여부 */}
+                              <div className="mt-1 flex flex-row gap-2 sm:gap-4 flex-wrap">
+                                {resourcesImg.map((resource, rIdx) => {
+                                  const resourceEngName = getEngName(resource);
+                                  const cnt = ego.cost?.[rIdx] ?? 0;
+                                  const total = resourcesTotals[rIdx]; // 덱 전체 자원 합계
+                                  let stateClass = "";
+
+                                  if (cnt === 0) {
+                                    stateClass = "opacity-50"; // 0이면 흐리게
+                                  } else if (total < cnt) {
+                                    stateClass = "text-red-500 font-bold"; // 덱 합계가 요구량보다 작으면 빨간색 강조
+                                  }
+
+                                  return (
+                                    <div
+                                      key={`${ego.id}-${resourceEngName}-${rIdx}`}
+                                      className="flex items-center gap-1"
+                                    >
+                                      <Image
+                                        src={`/assets/resource/${resourceEngName}.webp`}
+                                        alt={resourceEngName}
+                                        className="inline-block w-auto h-6"
+                                        width={24}
+                                        height={24}
+                                        quality={80}
+                                        loading="lazy"
+                                        draggable={false}
+                                      />
+                                      <span
+                                        className={`inline-block w-2 text-center ${stateClass}`}
+                                      >
+                                        {cnt}
+                                      </span>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* 가운데 영역 (자원 아이콘 등을 배치할 수 있는 영역) */}
+                      <div className="flex-1 flex justify-center gap-5"></div>
+                    </div>
                   </div>
                 );
               })}

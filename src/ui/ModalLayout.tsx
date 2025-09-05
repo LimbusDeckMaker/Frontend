@@ -17,8 +17,6 @@ export default function ModalLayout({
   className,
   children,
 }: PropsWithChildren<ModalLayoutProps>) {
-  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
-
   // ESC로 닫기
   useEffect(() => {
     if (!isOpen) return;

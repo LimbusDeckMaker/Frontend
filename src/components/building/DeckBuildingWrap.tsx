@@ -30,8 +30,19 @@ export interface CardData {
   sinnerName: string;
 }
 
+export interface EgoCardData {
+  id: number;
+  name: string;
+  zoomImage: string;
+  grade: string;
+  cost: number[];
+}
+
 export default function DeckBuildingWrap() {
   const [cards, setCards] = useState<CardData[]>(defaultUrl);
+  const [egoCards, setEgoCards] = useState<EgoCardData[][]>(() =>
+    Array.from({ length: 12 }, () => [])
+  );
   const [searchData, setSearchData] = useState<SearchResponse | null>(null);
   const [uuid, setUuid] = useState("");
   const [openModal, setOpenModal] = useState(false);
@@ -47,6 +58,27 @@ export default function DeckBuildingWrap() {
   >(() => Array(12).fill(null));
   const [isLoadingDeck, setIsLoadingDeck] = useState(false);
   const [isPostingDeck, setIsPostingDeck] = useState(false);
+
+  const mapSelectionToEgoCardsArray = (
+    list: (SelectionData | null)[]
+  ): EgoCardData[][] =>
+    list.map((sel) =>
+      (sel?.selectedEgos ?? []).map((e) => ({
+        id: e.id,
+        name: e.name ?? (e as any).egoName ?? "",
+        zoomImage:
+          (e as any).zoomImage ??
+          (e as any).afterZoomImage ??
+          (e as any).beforeZoomImage ??
+          "",
+        grade: e.grade,
+        cost: (e as any).cost ?? (e as any).cost ?? [],
+      }))
+    );
+
+  useEffect(() => {
+    setEgoCards(mapSelectionToEgoCardsArray(selectionArray));
+  }, [selectionArray]);
 
   // 편성 PASSIVE
   const lineupSelections: PassiveData[][] = useMemo(() => {
@@ -239,13 +271,18 @@ export default function DeckBuildingWrap() {
 
         setCards(loadedCards);
 
-        const selectionArray: SelectionData[] = loadedCards.map(
-          (_, i): SelectionData => ({
-            selectedIdentity: identityListInfoDto[i],
-            selectedEgos: [egoListInfoDto[i]],
-            useCase: "편성",
-            orderIndex: i,
-          })
+        const selectionArray: SelectionData[] = identityListInfoDto.map(
+          (identity, i): SelectionData => {
+            const slotEgos = egoListInfoDto
+              .filter((e) => e.character === identity.sinnerName)
+              .slice(0, 4);
+            return {
+              selectedIdentity: identity,
+              selectedEgos: slotEgos,
+              useCase: "편성",
+              orderIndex: i,
+            };
+          }
         );
 
         setSelectionArray(selectionArray);
@@ -425,13 +462,7 @@ export default function DeckBuildingWrap() {
       )}
 
       <div className="flex flex-col my-12 gap-10">
-        <DeckBuildingResource
-          cards={cards}
-          selectedIdentity={selectionArray.map((sel) =>
-            sel?.selectedIdentity ? [sel.selectedIdentity] : []
-          )}
-          selectedEgos={selectionArray.map((sel) => sel?.selectedEgos ?? [])}
-        />
+        <DeckBuildingResource cards={cards} egoCards={egoCards} />
         <div className="flex flex-col gap-2">
           <div className="text-primary-300 text-right">
             ※패시브 클릭 시 상세정보를 확인할 수 있습니다.
