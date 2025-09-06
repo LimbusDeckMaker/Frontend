@@ -62,13 +62,40 @@ const NewMenuCard = ({ menu }: { menu: Menu }) => {
       </div>
     );
   }
+
+  // 메뉴 이름에 따라 이미지 결정
+  const getMenuImage = (menuName: string) => {
+    if (menuName.includes("인격 도감")) {
+      return "/assets/mainUi/인격분류.png";
+    } else if (menuName.includes("에고 도감")) {
+      return "/assets/mainUi/에고도감.png";
+    } else if (menuName.includes("내 인격")) {
+      return "/assets/mainUi/덱분류.png";
+    } else if (menuName.includes("빵칭코")) {
+      return "/assets/mainUi/광기.png";
+    }
+    return null;
+  };
+
+  const menuImage = getMenuImage(menu.name);
+
   return (
     <Link
       href={menu.link || ""}
       className="rounded-lg w-full h-full overflow-hidden bg-primary-200"
     >
       <div className="relative w-full h-full group flex items-center justify-center gap-2">
-        <div className="w-8 h-8 md:w-10 md:h-10 lg:w-10 lg:h-10 bg-primary-300 rounded-full flex-shrink-0"></div>
+        <div className="w-8 h-8 md:w-10 md:h-10 lg:w-10 lg:h-10 rounded-full flex-shrink-0 flex items-center justify-center overflow-hidden">
+          {menuImage && (
+            <Image
+              src={menuImage}
+              alt={menu.name}
+              width={24}
+              height={24}
+              className="w-6 h-6 md:w-8 md:h-8"
+            />
+          )}
+        </div>
         <div className="text-primary-100 font-sans md:font-sansBold text-xs md:text-base lg:text-xl">
           {menu.name}
         </div>

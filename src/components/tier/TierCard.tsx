@@ -3,7 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 
 // 발푸밤
-const walpurgisIds = [13, 34, 83, 84, 103, 119, 120, 131, 132, 152, 153]; // 후파우, 갈루, 마티스, 초돈, 런싱, 적슈, 죽나상, 탕히스, 탕후루, 절쟈, 증돈
+// 지정: 적슈(119), 탕루(132), 탕히스(131), 절쟈(152), 죽나상(120), 증돈(153), 후파우(13), 새벽싱(103), 마티스(83)
+const walpurgisIds = [119, 132, 131, 152, 120, 153, 13, 103, 83];
 
 const walpurgisON = true;
 
@@ -23,21 +24,23 @@ const TierCard = ({ data, isSync }: { data: TierData; isSync: boolean }) => {
     return null;
   }
 
-  const getBackgroundColor = () => {
-    if (isWalpurgis) {
-      return "bg-[#0E321A] bg-opacity-70";
-    } else if (isPreviousSeason) {
-      return "bg-yellow-800 bg-opacity-40";
-    } else if (isPreviousEvent) {
-      return "bg-[#320E0E] bg-opacity-70";
-    } else {
-      return "bg-black bg-opacity-80";
-    }
+  const getBottomStripClass = () => {
+    if (isWalpurgis) return "bg-green-900";
+    if (isPreviousSeason) return "bg-yellow-700";
+    if (isPreviousEvent) return "bg-red-900";
+    return "";
   };
 
   return (
     <Link href={`/identity/${data.id}`}>
       <li key={data.id} className="relative h-16 w-28 md:h-24 md:w-40">
+        {/* 하단 상태 스트립 (발푸밤/자판기 교환불가/이번 시즌 획득불가) */}
+        {getBottomStripClass() && (
+          <div
+            className={`absolute bottom-0 left-0 right-0 h-1.5 ${getBottomStripClass()} z-20`}
+          />
+        )}
+
         <div className="h-full w-full overflow-hidden flex items-center justify-center">
           <Image
             src={
@@ -54,11 +57,16 @@ const TierCard = ({ data, isSync }: { data: TierData; isSync: boolean }) => {
             sizes="(max-width: 768px) 100vw, 512px"
           />
         </div>
-        <div
-          className={`absolute bottom-0 w-full h-2/5 flex flex-col items-end justify-center text-white text-[8px] leading-tight tracking-tighter md:text-xs font-sansLight pr-2 ${getBackgroundColor()}`}
-        >
-          <span>{data.name}</span>
-          <span>{data.character}</span>
+        {/* 전체 가로 그라디언트 (좌→우 0~100) */}
+        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-black/0 via-black/40 to-black/80" />
+        {/* 오른쪽 정렬 텍스트 영역 */}
+        <div className="absolute inset-y-0 right-0 z-30 w-1/2 flex flex-col items-end justify-center text-primary-100 text-right text-[8px] leading-tight tracking-tighter md:text-xs font-sans pr-2">
+          <span className="w-full pr-1 whitespace-normal break-words">
+            {data.name}
+          </span>
+          <span className="w-full pr-1 whitespace-normal break-words">
+            {data.character}
+          </span>
         </div>
       </li>
     </Link>
