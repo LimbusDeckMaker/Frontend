@@ -43,7 +43,6 @@ export default function DeckBuildingResource({
   const [openModal, setOpenModal] = useState<null | "types" | "resources">(
     null
   );
-  console.log(egoCards, arrangedEgoCards);
   return (
     <>
       <div className="flex flex-col md:flex-row gap-4">
@@ -184,7 +183,7 @@ export default function DeckBuildingResource({
                     className="flex flex-col rounded-xl overflow-hidden"
                   >
                     {/* identity 이름 */}
-                    <div className="min-w-0 mr-3 flex items-center gap-3 bg-primary-300 px-2 py-1 w-full">
+                    <div className="min-w-0 mr-3 flex items-center gap-1 sm:gap-3  bg-primary-300 px-2 py-1 w-full">
                       <div className="bg-primary-450 rounded-lg p-1 flex items-center justify-center ">
                         <Image
                           src={`/assets/profile/logo/${sinnerIdx}.webp`}
@@ -265,9 +264,9 @@ export default function DeckBuildingResource({
         className="max-w-2xl"
       >
         <div className="text-primary-100 space-y-4">
-          <div className="gap-3 bg-primary-450 py-2 px-4 rounded-xl inline-flex justify-center">
+          <div className="gap-1 sm:gap-3 bg-primary-450 py-1 sm:py-2 px-2 sm:px-4 rounded-xl flex-col sm:flex-row inline-flex justify-center">
             <div className="text-lg font-sansBold">죄악 자원</div>
-            <div className="flex flex-row gap-2 sm:gap-4 flex-wrap">
+            <div className="flex flex-row gap-1 sm:gap-4 flex-wrap">
               {resourcesImg.map((resource, idx) => {
                 const resourceEngName = getEngName(resource);
                 const total = resourcesTotals[idx];
@@ -286,14 +285,16 @@ export default function DeckBuildingResource({
                     <Image
                       src={`/assets/resource/${resourceEngName}.webp`}
                       alt={resourceEngName}
-                      className="inline-block w-auto h-6"
+                      className="inline-block w-auto h-5 sm:h-7"
                       width={24}
                       height={24}
                       quality={80}
                       loading="lazy"
                       draggable={false}
                     />
-                    <span className={stateClass}>{total}</span>
+                    <span className={`${stateClass} text-xs sm:text-sm`}>
+                      {total}
+                    </span>
                   </div>
                 );
               })}
@@ -328,17 +329,16 @@ export default function DeckBuildingResource({
                       <div className="truncate ">{card.identityName}</div>
 
                       {/* 오른쪽 끝: 해당 카드의 자원 표시 (cnt >= 1만), 개수 내림차순 정렬 */}
-                      <div className="ml-auto flex justify-end gap-4 flex-wrap">
+                      <div className="ml-auto flex justify-end sm:gap-2 gap-1 flex-wrap">
                         {(() => {
                           const sorted = (card.resources ?? [])
                             .map((cnt, idx) => ({ cnt, idx }))
                             .filter(({ cnt }) => cnt && cnt > 0)
-                            // cnt 내림차순(3,2,1 ...) → 같으면 idx 오름차순으로 안정 정렬
                             .sort((a, b) => b.cnt - a.cnt || a.idx - b.idx);
 
                           return sorted.map(({ cnt, idx }) => {
-                            const resourceKorean = resourcesImg[idx]; // ex) "분노"
-                            const resourceEng = getEngName(resourceKorean); // 아이콘 파일명
+                            const resourceKorean = resourcesImg[idx];
+                            const resourceEng = getEngName(resourceKorean);
                             const stateClass =
                               cnt >= 10
                                 ? "[text-shadow:0_0_8px_currentColor]"
@@ -347,19 +347,23 @@ export default function DeckBuildingResource({
                             return (
                               <div
                                 key={`res-cell-${card.id}-${idx}`}
-                                className="flex items-center gap-1"
+                                className="flex items-center gap-0.5 sm:gap-1"
                               >
                                 <Image
                                   src={`/assets/resource/${resourceEng}.webp`}
                                   alt={resourceEng}
-                                  className="inline-block w-auto h-6"
+                                  className="inline-block w-auto h-5 sm:h-7"
                                   width={24}
                                   height={24}
                                   quality={80}
                                   loading="lazy"
                                   draggable={false}
                                 />
-                                <span className={stateClass}>{cnt}</span>
+                                <span
+                                  className={`${stateClass} text-xs sm:text-sm`}
+                                >
+                                  {cnt}
+                                </span>
                               </div>
                             );
                           });
@@ -403,7 +407,7 @@ export default function DeckBuildingResource({
                               </div>
 
                               {/* 자원 여부 */}
-                              <div className="mt-1 flex flex-row gap-2 sm:gap-4 flex-wrap">
+                              <div className="mt-1 flex flex-row gap-1 sm:gap-4 flex-wrap">
                                 {resourcesImg.map((resource, rIdx) => {
                                   const resourceEngName = getEngName(resource);
                                   const cnt = ego.cost?.[rIdx] ?? 0;
@@ -424,7 +428,7 @@ export default function DeckBuildingResource({
                                       <Image
                                         src={`/assets/resource/${resourceEngName}.webp`}
                                         alt={resourceEngName}
-                                        className="inline-block w-auto h-6"
+                                        className="inline-block w-auto h-5 sm:h-7"
                                         width={24}
                                         height={24}
                                         quality={80}
@@ -432,7 +436,7 @@ export default function DeckBuildingResource({
                                         draggable={false}
                                       />
                                       <span
-                                        className={`inline-block w-2 text-center ${stateClass}`}
+                                        className={`inline-block w-2 text-center text-xs sm:text-sm ${stateClass}`}
                                       >
                                         {cnt}
                                       </span>
