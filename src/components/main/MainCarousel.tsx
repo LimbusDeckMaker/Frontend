@@ -33,7 +33,7 @@ const MainCarousel = () => {
       />
       <Banner
         imageUrl="https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/흑수 - 유/11013_gaksung.webp"
-        spanText="아직 못 뽑아서 대사를 모름"
+        spanText="[횃대]에서 내려, 전장으로."
         headingText="흑수 - 유 싱클레어 추가"
         linkPath="/identity/156"
         linkText="인격 정보 바로가기"
