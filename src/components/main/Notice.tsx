@@ -60,8 +60,9 @@ const Notice = () => {
               <span className="text-amber-300 text-sm font-medium whitespace-nowrap">
                 {notice.date}
               </span>
-              <p className="text-primary-100 text-sm md:text-base leading-relaxed flex-1 truncate">
+              <p className="text-primary-100 text-sm md:text-base leading-relaxed flex-1 overflow-x-auto whitespace-nowrap scrollbar-hide">
                 {notice.title}
+                ㅁㅇㄴㄹㅁㄴㅇㄹㅁㄴㅇㄹㅁㄴㅇㅁㄹㅇㄹㅁㄴㅇㄹㅁㄴㅇㄹㅁㄴㅇㄹ
               </p>
             </div>
           ))
