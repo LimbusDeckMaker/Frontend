@@ -60,7 +60,7 @@ const TierCard = ({ data, isSync }: { data: TierData; isSync: boolean }) => {
         {/* 전체 가로 그라디언트 (좌→우 0~100) */}
         <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-black/0 via-black/40 to-black/80" />
         {/* 오른쪽 정렬 텍스트 영역 */}
-        <div className="absolute inset-y-0 right-0 z-30 w-1/2 flex flex-col items-end justify-center text-primary-100 text-right text-[8px] leading-tight tracking-tighter md:text-xs font-sans pr-2">
+        <div className="absolute inset-y-0 right-0 z-30 w-1/2 flex flex-col items-end justify-center text-primary-100 text-right text-[16px] leading-tight tracking-tighter md:text-xs font-sans pr-2">
           <span className="w-full pr-1 whitespace-normal break-words">
             {data.name}
           </span>
