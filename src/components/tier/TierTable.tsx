@@ -80,24 +80,24 @@ const TierTable = () => {
   }, [data]);
 
   return (
-    <div>
+    <div className="min-w-[480px]">
       {/* 범례 */}
-      <div className="flex gap-4 items-center justify-start my-3 text-xs font-sans">
-        <div className="flex items-center gap-1">
-          <div className="bg-green-900 w-3 h-3 rounded-sm"></div>
+      <div className="flex flex-col md:flex-row gap-4 items-start md:items-center justify-start my-3 text-[19px] md:text-[16px] font-sans mb-[35px] md:mb-[50px]">
+        <div className="flex items-center gap-2">
+          <div className="bg-green-900 w-5 h-5 md:w-6 md:h-6 rounded-sm"></div>
           <span className="text-primary-100">발푸르기스의 밤 </span>
           <span className="text-primary-200">(특정기간 획득가능)</span>
         </div>
-        <div className="flex items-center gap-1">
-          <div className="bg-yellow-700 w-3 h-3 rounded-sm"></div>
+        <div className="flex items-center gap-2">
+          <div className="bg-orange-400 w-5 h-5 md:w-6 md:h-6 rounded-sm"></div>
           <span className="text-primary-100">자판기 교환불가 </span>
           <span className="text-primary-200">(추출가능)</span>
         </div>
-        <div className="flex items-center gap-1">
-          <div className="bg-red-900 w-3 h-3 rounded-sm"></div>
+        <div className="flex items-center gap-2">
+          <div className="bg-red-900 w-5 h-5 md:w-6 md:h-6 rounded-sm"></div>
           <span className="text-primary-100">이번 시즌 획득불가</span>
         </div>
-        <div className="ml-auto flex gap-2">
+        <div className="ml-auto flex gap-2 items-center">
           <Tooltip
             className="bg-primary-500 text-primary-100 text-xs"
             content={
@@ -105,7 +105,7 @@ const TierTable = () => {
             }
           >
             <Button
-              className="min-w-[80px] flex gap-2 items-center bg-primary-400 px-2 md:px-4 py-0 md:py-1 font-sansLight text-sm md:text-base text-white hover:bg-primary-300 rounded"
+              className="min-w-[185px] h-[34px] flex gap-2 items-center justify-center bg-primary-300 px-2 md:px-4 py-0 md:py-1 font-sansLight text-[19px] md:text-base text-primary-100 hover:bg-primary-300 rounded"
               placeholder={undefined}
               onClick={() => setIsSync((prev) => !prev)}
             >
