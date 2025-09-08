@@ -33,7 +33,7 @@ const TierCard = ({ data, isSync }: { data: TierData; isSync: boolean }) => {
 
   return (
     <Link href={`/identity/${data.id}`}>
-      <li key={data.id} className="relative h-16 w-28 md:h-24 md:w-40">
+      <li key={data.id} className="relative md:h-24 md:w-40">
         {/* 하단 상태 스트립 (발푸밤/자판기 교환불가/이번 시즌 획득불가) */}
         {getBottomStripClass() && (
           <div

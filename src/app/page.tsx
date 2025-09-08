@@ -110,6 +110,7 @@ const menu = [
   },
   {
     name: "내 인격 분류",
+    link: "/deck",
     isNew: true,
   },
   {

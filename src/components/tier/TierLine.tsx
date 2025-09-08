@@ -16,7 +16,7 @@ const TierLine = ({ title, data, color, isSync }: TierLineProps) => {
       >
         {title}
       </div>
-      <ul className="list-none flex flex-wrap items-center gap-2 w-full bg-primary-500">
+      <ul className="list-none grid grid-cols-2 md:flex md:flex-wrap items-center gap-2 w-full bg-primary-500">
         {data.map((item) => (
           <TierCard key={item.id} data={item} isSync={isSync} />
         ))}

@@ -2,14 +2,14 @@
 import React from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { getNews } from "../../api/mainApi";
+import { getNotice } from "../../api/mainApi";
 // import ApplyForm from "./ApplyForm";
 
 interface NoticeItem {
+  id: number;
   title: string;
-  url: string;
+  content: string;
   date: string;
-  image: string;
 }
 
 const Notice = () => {
@@ -18,8 +18,8 @@ const Notice = () => {
     isLoading,
     error,
   } = useQuery({
-    queryKey: ["news"],
-    queryFn: getNews,
+    queryKey: ["notice"],
+    queryFn: getNotice,
   });
 
   //   const noticeLink = "notice";
@@ -52,11 +52,8 @@ const Notice = () => {
           </div>
         ) : (
           notices.map((notice: NoticeItem, index: number) => (
-            <Link
-              href={notice.url}
-              key={index}
-              target="_blank"
-              rel="noopener noreferrer"
+            <div
+              key={notice.id}
               className="flex items-center gap-2 rounded-md bg-black/10 hover:bg-black/20 transition-colors cursor-pointer"
             >
               <div className="w-[5px] h-[40px] bg-amber-400 rounded-l-md"></div>
@@ -66,7 +63,7 @@ const Notice = () => {
               <p className="text-primary-100 text-sm md:text-base leading-relaxed flex-1 truncate">
                 {notice.title}
               </p>
-            </Link>
+            </div>
           ))
         )}
       </div>

@@ -1,13 +1,13 @@
 "use client";
 
-import { getNews } from "@/api/mainApi";
+import { getNotice } from "@/api/mainApi";
 import { useState, useEffect } from "react";
 
 interface News {
+  id: number;
   title: string;
-  url: string;
-  release: string;
-  imageUrl: string;
+  content: string;
+  date: string;
 }
 
 const NewsCard = () => {
@@ -16,7 +16,7 @@ const NewsCard = () => {
   useEffect(() => {
     const fetchNews = async () => {
       try {
-        const data = await getNews();
+        const data = await getNotice();
         setData(data);
       } catch (err) {
         console.error(err);
@@ -33,18 +33,9 @@ const NewsCard = () => {
       </h2>
       <div className="font-body mt-4 flex flex-col justify-between flex-grow">
         {data?.map((news: News, index: number) => (
-          <div key={index}>
-            <p className="text-xs text-primary-200">
-              {news.release.split("T")[0]}
-            </p>
-            <a
-              href={news.url}
-              target="_blank"
-              rel="noreferrer"
-              className="text-sm truncate block w-full hover:underline"
-            >
-              {news.title}
-            </a>
+          <div key={news.id}>
+            <p className="text-xs text-primary-200">{news.date}</p>
+            <div className="text-sm truncate block w-full">{news.title}</div>
             {index < 2 && <hr className="border-t border-primary-200 my-4" />}
           </div>
         ))}
