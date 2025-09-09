@@ -108,14 +108,22 @@ const Notice = () => {
             {/* 공지 내용 */}
             <div className="space-y-4">
               {/* 날짜와 제목 */}
-              <div className="flex items-center gap-2 rounded-[15px] bg-black/10 p-4">
+              <div className="flex items-center gap-2 rounded-[15px] bg-black/10 p-[10px]">
                 <div className="flex-1 min-h-[200px]">
-                  <div className="text-amber-300 text-lg md:text-[24px] font-sansLight font-medium mb-2">
-                    {selectedNotice.date?.replaceAll("-", ".")}
+                  <div className="flex gap-4 items-center mb-[15px]">
+                    <div className="text-amber-300 text-lg md:text-[24px] font-sansLight font-medium">
+                      {selectedNotice.date?.replaceAll("-", ".")}
+                    </div>
+                    <h3 className="text-primary-100 text-lg md:text-[24px] font-sans leading-relaxed">
+                      {selectedNotice?.title || ""}
+                    </h3>
                   </div>
-                  <h3 className="text-primary-100 text-lg md:text-[24px] font-sansLight leading-relaxed">
-                    {selectedNotice?.content || ""}
-                  </h3>
+                  <div
+                    className="text-primary-100 text-lg md:text-[24px] font-sansLight leading-relaxed p-[10px]"
+                    dangerouslySetInnerHTML={{
+                      __html: selectedNotice?.content || "",
+                    }}
+                  />
                 </div>
               </div>
             </div>
