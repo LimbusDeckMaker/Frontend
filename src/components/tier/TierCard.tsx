@@ -6,13 +6,13 @@ import Image from "next/image";
 // 지정: 적슈(119), 탕루(132), 탕히스(131), 절쟈(152), 죽나상(120), 증돈(153), 후파우(13), 새벽싱(103), 마티스(83)
 const walpurgisIds = [119, 132, 131, 152, 120, 153, 13, 103, 83];
 
-const walpurgisON = true;
+const walpurgisON = false;
 
 // 이번 시즌 자판기 획득 불가(전 시즌 인격에서 통상 제외)
 const previousSeasonIds = [123, 124, 125, 126, 127, 128, 130, 134, 138];
 
 // 이번 시즌 추출 및 자판기 획득 불가(전 시즌 이벤트 인격)
-const previousEvent = [140, 133, 135, 136, 141]; // 멀파우, 멀히스, 탐루, 유슈
+const previousEvent = [140, 133, 135, 136, 141, 156]; // 멀파우, 멀히스, 탐루, 유슈, 묘슈, 묘티스, 닭싱
 
 const TierCard = ({ data, isSync }: { data: TierData; isSync: boolean }) => {
   const isWalpurgis = walpurgisIds.includes(data.id);
