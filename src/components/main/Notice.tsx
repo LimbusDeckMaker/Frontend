@@ -1,8 +1,9 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { getNotice } from "../../api/mainApi";
+import ModalLayout from "../../ui/ModalLayout";
 // import ApplyForm from "./ApplyForm";
 
 interface NoticeItem {
@@ -13,6 +14,9 @@ interface NoticeItem {
 }
 
 const Notice = () => {
+  const [selectedNotice, setSelectedNotice] = useState<NoticeItem | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   const {
     data: notices = [],
     isLoading,
@@ -21,6 +25,16 @@ const Notice = () => {
     queryKey: ["notice"],
     queryFn: getNotice,
   });
+
+  const handleNoticeClick = (notice: NoticeItem) => {
+    setSelectedNotice(notice);
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setSelectedNotice(null);
+  };
 
   //   const noticeLink = "notice";
 
@@ -54,15 +68,15 @@ const Notice = () => {
           notices.map((notice: NoticeItem, index: number) => (
             <div
               key={notice.id}
+              onClick={() => handleNoticeClick(notice)}
               className="flex items-center gap-2 rounded-md bg-black/10 hover:bg-black/20 transition-colors cursor-pointer"
             >
               <div className="w-[5px] md:h-[40px] h-[24px] bg-amber-400 md:rounded-l-md rounded-l-[4px]"></div>
-              <span className="text-amber-300 text-sm md:text-[24px] font-sansLight font-medium md:font-sansLight whitespace-nowrap">
+              <span className="text-amber-300 text-sm md:text-[24px] font-sansLight font-medium md:font-sansLight whitespace-nowrap mr-2">
                 {notice.date?.replaceAll("-", ".")}
               </span>
-              <p className="text-primary-100 text-sm md:text-base leading-relaxed flex-1 overflow-x-auto whitespace-nowrap scrollbar-hide">
+              <p className="text-primary-100 text-sm md:text-[24px] font-sansLight leading-relaxed flex-1 overflow-x-auto whitespace-nowrap scrollbar-hide">
                 {notice.title}
-                ㅁㅇㄴㄹㅁㄴㅇㄹㅁㄴㅇㄹㅁㄴㅇㅁㄹㅇㄹㅁㄴㅇㄹㅁㄴㅇㄹㅁㄴㅇㄹ
               </p>
             </div>
           ))
@@ -79,6 +93,35 @@ const Notice = () => {
         </Link>
       </div>
       <ApplyForm /> */}
+
+      {/* 모달 */}
+      <ModalLayout isOpen={isModalOpen} onClose={handleCloseModal}>
+        {selectedNotice && (
+          <div className="text-white p-[14px]">
+            {/* 모달 헤더 */}
+            <div className="flex items-center gap-2 mb-6">
+              <h2 className="text-[21px] md:text-[35px] font-sansBold font-bold text-primary-100">
+                단빵숲 공지
+              </h2>
+            </div>
+
+            {/* 공지 내용 */}
+            <div className="space-y-4">
+              {/* 날짜와 제목 */}
+              <div className="flex items-center gap-2 rounded-[15px] bg-black/10 p-4">
+                <div className="flex-1 min-h-[200px]">
+                  <div className="text-amber-300 text-lg md:text-[24px] font-sansLight font-medium mb-2">
+                    {selectedNotice.date?.replaceAll("-", ".")}
+                  </div>
+                  <h3 className="text-primary-100 text-lg md:text-[24px] font-sansLight leading-relaxed">
+                    {selectedNotice?.content || ""}
+                  </h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </ModalLayout>
     </div>
   );
 };
