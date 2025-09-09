@@ -1,13 +1,13 @@
 "use client";
 
 import Flicking from "@egjs/react-flicking";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import Banner from "./Banner";
 import "@egjs/react-flicking/dist/flicking.css";
 
 const MainCarousel = () => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [flicking, setFlicking] = useState<any>(null);
+  const [flickingInstance, setFlickingInstance] = useState<any>(null);
   const [showButtons, setShowButtons] = useState(false);
   const flickingRef = useRef<any>(null);
 
@@ -22,64 +22,97 @@ const MainCarousel = () => {
     return () => window.removeEventListener("resize", checkScreenSize);
   }, []);
 
+  // Flicking ref가 제대로 설정되었는지 확인
+  useEffect(() => {
+    if (flickingInstance) {
+      console.log("Flicking instance is now available:", flickingInstance);
+    }
+  }, [flickingInstance]);
+
+  // ref가 설정된 후 인스턴스 가져오기
+  useEffect(() => {
+    if (flickingRef.current && !flickingInstance) {
+      console.log("Setting flicking instance from ref:", flickingRef.current);
+      setFlickingInstance(flickingRef.current);
+    }
+  }, [flickingInstance]);
+
   const banners = [
     {
       imageUrl:
-        "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/로보토미 E.G.O::사랑과 증오의 이름으로/10312_gacksung.webp",
-      spanText: "200살 할머니의 \n위험 찬란한 마법소녀 도전기!",
-      headingText: "로보토미 E.G.O::사랑과 증오의 이름으로 돈키호테 추가",
-      realeasedText: "돈키호테 출시",
-      linkPath: "/identity/153",
+        "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/흑수 - 오 필두/10114_gaksung.webp",
+      spanText: "이것이[말]의 행진이요.",
+      headingText: "흑수 - 오 필두 이상 추가",
+      realeasedText: "이상 출시",
+      linkPath: "/identity/157",
       linkText: "인격 정보 바로가기",
     },
     {
       imageUrl:
-        "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/로보토미 E.G.O::눈물로 벼려낸 검/10913_gacksung.webp",
-      spanText: "자, 봤지? 난 믿어주면… [배신]하지 않아",
-      headingText: "로보토미 E.G.O::눈물로 벼려낸 검 로쟈 추가",
-      realeasedText: "로쟈 출시",
-      linkPath: "/identity/152",
+        "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/흑수 - 유/11013_gaksung.webp",
+      spanText: "[횃대]에서 내려, 전장으로.",
+      headingText: "흑수 - 유 싱클레어 추가",
+      realeasedText: "싱클레어 출시",
+      linkPath: "/identity/156",
       linkText: "인격 정보 바로가기",
     },
   ];
 
-  const handlePrev = () => {
-    console.log("Prev clicked, flicking:", flickingRef.current);
-    if (flickingRef.current) {
+  const handlePrev = useCallback(() => {
+    console.log("Prev clicked, flickingInstance:", flickingInstance);
+    console.log("flickingRef.current:", flickingRef.current);
+
+    const instance = flickingInstance || flickingRef.current;
+    if (instance) {
       try {
-        flickingRef.current.prev();
+        instance.prev();
       } catch (err) {
         console.error("Prev error:", err);
       }
+    } else {
+      console.warn("Flicking instance is not available");
     }
-  };
+  }, [flickingInstance]);
 
-  const handleNext = () => {
-    console.log("Next clicked, flicking:", flickingRef.current);
-    if (flickingRef.current) {
+  const handleNext = useCallback(() => {
+    console.log("Next clicked, flickingInstance:", flickingInstance);
+    console.log("flickingRef.current:", flickingRef.current);
+
+    const instance = flickingInstance || flickingRef.current;
+    if (instance) {
       try {
-        flickingRef.current.next();
+        instance.next();
       } catch (err) {
         console.error("Next error:", err);
       }
+    } else {
+      console.warn("Flicking instance is not available");
     }
-  };
+  }, [flickingInstance]);
 
   const handleMove = (e: any) => {
     console.log("Move event:", e);
     setActiveIndex(e.index);
   };
 
-  const handleDotClick = (index: number) => {
-    console.log("Dot clicked:", index, "flicking:", flickingRef.current);
-    if (flickingRef.current) {
-      try {
-        flickingRef.current.moveTo(index);
-      } catch (err) {
-        console.error("MoveTo error:", err);
+  const handleDotClick = useCallback(
+    (index: number) => {
+      console.log("Dot clicked:", index, "flickingInstance:", flickingInstance);
+      console.log("flickingRef.current:", flickingRef.current);
+
+      const instance = flickingInstance || flickingRef.current;
+      if (instance) {
+        try {
+          instance.moveTo(index);
+        } catch (err) {
+          console.error("MoveTo error:", err);
+        }
+      } else {
+        console.warn("Flicking instance is not available for dot click");
       }
-    }
-  };
+    },
+    [flickingInstance]
+  );
 
   return (
     <div className="relative w-full h-full min-w-80 overflow-hidden">
@@ -88,8 +121,19 @@ const MainCarousel = () => {
         onMove={handleMove}
         onReady={(e: any) => {
           console.log("Flicking ready:", e);
-          setFlicking(e.current);
-          flickingRef.current = e.current;
+          console.log("e.current:", e.current);
+          console.log("e.currentTarget:", e.currentTarget);
+          console.log(
+            "e.currentTarget._vanillaFlicking:",
+            e.currentTarget._vanillaFlicking
+          );
+
+          // vanillaFlicking 인스턴스 사용
+          const instance =
+            e.currentTarget._vanillaFlicking || e.current || e.currentTarget;
+          console.log("Final instance:", instance);
+          setFlickingInstance(instance);
+          flickingRef.current = instance;
         }}
         onChanged={(e: any) => {
           console.log("Flicking changed:", e);

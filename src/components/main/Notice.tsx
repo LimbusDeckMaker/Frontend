@@ -28,8 +28,8 @@ const Notice = () => {
     <div className="bg-transparent rounded-lg text-white mb-4">
       {/* 헤더 */}
       <div className="flex items-center gap-2 mb-4">
-        <div className="w-[10px] h-[40px] bg-primary-100 rounded-l-md"></div>
-        <h2 className="text-2xl md:text-2xl font-bold text-primary-100">
+        <div className="md:w-[10px] w-[5px] md:h-[40px] h-[24px] bg-primary-100 md:rounded-l-md rounded-l-[4px]"></div>
+        <h2 className="text-2xl md:text-[35px] font-sansBold font-bold text-primary-100">
           단빵숲 공지
         </h2>
       </div>
@@ -56,9 +56,9 @@ const Notice = () => {
               key={notice.id}
               className="flex items-center gap-2 rounded-md bg-black/10 hover:bg-black/20 transition-colors cursor-pointer"
             >
-              <div className="w-[5px] h-[40px] bg-amber-400 rounded-l-md"></div>
-              <span className="text-amber-300 text-sm font-medium whitespace-nowrap">
-                {notice.date}
+              <div className="w-[5px] md:h-[40px] h-[24px] bg-amber-400 md:rounded-l-md rounded-l-[4px]"></div>
+              <span className="text-amber-300 text-sm md:text-[24px] font-sansLight font-medium md:font-sansLight whitespace-nowrap">
+                {notice.date?.replaceAll("-", ".")}
               </span>
               <p className="text-primary-100 text-sm md:text-base leading-relaxed flex-1 overflow-x-auto whitespace-nowrap scrollbar-hide">
                 {notice.title}
