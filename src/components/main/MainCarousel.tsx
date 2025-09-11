@@ -25,17 +25,10 @@ const MainCarousel = () => {
       {/* 업데이트 */}
 
       <Banner
-        imageUrl="https://dvc5zchnvfexa.cloudfront.net/이상/Identity/흑수 - 오 필두/10114_gaksung.webp"
-        spanText="이것이[말]의 행진이요."
-        headingText="흑수 - 오 필두 이상 추가"
-        linkPath="/identity/157"
-        linkText="인격 정보 바로가기"
-      />
-      <Banner
-        imageUrl="https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/흑수 - 유/11013_gaksung.webp"
-        spanText="[횃대]에서 내려, 전장으로."
-        headingText="흑수 - 유 싱클레어 추가"
-        linkPath="/identity/156"
+        imageUrl="https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/N사 E.G.O::경멸, 경외/10412_gacksung.webp"
+        spanText="차라리 선 채로 죽어라. 네놈의 추한 시선이 가진 신선도가… 시시각각 떨어지고 있으니까."
+        headingText="N사 E.G.O::경멸, 경외 이상 추가"
+        linkPath="/identity/158"
         linkText="인격 정보 바로가기"
       />
       {/* 신규 기능 */}
