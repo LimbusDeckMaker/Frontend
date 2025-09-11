@@ -261,10 +261,11 @@ export default function DeckBuildingResource({
       <ModalLayout
         isOpen={openModal === "resources"}
         onClose={() => setOpenModal(null)}
-        className="max-w-2xl"
+        // className="max-w-2xl"
+        className="!max-w-[600px] md:!max-w-[600px]"
       >
         <div className="text-primary-100 space-y-4">
-          <div className="gap-1 sm:gap-3 bg-primary-450 py-1 sm:py-2 px-2 sm:px-4 rounded-xl flex-col sm:flex-row inline-flex justify-center">
+          <div className="w-full gap-1 sm:gap-3 bg-primary-450 py-1 sm:py-2 px-2 sm:px-4 rounded-xl flex-col sm:flex-row inline-flex justify-center">
             <div className="text-lg font-sansBold">죄악 자원</div>
             <div className="flex flex-row gap-1 sm:gap-4 flex-wrap">
               {resourcesImg.map((resource, idx) => {
@@ -376,29 +377,57 @@ export default function DeckBuildingResource({
                         {arrangedEgoCards[idx].map((ego, egoIdx) => (
                           <div
                             key={`ego-row-${card.id}-${ego.id}`}
-                            className={`flex gap-2 items-center ${
+                            className={`flex flex-col sm:flex-row gap-2 sm:gap-3 items-start sm:items-center ${
                               egoIdx !== arrangedEgoCards[idx].length - 1
                                 ? "border-b border-primary-300 pb-2 mb-2"
                                 : ""
                             }`}
                           >
+                            {/* 모바일: zoomImage + 등급/이름 한 줄 */}
+                            <div className="flex items-center gap-2 sm:hidden">
+                              <Image
+                                src={ego.zoomImage}
+                                alt={ego.name ?? "EGO"}
+                                className="block w-8 h-8 sm:w-10 sm:h-10 rounded-full"
+                                width={64}
+                                height={64}
+                                quality={10}
+                                loading="lazy"
+                                draggable={false}
+                              />
+                              <div className="flex gap-2 items-center">
+                                <Image
+                                  src={`/assets/common/${ego.grade}.webp`}
+                                  className="h-6 w-auto"
+                                  width={40}
+                                  height={40}
+                                  alt="ego grade"
+                                  loading="lazy"
+                                />
+                                <div>{ego.name}</div>
+                              </div>
+                            </div>
+
+                            {/* 데스크탑: 왼쪽 고정 프로필 */}
                             <Image
                               src={ego.zoomImage}
                               alt={ego.name ?? "EGO"}
-                              className="block w-10 h-10 rounded-full"
+                              className="hidden sm:block w-10 h-10 rounded-full"
                               width={64}
                               height={64}
                               quality={10}
                               loading="lazy"
                               draggable={false}
                             />
-                            <div>
-                              {/* 등급 + 이름 */}
-                              <div className="flex gap-2 items-center">
+
+                            {/* 우측 정보 */}
+                            <div className="flex-1">
+                              {/* 등급 + 이름 (데스크탑 전용) */}
+                              <div className="hidden sm:flex gap-2 items-center">
                                 <Image
                                   src={`/assets/common/${ego.grade}.webp`}
                                   className="h-6 w-auto"
-                                  width={40} // 원본 비율 계산을 위한 값
+                                  width={40}
                                   height={40}
                                   alt="ego grade"
                                   loading="lazy"
@@ -407,17 +436,16 @@ export default function DeckBuildingResource({
                               </div>
 
                               {/* 자원 여부 */}
-                              <div className="mt-1 flex flex-row gap-1 sm:gap-4 flex-wrap">
+                              <div className="mt-2 sm:mt-1 flex flex-row gap-1 sm:gap-4 flex-wrap">
                                 {resourcesImg.map((resource, rIdx) => {
                                   const resourceEngName = getEngName(resource);
                                   const cnt = ego.cost?.[rIdx] ?? 0;
                                   const total = resourcesTotals[rIdx]; // 덱 전체 자원 합계
                                   let stateClass = "";
-
                                   if (cnt === 0) {
-                                    stateClass = "opacity-50"; // 0이면 흐리게
+                                    stateClass = "opacity-50";
                                   } else if (total < cnt) {
-                                    stateClass = "text-red-500 font-bold"; // 덱 합계가 요구량보다 작으면 빨간색 강조
+                                    stateClass = "text-red-500 font-bold";
                                   }
 
                                   return (
