@@ -45,11 +45,12 @@ export default function ModalLayout({
       {/* 모달 박스: 75% 뷰포트 제한, 내부 스크롤을 위한 flex 컨테이너 */}
       <div
         className={`
-          relative bg-primary-400 rounded-2xl shadow-xl w-full
-          md:max-w-[75vw] max-w-[90vw] max-h-[75vh] mx-auto overflow-hidden
-          flex flex-col min-h-0
-          ${className ?? ""}
-        `}
+    relative bg-primary-400 rounded-2xl border border-primary-450/80
+    shadow-[0_12px_40px_rgba(0,0,0,0.45)] w-full
+    md:max-w-[75vw] max-w-[90vw] max-h-[75vh] mx-auto overflow-hidden
+    flex flex-col min-h-0
+    ${className ?? ""}
+  `}
       >
         {/* 닫기 버튼 */}
         <button

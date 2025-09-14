@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { splitIdentityName } from "@/utils/splitIdentityName";
 
 export default function DeckBuildingCard({
   onClick,
@@ -22,6 +23,8 @@ export default function DeckBuildingCard({
       : useCase === "서포트"
       ? "opacity-50"
       : "opacity-100";
+
+  const nameLines = splitIdentityName(identityName);
 
   return (
     <div
@@ -66,7 +69,6 @@ export default function DeckBuildingCard({
       <div className={`${opacityClass} flex flex-col items-center`}>
         <div className="relative w-full rounded-lg overflow-hidden shadow-lg">
           <div className="absolute top-2 right-2 z-20 rounded-full">
-            {/* 번짐 배경 (작고 진하게, 원형 유지) */}
             <div
               className="absolute inset-[-6px] -z-10 rounded-full overflow-hidden"
               style={{
@@ -100,7 +102,11 @@ export default function DeckBuildingCard({
 
           <div className="absolute bottom-2 right-[15px] z-20 max-w-[80%]">
             <span className="hidden sm:block break-words whitespace-normal text-right text-amber-400 text-base px-1 py-0.5 rounded">
-              {identityName}
+              {nameLines.map((line, i) => (
+                <span key={i} className="block">
+                  {line}
+                </span>
+              ))}
             </span>
           </div>
         </div>

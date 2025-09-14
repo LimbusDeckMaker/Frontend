@@ -9,6 +9,7 @@ import {
   IdentityListInfoDto,
   EgoInfoDto,
 } from "@/interfaces/search";
+import ModalLayout from "@/ui/ModalLayout";
 
 export type UseCase = "편성" | "서포트" | null;
 export interface SelectionData {
@@ -79,11 +80,6 @@ export default function CardModal({
     }
   }
 
-  const handleBackgroundClick = (
-    e: React.MouseEvent<HTMLDivElement, MouseEvent>
-  ) => {
-    if (e.target === e.currentTarget) confirm();
-  };
   const confirm = () => {
     if (!selectedIdentityObj) {
       toast.error("먼저 Identity를 선택해주세요");
@@ -94,7 +90,7 @@ export default function CardModal({
       selectedIdentityObj.beforeZoomImage ||
       "";
     const imgUrl = encodeURI(raw);
-    
+
     onClose(
       selectedIdentityObj.identityId,
       imgUrl,
@@ -150,22 +146,14 @@ export default function CardModal({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-primary-500 bg-opacity-50"
-      onClick={handleBackgroundClick}
+    <ModalLayout
+      isOpen={true} // CardModal이 렌더되면 열림
+      onClose={confirm} // ESC/오버레이/우상단 X => confirm() 호출
     >
       <ToastContainer />
-      <div className="bg-transparent p-2 rounded-lg w-11/12 max-w-md max-h-screen overflow-y-auto shadow-lg ">
+      <div className="bg-transparent p-2 rounded-lg overflow-y-auto shadow-lg ">
         {searchData ? (
-          <div className="bg-primary-450 border-2 border-primary-400">
-            <div className="flex justify-end px-2">
-              <button
-                onClick={confirm}
-                className="text-gray-600 hover:text-gray-800 text-2xl font-bold"
-              >
-                &times;
-              </button>
-            </div>
+          <div className="">
             <div className=" text-white">
               {/* 상단 탭 네비게이션 */}
               <div className="flex gap-1 md:gap-2 mb-4 justify-start px-2">
@@ -348,6 +336,6 @@ export default function CardModal({
           </div>
         )}
       </div>
-    </div>
+    </ModalLayout>
   );
 }
