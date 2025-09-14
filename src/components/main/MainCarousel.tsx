@@ -25,17 +25,10 @@ const MainCarousel = () => {
       {/* 업데이트 */}
 
       <Banner
-        imageUrl="https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/로보토미 E.G.O::사랑과 증오의 이름으로/10312_gacksung.webp"
-        spanText="200살 할머니의 위험 찬란한 마법소녀 도전기!"
-        headingText="로보토미 E.G.O::사랑과 증오의 이름으로 돈키호테 추가"
-        linkPath="/identity/153"
-        linkText="인격 정보 바로가기"
-      />
-      <Banner
-        imageUrl="https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/로보토미 E.G.O::눈물로 벼려낸 검/10913_gacksung.webp"
-        spanText="자, 봤지? 난 믿어주면… [배신]하지 않아"
-        headingText="로보토미 E.G.O::눈물로 벼려낸 검 로쟈 추가"
-        linkPath="/identity/152"
+        imageUrl="https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/N사 E.G.O::경멸, 경외/10412_gacksung.webp"
+        spanText="차라리 선 채로 죽어라. 네놈의 추한 시선이 가진 신선도가… 시시각각 떨어지고 있으니까."
+        headingText="N사 E.G.O::경멸, 경외 이상 추가"
+        linkPath="/identity/158"
         linkText="인격 정보 바로가기"
       />
       {/* 신규 기능 */}

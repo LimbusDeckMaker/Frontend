@@ -146,7 +146,7 @@ export const getAllIdentity = async () => {
   const uri = `${process.env.NEXT_PUBLIC_API_URL}/dictionary/identity?minSpeed=1&maxSpeed=9&minWeight=1&maxWeight=9`;
 
   const response = await fetch(uri, {
-    cache: "force-cache",
+    cache: "no-cache",
     next: { revalidate: 86400 },
   });
   if (!response.ok) {
