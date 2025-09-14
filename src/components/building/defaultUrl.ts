@@ -6,7 +6,8 @@ const defaultUrl: CardData[] = [
     identityName: "LCB 수감자",
     url: "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/LCB 수감자/10101_normal_info.webp",
     ego: [55],
-    afterProfileImage: "",
+    afterProfileImage:
+      "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/LCB 수감자/10101_gacksung_profile.webp",
     sinnerName: "이상",
     resources: [0, 0, 1, 0, 3, 0, 2],
     types: [2, 1, 0],
@@ -19,7 +20,8 @@ const defaultUrl: CardData[] = [
     identityName: "LCB 수감자",
     url: "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/LCB 수감자/10201_normal_info.webp",
     ego: [5],
-    afterProfileImage: "",
+    afterProfileImage:
+      "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/LCB 수감자/10201_gacksung_profile.webp",
     sinnerName: "파우스트",
     resources: [0, 0, 2, 1, 0, 3, 0],
     types: [0, 1, 2],
@@ -32,7 +34,8 @@ const defaultUrl: CardData[] = [
     identityName: "LCB 수감자",
     url: "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/LCB 수감자/10301_normal_info.webp",
     ego: [1],
-    afterProfileImage: "",
+    afterProfileImage:
+      "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/LCB 수감자/10301_gacksung_profile.webp",
     sinnerName: "돈키호테",
     resources: [0, 3, 0, 1, 0, 0, 2],
     types: [0, 3, 0],
@@ -45,7 +48,8 @@ const defaultUrl: CardData[] = [
     identityName: "LCB 수감자",
     url: "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/LCB 수감자/10401_normal_info.webp",
     ego: [44],
-    afterProfileImage: "",
+    afterProfileImage:
+      "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/LCB 수감자/10401_gacksung_profile.webp",
     sinnerName: "료슈",
     resources: [0, 2, 0, 3, 0, 1, 0],
     types: [3, 0, 0],
@@ -58,7 +62,8 @@ const defaultUrl: CardData[] = [
     identityName: "LCB 수감자",
     url: "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/LCB 수감자/10501_normal_info.webp",
     ego: [29],
-    afterProfileImage: "",
+    afterProfileImage:
+      "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/LCB 수감자/10501_gacksung_profile.webp",
     sinnerName: "뫼르소",
     resources: [0, 0, 3, 0, 1, 2, 0],
     types: [0, 0, 3],
@@ -71,7 +76,8 @@ const defaultUrl: CardData[] = [
     identityName: "LCB 수감자",
     url: "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/LCB 수감자/10601_normal_info.webp",
     ego: [19],
-    afterProfileImage: "",
+    afterProfileImage:
+      "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/LCB 수감자/10601_gacksung_profile.webp",
     sinnerName: "홍루",
     resources: [0, 1, 2, 0, 0, 3, 0],
     types: [1, 0, 2],
@@ -84,7 +90,8 @@ const defaultUrl: CardData[] = [
     identityName: "LCB 수감자",
     url: "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/LCB 수감자/10701_normal_info.webp",
     ego: [14],
-    afterProfileImage: "",
+    afterProfileImage:
+      "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/LCB 수감자/10701_gacksung_profile.webp",
     sinnerName: "히스클리프",
     resources: [2, 1, 0, 0, 0, 0, 3],
     types: [0, 0, 3],
@@ -97,7 +104,8 @@ const defaultUrl: CardData[] = [
     identityName: "LCB 수감자",
     url: "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/LCB 수감자/10801_normal_info.webp",
     ego: [24],
-    afterProfileImage: "",
+    afterProfileImage:
+      "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/LCB 수감자/10801_gacksung_profile.webp",
     sinnerName: "이스마엘",
     resources: [3, 0, 0, 2, 1, 0, 0],
     types: [0, 0, 3],
@@ -110,7 +118,8 @@ const defaultUrl: CardData[] = [
     identityName: "LCB 수감자",
     url: "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/LCB 수감자/10901_normal_info.webp",
     ego: [39],
-    afterProfileImage: "",
+    afterProfileImage:
+      "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/LCB 수감자/10901_gacksung_profile.webp",
     sinnerName: "로쟈",
     resources: [1, 0, 0, 3, 0, 2, 0],
     types: [3, 0, 0],
@@ -123,7 +132,8 @@ const defaultUrl: CardData[] = [
     identityName: "LCB 수감자",
     url: "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/LCB 수감자/11001_normal_info.webp",
     ego: [50],
-    afterProfileImage: "",
+    afterProfileImage:
+      "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/LCB 수감자/11001_gacksung_profile.webp",
     sinnerName: "싱클레어",
     resources: [2, 0, 0, 0, 0, 3, 1],
     types: [3, 0, 0],
@@ -136,7 +146,8 @@ const defaultUrl: CardData[] = [
     identityName: "LCB 수감자",
     url: "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/LCB 수감자/11101_normal_info.webp",
     ego: [34],
-    afterProfileImage: "",
+    afterProfileImage:
+      "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/LCB 수감자/11101_gacksung_profile.webp",
     sinnerName: "오티스",
     resources: [0, 0, 3, 0, 1, 2, 0],
     types: [1, 2, 0],
@@ -149,7 +160,8 @@ const defaultUrl: CardData[] = [
     identityName: "LCB 수감자",
     url: "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/LCB 수감자/11201_normal_info.webp",
     ego: [10],
-    afterProfileImage: "",
+    afterProfileImage:
+      "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/LCB 수감자/11201_gacksung_profile.webp",
     sinnerName: "그레고르",
     resources: [0, 0, 1, 2, 3, 0, 0],
     types: [1, 2, 0],

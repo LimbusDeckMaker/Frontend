@@ -248,11 +248,31 @@ export default function DeckBuildingWrap() {
 
   useEffect(() => {
     const fetchDeck = async () => {
-      const storedUuid = localStorage.getItem("deckUuid");
-      if (!storedUuid) return;
-
       setIsLoadingDeck(true);
       try {
+        let storedUuid = localStorage.getItem("deckUuid");
+        // deckUuid가 없으면 한 번 생성
+        if (!storedUuid) {
+          const payload = {
+            name: "초기 덱",
+            deckList: [
+              {
+                name: "초기 덱",
+                identityList: defaultUrl.map((c) => c.id),
+                egoList: defaultUrl.flatMap((c) => c.ego),
+              },
+            ],
+          };
+          const created = await postDeck(payload);
+          if (created?.uuid) {
+            localStorage.setItem("deckUuid", created.uuid);
+            storedUuid = created.uuid;
+          }
+          if (!storedUuid) {
+            return;
+          }
+        }
+
         const res = await getDeck(storedUuid);
         const {
           identityListInfoDto,
