@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState, useMemo, useEffect } from "react";
+import { useRef, useState, useMemo, useEffect, useCallback } from "react";
 import { Button, Input, Tooltip, Spinner } from "@material-tailwind/react";
 import styles from "./DeckBuildingWrap.module.css";
 import DeckBuildingCard from "./DeckBuildingCard";
@@ -58,22 +58,38 @@ export default function DeckBuildingWrap() {
   >(() => Array(12).fill(null));
   const [isLoadingDeck, setIsLoadingDeck] = useState(false);
   const [isPostingDeck, setIsPostingDeck] = useState(false);
+  const readString = (o: Record<string, unknown>, keys: string[]): string => {
+    for (const k of keys) {
+      const v = o[k];
+      if (typeof v === "string" && v) return v;
+    }
+    return "";
+  };
 
+  const readNumArray = (o: Record<string, unknown>, key: string): number[] => {
+    const v = o[key];
+    return Array.isArray(v) && v.every((n) => typeof n === "number")
+      ? (v as number[])
+      : [];
+  };
   const mapSelectionToEgoCardsArray = (
     list: (SelectionData | null)[]
   ): EgoCardData[][] =>
     list.map((sel) =>
-      (sel?.selectedEgos ?? []).map((e) => ({
-        id: e.id,
-        name: e.name ?? (e as any).egoName ?? "",
-        zoomImage:
-          (e as any).zoomImage ??
-          (e as any).afterZoomImage ??
-          (e as any).beforeZoomImage ??
-          "",
-        grade: e.grade,
-        cost: (e as any).cost ?? (e as any).cost ?? [],
-      }))
+      (sel?.selectedEgos ?? []).map((e) => {
+        const obj = e as unknown as Record<string, unknown>;
+        return {
+          id: e.id,
+          name: readString(obj, ["name", "egoName"]),
+          zoomImage: readString(obj, [
+            "zoomImage",
+            "afterZoomImage",
+            "beforeZoomImage",
+          ]),
+          grade: e.grade,
+          cost: readNumArray(obj, "cost"),
+        };
+      })
     );
 
   useEffect(() => {
@@ -187,45 +203,48 @@ export default function DeckBuildingWrap() {
   };
 
   // cards.map(...) 대신 재사용할 렌더 함수
-  const renderCard = (card: CardData, idx: number) => (
-    <DeckBuildingCard
-      key={`${card.id}-${idx}`}
-      url={card.url}
-      identityName={card.identityName}
-      useCase={card.useCase}
-      egoResources={card.egoResources}
-      index={idx}
-      onClick={
-        !openModal
-          ? async () => {
-              const data = await getSearch(idx + 1);
-              setSearchData(data);
-              setSelectedIdx(idx);
+  const renderCard = useCallback(
+    (card: CardData, idx: number) => (
+      <DeckBuildingCard
+        key={`${card.id}-${idx}`}
+        url={card.url}
+        identityName={card.identityName}
+        useCase={card.useCase}
+        egoResources={card.egoResources}
+        index={idx}
+        onClick={
+          !openModal
+            ? async () => {
+                const data = await getSearch(idx + 1);
+                setSearchData(data);
+                setSelectedIdx(idx);
 
-              const selId =
-                data.identityListInfoDto.find(
-                  (i: IdentityListInfoDto) => i.identityId === card.id
-                ) || null;
-              const selEgos = data.egoListInfoDto.filter((e: EgoInfoDto) =>
-                card.ego.includes(e.id)
-              );
+                const selId =
+                  data.identityListInfoDto.find(
+                    (i: IdentityListInfoDto) => i.identityId === card.id
+                  ) || null;
+                const selEgos = data.egoListInfoDto.filter((e: EgoInfoDto) =>
+                  card.ego.includes(e.id)
+                );
 
-              setModalSelection({
-                selectedIdentity: selId,
-                selectedEgos: selEgos,
-                useCase: card.useCase === null ? null : card.useCase,
-                orderIndex: card.orderIndex,
-              });
+                setModalSelection({
+                  selectedIdentity: selId,
+                  selectedEgos: selEgos,
+                  useCase: card.useCase === null ? null : card.useCase,
+                  orderIndex: card.orderIndex,
+                });
 
-              setOpenModal(true);
-            }
-          : undefined
-      }
-    />
+                setOpenModal(true);
+              }
+            : undefined
+        }
+      />
+    ),
+    [openModal]
   );
 
   // 한 번만 만들어 재사용
-  const cardItems = useMemo(() => cards.map(renderCard), [cards, openModal]);
+  const cardItems = useMemo(() => cards.map(renderCard), [cards, renderCard]);
 
   useEffect(() => {
     const fetchDeck = async () => {
