@@ -324,20 +324,35 @@ export default function DeckBuildingWrap() {
     }
   };
 
+  const handleCopy = async () => {
+    if (!uuid) return;
+    try {
+      await navigator.clipboard.writeText(uuid);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = uuid;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+  };
+
   return (
     <div className="flex flex-col">
       <div className="flex  w-full">
         <span className="text-3xl lg:text-4xl whitespace-nowrap hidden lg:block pr-2">
           덱 빌딩
         </span>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full">
+          {/* Input */}
           <div className="relative flex w-full gap-2 md:w-max">
             <Input
               value={uuid}
               type="search"
               onChange={(e) => setUuid(e.currentTarget.value)}
               placeholder="id 검색"
-              className="!border-none placeholder:text-primary-100 text-white focus:!border-primary-300 !focus:ring-0 !focus:outline-none !focus:ring-0 !focus:ring-offset-0 !focus:ring-offset-transparent !focus:border-transparent !focus:ring-transparent"
+              className="!border-none placeholder:text-primary-100 text-primary-100 focus:!border-primary-300 !focus:ring-0 !focus:outline-none !focus:ring-0 !focus:ring-offset-0 !focus:ring-offset-transparent !focus:border-transparent !focus:ring-transparent"
               containerProps={{
                 className:
                   "min-w-[100px] md:min-w-[200px] !bg-primary-400 !rounded-2xl !pt-1 !h-8 md:!h-10",
@@ -348,24 +363,52 @@ export default function DeckBuildingWrap() {
               crossOrigin={undefined}
             />
           </div>
-          <Tooltip
-            className="bg-primary-500 text-primary-100 text-xs"
-            content={<span>편성코드 추출</span>}
-          >
-            <Button
-              className="min-w-[60px] h-8 md:h-10 self-center flex items-center justify-center
-             bg-primary-400 text-primary-200 px-2 md:px-4 !py-0 hover:bg-primary-300 rounded-2xl"
-              onClick={handleExtract}
-            >
-              {isPostingDeck ? (
-                <Spinner className="w-5 h-5 text-white" />
-              ) : (
-                <span className="text-lg md:text-xl ">코드 생성</span>
-              )}
-            </Button>
-          </Tooltip>
+
+          {/* Buttons (xs: 한 줄에 2개, sm+: 우측에 가로 배치) */}
+          <div className="flex gap-2 w-full sm:w-auto">
+            <div className="flex-1 sm:flex-none">
+              <Tooltip
+                className="bg-primary-500 text-primary-100 text-xs"
+                content={<span>편성코드 추출</span>}
+              >
+                <Button
+                  onClick={handleExtract}
+                  className="w-full sm:w-auto h-8 md:h-10 self-center flex items-center justify-center
+            bg-primary-400 text-primary-200 px-2 sm:px-4 md:px-6 !py-0 hover:bg-primary-300 rounded-2xl"
+                >
+                  {isPostingDeck ? (
+                    <Spinner className="w-5 h-5 text-white" />
+                  ) : (
+                    <span className="text-base md:text-lg">코드 생성</span>
+                  )}
+                </Button>
+              </Tooltip>
+            </div>
+
+            <div className="flex-1 sm:flex-none">
+              <Tooltip
+                className="bg-primary-500 text-primary-100 text-xs"
+                content={<span>편성코드 복사 완료!</span>}
+              >
+                <Button
+                  onClick={handleCopy}
+                  disabled={!uuid}
+                  className="w-full sm:w-auto h-8 md:h-10 self-center flex items-center justify-center
+            bg-primary-400 text-primary-200 px-2 sm:px-4 md:px-6 !py-0 hover:bg-primary-300 rounded-2xl disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  <span className="text-base md:text-lg">코드 복사</span>
+                </Button>
+              </Tooltip>
+            </div>
+          </div>
         </div>
       </div>
+      <div className="font-sans text-primary-200 text-xs sm:text-sm mt-2 flex flex-col gap-1 self-end text-right">
+        ※서포트, 미사용 수감자는 죄악 자원, 공격 유형 표기에 포함되지 않습니다.
+        <br />
+        ※버튼 클릭 후 수감자를 선택하여 편성을 진행하세요.
+      </div>
+
       {isLoadingDeck ? (
         <div className="flex justify-center items-center h-64">
           <Spinner className="w-8 h-8 text-primary-200" />

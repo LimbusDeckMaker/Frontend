@@ -43,7 +43,7 @@ export default function CardSelectSection({
                   <Image
                     src={item.gradeImgSrc}
                     alt={`${label} grade`}
-                    className="h-[25px] md:h-[35px] w-auto"
+                    className="h-[25px] md:h-[28px] w-auto"
                     width={100}
                     height={35}
                     quality={10}
@@ -53,7 +53,9 @@ export default function CardSelectSection({
               </div>
 
               <div className="flex flex-1 items-center justify-center text-primary-100 ">
-                <span className="text-xs md:text-sm">{item.name}</span>
+                <span className="text-xs sm:text-sm md:text-base">
+                  {item.name}
+                </span>
               </div>
 
               <div
