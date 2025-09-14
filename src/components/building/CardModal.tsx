@@ -10,6 +10,7 @@ import {
   EgoInfoDto,
 } from "@/interfaces/search";
 import ModalLayout from "@/ui/ModalLayout";
+import CardSelectSection, { SelectItem } from "./CardSelectSection";
 
 export type UseCase = "편성" | "서포트" | null;
 export interface SelectionData {
@@ -51,6 +52,7 @@ const egoGradeImg: { [key: string]: string } = {
 
 export default function CardModal({
   searchData,
+  idx,
   onClose,
   onSelectionChange,
   initialSelection = {
@@ -66,13 +68,11 @@ export default function CardModal({
     initialSelection.selectedEgos
   );
 
-  // activeTab 타입에 "사용X" 포함
   const [activeTab, setActiveTab] = useState<UseCase>(initialSelection.useCase);
   const [orderIndex, setOrderIndex] = useState<number | null>(
     initialSelection.orderIndex
   );
 
-  // handleTab 시 "사용X"도 허용
   function handleTab(tab: UseCase) {
     setActiveTab(tab);
     if (tab !== "편성") {
@@ -99,6 +99,7 @@ export default function CardModal({
     );
   };
 
+  // 기존 그대로 유지 (이름 기반 선택)
   const handleIdentitySelect = (identityName: string) => {
     const obj =
       searchData.identityListInfoDto.find(
@@ -113,6 +114,7 @@ export default function CardModal({
     });
   };
 
+  // 기존 그대로 유지 (이름/등급 기반 토글)
   const handleEgoSelect = (egoName: string, grade: number | string) => {
     const obj = searchData.egoListInfoDto.find(
       (e) => e.name === egoName && e.grade === grade
@@ -131,10 +133,8 @@ export default function CardModal({
 
     let newList;
     if (exists) {
-      // 이미 선택된 항목 클릭 시 해제
       newList = selectedEgosObjs.filter((e) => e.id !== obj.id);
     } else {
-      // 다른 동일 grade가 있으면 그걸 제거하고 새로 추가
       newList = selectedEgosObjs.filter((e) => e.grade !== grade);
       newList.push(obj);
     }
@@ -145,194 +145,115 @@ export default function CardModal({
     });
   };
 
+  // ▼ 새 섹션 컴포넌트로 넘길 데이터 매핑
+  const identityItems: SelectItem[] = searchData.identityListInfoDto.map(
+    (identity) => ({
+      key: identity.identityId,
+      name: identity.identityName,
+      gradeImgSrc:
+        gradeImg[
+          Math.min(Math.max(identity.grade - 1, 0), gradeImg.length - 1)
+        ],
+      selected: selectedIdentityObj?.identityId === identity.identityId,
+    })
+  );
+
+  const egoItems: SelectItem[] = searchData.egoListInfoDto.map((ego) => ({
+    key: ego.id,
+    name: ego.name,
+    gradeImgSrc: egoGradeImg[ego.grade] ?? null,
+    selected: selectedEgosObjs.some((e) => e.id === ego.id),
+  }));
+
+  // ▼ 새 섹션 컴포넌트에서의 클릭 핸들러 (id 기반으로 원래 로직 호출)
+  const onSelectIdentity = (key: string | number) => {
+    const found = searchData.identityListInfoDto.find(
+      (i) => i.identityId === key
+    );
+    if (!found) return;
+    // 기존 함수 재사용 (이름 기반)
+    handleIdentitySelect(found.identityName);
+  };
+
+  const onSelectEgo = (key: string | number) => {
+    const found = searchData.egoListInfoDto.find((e) => e.id === key);
+    if (!found) return;
+    // 기존 함수 재사용 (이름/등급 기반)
+    handleEgoSelect(found.name, found.grade);
+  };
+
+  const baseTabBtn =
+    "inline-flex items-center justify-center text-center w-[60px] h-[20px] text-xs sm:w-[75px] sm:h-[25px] sm:text-sm md:w-[90px] md:h-[30px] md:text-base rounded-lg border";
+  const selectedTabBtn = "bg-primary-100 text-primary-200 border-transparent";
+  const unselectedTabBtn = "bg-primary-450 text-primary-100 border-primary-200";
+
+  const tabBtnClass = (selected: boolean) =>
+    `${baseTabBtn} ${selected ? selectedTabBtn : unselectedTabBtn}`;
+
   return (
-    <ModalLayout
-      isOpen={true} // CardModal이 렌더되면 열림
-      onClose={confirm} // ESC/오버레이/우상단 X => confirm() 호출
-    >
+    <ModalLayout isOpen={true} onClose={confirm}>
       <ToastContainer />
-      <div className="bg-transparent p-2 rounded-lg overflow-y-auto shadow-lg ">
+      <div className="rounded-lg overflow-y-auto">
         {searchData ? (
-          <div className="">
-            <div className=" text-white">
-              {/* 상단 탭 네비게이션 */}
-              <div className="flex gap-1 md:gap-2 mb-4 justify-start px-2">
-                <button
-                  onClick={() => handleTab("편성")}
-                  className={`w-[60px] h-[20px] text-xs md:w-[76px] md:h-[25px] md:text-sm rounded-lg font-medium bg-yellow-400 text-primary-200 border-2 ${
-                    activeTab === "편성"
-                      ? "bg-yellow-600"
-                      : "border-transparent"
-                  }`}
-                >
-                  편성
-                </button>
-                <button
-                  onClick={() => handleTab("서포트")}
-                  className={`w-[60px] h-[20px] text-xs md:w-[76px] md:h-[25px] md:text-sm rounded-lg font-medium bg-red-600 text-white border-2 ${
-                    activeTab === "서포트" ? "bg-red-900" : "border-transparent"
-                  }`}
-                >
-                  서포트
-                </button>
-                <button
-                  onClick={() => handleTab(null)}
-                  className={`w-[60px] h-[20px] text-xs md:w-[76px] md:h-[25px] md:text-sm rounded-lg font-medium bg-gray-400 text-white border-2 ${
-                    activeTab === null ? "bg-gray-900" : "border-transparent"
-                  }`}
-                >
-                  사용X
-                </button>
-                {/* {activeTab === "편성" && (
-                  <div className="ml-auto w-[120px] md:w-[150px]">
-                    <select
-                      className="bg-primary-400 text-xs md:text-sm py-1 px-2 rounded"
-                      value={orderIndex ?? ""}
-                      onChange={(e) =>
-                        setOrderIndex(e.target.value ? +e.target.value : null)
-                      }
-                    >
-                      <option value="">편성순서</option>
-                      {Array.from({ length: 12 }, (_, i) => (
-                        <option key={i + 1} value={i + 1}>
-                          {i + 1}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                )} */}
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-row items-center gap-2 px-2">
+              <div className="bg-primary-450 rounded-full p-1 flex items-center justify-center ">
+                <Image
+                  src={`/assets/profile/logo/${idx + 1}.webp`}
+                  alt={"Logo"}
+                  className="block w-6 h-6 rounded-full"
+                  width={64}
+                  height={64}
+                  quality={10}
+                  loading="lazy"
+                />
+              </div>
+              <div className="flex-1">
+                <div className="flex gap-1 md:gap-2 justify-center">
+                  <button
+                    onClick={() => handleTab("편성")}
+                    className={tabBtnClass(activeTab === "편성")}
+                  >
+                    편성
+                  </button>
+
+                  <button
+                    onClick={() => handleTab("서포트")}
+                    className={tabBtnClass(activeTab === "서포트")}
+                  >
+                    서포트
+                  </button>
+
+                  <button
+                    onClick={() => handleTab(null)}
+                    className={tabBtnClass(activeTab === null)}
+                  >
+                    미사용
+                  </button>
+                </div>
               </div>
             </div>
-
-            {/* 인격 섹션 */}
-            <div className="bg-primary-400 text-white ml-1 w-[110px] h-[30px] md:w-[80px] md:h-[20px] text-xs md:text-sm text-center rounded flex items-center justify-center">
-              인격
-            </div>
-
-            <div className=" p-3 rounded-b-lg max-h-[25vh] overflow-y-auto">
-              <ul className="space-y-0">
-                {searchData.identityListInfoDto.map((identity) => {
-                  const imgSrc =
-                    gradeImg[
-                      Math.min(
-                        Math.max(identity.grade - 1, 0),
-                        gradeImg.length - 1
-                      )
-                    ];
-                  return (
-                    <li
-                      key={identity.identityId}
-                      className="flex items-center justify-between  cursor-pointer"
-                      onClick={() =>
-                        handleIdentitySelect(identity.identityName)
-                      }
-                    >
-                      <div className="w-[80px] md:w-[100px] h-auto mr-3 flex justify-center">
-                        <Image
-                          src={imgSrc}
-                          alt={`Grade ${identity.grade}`}
-                          className="h-[25px] md:h-[35px] w-auto"
-                          width={100}
-                          height={35}
-                          quality={10}
-                          loading="lazy"
-                        />
-                      </div>
-                      <div className="flex flex-1 items-center justify-center bg-primary-450 text-primary-100 border border-primary-200">
-                        <span className="text-xs md:text-sm">
-                          {identity.identityName}
-                        </span>
-                      </div>
-                      <div
-                        className={`w-[20px] md:w-[24px] h-[20px] md:h-[24px] rounded-full border-2 ml-2 flex items-center justify-center ${
-                          selectedIdentityObj?.identityName ===
-                          identity.identityName
-                            ? "border-primary-200 bg-primary-200"
-                            : "border-primary-200"
-                        }`}
-                      >
-                        {selectedIdentityObj?.identityName ===
-                          identity.identityName && (
-                          <svg
-                            className="w-3 h-3 text-black"
-                            fill="currentColor"
-                            viewBox="0 0 20 20"
-                          >
-                            <path
-                              fillRule="evenodd"
-                              d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                              clipRule="evenodd"
-                            />
-                          </svg>
-                        )}
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-
-            {/* E.G.O 섹션 */}
-            <div className="bg-primary-400 text-white ml-3 w-[110px] h-[30px] md:w-[80px] md:h-[20px] text-xs md:text-sm  text-center rounded flex items-center justify-center">
-              E.G.O
-            </div>
-
-            <div className=" p-3 rounded-b-lg max-h-[25vh] overflow-y-auto">
-              <ul className="space-y-0">
-                {searchData.egoListInfoDto.map((ego) => {
-                  const egoImgSrc = egoGradeImg[ego.grade];
-                  return (
-                    <li
-                      key={ego.id}
-                      className="flex items-center justify-between  cursor-pointer"
-                      onClick={() => handleEgoSelect(ego.name, ego.grade)}
-                    >
-                      <div className="w-[80px] md:w-[100px] h-auto mr-3 flex justify-center">
-                        {egoImgSrc && (
-                          <Image
-                            src={egoImgSrc}
-                            alt={`EGO Grade ${ego.grade}`}
-                            className="h-[25px] md:h-[35px] w-auto"
-                            width={100}
-                            height={35}
-                            quality={10}
-                            loading="lazy"
-                          />
-                        )}
-                      </div>
-                      <div className="flex flex-1 items-center justify-center bg-primary-450 text-primary-100 border border-primary-200">
-                        <span className="text-xs md:text-sm">{ego.name}</span>
-                      </div>
-                      <div
-                        className={`w-[20px] md:w-[24px] h-[20px] md:h-[24px] rounded-full border-2 ml-2 flex items-center justify-center ${
-                          selectedEgosObjs.some((e) => e.id === ego.id)
-                            ? "border-primary-200 bg-primary-200"
-                            : "border-primary-200"
-                        }`}
-                      >
-                        {selectedEgosObjs.some((e) => e.id === ego.id) && (
-                          <svg
-                            className="w-3 h-3 text-black"
-                            fill="currentColor"
-                            viewBox="0 0 20 20"
-                          >
-                            <path
-                              fillRule="evenodd"
-                              d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                              clipRule="evenodd"
-                            />
-                          </svg>
-                        )}
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
+            {/* (인격 섹션 + E.G.O 섹션) */}
+            <div className="flex flex-col sm:flex-row gap-4 px-2">
+              <div className="flex flex-col flex-1 min-w-0">
+                <CardSelectSection
+                  label="인격"
+                  items={identityItems}
+                  onSelect={onSelectIdentity}
+                />
+              </div>
+              <div className="flex flex-col flex-1 min-w-0">
+                <CardSelectSection
+                  label="E.G.O"
+                  items={egoItems}
+                  onSelect={onSelectEgo}
+                />
+              </div>
             </div>
           </div>
         ) : (
           <div className="flex justify-center items-center">
-            <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-primary-100"></div>
+            <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-primary-100" />
           </div>
         )}
       </div>

@@ -1,0 +1,86 @@
+"use client";
+
+import Image from "next/image";
+
+export interface SelectItem {
+  key: string | number;
+  name: string;
+  gradeImgSrc?: string | null;
+  selected: boolean;
+}
+
+interface CardSelectSectionProps {
+  label: string;
+  items: SelectItem[];
+  onSelect: (key: string | number) => void;
+}
+
+export default function CardSelectSection({
+  label,
+  items,
+  onSelect,
+}: CardSelectSectionProps) {
+  return (
+    <>
+      {/* 섹션 라벨 */}
+      <div
+        className={`mb-2 bg-primary-300 text-primary-100 font-sansBold  w-[80px] h-[20px] md:w-[110px] md:h-[30px] text-xs md:text-sm text-center rounded flex items-center justify-center`}
+      >
+        {label}
+      </div>
+
+      {/* 리스트 */}
+      <div className="rounded-b-lg max-h-[30vh] sm:max-h-[50vh] overflow-y-auto">
+        <ul className="space-y-3">
+          {items.map((item) => (
+            <li
+              key={item.key}
+              className="flex items-center justify-between cursor-pointer bg-primary-450 rounded-full py-1"
+              onClick={() => onSelect(item.key)}
+            >
+              <div className="w-[80px] md:w-[100px] h-auto flex justify-center">
+                {item.gradeImgSrc ? (
+                  <Image
+                    src={item.gradeImgSrc}
+                    alt={`${label} grade`}
+                    className="h-[25px] md:h-[35px] w-auto"
+                    width={100}
+                    height={35}
+                    quality={10}
+                    loading="lazy"
+                  />
+                ) : null}
+              </div>
+
+              <div className="flex flex-1 items-center justify-center text-primary-100 ">
+                <span className="text-xs md:text-sm">{item.name}</span>
+              </div>
+
+              <div
+                className={`w-[20px] md:w-[24px] h-[20px] md:h-[24px] rounded-full border-2 m-2 flex items-center justify-center ${
+                  item.selected
+                    ? "border-primary-200 bg-primary-200"
+                    : "border-primary-200"
+                }`}
+              >
+                {item.selected && (
+                  <svg
+                    className="w-3 h-3 text-black"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
+  );
+}
