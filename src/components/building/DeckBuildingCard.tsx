@@ -92,8 +92,8 @@ export default function DeckBuildingCard({
             width={150}
             height={250}
             draggable={false}
-            className="object-cover w-full sm:h-auto h-[100px] transition-transform duration-200 hover:scale-105 origin-center"
-            style={{ objectPosition: "center 40%" }}
+            className="object-cover w-full sm:h-auto h-[75px] transition-transform duration-200 hover:scale-105 origin-center"
+            style={{ objectPosition: "center 30%" }}
           />
 
           <div className="absolute inset-0  pointer-events-none">
