@@ -3,7 +3,6 @@ import Image from "next/image";
 import { useState } from "react";
 import useGetEngName from "@/hooks/useGetEngName";
 import { CardData, EgoCardData } from "./DeckBuildingWrap";
-import { EgoInfoDto, IdentityListInfoDto } from "@/interfaces/search";
 import ModalLayout from "@/ui/ModalLayout";
 import sinnersData from "@/constants/sinners.json";
 

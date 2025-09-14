@@ -1,7 +1,6 @@
 "use client";
 import Image from "next/image";
 import { useState } from "react";
-import { Button } from "@material-tailwind/react";
 import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
 import useGetEngName from "@/hooks/useGetEngName";
 import { CardData } from "./DeckBuildingWrap";
