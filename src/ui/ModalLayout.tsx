@@ -1,7 +1,7 @@
 // components/ModalLayout.tsx
 "use client";
 
-import { useEffect, PropsWithChildren, useRef } from "react";
+import { useEffect, PropsWithChildren } from "react";
 import { createPortal } from "react-dom";
 import { FaTimes } from "react-icons/fa";
 
