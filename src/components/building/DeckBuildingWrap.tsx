@@ -390,7 +390,6 @@ export default function DeckBuildingWrap() {
               value={uuid}
               type="search"
               onChange={(e) => setUuid(e.currentTarget.value)}
-              placeholder="id 검색"
               className="!border-none placeholder:text-primary-100 text-primary-100 focus:!border-primary-300 !focus:ring-0 !focus:outline-none !focus:ring-0 !focus:ring-offset-0 !focus:ring-offset-transparent !focus:border-transparent !focus:ring-transparent"
               containerProps={{
                 className:
