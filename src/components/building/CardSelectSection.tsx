@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import styles from "./DeckBuildingWrap.module.css";
 
 export interface SelectItem {
   key: string | number;
@@ -30,7 +31,9 @@ export default function CardSelectSection({
       </div>
 
       {/* 리스트 */}
-      <div className="rounded-b-lg max-h-[30vh] sm:max-h-[50vh] overflow-y-auto">
+      <div
+        className={`rounded-b-lg max-h-[30vh] sm:max-h-[50vh] overflow-y-auto ${styles.scrollXTouch}`}
+      >
         <ul className="space-y-3">
           {items.map((item) => (
             <li
