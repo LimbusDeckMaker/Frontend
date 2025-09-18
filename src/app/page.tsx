@@ -48,7 +48,7 @@ export default function Home() {
         <div className="absolute -top-4 sm:-top-2 left-0 w-2/5 md:h-16 h-12 opacity-50 rounded-2xl bg-primary-100 z-10 -rotate-[30deg]"></div>
         <div className="absolute -top-4 sm:-top-2 left-1/3 w-2/5 md:h-16 h-12 opacity-50 rounded-2xl bg-primary-100 z-10 -rotate-[30deg]"></div>
         <div className="absolute -top-4 sm:-top-2 left-2/3 w-2/5 md:h-16 h-12 opacity-50 rounded-2xl bg-primary-100 z-10 -rotate-[30deg]"></div>
-        <h3 className="absolute whitespace-nowrap z-20 top-4 left-1/2 -translate-x-1/2 text-2xl font-sans text-primary-300">
+        <h3 className="absolute whitespace-nowrap z-20 top-4 left-1/2 -translate-x-1/2 text-lg md:text-xl font-sans text-primary-300">
           단빵숲 도와주기
         </h3>
         <div className="flex-1  z-20">

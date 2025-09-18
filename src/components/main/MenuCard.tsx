@@ -37,7 +37,7 @@ const MenuCard = ({ menu }: { menu: Menu }) => {
           {/* 텍스트 오버레이 */}
           <div className="relative z-10 text-center flex items-center justify-center h-full p-1">
             <div className="relative">
-              <div className="text-white font-sans md:font-sansBold text-xs md:text-base lg:text-xl">
+              <div className="text-white font-sans md:font-sansBold text-xs md:text-sm lg:text-base">
                 {menu.name}
               </div>
               <div className="absolute bottom-0 left-0 w-full h-1 bg-primary-200 transform scale-x-0 origin-left transition-transform duration-300 ease-in-out group-hover:scale-x-100"></div>
@@ -96,7 +96,7 @@ const NewMenuCard = ({ menu }: { menu: Menu }) => {
             />
           )}
         </div>
-        <div className="text-primary-100 font-sans md:font-sansBold text-xs md:text-base lg:text-xl">
+        <div className="text-primary-100 font-sans md:font-sansBold text-xs md:text-sm lg:text-base">
           {menu.name}
         </div>
       </div>
@@ -127,10 +127,10 @@ const LimBooksMenuCard = ({ menu }: { menu: Menu }) => {
           {/* 텍스트 오버레이 */}
           <div className="relative z-10 text-center sm:text-end flex items-center justify-center h-full py-6">
             <div className="relative">
-              <div className="text-white font-sans text-xs md:text-base lg:text-lg">
+              <div className="text-white font-sans text-xs md:text-sm lg:text-base">
                 {menu.subTitle}
               </div>
-              <div className="text-white font-sans md:font-sansBold text-lg md:text-xl lg:text-xl">
+              <div className="text-white font-sans md:font-sansBold text-sm md:text-base lg:text-lg">
                 {menu.name}
               </div>
             </div>

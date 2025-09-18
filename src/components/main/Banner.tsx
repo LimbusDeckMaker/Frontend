@@ -33,8 +33,8 @@ const Banner = ({
       </div>
       {/* 오버레이 */}
       <div className="absolute inset-0 bg-black bg-opacity-50 ">
-        <div className="z-10 flex items-start justify-center h-full pt-20 pl-10 pr-10 md:pl-24 md:pr-24">
-          <div className="text-white">
+        <div className="z-10 flex items-start justify-start position-relative h-full pt-20 pl-10 pr-10 md:pl-24 md:pr-24">
+          <div className="text-white w-[-webkit-fill-available]">
             {/* 기존 spanTEXT 줄바꿈을 유동적으로 하기위해 아래처럼 split사용 pre 태그로 하려했으나 잘 안되네요;; */}
             <div className="text-sm mb-3 font-sans font-medium md:text-sm leading-none">
               {spanText.split("\\n").map((line, index) => (

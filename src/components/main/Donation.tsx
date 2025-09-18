@@ -14,7 +14,7 @@ const Donation = ({ type }: DonationProps) => {
           window.open("https://buymeacoffee.com/breadandsoup", "_blank");
         }
       }}
-      className={`relative w-full h-full bg-[#FFDFA7] text-primary-400 font-sansBold text-lg md:text-xl rounded-md p-1 md:p-2 lg:p-3 flex justify-center items-center group ${
+      className={`relative w-full h-full bg-[#FFDFA7] text-primary-400 font-sansBold text-sm md:text-base lg:text-lg rounded-md p-1 md:p-2 lg:p-3 flex justify-center items-center group ${
         type === "Bread" && "cursor-pointer"
       }`}
     >
