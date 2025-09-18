@@ -15,7 +15,7 @@ const YoutubePlay = lazy(() => import("@/components/main/YoutubePlay"));
 
 export default function Home() {
   return (
-    <div className="py-1 md:py-10 flex flex-col gap-3 md:gap-12">
+    <div className="py-1 md:py-10 flex flex-col gap-3">
       {/* <div className="text-white bg-primary-300 rounded-md p-2 md:p-4 lg:p-6 flex flex-col justify-between">
         <div className="text-center">
           안녕하세요. 단빵숲 입니다. <br />
@@ -43,7 +43,7 @@ export default function Home() {
           <MenuCard menu={menu[6]} />
         </div>
       </div>
-      <div className="relative p-8 pt-16 flex overflow-hidden flex-col sm:flex-row gap-3 bg-[#E5AB48] rounded-md">
+      <div className="relative p-8 pt-16 mb-8 flex overflow-hidden flex-col sm:flex-row gap-3 bg-[#E5AB48] rounded-md">
         {/* 빵 데코레이션 3 줄 */}
         <div className="absolute -top-4 sm:-top-2 left-0 w-2/5 md:h-16 h-12 opacity-50 rounded-2xl bg-primary-100 z-10 -rotate-[30deg]"></div>
         <div className="absolute -top-4 sm:-top-2 left-1/3 w-2/5 md:h-16 h-12 opacity-50 rounded-2xl bg-primary-100 z-10 -rotate-[30deg]"></div>
