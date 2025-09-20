@@ -109,7 +109,9 @@ const TierTable = () => {
               placeholder={undefined}
               onClick={() => setIsSync((prev) => !prev)}
             >
-              <span className="pt-1 whitespace-nowrap">동기화 일러스트</span>
+              <span className="whitespace-nowrap font-sansLight text-xs md:text-sm">
+                동기화 일러스트
+              </span>
               {isSync ? (
                 <FaCheckCircle className="text-primary-200" />
               ) : (
