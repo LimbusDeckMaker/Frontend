@@ -122,6 +122,7 @@ const FilterButtonGroup = ({
       >
         {content.map((item, index) => {
           const itemsName = getEngName(item.name);
+
           return (
             <FilterButton
               key={`button:${index}`}
