@@ -1,5 +1,4 @@
 import KeywordTierTable from "@/components/tier/KeywordTierTable";
-import Link from "next/link";
 
 const KeywordTierListPage = () => {
   return (
