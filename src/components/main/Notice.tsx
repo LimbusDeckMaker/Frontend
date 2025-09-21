@@ -34,8 +34,6 @@ const Notice = () => {
     setSelectedNotice(null);
   };
 
-  //   const noticeLink = "notice";
-
   return (
     <div className="bg-transparent rounded-lg text-white mb-4">
       {/* 헤더 */}
@@ -63,7 +61,7 @@ const Notice = () => {
             <div className="text-gray-400 text-sm">공지가 없습니다.</div>
           </div>
         ) : (
-          notices.map((notice: NoticeItem, index: number) => (
+          notices.map((notice: NoticeItem) => (
             <div
               key={notice.id}
               onClick={() => handleNoticeClick(notice)}
@@ -80,17 +78,6 @@ const Notice = () => {
           ))
         )}
       </div>
-
-      {/* 더보기 버튼 */}
-      {/* <div className="mt-4 text-left">
-        <Link
-          href={noticeLink}
-          className="text-amber-300 text-sm hover:text-amber-200 transition-colors border-b border-amber-300 hover:border-amber-200"
-        >
-          더 많은 공지 보기
-        </Link>
-      </div>
-      <ApplyForm /> */}
 
       {/* 모달 */}
       <ModalLayout isOpen={isModalOpen} onClose={handleCloseModal}>
