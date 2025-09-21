@@ -1,45 +1,71 @@
 "use client";
 
 import { TierData } from "@/interfaces/identity";
-import { getIdentity } from "@/api/dictionaryApi";
-import { IdentityOptions } from "@/interfaces/identity";
+import { getRerollTier } from "@/api/tier.api";
 
 import { useEffect, useState } from "react";
 import TierLine from "./TierLine";
 import { Button, Tooltip, Spinner } from "@material-tailwind/react";
 import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
 
+type RerollTierItem = {
+  sinnerName: string;
+  identityId: number;
+  identityName: string;
+  afterProfileImage: string;
+  beforeProfileImage: string;
+  grade: "S" | "A" | "B";
+  type: "통상" | "이벤트" | "발푸르기스의 밤";
+  keywordType: string[];
+  beforeSeason: boolean;
+  beforeZoomImage?: string;
+  afterZoomImage?: string;
+};
+
+const WALPURGIS_ON = false; // 발푸밤 여부
+
 const TierTable = () => {
   const [sortedDataS, setSortedDataS] = useState<TierData[]>([]);
   const [sortedDataA, setSortedDataA] = useState<TierData[]>([]);
   const [sortedDataB, setSortedDataB] = useState<TierData[]>([]);
   const [isSync, setIsSync] = useState(false);
-  const [data, setData] = useState<TierData[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // 데이터 가져오기
-
   useEffect(() => {
-    // 필터링 옵션
-    const options: IdentityOptions = {
-      sinner: [],
-      season: [],
-      grade: ["3"],
-      affiliation: [],
-      keyword: [],
-      etcKeyword: [],
-      resources: [],
-      types: [],
-      minSpeed: 1,
-      maxSpeed: 9,
-      minWeight: 1,
-      maxWeight: 9,
-    };
-
-    const fetchIdentity = async () => {
+    const fetchTier = async () => {
       try {
-        const data = await getIdentity(options);
-        setData(data);
+        const list: RerollTierItem[] = await getRerollTier();
+
+        const mapped: TierData[] = list.map((v) => ({
+          id: v.identityId,
+          name: v.identityName,
+          beforeImage: v.beforeProfileImage?.trim(),
+          afterImage: v.afterProfileImage?.trim(),
+          beforeZoomImage: v.beforeZoomImage,
+          afterZoomImage: v.afterZoomImage,
+          grade: v.grade,
+          type: v.type,
+          keywordType: v.keywordType ?? [],
+          beforeSeason: v.beforeSeason,
+          sinnerName: v.sinnerName,
+          character: v.sinnerName,
+          season: 0,
+        }));
+        const uniqById = Array.from(
+          mapped
+            .reduce((acc, cur) => {
+              if (!acc.has(cur.id)) acc.set(cur.id, cur);
+              return acc;
+            }, new Map<number, TierData>())
+            .values()
+        );
+
+        const visible = WALPURGIS_ON
+          ? uniqById
+          : uniqById.filter((m) => m.type !== "발푸르기스의 밤");
+        setSortedDataS(visible.filter((m) => m.grade === "S"));
+        setSortedDataA(visible.filter((m) => m.grade === "A"));
+        setSortedDataB(visible.filter((m) => m.grade === "B"));
       } catch (err) {
         console.error(err);
       } finally {
@@ -47,37 +73,8 @@ const TierTable = () => {
       }
     };
 
-    fetchIdentity();
+    fetchTier();
   }, []);
-
-  // 분류 기준
-  // 여기서 id만 설정하면 티어 바꿀 수 있음
-
-  // 새 티어 구성 (S/A/B만 사용)
-  // S(필수): 약상(100), 묘파우(147), 적슈(119), 엄뫼(150), 탕루(132), 탕히스(131), 마히스(118), 츠이스(122), 절쟈(152), 엄싱(149)
-  const S = [100, 147, 119, 150, 132, 131, 118, 122, 152, 149];
-
-  // A(권장): 죽나상(120), 증돈(153), 동섕돈(139), 넬슈(98), 묘슈(141), 섕뫼(123), 흑히스(135), 흑이스(136), 가시춘마엘(148), 묘티스(140), 불그렉(138), 혈그렉(127)
-  const A = [120, 153, 139, 98, 141, 123, 135, 136, 148, 140, 138, 127];
-
-  // B(선택): 리상(137), 후파우(13), 혈돈(130), 디로쟈(61), 혈쟈=돌로쟈(128), 사쟈(146), 섕싱(75), 새벽싱(103), 어티스(53), 마티스(83), 사그렉(145)
-  const B = [137, 13, 130, 61, 128, 146, 75, 103, 53, 83, 145];
-
-  // 분류 함수
-  const sortData = (data: TierData[], criteria: number[]) => {
-    return criteria
-      .map((id) => data.find((item) => item.id === id))
-      .filter((item) => item !== undefined) as TierData[];
-  };
-
-  useEffect(() => {
-    // 데이터를 분류하고 상태 업데이트
-    setSortedDataS(sortData(data, S));
-    setSortedDataA(sortData(data, A));
-    setSortedDataB(sortData(data, B));
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data]);
 
   return (
     <div className="w-full min-w-0">
@@ -106,7 +103,6 @@ const TierTable = () => {
           >
             <Button
               className="min-w-20 h-7 flex gap-2 items-center justify-center bg-primary-300 px-2 md:px-4 py-0 md:py-1 font-sansLight text-xs md:text-sm text-primary-100 hover:bg-primary-300 rounded"
-              placeholder={undefined}
               onClick={() => setIsSync((prev) => !prev)}
             >
               <span className="whitespace-nowrap font-sansLight text-xs md:text-sm">
@@ -148,8 +144,6 @@ const TierTable = () => {
           />
         </div>
       )}
-
-      {/* 하단 범례 제거 (상단으로 이동) */}
     </div>
   );
 };
