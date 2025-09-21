@@ -22,17 +22,8 @@ const MainCarousel = () => {
     return () => window.removeEventListener("resize", checkScreenSize);
   }, []);
 
-  // Flicking ref가 제대로 설정되었는지 확인
-  useEffect(() => {
-    if (flickingInstance) {
-      console.log("Flicking instance is now available:", flickingInstance);
-    }
-  }, [flickingInstance]);
-
-  // ref가 설정된 후 인스턴스 가져오기
   useEffect(() => {
     if (flickingRef.current && !flickingInstance) {
-      console.log("Setting flicking instance from ref:", flickingRef.current);
       setFlickingInstance(flickingRef.current);
     }
   }, [flickingInstance]);
@@ -59,9 +50,6 @@ const MainCarousel = () => {
   ];
 
   const handlePrev = useCallback(() => {
-    console.log("Prev clicked, flickingInstance:", flickingInstance);
-    console.log("flickingRef.current:", flickingRef.current);
-
     const instance = flickingInstance || flickingRef.current;
     if (instance) {
       try {
@@ -75,9 +63,6 @@ const MainCarousel = () => {
   }, [flickingInstance]);
 
   const handleNext = useCallback(() => {
-    console.log("Next clicked, flickingInstance:", flickingInstance);
-    console.log("flickingRef.current:", flickingRef.current);
-
     const instance = flickingInstance || flickingRef.current;
     if (instance) {
       try {
@@ -91,15 +76,11 @@ const MainCarousel = () => {
   }, [flickingInstance]);
 
   const handleMove = (e: any) => {
-    console.log("Move event:", e);
     setActiveIndex(e.index);
   };
 
   const handleDotClick = useCallback(
     (index: number) => {
-      console.log("Dot clicked:", index, "flickingInstance:", flickingInstance);
-      console.log("flickingRef.current:", flickingRef.current);
-
       const instance = flickingInstance || flickingRef.current;
       if (instance) {
         try {
@@ -115,28 +96,17 @@ const MainCarousel = () => {
   );
 
   return (
-    <div className="relative w-full h-full min-w-80 overflow-hidden">
+    <div className="relative w-full h-full min-w-0 max-w-full overflow-hidden">
       <Flicking
         ref={flickingRef}
         onMove={handleMove}
         onReady={(e: any) => {
-          console.log("Flicking ready:", e);
-          console.log("e.current:", e.current);
-          console.log("e.currentTarget:", e.currentTarget);
-          console.log(
-            "e.currentTarget._vanillaFlicking:",
-            e.currentTarget._vanillaFlicking
-          );
-
-          // vanillaFlicking 인스턴스 사용
           const instance =
             e.currentTarget._vanillaFlicking || e.current || e.currentTarget;
-          console.log("Final instance:", instance);
           setFlickingInstance(instance);
           flickingRef.current = instance;
         }}
         onChanged={(e: any) => {
-          console.log("Flicking changed:", e);
           setActiveIndex(e.index);
         }}
         className="w-full h-full"
@@ -150,7 +120,7 @@ const MainCarousel = () => {
         {banners.map((banner, index) => (
           <div
             key={index}
-            className="w-full"
+            className="w-full min-w-0 max-w-full"
             style={{
               width: "100%",
               flexShrink: 0,

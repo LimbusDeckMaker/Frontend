@@ -3,11 +3,11 @@ import TierTable from "@/components/tier/TierTable";
 const TierListPage = () => {
   return (
     <div className="mt-4">
-      <div className="mb-8">
-        <h1 className="text-3xl md:text-4xl font-bold text-primary-100 font-sans mb-2">
+      <div className="mb-4">
+        <h1 className="text-xl md:text-2xl font-bold text-primary-100 font-sans">
           리세마라 티어표
         </h1>
-        <div className="text-primary-200 font-sans text-sm md:text-base lg:text-lg">
+        <div className="text-primary-200 font-sans text-xs md:text-sm">
           <p>
             ※신규 관리자들의 인격 사용 및 초반 컨텐츠 활용도에 초점을 둔
             티어표입니다.

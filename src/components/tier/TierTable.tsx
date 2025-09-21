@@ -80,9 +80,9 @@ const TierTable = () => {
   }, [data]);
 
   return (
-    <div className="min-w-[480px]">
+    <div className="w-full min-w-0">
       {/* 범례 */}
-      <div className="flex flex-col md:flex-row gap-4 items-start md:items-center justify-start my-2 text-[19px] md:text-[16px] font-sans">
+      <div className="flex flex-col md:flex-row gap-2 items-start md:items-center justify-start my-2 text-xs md:text-sm font-sans">
         <div className="flex items-center gap-2">
           <div className="bg-green-900 w-5 h-5 md:w-6 md:h-6 rounded-sm"></div>
           <span className="text-primary-100">발푸르기스의 밤 </span>
@@ -105,7 +105,7 @@ const TierTable = () => {
             }
           >
             <Button
-              className="min-w-[185px] h-[34px] flex gap-2 items-center justify-center bg-primary-300 px-2 md:px-4 py-0 md:py-1 font-sansLight text-xs md:text-sm text-primary-100 hover:bg-primary-300 rounded"
+              className="min-w-20 h-7 flex gap-2 items-center justify-center bg-primary-300 px-2 md:px-4 py-0 md:py-1 font-sansLight text-xs md:text-sm text-primary-100 hover:bg-primary-300 rounded"
               placeholder={undefined}
               onClick={() => setIsSync((prev) => !prev)}
             >

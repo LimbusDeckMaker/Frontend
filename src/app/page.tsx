@@ -16,15 +16,7 @@ const YoutubePlay = lazy(() => import("@/components/main/YoutubePlay"));
 export default function Home() {
   return (
     <div className="py-1 md:py-10 flex flex-col gap-3">
-      {/* <div className="text-white bg-primary-300 rounded-md p-2 md:p-4 lg:p-6 flex flex-col justify-between">
-        <div className="text-center">
-          안녕하세요. 단빵숲 입니다. <br />
-          현재 서버 트래픽 부하로 인해 사용이 불가합니다.
-          <br />
-          불편을 드려 죄송합니다.
-        </div>
-      </div> */}
-      <div className="w-full mx-auto">
+      <div className="w-full mx-auto overflow-hidden rounded-md">
         <MainCarousel />
       </div>
       {/* 메뉴 카드 */}
