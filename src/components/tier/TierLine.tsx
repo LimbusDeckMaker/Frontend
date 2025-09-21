@@ -12,11 +12,12 @@ const TierLine = ({ title, data, color, isSync }: TierLineProps) => {
   return (
     <div className="flex">
       <div
-        className={`text-sm lg:text-xl font-semibold w-16 lg:w-24 h-auto flex items-center justify-center ${color}`}
+        className={`text-xl lg:text-base font-semibold w-16 lg:w-24 h-auto flex items-center justify-center ${color}`}
       >
         {title}
       </div>
-      <ul className="list-none flex flex-wrap items-center gap-2 w-full bg-primary-500">
+      <ul className="list-none grid grid-cols-2 md:[grid-template-columns:repeat(auto-fit,minmax(176px,1fr))] gap-2 w-full bg-primary-500">
+        {" "}
         {data.map((item) => (
           <TierCard key={item.id} data={item} isSync={isSync} />
         ))}

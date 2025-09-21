@@ -5,6 +5,7 @@ interface BannerProps {
   imageUrl: string;
   spanText: string;
   headingText: string;
+  realeasedText: string;
   linkPath: string;
   linkText: string;
 }
@@ -13,11 +14,12 @@ const Banner = ({
   imageUrl,
   spanText,
   headingText,
+  realeasedText,
   linkPath,
   linkText,
 }: BannerProps) => {
   return (
-    <div className="relative h-28 md:h-72 lg:h-96 w-full font-sans md:font-sansBold">
+    <div className="relative h-96 md:h-[434px] lg:h-96 w-full font-sans md:font-sansBold">
       {/* 배경 이미지 대체 */}
       <div className="absolute inset-0 -z-10">
         <Image
@@ -27,22 +29,33 @@ const Banner = ({
           className="object-cover"
           quality={50}
           loading="lazy"
+          sizes="100vw"
         />
       </div>
       {/* 오버레이 */}
-      <div className="absolute inset-0 bg-black bg-opacity-50">
-        <div className="z-10 flex items-center justify-start h-full pl-10">
-          <div className="text-white">
-            <span className="text-xs md:text-xl">{spanText}</span>
-            <h1 className="text-md md:text-4xl font-bold mb-3 md:mb-8">
+      <div className="absolute inset-0 bg-black bg-opacity-50 ">
+        <div className="z-10 flex items-start justify-start position-relative h-full pt-20 pl-10 pr-10 md:pl-24 md:pr-24">
+          <div className="text-white w-full min-w-0 max-w-full">
+            {/* 기존 spanTEXT 줄바꿈을 유동적으로 하기위해 아래처럼 split사용 pre 태그로 하려했으나 잘 안되네요;; */}
+            <div className="text-sm mb-3 font-sans font-medium md:text-sm leading-snug">
+              {spanText.split("\\n").map((line, index) => (
+                <div key={index}>{line}</div>
+              ))}
+            </div>
+            <h1 className="text-3xl md:text-3xl font-sansBold mb-3 md:mb-8 leading-tight line-clamp-2">
               {headingText}
             </h1>
-            <Link
-              href={linkPath}
-              className="px-2 md:px-4 pt-2 md:pt-3 pb-1 md:pb-2 border border-white text-xs md:text-sm font-sans hover:animate-pulse"
-            >
-              {linkText}
-            </Link>
+            <div className="text-xl md:text-2xl font-sansBold font-medium mb-20 md:mb-8 leading-snug">
+              {realeasedText}
+            </div>
+            <div className="text-right">
+              <Link
+                href={linkPath}
+                className="px-6 bg-white py-4 bg-opacity-15 md:px-4 md:pt-3 md:pb-2 border border-white text-[19px] md:text-sm font-sans rounded-xl hover:bg-white hover:text-primary-300 transition-all duration-200 text-white whitespace-nowrap"
+              >
+                {linkText}
+              </Link>
+            </div>
           </div>
         </div>
       </div>

@@ -70,7 +70,7 @@ export default function RootLayout({
       <body className={` bg-primary-450`}>
         <Header />
 
-        <div className="w-full max-w-7xl py-4 mx-auto px-4 md:px-16 font-content">
+        <div className="w-full max-w-7xl py-4 mx-auto px-3 md:px-16 font-content">
           <QueryProvider>{children}</QueryProvider>
         </div>
         <Footer />

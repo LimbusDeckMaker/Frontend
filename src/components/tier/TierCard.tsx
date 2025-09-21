@@ -2,42 +2,30 @@ import { TierData } from "@/interfaces/identity";
 import Link from "next/link";
 import Image from "next/image";
 
-// 발푸밤
-const walpurgisIds = [13, 34, 83, 84, 103, 119, 120, 131, 132, 152, 153]; // 후파우, 갈루, 마티스, 초돈, 런싱, 적슈, 죽나상, 탕히스, 탕후루, 절쟈, 증돈
-
-const walpurgisON = false;
-
-// 이번 시즌 자판기 획득 불가(전 시즌 인격에서 통상 제외)
-const previousSeasonIds = [123, 124, 125, 126, 127, 128, 130, 134, 138];
-
-// 이번 시즌 추출 및 자판기 획득 불가(전 시즌 이벤트 인격)
-const previousEvent = [140, 133, 135, 136, 141, 156]; // 멀파우, 멀히스, 탐루, 유슈, 묘슈, 묘티스, 닭싱
-
 const TierCard = ({ data, isSync }: { data: TierData; isSync: boolean }) => {
-  const isWalpurgis = walpurgisIds.includes(data.id);
-  const isPreviousSeason = previousSeasonIds.includes(data.id);
-  const isPreviousEvent = previousEvent.includes(data.id);
+  const d = data;
 
-  // walpurgisON이 false이고 walpurgis id인 경우 null 반환
-  if (!walpurgisON && isWalpurgis) {
-    return null;
-  }
+  const isWalpurgis = d.type === "발푸르기스의 밤";
 
-  const getBackgroundColor = () => {
-    if (isWalpurgis) {
-      return "bg-[#0E321A] bg-opacity-70";
-    } else if (isPreviousSeason) {
-      return "bg-yellow-800 bg-opacity-40";
-    } else if (isPreviousEvent) {
-      return "bg-[#320E0E] bg-opacity-70";
-    } else {
-      return "bg-black bg-opacity-80";
-    }
+  const isPreviousEvent = d.type === "이벤트";
+  const isPreviousSeason = d.beforeSeason === true;
+
+  const getBottomStripClass = () => {
+    if (isWalpurgis) return "bg-green-900";
+    if (isPreviousEvent) return "bg-red-900";
+    if (isPreviousSeason) return "bg-yellow-700";
+    return "";
   };
 
   return (
     <Link href={`/identity/${data.id}`}>
-      <li key={data.id} className="relative h-16 w-28 md:h-24 md:w-40">
+      <li key={data.id} className="relative w-full aspect-[5/3]">
+        {getBottomStripClass() && (
+          <div
+            className={`absolute bottom-0 left-0 right-0 h-1.5 ${getBottomStripClass()} z-20`}
+          />
+        )}
+
         <div className="h-full w-full overflow-hidden flex items-center justify-center">
           <Image
             src={
@@ -54,11 +42,12 @@ const TierCard = ({ data, isSync }: { data: TierData; isSync: boolean }) => {
             sizes="(max-width: 768px) 100vw, 512px"
           />
         </div>
-        <div
-          className={`absolute bottom-0 w-full h-2/5 flex flex-col items-end justify-center text-white text-[8px] leading-tight tracking-tighter md:text-xs font-sansLight pr-2 ${getBackgroundColor()}`}
-        >
-          <span>{data.name}</span>
-          <span>{data.character}</span>
+
+        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-black/0 via-black/40 to-black/80" />
+        <div className="absolute inset-y-0 right-0 z-30 w-1/2 flex flex-col items-end justify-center text-primary-100 text-right text-lg leading-tight tracking-tighter md:text-xs font-sans ">
+          <span className="w-full pr-1 whitespace-normal break-words text-xs md:text-[14px] font-sansBold">
+            {data.name}
+          </span>
         </div>
       </li>
     </Link>

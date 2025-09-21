@@ -11,6 +11,19 @@ export const getNews = async () => {
   return result;
 };
 
+export const getNotice = async () => {
+  const noticeURL = `${process.env.NEXT_PUBLIC_API_URL}/board/notice`;
+
+  const response = await fetch(noticeURL, {
+    cache: "no-cache",
+  });
+  if (!response.ok) {
+    throw new Error("Network response was not ok");
+  }
+  const result = await response.json();
+  return result;
+};
+
 export const getYoutube = async () => {
   const youtubeURL = `${process.env.NEXT_PUBLIC_API_URL}/main/youtube`;
 
