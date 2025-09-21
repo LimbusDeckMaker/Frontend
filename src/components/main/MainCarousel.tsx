@@ -1,32 +1,23 @@
 "use client";
 
 import Flicking from "@egjs/react-flicking";
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Banner from "./Banner";
 import "@egjs/react-flicking/dist/flicking.css";
+import type FlickingCore from "@egjs/flicking";
+import type { ReadyEvent, ChangedEvent } from "@egjs/flicking";
 
 const MainCarousel = () => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [flickingInstance, setFlickingInstance] = useState<any>(null);
+  const [flicking, setFlicking] = useState<FlickingCore | null>(null);
   const [showButtons, setShowButtons] = useState(false);
-  const flickingRef = useRef<any>(null);
 
   useEffect(() => {
-    const checkScreenSize = () => {
-      setShowButtons(window.innerWidth >= 768);
-    };
-
+    const checkScreenSize = () => setShowButtons(window.innerWidth >= 768);
     checkScreenSize();
     window.addEventListener("resize", checkScreenSize);
-
     return () => window.removeEventListener("resize", checkScreenSize);
   }, []);
-
-  useEffect(() => {
-    if (flickingRef.current && !flickingInstance) {
-      setFlickingInstance(flickingRef.current);
-    }
-  }, [flickingInstance]);
 
   const banners = [
     {
@@ -47,84 +38,52 @@ const MainCarousel = () => {
       linkPath: "/identity/156",
       linkText: "인격 정보 바로가기",
     },
-  ];
+  ] as const;
 
   const handlePrev = useCallback(() => {
-    const instance = flickingInstance || flickingRef.current;
-    if (instance) {
-      try {
-        instance.prev();
-      } catch (err) {
-        console.error("Prev error:", err);
-      }
-    } else {
-      console.warn("Flicking instance is not available");
-    }
-  }, [flickingInstance]);
+    if (!flicking) return;
+    void flicking
+      .prev()
+      .catch((err: unknown) => console.error("Prev error:", err));
+  }, [flicking]);
 
   const handleNext = useCallback(() => {
-    const instance = flickingInstance || flickingRef.current;
-    if (instance) {
-      try {
-        instance.next();
-      } catch (err) {
-        console.error("Next error:", err);
-      }
-    } else {
-      console.warn("Flicking instance is not available");
-    }
-  }, [flickingInstance]);
-
-  const handleMove = (e: any) => {
-    setActiveIndex(e.index);
-  };
+    if (!flicking) return;
+    void flicking
+      .next()
+      .catch((err: unknown) => console.error("Next error:", err));
+  }, [flicking]);
 
   const handleDotClick = useCallback(
     (index: number) => {
-      const instance = flickingInstance || flickingRef.current;
-      if (instance) {
-        try {
-          instance.moveTo(index);
-        } catch (err) {
-          console.error("MoveTo error:", err);
-        }
-      } else {
-        console.warn("Flicking instance is not available for dot click");
-      }
+      if (!flicking) return;
+      void flicking
+        .moveTo(index)
+        .catch((err: unknown) => console.error("MoveTo error:", err));
     },
-    [flickingInstance]
+    [flicking]
   );
 
   return (
     <div className="relative w-full h-full min-w-0 max-w-full overflow-hidden">
       <Flicking
-        ref={flickingRef}
-        onMove={handleMove}
-        onReady={(e: any) => {
-          const instance =
-            e.currentTarget._vanillaFlicking || e.current || e.currentTarget;
-          setFlickingInstance(instance);
-          flickingRef.current = instance;
+        onReady={(e: ReadyEvent) => {
+          setFlicking(e.currentTarget); // Flicking Core 인스턴스
         }}
-        onChanged={(e: any) => {
-          setActiveIndex(e.index);
-        }}
+        onChanged={(e: ChangedEvent) => setActiveIndex(e.index)}
         className="w-full h-full"
-        circular={true}
-        autoResize={true}
+        circular
+        autoResize
         duration={500}
-        horizontal={true}
-        bound={true}
+        horizontal
+        bound
         renderOnlyVisible={false}
       >
         {banners.map((banner, index) => (
           <div
             key={index}
             className="w-full min-w-0 max-w-full"
-            style={{
-              width: "100%",
-              flexShrink: 0,
-            }}
+            style={{ width: "100%", flexShrink: 0 }}
           >
             <Banner
               imageUrl={banner.imageUrl}
@@ -154,26 +113,24 @@ const MainCarousel = () => {
         ))}
       </div>
 
-      {/* 이전 버튼 */}
+      {/* 이전/다음 버튼 */}
       {showButtons && (
-        <button
-          onClick={handlePrev}
-          className="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-white/30 hover:bg-white rounded-full p-3 w-12 h-12 flex items-center justify-center transition-all duration-200 group"
-          style={{ zIndex: 20 }}
-        >
-          <Arrow handlePrev={handlePrev} />
-        </button>
-      )}
-
-      {/* 다음 버튼 */}
-      {showButtons && (
-        <button
-          onClick={handleNext}
-          className="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-white/30 hover:bg-white rounded-full p-3 w-12 h-12 flex items-center justify-center transition-all duration-200 group"
-          style={{ zIndex: 20 }}
-        >
-          <Arrow />
-        </button>
+        <>
+          <button
+            onClick={handlePrev}
+            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-white/30 hover:bg-white rounded-full p-3 w-12 h-12 flex items-center justify-center transition-all duration-200 group"
+            style={{ zIndex: 20 }}
+          >
+            <Arrow handlePrev={handlePrev} />
+          </button>
+          <button
+            onClick={handleNext}
+            className="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-white/30 hover:bg-white rounded-full p-3 w-12 h-12 flex items-center justify-center transition-all duration-200 group"
+            style={{ zIndex: 20 }}
+          >
+            <Arrow />
+          </button>
+        </>
       )}
     </div>
   );
@@ -184,9 +141,7 @@ interface ArrowProps {
 }
 
 const Arrow = ({ handlePrev }: ArrowProps) => {
-  // handlePrev가 있으면 왼쪽 화살표 없으면 오른쪽 화살표
   const isLeftArrow = !!handlePrev;
-
   return (
     <svg
       width="32"
