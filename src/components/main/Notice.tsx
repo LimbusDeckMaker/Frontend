@@ -1,10 +1,8 @@
 "use client";
 import React, { useState } from "react";
-import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { getNotice } from "../../api/mainApi";
 import ModalLayout from "../../ui/ModalLayout";
-// import ApplyForm from "./ApplyForm";
 
 interface NoticeItem {
   id: number;
