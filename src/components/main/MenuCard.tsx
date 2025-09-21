@@ -66,13 +66,13 @@ const NewMenuCard = ({ menu }: { menu: Menu }) => {
   // 메뉴 이름에 따라 이미지 결정
   const getMenuImage = (menuName: string) => {
     if (menuName.includes("인격 도감")) {
-      return "/assets/mainUi/인격분류.png";
+      return "/assets/mainUi/identity.png";
     } else if (menuName.includes("에고 도감")) {
-      return "/assets/mainUi/에고도감.png";
+      return "/assets/mainUi/ego.png";
     } else if (menuName.includes("내 인격")) {
-      return "/assets/mainUi/덱분류.png";
+      return "/assets/mainUi/deck.png";
     } else if (menuName.includes("빵칭코")) {
-      return "/assets/mainUi/광기.png";
+      return "/assets/mainUi/money.png";
     }
     return null;
   };
