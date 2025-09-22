@@ -39,7 +39,7 @@ const Notice = () => {
       {/* 헤더 */}
       <div className="flex items-center gap-2 mb-4">
         <div className="md:w-[10px] w-[5px] md:h-[40px] h-[24px] bg-primary-100 md:rounded-l-md rounded-l-[4px]"></div>
-        <h2 className="text-xl md:text-2xl font-sansBold font-bold text-primary-100">
+        <h2 className="text-xl md:text-2xl font-semibold text-primary-100">
           단빵숲 공지
         </h2>
       </div>
@@ -82,33 +82,27 @@ const Notice = () => {
       {/* 모달 */}
       <ModalLayout isOpen={isModalOpen} onClose={handleCloseModal}>
         {selectedNotice && (
-          <div className="text-white p-[14px]">
-            {/* 모달 헤더 */}
+          <div className="p-[14px]">
+            {/* 모달 헤더 - 제목 */}
             <div className="flex items-center gap-2 mb-6">
-              <h2 className="text-lg md:text-2xl font-sansBold font-bold text-primary-100">
-                단빵숲 공지
+              <h2 className="text-lg md:text-2xl font-semibold text-primary-100">
+                {selectedNotice?.title || ""}
               </h2>
             </div>
 
             {/* 공지 내용 */}
             <div className="space-y-4">
-              {/* 날짜와 제목 */}
-              <div className="flex items-center gap-2 rounded-[15px] bg-black/10 p-[10px]">
-                <div className="flex-1 min-h-[200px]">
-                  <div className="flex gap-4 items-center mb-[15px]">
-                    <div className="text-amber-300 text-sm md:text-base font-sansLight font-medium">
-                      {selectedNotice.date?.replaceAll("-", ".")}
-                    </div>
-                    <h3 className="text-primary-100 text-sm md:text-base font-sans leading-relaxed">
-                      {selectedNotice?.title || ""}
-                    </h3>
-                  </div>
-                  <div
-                    className="text-primary-100 text-sm md:text-base font-sansLight leading-relaxed p-[10px]"
-                    dangerouslySetInnerHTML={{
-                      __html: selectedNotice?.content || "",
-                    }}
-                  />
+              {/* 내용 박스 */}
+              <div className="rounded-[15px] bg-primary-450 p-[20px] relative min-h-[200px]">
+                <div
+                  className="text-primary-100 text-base font-sansMedium leading-relaxed mb-8"
+                  dangerouslySetInnerHTML={{
+                    __html: selectedNotice?.content || "",
+                  }}
+                />
+                {/* 날짜 - 오른쪽 하단 */}
+                <div className="absolute bottom-[15px] right-[20px] text-primary-300 text-base font-sansMedium">
+                  {selectedNotice.date?.replaceAll("-", ".")}
                 </div>
               </div>
             </div>
