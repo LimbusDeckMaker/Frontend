@@ -17,7 +17,7 @@ const YoutubePlay = lazy(() => import("@/components/main/YoutubePlay"));
 export default function Home() {
   return (
     <div className="py-1 md:py-10 flex flex-col gap-3 md:gap-12">
-      <div className="text-white bg-primary-300 rounded-md p-2 md:p-4 lg:p-6 flex flex-col justify-between">
+      {/* <div className="text-white bg-primary-300 rounded-md p-2 md:p-4 lg:p-6 flex flex-col justify-between">
         <div className="text-center">
           안녕하세요. 단빵숲 입니다. <br />
           최근 늘어난 사용량으로 서버 불안정 현상이 빈번히 발생하고 있습니다.
@@ -26,7 +26,7 @@ export default function Home() {
           <br /> 단빵숲을 이용해주시는 모든 분들께 감사드리며, 빠른 시일내에
           정상화될 수 있도록 노력하겠습니다. <br />
         </div>
-      </div>
+      </div> */}
       <div className="w-full mx-auto">
         <MainCarousel />
       </div>
