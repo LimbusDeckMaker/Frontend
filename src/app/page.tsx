@@ -20,9 +20,11 @@ export default function Home() {
       {/* <div className="text-white bg-primary-300 rounded-md p-2 md:p-4 lg:p-6 flex flex-col justify-between">
         <div className="text-center">
           안녕하세요. 단빵숲 입니다. <br />
-          현재 서버 트래픽 부하로 인해 사용이 불가합니다.
+          최근 늘어난 사용량으로 서버 불안정 현상이 빈번히 발생하고 있습니다.
           <br />
-          불편을 드려 죄송합니다.
+          현재 서버 안정화 및 증설 작업을 논의중에 있습니다.
+          <br /> 단빵숲을 이용해주시는 모든 분들께 감사드리며, 빠른 시일내에
+          정상화될 수 있도록 노력하겠습니다. <br />
         </div>
       </div> */}
       <div className="w-full mx-auto">

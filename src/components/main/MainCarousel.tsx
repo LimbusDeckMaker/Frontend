@@ -25,11 +25,11 @@ const MainCarousel = () => {
       {/* 업데이트 */}
 
       <Banner
-        imageUrl="https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/N사 E.G.O::경멸, 경외/10412_gacksung.webp"
-        spanText="차라리 선 채로 죽어라. 네놈의 추한 시선이 가진 신선도가… 시시각각 떨어지고 있으니까."
-        headingText="N사 E.G.O::경멸, 경외 이상 추가"
-        linkPath="/identity/158"
-        linkText="인격 정보 바로가기"
+        imageUrl="https://dvc5zchnvfexa.cloudfront.net/콜라보.webp"
+        spanText="선의의 순례"
+        headingText="명일방주 콜라보 E.G.O 4종 추가"
+        linkPath="/ego"
+        linkText="에고 바로가기"
       />
       {/* 신규 기능 */}
       {/* 발푸밤 리세 홍보 */}
