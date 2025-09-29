@@ -183,9 +183,13 @@ export default function CardModal({
   };
 
   const baseTabBtn =
-    "inline-flex items-center justify-center text-center w-[60px] h-[20px] text-xs sm:w-[75px] sm:h-[25px] sm:text-sm md:w-[90px] md:h-[30px] md:text-base rounded-lg border";
-  const selectedTabBtn = "bg-primary-100 text-primary-200 border-transparent";
-  const unselectedTabBtn = "bg-primary-450 text-primary-100 border-primary-200";
+    "inline-flex items-center justify-center text-center w-[60px] h-[20px] text-xs sm:w-[75px] sm:h-[25px] sm:text-sm md:w-[90px] md:h-[30px] md:text-base rounded-lg border transition-colors duration-150";
+
+  const selectedTabBtn =
+    "bg-primary-200 text-primary-100 border-transparent cursor-default";
+
+  const unselectedTabBtn =
+    "bg-primary-450 text-primary-100 border-primary-200 hover:bg-primary-100 hover:text-primary-200";
 
   const tabBtnClass = (selected: boolean) =>
     `${baseTabBtn} ${selected ? selectedTabBtn : unselectedTabBtn}`;
@@ -213,6 +217,7 @@ export default function CardModal({
                   <button
                     onClick={() => handleTab("편성")}
                     className={tabBtnClass(activeTab === "편성")}
+                    aria-pressed={activeTab === "편성"}
                   >
                     편성
                   </button>
@@ -220,6 +225,7 @@ export default function CardModal({
                   <button
                     onClick={() => handleTab("서포트")}
                     className={tabBtnClass(activeTab === "서포트")}
+                    aria-pressed={activeTab === "서포트"}
                   >
                     서포트
                   </button>
@@ -227,6 +233,7 @@ export default function CardModal({
                   <button
                     onClick={() => handleTab(null)}
                     className={tabBtnClass(activeTab === null)}
+                    aria-pressed={activeTab === null}
                   >
                     미사용
                   </button>

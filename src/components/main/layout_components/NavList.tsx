@@ -87,13 +87,7 @@ const NavList: React.FC<NavListProps> = ({ setIsNavOpen }) => {
                             <Typography
                               as="span"
                               className={`
-                                block text-base md:text-sm font-sansBold
-                                ${
-                                  isActive
-                                    ? "text-white"
-                                    : "text-primary-100 group-hover:text-primary-400"
-                                }
-                              `}
+                                block text-base md:text-sm font-sansBold text-primary-100 group-hover:text-primary-400`}
                             >
                               {title}
                             </Typography>

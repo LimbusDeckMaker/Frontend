@@ -264,7 +264,15 @@ export default function DeckBuildingResource({
         className="!max-w-[600px] md:!max-w-[600px]"
       >
         <div className="text-primary-100 space-y-4">
-          <div className="w-full gap-1 sm:gap-3 bg-primary-450 py-1 sm:py-2 px-2 sm:px-4 rounded-xl flex-col sm:flex-row inline-flex justify-center">
+          <div
+            className="
+    w-full gap-1 sm:gap-3 bg-primary-450 py-1 sm:py-2 px-2 sm:px-4
+    rounded-xl
+    flex flex-col sm:flex-row
+    items-start sm:items-center
+    justify-start
+  "
+          >
             <div className="text-lg font-sansBold">죄악 자원</div>
             <div className="flex flex-row gap-1 sm:gap-4 flex-wrap">
               {resourcesImg.map((resource, idx) => {

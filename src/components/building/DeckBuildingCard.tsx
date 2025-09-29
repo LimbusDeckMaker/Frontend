@@ -26,6 +26,9 @@ export default function DeckBuildingCard({
 
   const nameLines = splitIdentityName(identityName);
 
+  const nameColorClass =
+    useCase === "서포트" ? "text-cyan-500" : "text-amber-400";
+
   return (
     <div
       className="relative w-full sm:w-[125px] md:w-[150px] shrink-0 cursor-pointer"
@@ -101,9 +104,19 @@ export default function DeckBuildingCard({
           </div>
 
           <div className="absolute bottom-2 right-[15px] z-20 max-w-[80%]">
-            <span className="hidden sm:block break-words whitespace-normal text-right text-amber-400 text-base px-1 py-0.5 rounded">
+            <span
+              className={`hidden sm:block break-words whitespace-normal text-right ${nameColorClass} text-base px-1 py-0.5 rounded`}
+              style={{
+                textShadow: `
+      0 0 1px rgba(0,0,0,1),
+      0 1px 0 rgba(0,0,0,1),
+      0 1px 2px rgba(0,0,0,0.5),
+      0 2px 4px rgba(0,0,0,0.2)
+      `,
+              }}
+            >
               {nameLines.map((line, i) => (
-                <span key={i} className="block">
+                <span key={i} className="block ">
                   {line}
                 </span>
               ))}
