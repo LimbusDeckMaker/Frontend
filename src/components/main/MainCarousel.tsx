@@ -12,33 +12,25 @@ const MainCarousel = () => {
   const [flicking, setFlicking] = useState<FlickingCore | null>(null);
   const [showButtons, setShowButtons] = useState(false);
 
-  useEffect(() => {
-    const checkScreenSize = () => setShowButtons(window.innerWidth >= 768);
-    checkScreenSize();
-    window.addEventListener("resize", checkScreenSize);
-    return () => window.removeEventListener("resize", checkScreenSize);
-  }, []);
-
   const banners = [
     {
-      imageUrl:
-        "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/흑수 - 오 필두/10114_gaksung.webp",
-      spanText: "이것이[말]의 행진이요.",
-      headingText: "흑수 - 오 필두 이상 추가",
-      realeasedText: "이상 출시",
-      linkPath: "/identity/157",
-      linkText: "인격 정보 바로가기",
-    },
-    {
-      imageUrl:
-        "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/흑수 - 유/11013_gaksung.webp",
-      spanText: "[횃대]에서 내려, 전장으로.",
-      headingText: "흑수 - 유 싱클레어 추가",
-      realeasedText: "싱클레어 출시",
-      linkPath: "/identity/156",
-      linkText: "인격 정보 바로가기",
+      imageUrl: "https://dvc5zchnvfexa.cloudfront.net/콜라보.webp",
+      spanText: "선의의 순례",
+      headingText: "명일방주 콜라보 E.G.O 4종 추가",
+      realeasedText: "명일방주 콜라보 E.G.O 출시",
+      linkPath: "/ego",
+      linkText: "에고 바로가기",
     },
   ] as const;
+
+  useEffect(() => {
+    const updateButtonVisibility = () =>
+      setShowButtons(window.innerWidth >= 768 && banners.length > 1);
+
+    updateButtonVisibility();
+    window.addEventListener("resize", updateButtonVisibility);
+    return () => window.removeEventListener("resize", updateButtonVisibility);
+  }, [banners.length]);
 
   const handlePrev = useCallback(() => {
     if (!flicking) return;
@@ -98,14 +90,11 @@ const MainCarousel = () => {
       </Flicking>
 
       {/* 네비게이션 도트 */}
-      <div
-        className="absolute bottom-4 left-2/4 flex -translate-x-2/4 gap-2 z-20"
-        style={{ zIndex: 20 }}
-      >
+      <div className="absolute bottom-4 left-2/4 flex -translate-x-2/4 gap-2 z-0">
         {banners.map((_, i) => (
           <span
             key={i}
-            className={`block h-[2px] cursor-pointer rounded-2xl transition-all content-[''] ${
+            className={`block h-[2px] cursor-pointer rounded-2xl transition-all ${
               activeIndex === i ? "w-8 bg-white" : "w-4 bg-white/50"
             }`}
             onClick={() => handleDotClick(i)}

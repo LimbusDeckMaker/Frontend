@@ -39,7 +39,7 @@ const Notice = () => {
       {/* 헤더 */}
       <div className="flex items-center gap-2 mb-4">
         <div className="md:w-[10px] w-[5px] md:h-[40px] h-[24px] bg-primary-100 md:rounded-l-md rounded-l-[4px]"></div>
-        <h2 className="text-xl md:text-2xl font-semibold text-primary-100">
+        <h2 className="text-xl md:text-2xl font-medium text-primary-100">
           단빵숲 공지
         </h2>
       </div>
@@ -78,14 +78,13 @@ const Notice = () => {
           ))
         )}
       </div>
-
       {/* 모달 */}
       <ModalLayout isOpen={isModalOpen} onClose={handleCloseModal}>
         {selectedNotice && (
-          <div className="p-[14px]">
+          <div className="">
             {/* 모달 헤더 - 제목 */}
-            <div className="flex items-center gap-2 mb-6">
-              <h2 className="text-lg md:text-2xl font-semibold text-primary-100">
+            <div className="flex items-center gap-2 mb-3">
+              <h2 className="text-xl md:text-2xl font-semibold text-primary-100">
                 {selectedNotice?.title || ""}
               </h2>
             </div>
@@ -93,11 +92,14 @@ const Notice = () => {
             {/* 공지 내용 */}
             <div className="space-y-4">
               {/* 내용 박스 */}
-              <div className="rounded-[15px] bg-primary-450 p-[20px] relative min-h-[200px]">
+              <div className="rounded-[15px] bg-primary-450 p-[10px] relative min_h-[200px]">
                 <div
-                  className="text-primary-100 text-base font-sansMedium leading-relaxed mb-8"
+                  className="text-primary-100 text-base font-sansMedium leading-[20px] mb-8"
                   dangerouslySetInnerHTML={{
-                    __html: selectedNotice?.content || "",
+                    __html: (selectedNotice?.content || "").replace(
+                      /\n/g,
+                      "<br />"
+                    ),
                   }}
                 />
                 {/* 날짜 - 오른쪽 하단 */}

@@ -48,7 +48,7 @@ const Header = () => {
             as="a"
             href="/"
             variant="h4"
-            className="mr-4 cursor-pointer py-1.5 font-title text-lg md:text-2xl text-primary-100"
+            className="mr-4 cursor-pointer py-1.5 font-semibold text-lg md:text-2xl text-primary-100"
           >
             단테의 빵과 수프
           </Typography>
