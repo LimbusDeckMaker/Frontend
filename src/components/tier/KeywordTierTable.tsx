@@ -127,7 +127,7 @@ const KeywordTierTable = () => {
           <div className="bg-red-900 w-5 md:w-6 h-5 md:h-6 rounded-sm"></div>
           <span className="text-primary-100">이번 시즌 획득불가</span>
         </div>
-        <div className="ml-auto flex gap-2 items-center">
+        {/* <div className="ml-auto flex gap-2 items-center">
           <Tooltip
             className="bg-primary-500 text-primary-100 text-xs"
             content={
@@ -148,7 +148,7 @@ const KeywordTierTable = () => {
               )}
             </Button>
           </Tooltip>
-        </div>
+        </div> */}
       </div>
 
       {loading ? (

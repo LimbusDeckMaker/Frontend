@@ -79,7 +79,11 @@ const Notice = () => {
         )}
       </div>
       {/* 모달 */}
-      <ModalLayout isOpen={isModalOpen} onClose={handleCloseModal}>
+      <ModalLayout
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+        className="!max-w-[800px] md:!max-w-[800px]"
+      >
         {selectedNotice && (
           <div className="">
             {/* 모달 헤더 - 제목 */}
