@@ -143,7 +143,6 @@ const FilterButtonGroup = ({
                   content.findIndex((c) => c.name === item.name) + 1
               )
             : getEngName(item.name);
-          console.log(fileBase);
           return (
             <FilterButton
               key={`button:${index}`}
