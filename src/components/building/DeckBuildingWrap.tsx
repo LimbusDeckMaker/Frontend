@@ -37,7 +37,40 @@ export interface EgoCardData {
   grade: string;
   cost: number[];
 }
+const readString = (o: Record<string, unknown>, keys: string[]): string => {
+  for (const k of keys) {
+    const v = o[k];
+    if (typeof v === "string" && v) return v;
+  }
+  return "";
+};
 
+const readNumArray = (o: Record<string, unknown>, key: string): number[] => {
+  const v = o[key];
+  return Array.isArray(v) && v.every((n) => typeof n === "number")
+    ? (v as number[])
+    : [];
+};
+
+const mapSelectionToEgoCardsArray = (
+  list: (SelectionData | null)[]
+): EgoCardData[][] =>
+  list.map((sel) =>
+    (sel?.selectedEgos ?? []).map((e) => {
+      const obj = e as unknown as Record<string, unknown>;
+      return {
+        id: e.id,
+        name: readString(obj, ["name", "egoName"]),
+        zoomImage: readString(obj, [
+          "zoomImage",
+          "afterZoomImage",
+          "beforeZoomImage",
+        ]),
+        grade: e.grade,
+        cost: readNumArray(obj, "cost"),
+      };
+    })
+  );
 export default function DeckBuildingWrap() {
   const [cards, setCards] = useState<CardData[]>(defaultUrl);
   const [egoCards, setEgoCards] = useState<EgoCardData[][]>(() =>
@@ -58,39 +91,6 @@ export default function DeckBuildingWrap() {
   >(() => Array(12).fill(null));
   const [isLoadingDeck, setIsLoadingDeck] = useState(false);
   const [isPostingDeck, setIsPostingDeck] = useState(false);
-  const readString = (o: Record<string, unknown>, keys: string[]): string => {
-    for (const k of keys) {
-      const v = o[k];
-      if (typeof v === "string" && v) return v;
-    }
-    return "";
-  };
-
-  const readNumArray = (o: Record<string, unknown>, key: string): number[] => {
-    const v = o[key];
-    return Array.isArray(v) && v.every((n) => typeof n === "number")
-      ? (v as number[])
-      : [];
-  };
-  const mapSelectionToEgoCardsArray = (
-    list: (SelectionData | null)[]
-  ): EgoCardData[][] =>
-    list.map((sel) =>
-      (sel?.selectedEgos ?? []).map((e) => {
-        const obj = e as unknown as Record<string, unknown>;
-        return {
-          id: e.id,
-          name: readString(obj, ["name", "egoName"]),
-          zoomImage: readString(obj, [
-            "zoomImage",
-            "afterZoomImage",
-            "beforeZoomImage",
-          ]),
-          grade: e.grade,
-          cost: readNumArray(obj, "cost"),
-        };
-      })
-    );
 
   useEffect(() => {
     setEgoCards(mapSelectionToEgoCardsArray(selectionArray));

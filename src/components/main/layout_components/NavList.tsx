@@ -77,7 +77,6 @@ const NavList: React.FC<NavListProps> = ({ setIsNavOpen }) => {
           {openCategory === category && (
             <ul className="absolute top-full left-1/2 transform -translate-x-1/2 w-max bg-primary-400 shadow-lg rounded-lg z-50">
               {links.map(({ title, link }) => {
-                const isActive = pathname === link;
                 return (
                   <li key={title} onClick={handleLinkClick}>
                     <Link href={link} legacyBehavior>

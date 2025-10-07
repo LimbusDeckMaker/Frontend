@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Fragment, useMemo } from "react"; // ✅ 추가
+import { Fragment, useMemo } from "react";
 import styles from "./DeckBuildingWrap.module.css";
 
 export interface SelectItem {
@@ -10,6 +10,39 @@ export interface SelectItem {
   gradeImgSrc?: string | null;
   selected: boolean;
 }
+
+/** ---- 모듈 스코프로 이동: 타입/정렬 기준/도우미 ---- */
+type Grade = "WAW" | "ALEPH" | "HE" | "TETH" | "ZAYIN" | "UNKNOWN";
+
+const gradeOrder: Record<Grade, number> = {
+  WAW: 0,
+  ALEPH: 1,
+  HE: 2,
+  TETH: 3,
+  ZAYIN: 4,
+  UNKNOWN: 5,
+};
+
+const getGrade = (src?: string | null): Grade => {
+  if (!src) return "UNKNOWN";
+  const token = src.split("/").pop()?.split(".")[0];
+  switch (token) {
+    case "WAW":
+    case "ALEPH":
+    case "HE":
+    case "TETH":
+    case "ZAYIN":
+      return token;
+    default:
+      return "UNKNOWN";
+  }
+};
+
+interface ProcessedItem extends SelectItem {
+  __idx: number;
+  __grade: Grade;
+}
+/** ---------------------------------------------------- */
 
 interface CardSelectSectionProps {
   label: string;
@@ -22,34 +55,23 @@ export default function CardSelectSection({
   items,
   onSelect,
 }: CardSelectSectionProps) {
-  // ✅ 등급 추출 & 정렬 우선순위 (EGO일 때만 사용)
   const isEGO = label === "E.G.O";
-  const getGrade = (src?: string | null) =>
-    src ? src.split("/").pop()!.split(".")[0] : "UNKNOWN";
 
-  const gradeOrder: Record<string, number> = {
-    WAW: 0,
-    ALEPH: 1,
-    HE: 2,
-    TETH: 3,
-    ZAYIN: 4,
-    UNKNOWN: 5,
-  };
+  // 항상 ProcessedItem 형태로 만들고, E.G.O일 때만 등급 기준으로 정렬
+  const processed = useMemo<ProcessedItem[]>(() => {
+    const base = items.map<ProcessedItem>((it, idx) => ({
+      ...it,
+      __idx: idx,
+      __grade: getGrade(it.gradeImgSrc),
+    }));
 
-  // ✅ E.G.O일 땐 등급 순으로 안정 정렬
-  const processed = useMemo(() => {
-    if (!isEGO) return items;
-    return [...items]
-      .map((it, idx) => ({
-        ...it,
-        __idx: idx,
-        __grade: getGrade(it.gradeImgSrc),
-      }))
-      .sort((a, b) => {
-        const oa = gradeOrder[a.__grade] ?? 99;
-        const ob = gradeOrder[b.__grade] ?? 99;
-        return oa === ob ? a.__idx - b.__idx : oa - ob;
-      });
+    if (!isEGO) return base;
+
+    return [...base].sort((a, b) => {
+      const oa = gradeOrder[a.__grade] ?? 99;
+      const ob = gradeOrder[b.__grade] ?? 99;
+      return oa === ob ? a.__idx - b.__idx : oa - ob;
+    });
   }, [items, isEGO]);
 
   return (
@@ -65,12 +87,8 @@ export default function CardSelectSection({
       >
         <ul className="space-y-3">
           {processed.map((item, i) => {
-            // ✅ E.G.O 전용: 등급 헤더 표시 여부
-            const currGrade = isEGO ? getGrade(item.gradeImgSrc) : null;
-            const prevGrade =
-              isEGO && i > 0
-                ? getGrade((processed[i - 1] as any).gradeImgSrc)
-                : null;
+            const currGrade = isEGO ? item.__grade : null;
+            const prevGrade = isEGO && i > 0 ? processed[i - 1].__grade : null;
             const showGradeHeader =
               isEGO && (i === 0 || currGrade !== prevGrade);
 

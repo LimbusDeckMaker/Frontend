@@ -4,8 +4,7 @@ import { TierData } from "@/interfaces/identity";
 import { getKeywordTier } from "@/api/tier.api";
 import { useEffect, useState } from "react";
 import TierLine from "./TierLine";
-import { Button, Tooltip, Spinner } from "@material-tailwind/react";
-import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
+import { Spinner } from "@material-tailwind/react";
 
 type KeywordTierItem = {
   sinnerName: string;
@@ -32,7 +31,7 @@ const KeywordTierTable = () => {
   const [sortedDataD, setSortedDataD] = useState<TierData[]>([]); // 침잠
   const [sortedDataE, setSortedDataE] = useState<TierData[]>([]); // 호흡
   const [sortedDataF, setSortedDataF] = useState<TierData[]>([]); // 충전
-  const [isSync, setIsSync] = useState(false);
+  const [isSync] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {

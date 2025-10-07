@@ -5,8 +5,7 @@ import { getRerollTier } from "@/api/tier.api";
 
 import { useEffect, useState } from "react";
 import TierLine from "./TierLine";
-import { Button, Tooltip, Spinner } from "@material-tailwind/react";
-import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
+import { Spinner } from "@material-tailwind/react";
 
 type RerollTierItem = {
   sinnerName: string;
@@ -28,7 +27,7 @@ const TierTable = () => {
   const [sortedDataS, setSortedDataS] = useState<TierData[]>([]);
   const [sortedDataA, setSortedDataA] = useState<TierData[]>([]);
   const [sortedDataB, setSortedDataB] = useState<TierData[]>([]);
-  const [isSync, setIsSync] = useState(false);
+  const [isSync] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
