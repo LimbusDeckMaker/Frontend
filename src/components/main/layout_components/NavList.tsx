@@ -1,4 +1,3 @@
-/* components/NavList.tsx */
 "use client";
 
 import React, {
@@ -10,7 +9,6 @@ import React, {
 } from "react";
 import { Typography } from "@material-tailwind/react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import navCategories from "@/constants/nav.json";
 
 interface NavListProps {
@@ -18,7 +16,6 @@ interface NavListProps {
 }
 
 const NavList: React.FC<NavListProps> = ({ setIsNavOpen }) => {
-  const pathname = usePathname();
   const [openCategory, setOpenCategory] = useState<string | null>(null);
   const containerRef = useRef<HTMLUListElement>(null);
 
