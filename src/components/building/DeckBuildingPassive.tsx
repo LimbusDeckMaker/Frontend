@@ -168,7 +168,11 @@ export default function DeckBuildingPassive({
         {renderList(supportLv)}
       </div>
 
-      <ModalLayout isOpen={openModal} onClose={() => setOpenModal(false)}>
+      <ModalLayout
+        isOpen={openModal}
+        onClose={() => setOpenModal(false)}
+        className="!max-w-[800px] md:!max-w-[800px]"
+      >
         {selectedPassive &&
           (() => {
             const resIdx = resourcesImg.findIndex(
