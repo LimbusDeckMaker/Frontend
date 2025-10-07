@@ -30,6 +30,21 @@ const FilterButtonGroup = ({
     content.map((item) => item.name)
   );
 
+  const NAME_TO_INDEX: Record<string, number> = {
+    이상: 1,
+    파우스트: 2,
+    돈키호테: 3,
+    료슈: 4,
+    뫼르소: 5,
+    홍루: 6,
+    히스클리프: 7,
+    이스마엘: 8,
+    로쟈: 9,
+    싱클레어: 10,
+    오티스: 11,
+    그레고르: 12,
+  };
+
   const getEngName = useGetEngName();
 
   const options = useStore((state) => state.optionsState);
@@ -121,13 +136,19 @@ const FilterButtonGroup = ({
   `}
       >
         {content.map((item, index) => {
-          const itemsName = getEngName(item.name);
-
+          const isLogoPath = src.includes("/assets/profile/logo/");
+          const fileBase = isLogoPath
+            ? String(
+                NAME_TO_INDEX[item.name] ??
+                  content.findIndex((c) => c.name === item.name) + 1
+              )
+            : getEngName(item.name);
+          console.log(fileBase);
           return (
             <FilterButton
               key={`button:${index}`}
               name={item.name}
-              imgSrc={src + itemsName + ".webp"}
+              imgSrc={`${src}${fileBase}.webp`}
               type={buttonType}
               isSelected={buttons[index].isSelected}
               onClick={() => toggleButton(item.name)}
