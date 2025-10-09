@@ -14,12 +14,13 @@ const MainCarousel = () => {
 
   const banners = [
     {
-      imageUrl: "https://dvc5zchnvfexa.cloudfront.net/콜라보.webp",
-      spanText: "선의의 순례",
-      headingText: "명일방주 콜라보 E.G.O 4종 추가",
-      realeasedText: "명일방주 콜라보 E.G.O 출시",
-      linkPath: "/ego",
-      linkText: "에고 바로가기",
+      imageUrl:
+        "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/동부 시 협회 3과/10213_gacksung.webp",
+      spanText: "",
+      headingText: "[빗소리] 속에 묻히도록.",
+      realeasedText: "동부 시 협회 3과 파우스트 추가",
+      linkPath: "/identity/159",
+      linkText: "인격 정보 바로가기",
     },
   ] as const;
 
