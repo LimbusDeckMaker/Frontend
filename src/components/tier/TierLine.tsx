@@ -9,7 +9,6 @@ interface TierLineProps {
 }
 
 const TierLine = ({ title, data, color, isSync }: TierLineProps) => {
-  console.log(data);
   return (
     <div className="flex">
       <div
@@ -18,7 +17,6 @@ const TierLine = ({ title, data, color, isSync }: TierLineProps) => {
         {title}
       </div>
       <ul className="list-none grid grid-cols-2 md:[grid-template-columns:repeat(auto-fit,minmax(176px,1fr))] gap-2 w-full bg-primary-500">
-        {" "}
         {data.map((item) => (
           <TierCard key={item.id} data={item} isSync={isSync} />
         ))}

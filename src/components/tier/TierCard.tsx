@@ -3,16 +3,21 @@ import Link from "next/link";
 import Image from "next/image";
 
 const TierCard = ({ data, isSync }: { data: TierData; isSync: boolean }) => {
-  const d = data;
+  const SEASON = 6;
 
-  const isWalpurgis = d.type === "발푸르기스의 밤";
+  const item = data;
 
-  const isPreviousEvent = d.type === "이벤트";
-  const isPreviousSeason = d.beforeSeason === true;
+  const isWalpurgis = item.type === "발푸르기스의 밤";
+
+  // '이벤트' 이면서 season이 SEASON 또는 SEASON-1일 때만 true
+  const isRecentEvent =
+    item.type === "이벤트" && [SEASON, SEASON - 1].includes(item.season);
+
+  const isPreviousSeason = item.beforeSeason === true;
 
   const getBottomStripClass = () => {
     if (isWalpurgis) return "bg-green-900";
-    if (isPreviousEvent) return "bg-red-900";
+    if (isRecentEvent) return "bg-red-900";
     if (isPreviousSeason) return "bg-yellow-700";
     return "";
   };

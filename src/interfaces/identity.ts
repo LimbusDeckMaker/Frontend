@@ -27,7 +27,7 @@ export interface TierData {
   beforeSeason: boolean;
   sinnerName: string;
   character?: string;
-  season?: number;
+  season: number;
 }
 
 export interface IdentityData {

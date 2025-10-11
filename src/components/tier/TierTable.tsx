@@ -19,6 +19,7 @@ type RerollTierItem = {
   beforeSeason: boolean;
   beforeZoomImage?: string;
   afterZoomImage?: string;
+  season: number;
 };
 
 const WALPURGIS_ON = false; // 발푸밤 여부
@@ -48,7 +49,7 @@ const TierTable = () => {
           beforeSeason: v.beforeSeason,
           sinnerName: v.sinnerName,
           character: v.sinnerName,
-          season: 0,
+          season: v.season,
         }));
         const uniqById = Array.from(
           mapped
@@ -93,28 +94,6 @@ const TierTable = () => {
           <div className="bg-red-900 w-5 h-5 md:w-6 md:h-6 rounded-sm"></div>
           <span className="text-primary-100">이번 시즌 획득불가</span>
         </div>
-        {/* <div className="ml-auto flex gap-2 items-center">
-          <Tooltip
-            className="bg-primary-500 text-primary-100 text-xs"
-            content={
-              <span>체크 시 3 동기화 후 이미지를 확인할 수 있습니다.</span>
-            }
-          >
-            <Button
-              className="min-w-20 h-7 flex gap-2 items-center justify-center bg-primary-300 px-2 md:px-4 py-0 md:py-1 font-sansLight text-xs md:text-sm text-primary-100 hover:bg-primary-300 rounded"
-              onClick={() => setIsSync((prev) => !prev)}
-            >
-              <span className="whitespace-nowrap font-sansLight text-xs md:text-sm">
-                동기화 일러스트
-              </span>
-              {isSync ? (
-                <FaCheckCircle className="text-primary-200" />
-              ) : (
-                <FaRegCircle className="text-primary-200" />
-              )}
-            </Button>
-          </Tooltip>
-        </div> */}
       </div>
 
       {loading ? (
