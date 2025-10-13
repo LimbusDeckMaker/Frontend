@@ -15,7 +15,7 @@ export default function DeckBuildingResource({
 }) {
   const getEngName = useGetEngName();
 
-  const resourcesImg = ["분노", "색욕", "나태", "탐식", "오만", "우울", "질투"];
+  const resourcesImg = ["분노", "색욕", "나태", "탐식", "우울", "오만", "질투"];
   const resistanceImg = [
     "/assets/attackType/infoAttackType/slash_small.webp",
     "/assets/attackType/infoAttackType/pierce_small.webp",
