@@ -2,9 +2,33 @@
 
 **단빵숲**은 림버스 컴퍼니 게임을 위한 정보를 제공하는 웹 플랫폼입니다. 유저들에게 각종 정보를 쉽게 탐색하고 확인할 수 있도록 제작되었습니다.
 
-## 📎 사이트 링크
+## 사이트 링크
 
 [Baslimbus.info](https://baslimbus.info)
+
+## 🛠️ 기술 스택
+
+- **Frontend**: React, TypeScript, zustand
+- **Styling**: material-tailwind
+- **Deployment**: Vercel
+- **Backend**:Spring, AWS EC2, AWS RDS, mysql
+
+## 📬 팀원 소개
+
+| 이름       | 역할              | 이메일              | 활동 기간      | 깃허브                                        |
+| ---------- | ----------------- | ------------------- | -------------- | --------------------------------------------- |
+| **박지호** | 팀장 · 프론트엔드 | jihodayo@gmail.com  | 2023.12 ~ 현재 | [Jiho-Park-0](https://github.com/Jiho-Park-0) |
+| **표정문** | 백엔드            | ijhghji@gmail.com   | 2025.04 ~ 현재 | [jeongmooon](https://github.com/jeongmooon)   |
+| **김정규** | 프론트엔드        | jihodayo@gmail.com  | 2025.06 ~ 현재 | [wn01011](https://github.com/wn01011)         |
+| **명자**   | 디자인            | hannsal59@naver.com | 2025.07 ~ 현재 | —                                             |
+| **딩고동** | 디자인            | bluegridp@gmail.com | 2025.10 ~ 현재 | —                                             |
+
+### 👥 이전 멤버
+
+| 이름       | 역할       | 활동 기간         | 깃허브                                        |
+| ---------- | ---------- | ----------------- | --------------------------------------------- |
+| **송지혜** | 프론트엔드 | 2023.12 ~ 2024.09 | [qwer15948](https://github.com/qwer15948)     |
+| **김지명** | 백엔드     | 2023.12 ~ 2024.09 | [kimjimyeong](https://github.com/kimjimyeong) |
 
 ## 🌟 주요 기능
 
@@ -32,18 +56,9 @@
 
 인격 분류 페이지는 사용자가 보유한 인격을 키워드별로 정리해 볼 수 있도록 도와줍니다. 수감자별로 보유한 인격을 선택한 뒤 저장하기 버튼을 누르면, 키워드별로 해당 인격이 어떻게 분류되는지를 확인할 수 있습니다.
 
-## 🛠️ 기술 스택
+#### - 덱빌딩
 
-- **Frontend**: React, TypeScript, Recoil
-- **Styling**: material-tailwind
-- **Deployment**: Netlify
-- **Backend**:Spring, AWS EC2, AWS RDS, mysql
-
-## 📬 멤버
-
-- [박지호](https://github.com/Jiho-Park-0) (팀장, 기획, FE)
-- [송지혜](https://github.com/qwer15948)(FE)
-- [김지명](https://github.com/kimjimyeong)(BE)
+덱빌딩 페이지에서는 사용자가 선택한 인격과 에고 정보를 기반으로 죄악 자원과 공격 유형의 총합을 확인할 수 있습니다. 또한 인격 편성 여부에 따라 패시브와 서포트 패시브가 분류되며, 각 패시브의 효과와 발동 여부도 함께 확인할 수 있습니다.
 
 ## 📧 문의
 
