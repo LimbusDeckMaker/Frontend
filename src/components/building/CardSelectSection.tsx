@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { Fragment, useMemo } from "react";
-import styles from "./DeckBuildingWrap.module.css";
 
 export interface SelectItem {
   key: string | number;
@@ -77,13 +76,13 @@ export default function CardSelectSection({
   return (
     <>
       {/* 섹션 라벨 */}
-      <div className="mb-2 bg-primary-300 text-primary-100 font-sansBold w-[80px] h-[20px] md:w-[110px] md:h-[30px] text-xs md:text-sm text-center rounded flex items-center justify-center">
+      <div className="mb-2 bg-primary-300 text-primary-100 font-sansBold w-[80px] h-[20px] md:w-[110px] md:h-[30px] text-xs md:text-sm text-center rounded flex items-center justify-center ">
         {label}
       </div>
 
       {/* 리스트 */}
       <div
-        className={`rounded-b-lg max-h-[30vh] sm:max-h-[50vh] overflow-y-auto ${styles.scrollXTouch}`}
+        className={`rounded-b-lg max-h-[30vh] sm:max-h-[50vh] overflow-y-auto`}
       >
         <ul className="space-y-3">
           {processed.map((item, i) => {
