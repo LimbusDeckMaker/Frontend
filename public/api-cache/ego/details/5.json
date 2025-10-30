@@ -1,0 +1,82 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/ego/5",
+  "timestamp": "2025-10-30T06:13:07.653Z",
+  "hash": "f9eb3798d7767c88e6bf799edb0d60c92bf551951ddfd1195a27642e56f12598",
+  "data": {
+    "id": 5,
+    "character": "파우스트",
+    "name": "표상 방출기",
+    "image": "https://dvc5zchnvfexa.cloudfront.net/파우스트/EGO/표상 방출기/20201_cg.webp",
+    "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/EGO/표상 방출기/20201_awaken_profile.webp",
+    "corImage": "",
+    "grade": "ZAYIN",
+    "season": 1,
+    "resistance": [
+      "보통",
+      "보통",
+      "견딤",
+      "보통",
+      "취약",
+      "보통",
+      "취약"
+    ],
+    "keyword": [
+      "정신력 회복"
+    ],
+    "passive": {
+      "name": "권태",
+      "content": "자신의 공격 중 적이 흐트러짐 상태가 되었으면, 정신력이 가장 낮은 아군 1명의 다음 턴 정신력 회복 효율 +2(턴당 최대 3회)"
+    },
+    "releaseDate": "2023-02-27",
+    "obtainingMethod": "기본",
+    "cost": [
+      0,
+      0,
+      0,
+      2,
+      0,
+      4,
+      0
+    ],
+    "egoskills": [
+      {
+        "name": "표상 방출기",
+        "power": "52(+3)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "오만",
+        "skillPower": 19,
+        "coinPower": 4,
+        "coinNum": 1,
+        "atkWeight": 3,
+        "construeLevel": 3,
+        "normalEffect": "",
+        "coin1Effect": "[공격 종료시] 정신력이 가장 낮은 아군 4명의 정신력 10 회복",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "표상 방출기",
+        "power": "52(+3)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "오만",
+        "skillPower": 19,
+        "coinPower": 4,
+        "coinNum": 1,
+        "atkWeight": 3,
+        "construeLevel": 4,
+        "normalEffect": "",
+        "coin1Effect": "[공격 종료시] 정신력이 가장 낮은 아군 4명의 정신력 12 회복",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "egoCorSkills": []
+  }
+}

@@ -1,0 +1,683 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/tier/identity/reroll",
+  "timestamp": "2025-10-30T06:12:48.979Z",
+  "hash": "64611fccb025c90e449c300aed98bf07cd7ca3055dbac5659b595c071b11d01e",
+  "data": [
+    {
+      "sinnerName": "이상",
+      "identityId": 100,
+      "identityName": "약지 점묘파 스튜던트",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/약지 점묘파 스튜던트/10109_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/약지 점묘파 스튜던트/10109_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/약지 점묘파 스튜던트/10109_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/약지 점묘파 스튜던트/10109_normal.webp",
+      "grade": "S",
+      "type": "통상",
+      "keywordType": [
+        "출혈"
+      ],
+      "season": 4,
+      "beforeSeason": false
+    },
+    {
+      "sinnerName": "파우스트",
+      "identityId": 147,
+      "identityName": "흑수 - 묘 필두",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/흑수 - 묘 필두/10212_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/흑수 - 묘 필두/10212_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/흑수 - 묘 필두/10212_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/흑수 - 묘 필두/10212_normal.webp",
+      "grade": "S",
+      "type": "통상",
+      "keywordType": [
+        "파열",
+        "호흡"
+      ],
+      "season": 6,
+      "beforeSeason": false
+    },
+    {
+      "sinnerName": "료슈",
+      "identityId": 119,
+      "identityName": "로보토미 E.G.O::적안 · 참회",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/로보토미 E.G.O::적안 · 참회/10410_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/로보토미 E.G.O::적안 · 참회/10410_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/로보토미 E.G.O::적안 · 참회/10410_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/로보토미 E.G.O::적안 · 참회/10410_normal.webp",
+      "grade": "S",
+      "type": "발푸르기스의 밤",
+      "keywordType": [
+        "출혈"
+      ],
+      "season": 4,
+      "beforeSeason": false
+    },
+    {
+      "sinnerName": "히스클리프",
+      "identityId": 131,
+      "identityName": "마침표 사무소 해결사",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/마침표 사무소 해결사/10711_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/마침표 사무소 해결사/10711_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/마침표 사무소 해결사/10711_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/마침표 사무소 해결사/10711_normal.webp",
+      "grade": "S",
+      "type": "발푸르기스의 밤",
+      "keywordType": [
+        "호흡"
+      ],
+      "season": 5,
+      "beforeSeason": true
+    },
+    {
+      "sinnerName": "히스클리프",
+      "identityId": 118,
+      "identityName": "와일드헌트",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/와일드헌트/10710_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/와일드헌트/10710_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/와일드헌트/10710_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/와일드헌트/10710_normal.webp",
+      "grade": "S",
+      "type": "통상",
+      "keywordType": [
+        "침잠"
+      ],
+      "season": 4,
+      "beforeSeason": false
+    },
+    {
+      "sinnerName": "이스마엘",
+      "identityId": 122,
+      "identityName": "서부 츠바이 협회 3과",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/서부 츠바이 협회 3과/10810_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/서부 츠바이 협회 3과/10810_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/서부 츠바이 협회 3과/10810_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/서부 츠바이 협회 3과/10810_normal.webp",
+      "grade": "S",
+      "type": "통상",
+      "keywordType": [
+        "진동"
+      ],
+      "season": 4,
+      "beforeSeason": false
+    },
+    {
+      "sinnerName": "로쟈",
+      "identityId": 152,
+      "identityName": "로보토미 E.G.O::눈물로 벼려낸 검",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/로보토미 E.G.O::눈물로 벼려낸 검/10913_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/로보토미 E.G.O::눈물로 벼려낸 검/10913_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/로보토미 E.G.O::눈물로 벼려낸 검/10913_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/로보토미 E.G.O::눈물로 벼려낸 검/10913_normal.webp",
+      "grade": "S",
+      "type": "발푸르기스의 밤",
+      "keywordType": [
+        "침잠"
+      ],
+      "season": 6,
+      "beforeSeason": false
+    },
+    {
+      "sinnerName": "싱클레어",
+      "identityId": 149,
+      "identityName": "동부 엄지 솔다토 II",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/동부 엄지 솔다토 II/11013_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/동부 엄지 솔다토 II/11013_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/동부 엄지 솔다토 II/11013_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/동부 엄지 솔다토 II/11013_normal.webp",
+      "grade": "S",
+      "type": "통상",
+      "keywordType": [
+        "화상",
+        "진동"
+      ],
+      "season": 6,
+      "beforeSeason": false
+    },
+    {
+      "sinnerName": "뫼르소",
+      "identityId": 150,
+      "identityName": "동부 엄지 카포 IIII",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/동부 엄지 카포 IIII/10512_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/동부 엄지 카포 IIII/10512_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/동부 엄지 카포 IIII/10512_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/동부 엄지 카포 IIII/10512_normal.webp",
+      "grade": "S",
+      "type": "통상",
+      "keywordType": [
+        "화상",
+        "진동"
+      ],
+      "season": 6,
+      "beforeSeason": false
+    },
+    {
+      "sinnerName": "히스클리프",
+      "identityId": 131,
+      "identityName": "마침표 사무소 해결사",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/마침표 사무소 해결사/10711_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/마침표 사무소 해결사/10711_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/마침표 사무소 해결사/10711_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/마침표 사무소 해결사/10711_normal.webp",
+      "grade": "S",
+      "type": "발푸르기스의 밤",
+      "keywordType": [
+        "호흡"
+      ],
+      "season": 5,
+      "beforeSeason": true
+    },
+    {
+      "sinnerName": "이상",
+      "identityId": 120,
+      "identityName": "로보토미 E.G.O::엄숙한 애도",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/로보토미 E.G.O::엄숙한 애도/10110_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/로보토미 E.G.O::엄숙한 애도/10110_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/로보토미 E.G.O::엄숙한 애도/10110_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/로보토미 E.G.O::엄숙한 애도/10110_normal.webp",
+      "grade": "A",
+      "type": "발푸르기스의 밤",
+      "keywordType": [
+        "침잠"
+      ],
+      "season": 4,
+      "beforeSeason": false
+    },
+    {
+      "sinnerName": "돈키호테",
+      "identityId": 139,
+      "identityName": "동부 섕크 협회 3과",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/동부 섕크 협회 3과/10311_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/동부 섕크 협회 3과/10311_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/동부 섕크 협회 3과/10311_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/동부 섕크 협회 3과/10311_normal.webp",
+      "grade": "A",
+      "type": "통상",
+      "keywordType": [
+        "화상",
+        "호흡"
+      ],
+      "season": 5,
+      "beforeSeason": true
+    },
+    {
+      "sinnerName": "료슈",
+      "identityId": 141,
+      "identityName": "흑수 - 묘",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/흑수 - 묘/10411_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/흑수 - 묘/10411_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/흑수 - 묘/10411_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/흑수 - 묘/10411_normal.webp",
+      "grade": "A",
+      "type": "이벤트",
+      "keywordType": [
+        "파열"
+      ],
+      "season": 5,
+      "beforeSeason": true
+    },
+    {
+      "sinnerName": "뫼르소",
+      "identityId": 123,
+      "identityName": "서부 섕크 협회 3과",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/서부 섕크 협회 3과/10511_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/서부 섕크 협회 3과/10511_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/서부 섕크 협회 3과/10511_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/서부 섕크 협회 3과/10511_normal.webp",
+      "grade": "A",
+      "type": "통상",
+      "keywordType": [
+        "파열",
+        "호흡"
+      ],
+      "season": 5,
+      "beforeSeason": true
+    },
+    {
+      "sinnerName": "히스클리프",
+      "identityId": 135,
+      "identityName": "흑운회 와카슈",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/흑운회 와카슈/10712_gaksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/흑운회 와카슈/10712_gaksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/흑운회 와카슈/10712_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/흑운회 와카슈/10712_normal.webp",
+      "grade": "A",
+      "type": "이벤트",
+      "keywordType": [
+        "출혈"
+      ],
+      "season": 5,
+      "beforeSeason": true
+    },
+    {
+      "sinnerName": "이스마엘",
+      "identityId": 136,
+      "identityName": "흑운회 부조장",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/흑운회 부조장/10811_gaksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/흑운회 부조장/10811_gaksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/흑운회 부조장/10811_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/흑운회 부조장/10811_normal.webp",
+      "grade": "A",
+      "type": "이벤트",
+      "keywordType": [
+        "출혈"
+      ],
+      "season": 5,
+      "beforeSeason": true
+    },
+    {
+      "sinnerName": "오티스",
+      "identityId": 140,
+      "identityName": "흑수 - 묘",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/흑수 - 묘/11112_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/흑수 - 묘/11112_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/흑수 - 묘/11112_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/흑수 - 묘/11112_normal.webp",
+      "grade": "A",
+      "type": "이벤트",
+      "keywordType": [
+        "파열"
+      ],
+      "season": 5,
+      "beforeSeason": true
+    },
+    {
+      "sinnerName": "그레고르",
+      "identityId": 138,
+      "identityName": "불주먹 사무소 생존자",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/불주먹 사무소 생존자/11211_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/불주먹 사무소 생존자/11211_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/불주먹 사무소 생존자/11211_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/불주먹 사무소 생존자/11211_normal.webp",
+      "grade": "A",
+      "type": "통상",
+      "keywordType": [
+        "화상"
+      ],
+      "season": 5,
+      "beforeSeason": true
+    },
+    {
+      "sinnerName": "그레고르",
+      "identityId": 127,
+      "identityName": "라만차랜드 신부",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/라만차랜드 신부/The_Priest_of_La_Manchaland_Gregor_Full_Uptied.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/라만차랜드 신부/The_Priest_of_La_Manchaland_Gregor_Uptied.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/라만차랜드 신부/The_Priest_of_La_Manchaland_Gregor.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/라만차랜드 신부/The_Priest_of_La_Manchaland_Gregor_Full.webp",
+      "grade": "A",
+      "type": "통상",
+      "keywordType": [
+        "출혈",
+        "파열"
+      ],
+      "season": 5,
+      "beforeSeason": true
+    },
+    {
+      "sinnerName": "료슈",
+      "identityId": 98,
+      "identityName": "에드가 가문 치프 버틀러",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/에드가 가문 치프 버틀러/10408_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/에드가 가문 치프 버틀러/10408_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/에드가 가문 치프 버틀러/10408_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/에드가 가문 치프 버틀러/10408_normal.webp",
+      "grade": "A",
+      "type": "통상",
+      "keywordType": [
+        "호흡"
+      ],
+      "season": 4,
+      "beforeSeason": false
+    },
+    {
+      "sinnerName": "이스마엘",
+      "identityId": 148,
+      "identityName": "가주 후보",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/가주 후보/10812_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/가주 후보/10812_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/가주 후보/10812_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/가주 후보/10812_normal.webp",
+      "grade": "A",
+      "type": "통상",
+      "keywordType": [
+        "파열",
+        "호흡"
+      ],
+      "season": 6,
+      "beforeSeason": false
+    },
+    {
+      "sinnerName": "이상",
+      "identityId": 137,
+      "identityName": "남부 리우 협회 3과",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/남부 리우 협회 3과/10112_gaksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/남부 리우 협회 3과/10112_normal_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/남부 리우 협회 3과/10112_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/남부 리우 협회 3과/10112_normal.webp",
+      "grade": "B",
+      "type": "통상",
+      "keywordType": [
+        "화상"
+      ],
+      "season": 5,
+      "beforeSeason": true
+    },
+    {
+      "sinnerName": "파우스트",
+      "identityId": 13,
+      "identityName": "로보토미 E.G.O::후회",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/로보토미 E.G.O 후회/10207_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/로보토미 E.G.O 후회/10207_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/로보토미 E.G.O 후회/10207_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/로보토미 E.G.O 후회/10207_normal.webp",
+      "grade": "B",
+      "type": "발푸르기스의 밤",
+      "keywordType": [
+        "진동"
+      ],
+      "season": 3,
+      "beforeSeason": false
+    },
+    {
+      "sinnerName": "돈키호테",
+      "identityId": 130,
+      "identityName": "라만차랜드 실장",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/라만차랜드 실장/10310_gaksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/라만차랜드 실장/10310_gaksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/라만차랜드 실장/10310_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/라만차랜드 실장/10310_normal.webp",
+      "grade": "B",
+      "type": "통상",
+      "keywordType": [
+        "출혈"
+      ],
+      "season": 5,
+      "beforeSeason": true
+    },
+    {
+      "sinnerName": "로쟈",
+      "identityId": 61,
+      "identityName": "남부 디에치 협회 4과",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/남부 디에치 협회 4과/10907_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/남부 디에치 협회 4과/10907_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/남부 디에치 협회 4과/10907_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/남부 디에치 협회 4과/10907_normal.webp",
+      "grade": "B",
+      "type": "통상",
+      "keywordType": [
+        "침잠"
+      ],
+      "season": 2,
+      "beforeSeason": false
+    },
+    {
+      "sinnerName": "로쟈",
+      "identityId": 128,
+      "identityName": "라만차랜드 공주",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/라만차랜드 공주/10911_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/라만차랜드 공주/10911_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/라만차랜드 공주/10911_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/라만차랜드 공주/10911_normal.webp",
+      "grade": "B",
+      "type": "통상",
+      "keywordType": [
+        "출혈",
+        "파열"
+      ],
+      "season": 5,
+      "beforeSeason": true
+    },
+    {
+      "sinnerName": "로쟈",
+      "identityId": 146,
+      "identityName": "흑수 - 사",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/흑수-사/10912_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/흑수-사/10912_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/흑수-사/10912_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/흑수-사/10912_normal.webp",
+      "grade": "B",
+      "type": "통상",
+      "keywordType": [
+        "파열",
+        "호흡"
+      ],
+      "season": 6,
+      "beforeSeason": false
+    },
+    {
+      "sinnerName": "싱클레어",
+      "identityId": 75,
+      "identityName": "남부 섕크 협회 4과 부장",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/남부 섕크 협회 4과 부장/11008_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/남부 섕크 협회 4과 부장/11008_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/남부 섕크 협회 4과 부장/11008_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/남부 섕크 협회 4과 부장/11008_normal.webp",
+      "grade": "B",
+      "type": "통상",
+      "keywordType": [
+        "호흡"
+      ],
+      "season": 3,
+      "beforeSeason": false
+    },
+    {
+      "sinnerName": "싱클레어",
+      "identityId": 103,
+      "identityName": "새벽 사무소 해결사",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/새벽 사무소 해결사/11009_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/새벽 사무소 해결사/11009_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/새벽 사무소 해결사/11009_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/새벽 사무소 해결사/11009_normal.webp",
+      "grade": "B",
+      "type": "발푸르기스의 밤",
+      "keywordType": [
+        "화상"
+      ],
+      "season": 4,
+      "beforeSeason": false
+    },
+    {
+      "sinnerName": "오티스",
+      "identityId": 53,
+      "identityName": "어금니 사무소 해결사",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/어금니 사무소 해결사/11105_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/어금니 사무소 해결사/11105_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/어금니 사무소 해결사/11105_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/어금니 사무소 해결사/11105_normal.webp",
+      "grade": "B",
+      "type": "이벤트",
+      "keywordType": [
+        "진동"
+      ],
+      "season": 2,
+      "beforeSeason": false
+    },
+    {
+      "sinnerName": "오티스",
+      "identityId": 83,
+      "identityName": "로보토미 E.G.O::마탄",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/로보토미 E.G.O 마탄/11107_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/로보토미 E.G.O 마탄/11107_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/로보토미 E.G.O 마탄/11107_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/로보토미 E.G.O 마탄/11107_normal.webp",
+      "grade": "B",
+      "type": "발푸르기스의 밤",
+      "keywordType": [
+        "화상",
+        "호흡"
+      ],
+      "season": 3,
+      "beforeSeason": false
+    },
+    {
+      "sinnerName": "그레고르",
+      "identityId": 145,
+      "identityName": "흑수 - 사",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/흑수-사/11212_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/흑수-사/11212_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/흑수-사/11212_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/흑수-사/11212_normal.webp",
+      "grade": "B",
+      "type": "통상",
+      "keywordType": [
+        "파열",
+        "호흡"
+      ],
+      "season": 6,
+      "beforeSeason": false
+    },
+    {
+      "sinnerName": "돈키호테",
+      "identityId": 153,
+      "identityName": "로보토미 E.G.O::사랑과 증오의 이름으로",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/로보토미 E.G.O::사랑과 증오의 이름으로/10312_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/로보토미 E.G.O::사랑과 증오의 이름으로/10312_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/로보토미 E.G.O::사랑과 증오의 이름으로/10312_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/로보토미 E.G.O::사랑과 증오의 이름으로/10312_normal.webp",
+      "grade": "S",
+      "type": "발푸르기스의 밤",
+      "keywordType": [
+        "파열",
+        "침잠"
+      ],
+      "season": 6,
+      "beforeSeason": false
+    },
+    {
+      "sinnerName": "홍루",
+      "identityId": 155,
+      "identityName": "홍원 군주",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/홍원 군주/10613_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/홍원 군주/10613_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/홍원 군주/10613_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/홍원 군주/10613_normal.webp",
+      "grade": "S",
+      "type": "통상",
+      "keywordType": [
+        "파열",
+        "호흡"
+      ],
+      "season": 6,
+      "beforeSeason": false
+    },
+    {
+      "sinnerName": "싱클레어",
+      "identityId": 156,
+      "identityName": "흑수 - 유",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/흑수 - 유/11013_gaksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/흑수 - 유/11013_gaksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/흑수 - 유/11013_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/흑수 - 유/11013_normal.webp",
+      "grade": "S",
+      "type": "이벤트",
+      "keywordType": [
+        "파열",
+        "화상"
+      ],
+      "season": 6,
+      "beforeSeason": false
+    },
+    {
+      "sinnerName": "이상",
+      "identityId": 157,
+      "identityName": "흑수 - 오 필두",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/흑수 - 오 필두/10114_gaksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/흑수 - 오 필두/10114_gaksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/흑수 - 오 필두/10114_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/흑수 - 오 필두/10114_normal.webp",
+      "grade": "A",
+      "type": "통상",
+      "keywordType": [
+        "파열",
+        "진동"
+      ],
+      "season": 6,
+      "beforeSeason": false
+    },
+    {
+      "sinnerName": "료슈",
+      "identityId": 158,
+      "identityName": "N사 E.G.O::경멸, 경외",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/N사 E.G.O::경멸, 경외/10412_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/N사 E.G.O::경멸, 경외/10412_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/N사 E.G.O::경멸, 경외/10412_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/N사 E.G.O::경멸, 경외/10412_normal.webp",
+      "grade": "A",
+      "type": "통상",
+      "keywordType": [
+        "출혈",
+        "진동"
+      ],
+      "season": 6,
+      "beforeSeason": false
+    },
+    {
+      "sinnerName": "오티스",
+      "identityId": 154,
+      "identityName": "T사 3등급 강력징수직 직원",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/T사 3등급 강력징수직 직원/11113_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/T사 3등급 강력징수직 직원/11113_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/T사 3등급 강력징수직 직원/11113_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/T사 3등급 강력징수직 직원/11113_normal.webp",
+      "grade": "B",
+      "type": "이벤트",
+      "keywordType": [
+        "진동"
+      ],
+      "season": 6,
+      "beforeSeason": false
+    },
+    {
+      "sinnerName": "파우스트",
+      "identityId": 159,
+      "identityName": "동부 시 협회 3과",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/동부 시 협회 3과/10213_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/동부 시 협회 3과/10213_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/동부 시 협회 3과/10213_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/동부 시 협회 3과/10213_normal.webp",
+      "grade": "A",
+      "type": "통상",
+      "keywordType": [
+        "호흡",
+        "출혈"
+      ],
+      "season": 6,
+      "beforeSeason": false
+    },
+    {
+      "sinnerName": "히스클리프",
+      "identityId": 160,
+      "identityName": "W사 4등급 정리 요원 - CCA",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/W사 4등급 정리 요원 - CCA/10713_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/W사 4등급 정리 요원 - CCA/10713_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/W사 4등급 정리 요원 - CCA/10713_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/W사 4등급 정리 요원 - CCA/10713_normal.webp",
+      "grade": "S",
+      "type": "통상",
+      "keywordType": [
+        "충전",
+        "파열"
+      ],
+      "season": 6,
+      "beforeSeason": false
+    },
+    {
+      "sinnerName": "뫼르소",
+      "identityId": 161,
+      "identityName": "라만차랜드 왕자",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/라만차랜드 왕자/10513_gacksung.webp",
+      "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/라만차랜드 왕자/10513_gacksung_info.webp",
+      "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/라만차랜드 왕자/10513_normal_info.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/라만차랜드 왕자/10513_normal.webp",
+      "grade": "B",
+      "type": "통상",
+      "keywordType": [
+        "출혈",
+        "파열"
+      ],
+      "season": 6,
+      "beforeSeason": false
+    }
+  ]
+}

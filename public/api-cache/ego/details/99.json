@@ -1,0 +1,123 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/ego/99",
+  "timestamp": "2025-10-30T06:13:17.260Z",
+  "hash": "c1e5ffcd9cce3e196c45d06bb9facf53ce0ee0d4ff409b33f02f6629ae3fd155",
+  "data": {
+    "id": 99,
+    "character": "이스마엘",
+    "name": "즉저살(蝍蛆殺)",
+    "image": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/EGO/즉저살(蝍蛆殺)/20809_cg.webp",
+    "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/EGO/즉저살(蝍蛆殺)/20809_awaken_profile.webp",
+    "corImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/EGO/즉저살(蝍蛆殺)/20809_e_cg.webp",
+    "grade": "ZAYIN",
+    "season": 6,
+    "resistance": [
+      "견딤",
+      "보통",
+      "취약",
+      "보통",
+      "보통",
+      "보통",
+      "취약"
+    ],
+    "keyword": [
+      "지네 독",
+      "침잠",
+      "파열",
+      "공명",
+      "공격 레벨 증가"
+    ],
+    "passive": {
+      "name": "고독반살",
+      "content": "자신의 공격 스킬로 침잠 위력, 침잠 횟수 또는 특수 침잠을 부여할 때마다, 다음 턴에 공격 레벨 증가 1 얻음 (최대 2)\n- 완전 공명 수가 3 이상이면, 위 효과를 대신하여, 다음 턴에 공격 레벨 증가 1 얻음 (최대 3)"
+    },
+    "releaseDate": "2025-05-22",
+    "obtainingMethod": "시즌 6 유료 배틀 패스 40레벨 / 자아 파편 400 교환(시즌 7 이후)",
+    "cost": [
+      0,
+      0,
+      2,
+      0,
+      0,
+      2,
+      0
+    ],
+    "egoskills": [
+      {
+        "name": "즉저살(蝍蛆殺)",
+        "power": "57(+2)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "우울",
+        "skillPower": 10,
+        "coinPower": 5,
+        "coinNum": 2,
+        "atkWeight": 3,
+        "construeLevel": 3,
+        "normalEffect": "[공격 종료시] 자신과 메인 타겟의 부정적인 효과 수의 합만큼 지네 독 부여 (최대 10)",
+        "coin1Effect": "[적중시] 침잠 1 부여",
+        "coin2Effect": "[적중시] 파열 1 부여\n[적중시] 탐식 또는 우울 공명이 4 이상이면, 해당 공명 수만큼 지네독을 부여 (최대 4)",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "즉저살(蝍蛆殺)",
+        "power": "57(+2)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "우울",
+        "skillPower": 10,
+        "coinPower": 5,
+        "coinNum": 2,
+        "atkWeight": 3,
+        "construeLevel": 4,
+        "normalEffect": "[공격 종료시] 자신과 메인 타겟의 부정적인 효과 수의 합만큼 지네 독 부여 (최대 10)",
+        "coin1Effect": "[적중시] 침잠 2 부여",
+        "coin2Effect": "[적중시] 파열 2 부여\n[적중시] 탐식 또는 우울 공명이 4 이상이면, 해당 공명 수만큼 지네독을 부여 (최대 5)",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "egoCorSkills": [
+      {
+        "name": "즉저살(蝍蛆殺)",
+        "power": "58(+3)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "우울",
+        "skillPower": 16,
+        "coinPower": -7,
+        "coinNum": 2,
+        "atkWeight": 3,
+        "construeLevel": 3,
+        "normalEffect": "[피아식별불가]\n무작위 대상 공격\n[공격 종료시] 자신과 메인 타겟의 부정적인 효과 수의 합만큼 지네 독 부여 (최대 10)",
+        "coin1Effect": "[적중시] 침잠 2 부여",
+        "coin2Effect": "[적중시] 파열 2 부여\n[적중시] 탐식 또는 우울 공명이 4 이상이면, 해당 공명 수만큼 지네독을 부여 (최대 4)",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "즉저살(蝍蛆殺)",
+        "power": "58(+3)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "우울",
+        "skillPower": 16,
+        "coinPower": -7,
+        "coinNum": 2,
+        "atkWeight": 3,
+        "construeLevel": 4,
+        "normalEffect": "[피아식별불가]\n무작위 대상 공격\n[공격 종료시] 자신과 메인 타겟의 부정적인 효과 수의 합만큼 지네 독 부여 (최대 10)",
+        "coin1Effect": "[적중시] 침잠 2 부여",
+        "coin2Effect": "[적중시] 파열 2 부여\n[적중시] 탐식 또는 우울 공명이 4 이상이면, 해당 공명 수만큼 지네독을 부여 (최대 5)",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ]
+  }
+}

@@ -5,12 +5,13 @@ import { queryClient } from "@/api/queryClient";
 import SelectIdentity from "@/components/deck/SelectIdentity";
 import ShowIdentity from "@/components/deck/ShowIdentity";
 import { useState, useEffect } from "react";
+import type { Identity } from "@/interfaces/identity";
 
 const DeckMaking = () => {
   const [mine, setMine] = useState<number[]>([]);
   const [isResult, setIsResult] = useState(false);
 
-  const [data, setData] = useState([]);
+  const [data, setData] = useState<Identity[]>([]);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -31,7 +32,7 @@ const DeckMaking = () => {
   useEffect(() => {
     const fetchIdentity = async () => {
       try {
-        const data = await getAllIdentity();
+        const data = (await getAllIdentity()) as Identity[];
         queryClient.setQueryData(["allIdentity"], data);
         setData(data);
       } catch (err) {

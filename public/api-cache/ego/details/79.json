@@ -1,0 +1,124 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/ego/79",
+  "timestamp": "2025-10-30T06:13:15.123Z",
+  "hash": "987c5db38b9a2a5b437d3322a4ff33bf43beafe6df7238b371c09b20ddecc7b7",
+  "data": {
+    "id": 79,
+    "character": "료슈",
+    "name": "경멸, 경외",
+    "image": "https://dvc5zchnvfexa.cloudfront.net/료슈/EGO/경멸, 경외/20407_cg.webp",
+    "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/EGO/경멸, 경외/20407_awaken_profile.webp",
+    "corImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/EGO/경멸, 경외/20407_e_cg.webp",
+    "grade": "WAW",
+    "season": 4,
+    "resistance": [
+      "내성",
+      "취약",
+      "내성",
+      "보통",
+      "취약",
+      "견딤",
+      "보통"
+    ],
+    "keyword": [
+      "경멸의 시선",
+      "시선의 경멸",
+      "출혈",
+      "자원 변경",
+      "가중치 증가",
+      "공명"
+    ],
+    "passive": {
+      "name": "시선의 흔적",
+      "content": "자신이 적에게 기본 공격 스킬을 사용할 때마다 자신이 사용한 스킬 속성 이외의 가장 적게 보유한 무작위 속성 E.G.O 자원 1개를 추가로 얻음 (턴 당 2회)"
+    },
+    "releaseDate": "2024-07-11",
+    "obtainingMethod": "추출(시즌 4 이후) / 자아 파편 400 교환(시즌 4, 시즌 6 이후)",
+    "cost": [
+      3,
+      4,
+      0,
+      0,
+      0,
+      4,
+      3
+    ],
+    "egoskills": [
+      {
+        "name": "경멸, 경외",
+        "power": "55(0)",
+        "mentalConsume": 20,
+        "atkType": "참격",
+        "resource": "색욕",
+        "skillPower": 8,
+        "coinPower": 6,
+        "coinNum": 2,
+        "atkWeight": 1,
+        "construeLevel": 3,
+        "normalEffect": "[공격 시작 전] 최대 공명 수만큼 공격 가중치 증가 (최대 4)\n[공격 시작 전] (최대 공명 수 + 1)만큼 경멸의 시선 얻음 (최대 7)\n[공격 종료시] 2턴 동안 턴 종료시 자신의 정신력 10 감소",
+        "coin1Effect": "[공격 종료시] 출혈 15를 공격 대상에게 균등하게 나눠서 부여",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "경멸, 경외",
+        "power": "55(0)",
+        "mentalConsume": 20,
+        "atkType": "참격",
+        "resource": "색욕",
+        "skillPower": 10,
+        "coinPower": 7,
+        "coinNum": 2,
+        "atkWeight": 1,
+        "construeLevel": 4,
+        "normalEffect": "[공격 시작 전] 최대 공명 수만큼 공격 가중치 증가 (최대 6)\n[공격 시작 전] 이번 턴과 다음 턴에 (최대 공명 수 + 1)만큼 경멸의 시선 얻음 (최대 7)\n[공격 종료시] 이 스킬을 포함하여 색욕 공명을 했다면, 자신이 보유한 기본 공격 스킬과 동일한 속성의 E.G.O 자원 +1\n[공격 종료시] 2턴 동안 턴 종료시 자신의 정신력 10 감소",
+        "coin1Effect": "[공격 종료시] 출혈 15를 공격 대상에게 균등하게 나눠서 부여",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "egoCorSkills": [
+      {
+        "name": "경멸, 경외",
+        "power": "58(+3)",
+        "mentalConsume": 40,
+        "atkType": "참격",
+        "resource": "색욕",
+        "skillPower": 40,
+        "coinPower": -18,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "construeLevel": 3,
+        "normalEffect": "[피아식별불가]\n무작위 대상 공격\n[공격 시작 전] 경멸의 시선 7 얻음",
+        "coin1Effect": "[적중시] 대상에게 출혈이 있으면, 피해량 +(대상의 출혈 위력과 출혈 횟수의 합)% (최대 40%)\n[적중시] 출혈 (3 + 최대 공명 수 × 2)만큼 부여 (최대 15, 소수점 버림)\n[적중시] 출혈 횟수 3 증가",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "경멸, 경외",
+        "power": "58(+3)",
+        "mentalConsume": 40,
+        "atkType": "참격",
+        "resource": "색욕",
+        "skillPower": 44,
+        "coinPower": -20,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "construeLevel": 4,
+        "normalEffect": "[피아식별불가]\n무작위 대상 공격\n[공격 시작 전] 경멸의 시선 7 얻음\n[공격 종료시] 이 스킬을 포함하여 색욕 공명을 했다면, 자신이 보유한 기본 공격 스킬과 동일한 속성의 E.G.O 자원 +1",
+        "coin1Effect": "[적중시] 대상에게 출혈이 있으면, 피해량 +(대상의 출혈 위력과 출혈 횟수의 합)% (최대 60%)\n[적중시] 출혈 (10 + 최대 공명 수 × 2.5)만큼 부여 (최대 25, 소수점 버림)\n[적중시] 출혈 횟수 5 증가",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ]
+  }
+}

@@ -1,8 +1,9 @@
 "use client";
 import React, { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { getNotice } from "../../api/mainApi";
-import ModalLayout from "../../ui/ModalLayout";
+import { useSmartQuery } from "@/hooks/useSmartQuery";
+import { fetchNotice } from "@/api/mainApi";
+import { loadNoticeCache } from "@/utils/cacheUtils";
+import ModalLayout from "@/ui/ModalLayout";
 
 interface NoticeItem {
   id: number;
@@ -16,13 +17,18 @@ const Notice = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const {
-    data: notices = [],
+    data: noticeData,
     isLoading,
     error,
-  } = useQuery({
+  } = useSmartQuery<{ data: NoticeItem[] }>({
     queryKey: ["notice"],
-    queryFn: getNotice,
+    apiFn: fetchNotice,
+    cacheLoader: loadNoticeCache,
+    cachePath: "main/notice.json",
   });
+
+  // data 추출
+  const notices = noticeData?.data || [];
 
   const handleNoticeClick = (notice: NoticeItem) => {
     setSelectedNotice(notice);

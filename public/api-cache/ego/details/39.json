@@ -1,0 +1,82 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/ego/39",
+  "timestamp": "2025-10-30T06:13:11.388Z",
+  "hash": "160ae4d4bcb8acc7f32cfcc3b37229c3a4d0bb6b7217098b3cf29968334d01f5",
+  "data": {
+    "id": 39,
+    "character": "로쟈",
+    "name": "던져지는 것",
+    "image": "https://dvc5zchnvfexa.cloudfront.net/로쟈/EGO/던져지는 것/20901_cg.webp",
+    "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/EGO/던져지는 것/20901_awaken_profile.webp",
+    "corImage": "",
+    "grade": "ZAYIN",
+    "season": 1,
+    "resistance": [
+      "보통",
+      "보통",
+      "보통",
+      "보통",
+      "취약",
+      "견딤",
+      "보통"
+    ],
+    "keyword": [
+      "출혈"
+    ],
+    "passive": {
+      "name": "단절",
+      "content": "정신력 회복 효율 +1, 정신력 감소 효율 -1"
+    },
+    "releaseDate": "2023-02-27",
+    "obtainingMethod": "기본",
+    "cost": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      3,
+      0
+    ],
+    "egoskills": [
+      {
+        "name": "던져지는 것",
+        "power": "55(0)",
+        "mentalConsume": 10,
+        "atkType": "참격",
+        "resource": "오만",
+        "skillPower": 15,
+        "coinPower": 13,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "construeLevel": 3,
+        "normalEffect": "대상의 체력이 50% 이상일 때, 피해량 +30%",
+        "coin1Effect": "[적중시] 출혈 4 부여",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "던져지는 것",
+        "power": "55(0)",
+        "mentalConsume": 10,
+        "atkType": "참격",
+        "resource": "오만",
+        "skillPower": 15,
+        "coinPower": 13,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "construeLevel": 4,
+        "normalEffect": "대상의 체력이 50% 이상일 때, 피해량 +30%",
+        "coin1Effect": "[적중시] 출혈 4 부여\n[적중시] 다음 턴에 정신력 회복 효율 +2\n[적중시] 다음 턴에 정신력 감소 효율 -2",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "egoCorSkills": []
+  }
+}

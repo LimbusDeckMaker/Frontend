@@ -1,0 +1,126 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/ego/62",
+  "timestamp": "2025-10-30T06:13:14.046Z",
+  "hash": "5e6a65ed7e9c4c46272931c226975d419e6f4bb488124224feddee06749f993c",
+  "data": {
+    "id": 62,
+    "character": "이스마엘",
+    "name": "날갯짓",
+    "image": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/EGO/날갯짓/20806_cg.webp",
+    "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/EGO/날갯짓/20806_awaken_profile.webp",
+    "corImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/EGO/날갯짓/20806_e_cg.webp",
+    "grade": "HE",
+    "season": 4,
+    "resistance": [
+      "보통",
+      "견딤",
+      "보통",
+      "내성",
+      "보통",
+      "취약",
+      "취약"
+    ],
+    "keyword": [
+      "코인 재사용/추가",
+      "체력 회복",
+      "탐식 취약",
+      "출혈",
+      "공격 위력 증가",
+      "신속",
+      "공격 레벨 증가",
+      "공명"
+    ],
+    "passive": {
+      "name": "식탐",
+      "content": "스킬 사용 시 메인 타겟이 이번 턴에 체력 피해를 받아 체력이 감소한 상태면, 적중시 자신의 체력이 최대인 경우, 피해량이 5 ~ 10% 증가하고, 자신의 체력이 감소한 상태인 경우, 체력 2 ~ 5 회복 (턴 당 7회 발동)"
+    },
+    "releaseDate": "2024-05-02",
+    "obtainingMethod": "발푸르기스의 밤 기간 내 추출 / 발푸르기스의 밤 기간 내 자아 파편 400 교환(4회차 이후)",
+    "cost": [
+      0,
+      1,
+      0,
+      3,
+      0,
+      2,
+      0
+    ],
+    "egoskills": [
+      {
+        "name": "날갯짓",
+        "power": "55(0)",
+        "mentalConsume": 25,
+        "atkType": "참격",
+        "resource": "탐식",
+        "skillPower": 3,
+        "coinPower": 7,
+        "coinNum": 2,
+        "atkWeight": 1,
+        "construeLevel": 3,
+        "normalEffect": "이 스킬의 효과로 체력 회복 시 자신의 체력을 초과하여 회복된 경우, 초과한 회복량만큼 체력 비율이 가장 낮은 아군 1명의 체력을 대신 회복",
+        "coin1Effect": "[적중시] 자신의 체력을 최대 체력의 18%만큼 회복",
+        "coin2Effect": "[앞면 적중시] 정신력 1 ~ 2 감소\n[앞면 적중시] 이 코인 재사용 (스킬당 최대 5회)\n[적중시] 자신의 체력을 피해량의 6 ~ 10%만큼 회복\n[적중시] 탐식 취약 1 부여\n[적중시] 출혈 1 ~ 3 부여",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "날갯짓",
+        "power": "55(0)",
+        "mentalConsume": 25,
+        "atkType": "참격",
+        "resource": "탐식",
+        "skillPower": 3,
+        "coinPower": 7,
+        "coinNum": 2,
+        "atkWeight": 1,
+        "construeLevel": 4,
+        "normalEffect": "이 스킬의 효과로 체력 회복 시 자신의 체력을 초과하여 회복된 경우, 초과한 회복량만큼 체력 비율이 가장 낮은 아군 1명의 체력을 대신 회복",
+        "coin1Effect": "[적중시] 자신의 체력을 최대 체력의 20%만큼 회복",
+        "coin2Effect": "[앞면 적중시] 정신력 1 ~ 2 감소\n[앞면 적중시] 이 코인 재사용 (스킬당 최대 5회)\n[적중시] 자신의 체력을 피해량의 8 ~ 12%만큼 회복\n[적중시] 탐식 취약 1 부여\n[적중시] 출혈 1 ~ 4 부여",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "egoCorSkills": [
+      {
+        "name": "날갯짓",
+        "power": "55(0)",
+        "mentalConsume": 25,
+        "atkType": "참격",
+        "resource": "탐식",
+        "skillPower": 39,
+        "coinPower": -24,
+        "coinNum": 1,
+        "atkWeight": 3,
+        "construeLevel": 3,
+        "normalEffect": "[피아식별불가]\n본체 체력이 가장 낮은 대상 공격\n[공격 시작 전] (가장 높은 공명 수 - 2) 만큼 공격 가중치 증가 (최대 1)\n[공격 시작 전] 이 캐릭터를 제외한 무작위 아군 최대 5명에게 최대 체력 5%만큼 피해\n- 아군에게 입힌 피해의 합만큼 이 캐릭터의 체력이 회복\n- 아군에게 피해를 주었으면, 이번 턴에 공격 위력 증가 2, 다음 턴에 신속 2 얻음\n(턴 당 1회 발동. 이 피해에는 보호막 피해 포함. 이 효과로 피해를 받은 아군이 사망할 수 있음)\n[공격 종료시] 이 스킬의 효과로 체력 회복시 자신의 체력을 초과하여 회복한 경우, (초과한 회복량/자신의 최대 체력) × 10만큼 다음 턴에 공격 레벨 증가 얻음 (턴 당 최대 증가량 : 3)",
+        "coin1Effect": "[뒷면 적중시] 자신의 체력을 피해량의 15%만큼 회복\n[뒷면 적중시] 출혈 2 ~ 5 부여",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "날갯짓",
+        "power": "55(0)",
+        "mentalConsume": 25,
+        "atkType": "참격",
+        "resource": "탐식",
+        "skillPower": 39,
+        "coinPower": -24,
+        "coinNum": 1,
+        "atkWeight": 3,
+        "construeLevel": 4,
+        "normalEffect": "[피아식별불가]\n본체 체력이 가장 낮은 대상 공격\n[공격 시작 전] (가장 높은 공명 수 - 2) 만큼 공격 가중치 증가 (최대 2)\n[공격 시작 전] 이 캐릭터를 제외한 무작위 아군 최대 5명에게 최대 체력 5%만큼 피해\n- 아군에게 입힌 피해의 합만큼 이 캐릭터의 체력이 회복\n- 아군에게 피해를 주었으면, 이번 턴에 공격 위력 증가 2, 다음 턴에 신속 2 얻음\n(턴 당 1회 발동. 이 피해에는 보호막 피해 포함. 이 효과로 피해를 받은 아군이 사망할 수 있음)\n[공격 종료시] 이 스킬의 효과로 체력 회복시 자신의 체력을 초과하여 회복한 경우, (초과한 회복량/자신의 최대 체력) × 10만큼 다음 턴에 공격 레벨 증가 얻음 (턴 당 최대 증가량 : 6)",
+        "coin1Effect": "[뒷면 적중시] 자신의 체력을 피해량의 20%만큼 회복\n[뒷면 적중시] 출혈 3 ~ 6 부여\n[적 처치시] 다음 턴에 공격 위력 증가 1 얻음 (최대 공격 위력 증가량 : 8)",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/ego/31",
+  "timestamp": "2025-10-30T06:13:10.853Z",
+  "hash": "c52b2a79672ea2f28834df805c1b3a8890f2f7f278d580a335ca1b4a876c25b9",
+  "data": {
+    "id": 31,
+    "character": "뫼르소",
+    "name": "나사빠진 일격",
+    "image": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/EGO/나사빠진 일격/20502_cg.webp",
+    "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/EGO/나사빠진 일격/20502_awaken_profile.webp",
+    "corImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/EGO/나사빠진 일격/20502_e_cg.webp",
+    "grade": "TETH",
+    "season": 1,
+    "resistance": [
+      "취약",
+      "보통",
+      "보통",
+      "보통",
+      "취약",
+      "내성",
+      "보통"
+    ],
+    "keyword": [
+      "시술",
+      "보호",
+      "마비",
+      "공격 위력 증가",
+      "수비 위력 증가",
+      "신속"
+    ],
+    "passive": {
+      "name": "마지막 개조",
+      "content": "체력이 25% 미만일 때 <너 맞아볼래? 매우?> E.G.O 스킬 사용 시 매 턴마다 공격 위력 증가, 수비 위력 증가, 신속 3을 얻고, 3턴 뒤 사망함."
+    },
+    "releaseDate": "2023-02-27",
+    "obtainingMethod": "시즌 1 무료 배틀 패스 28레벨 / 자아 파편 400 교환(시즌 2 이후)",
+    "cost": [
+      0,
+      0,
+      2,
+      0,
+      0,
+      1,
+      2
+    ],
+    "egoskills": [
+      {
+        "name": "나사빠진 일격",
+        "power": "60(+5)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "질투",
+        "skillPower": 23,
+        "coinPower": 2,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "construeLevel": 3,
+        "normalEffect": "[공격 종료시] 보호 3 얻음\n[공격 종료시] 다음 턴에 시술 1 얻음",
+        "coin1Effect": "[앞면 적중시] 마비 3 부여",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "나사빠진 일격",
+        "power": "60(+5)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "질투",
+        "skillPower": 23,
+        "coinPower": 2,
+        "coinNum": 1,
+        "atkWeight": 2,
+        "construeLevel": 4,
+        "normalEffect": "[공격 종료시] 보호 3 얻음\n[공격 종료시] 다음 턴에 시술 1 얻음",
+        "coin1Effect": "[앞면 적중시] 마비 3 부여",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "egoCorSkills": [
+      {
+        "name": "나사빠진 일격",
+        "power": "60(+5)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "질투",
+        "skillPower": 21,
+        "coinPower": 8,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "construeLevel": 3,
+        "normalEffect": "[공격 종료시] 다음 턴에 시술 2 얻음",
+        "coin1Effect": "[앞면 적중시] 마비 3 부여\n피해량의 30%만큼 흐트러짐 손상 입힘",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "나사빠진 일격",
+        "power": "60(+5)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "질투",
+        "skillPower": 21,
+        "coinPower": 8,
+        "coinNum": 1,
+        "atkWeight": 2,
+        "construeLevel": 4,
+        "normalEffect": "[공격 종료시] 다음 턴에 시술 2 얻음",
+        "coin1Effect": "[앞면 적중시] 마비 3 부여\n피해량의 30%만큼 흐트러짐 손상 입힘",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ]
+  }
+}

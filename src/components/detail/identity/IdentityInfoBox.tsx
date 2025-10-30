@@ -4,16 +4,16 @@ import { FaArrowUp, FaArrowDown } from "react-icons/fa";
 import Image from "next/image";
 
 interface IdentityInfoBoxProps {
-  character: string;
-  name: string;
-  affiliation: string;
-  afterProfileImage: string;
-  grade: number;
-  season: number;
-  releaseDate: string;
-  obtainingMethod: string;
-  resistance: string[];
-  status: {
+  character?: string;
+  name?: string;
+  affiliation?: string;
+  afterProfileImage?: string;
+  grade?: number;
+  season?: number;
+  releaseDate?: string;
+  obtainingMethod?: string;
+  resistance?: string[];
+  status?: {
     life: string;
     speed: string;
     defend: string;
@@ -38,16 +38,16 @@ const resistanceImg = [
 ];
 
 const IdentityInfoBox = ({
-  character,
-  name,
-  afterProfileImage,
-  affiliation,
-  grade,
-  season,
-  releaseDate,
-  obtainingMethod,
-  resistance,
-  status,
+  character = "",
+  name = "",
+  afterProfileImage = "",
+  affiliation = "",
+  grade = 0,
+  season = 0,
+  releaseDate = "",
+  obtainingMethod = "",
+  resistance = [],
+  status = { life: "0", speed: "0", defend: "0" },
 }: IdentityInfoBoxProps) => {
   const statusArray = [status.life, status.speed, status.defend];
 
@@ -134,27 +134,31 @@ const IdentityInfoBox = ({
     <div className="bg-primary-500 text-white w-64 rounded-md">
       <div className="w-64 h-auto py-4 gap-2 flex flex-col items-center relative">
         {/* tailwind에 퍼센티지는 없어서 일단 유지 */}
-        <Image
-          src={afterProfileImage}
-          alt="profile"
-          className="w-2/5 h-auto"
-          width={1024}
-          height={1024}
-          quality={1}
-          loading="lazy"
-          placeholder="blur"
-          blurDataURL="/images/placeholder.jpg"
-          sizes="(max-width: 768px) 100vw, 512px"
-        />
-        <Image
-          src={gradeImg[grade - 1]}
-          alt="grade"
-          className="w-auto h-[35px]"
-          width={1024}
-          height={1024}
-          quality={10}
-          loading="lazy"
-        />
+        {afterProfileImage && (
+          <Image
+            src={afterProfileImage}
+            alt="profile"
+            className="w-2/5 h-auto"
+            width={1024}
+            height={1024}
+            quality={1}
+            loading="lazy"
+            placeholder="blur"
+            blurDataURL="/images/placeholder.jpg"
+            sizes="(max-width: 768px) 100vw, 512px"
+          />
+        )}
+        {grade > 0 && (
+          <Image
+            src={gradeImg[grade - 1]}
+            alt="grade"
+            className="w-auto h-[35px]"
+            width={1024}
+            height={1024}
+            quality={10}
+            loading="lazy"
+          />
+        )}
 
         <p className="w-full text-center break-words text-xl font-bold font-sans text-primary-100">
           {name}

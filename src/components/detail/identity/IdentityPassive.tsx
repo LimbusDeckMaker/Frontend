@@ -9,7 +9,10 @@ interface Props {
 const IdentityPassive = ({ identityPassives }: Props) => {
   const synchroNum = useStore((state) => state.synchronizationState);
 
-  const filteredPassives: Passives[] = identityPassives.filter(
+  // identityPassives가 undefined이거나 null인 경우 빈 배열로 처리
+  const passives = identityPassives || [];
+  
+  const filteredPassives: Passives[] = passives.filter(
     (passive) => passive.level === synchroNum.synchronization + 3
   );
 

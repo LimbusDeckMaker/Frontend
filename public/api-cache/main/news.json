@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/main/news",
+  "timestamp": "2025-10-30T06:12:48.792Z",
+  "hash": "234efdf91d349d26d153aee15cbd37a6dcf7a3fb1e187f747d0663637e494132",
+  "data": [
+    {
+      "title": "Notice: Known Issues after Oct. 30th, 2025 Scheduled Update",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1815034432859456",
+      "release": "2025-10-30T04:44:09.000+00:00"
+    },
+    {
+      "title": "Additional Notice on certain Skills with \"Damage +M% for every N Keyword\" effect",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1814309641597573",
+      "release": "2025-10-28T06:00:04.000+00:00"
+    },
+    {
+      "title": "2025, Oct. 30th Scheduled Update Notice",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1814309641564192",
+      "release": "2025-10-27T08:59:12.000+00:00",
+      "imageUrl": "https://clan.akamai.steamstatic.com/images//43587230/5ded78f8a4129591874236023414449179ede472.png"
+    }
+  ]
+}

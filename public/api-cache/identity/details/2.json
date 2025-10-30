@@ -1,0 +1,233 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/identity/2",
+  "timestamp": "2025-10-30T06:12:50.915Z",
+  "hash": "c4f979f61ca956d7775bf468fcee210f374c1a8f2a3d97275993db3eac55b798",
+  "data": {
+    "id": 2,
+    "character": "돈키호테",
+    "name": "남부 시 협회 5과 부장",
+    "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/남부 시 협회 5과 부장/10303_normal.webp",
+    "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/남부 시 협회 5과 부장/10303_normal_info.webp",
+    "afterImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/남부 시 협회 5과 부장/10303_gacksung.webp",
+    "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/남부 시 협회 5과 부장/10303_gacksung_info.webp",
+    "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/남부 시 협회 5과 부장/10303_gacksung_profile.webp",
+    "affiliation": "시 협회",
+    "grade": 2,
+    "season": 1,
+    "releaseDate": "2023-02-27",
+    "obtainingMethod": "추출(상시) / 파편 150 교환(상시)",
+    "resistance": [
+      "내성",
+      "취약",
+      "보통"
+    ],
+    "keyword": [
+      "신속",
+      "호흡"
+    ],
+    "status": {
+      "life": "200",
+      "speed": "3-6",
+      "defend": "51(-4)"
+    },
+    "identitySkill1s": [
+      {
+        "name": "숨고르기",
+        "power": "58(+3)",
+        "type": "참격",
+        "resource": "분노",
+        "skillSeq": 1,
+        "quantity": 3,
+        "skillPower": 4,
+        "coinPower": 6,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "level": 3,
+        "normalEffect": "",
+        "coin1Effect": "[적중시] 다음 턴에 호흡 2 얻음",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "숨고르기",
+        "power": "58(+3)",
+        "type": "참격",
+        "resource": "분노",
+        "skillSeq": 1,
+        "quantity": 3,
+        "skillPower": 4,
+        "coinPower": 7,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "level": 4,
+        "normalEffect": "[사용시] 다음 턴에 신속 2 얻음",
+        "coin1Effect": "[적중시] 다음 턴에 호흡 3 얻음",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "identitySkill2s": [
+      {
+        "name": "이격",
+        "power": "58(+3)",
+        "type": "참격",
+        "resource": "질투",
+        "skillSeq": 2,
+        "quantity": 2,
+        "skillPower": 4,
+        "coinPower": 6,
+        "coinNum": 2,
+        "atkWeight": 1,
+        "level": 3,
+        "normalEffect": "[사용시] 자신의 체력이 최대 체력의 50% 미만일 때 다음 턴에 신속 2 얻음",
+        "coin1Effect": "[적중시] 다음 턴에 호흡 1 얻음",
+        "coin2Effect": "[적중시] 다음 턴에 신속 2 얻음",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "이격",
+        "power": "58(+3)",
+        "type": "참격",
+        "resource": "질투",
+        "skillSeq": 2,
+        "quantity": 2,
+        "skillPower": 4,
+        "coinPower": 6,
+        "coinNum": 2,
+        "atkWeight": 1,
+        "level": 4,
+        "normalEffect": "[사용시] 자신의 체력이 최대 체력의 50% 미만일 때 다음 턴에 신속 4 얻음",
+        "coin1Effect": "[적중시] 다음 턴에 호흡 2 얻음",
+        "coin2Effect": "[적중시] 다음 턴에 신속 3 얻음",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "identitySkill3s": [
+      {
+        "name": "과호흡",
+        "power": "58(+3)",
+        "type": "참격",
+        "resource": "색욕",
+        "skillSeq": 3,
+        "quantity": 1,
+        "skillPower": 4,
+        "coinPower": 21,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "level": 3,
+        "normalEffect": "속도가 10 이상이면, 스킬 위력 +5",
+        "coin1Effect": "",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "과호흡",
+        "power": "58(+3)",
+        "type": "참격",
+        "resource": "색욕",
+        "skillSeq": 3,
+        "quantity": 1,
+        "skillPower": 4,
+        "coinPower": 21,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "level": 4,
+        "normalEffect": "속도가 10 이상이면, 스킬 위력 +5",
+        "coin1Effect": "",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "identityDefSkills": [
+      {
+        "name": "회피",
+        "power": "55(0)",
+        "type": "회피",
+        "resource": "분노",
+        "skillSeq": 4,
+        "quantity": null,
+        "skillPower": 3,
+        "coinPower": 10,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "level": 3,
+        "normalEffect": "",
+        "coin1Effect": "",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "회피",
+        "power": "55(0)",
+        "type": "회피",
+        "resource": "분노",
+        "skillSeq": 4,
+        "quantity": null,
+        "skillPower": 3,
+        "coinPower": 10,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "level": 4,
+        "normalEffect": "",
+        "coin1Effect": "",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "identityPassives": [
+      {
+        "name": "마음가짐",
+        "isMain": true,
+        "resource": "분노",
+        "resQuantity": 3,
+        "activeCond": "공명",
+        "effect": "다음 턴에 신속을 (분노 공명 수/3)만큼 얻음",
+        "level": 3
+      },
+      {
+        "name": "마음가짐",
+        "isMain": true,
+        "resource": "분노",
+        "resQuantity": 3,
+        "activeCond": "공명",
+        "effect": "다음 턴에 신속을 (분노 공명 수/3)만큼 얻음",
+        "level": 4
+      },
+      {
+        "name": "양단",
+        "isMain": false,
+        "resource": "분노",
+        "resQuantity": 5,
+        "activeCond": "보유",
+        "effect": "속도가 가장 높은 아군 1명 참격 스킬의 피해량 +10%",
+        "level": 3
+      },
+      {
+        "name": "양단",
+        "isMain": false,
+        "resource": "분노",
+        "resQuantity": 5,
+        "activeCond": "보유",
+        "effect": "속도가 가장 높은 아군 1명 참격 스킬의 피해량 +10%",
+        "level": 4
+      }
+    ]
+  }
+}

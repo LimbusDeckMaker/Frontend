@@ -1,0 +1,123 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/ego/41",
+  "timestamp": "2025-10-30T06:13:11.923Z",
+  "hash": "0fff0246edf1e9079d3f0f6073eec83c35f2252d1eef24416a64d48a9d865037",
+  "data": {
+    "id": 41,
+    "character": "로쟈",
+    "name": "얼음다리",
+    "image": "https://dvc5zchnvfexa.cloudfront.net/로쟈/EGO/얼음다리/20903_cg.webp",
+    "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/EGO/얼음다리/20903_awaken_profile.webp",
+    "corImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/EGO/얼음다리/20903_e_cg.webp",
+    "grade": "TETH",
+    "season": 1,
+    "resistance": [
+      "취약",
+      "보통",
+      "취약",
+      "보통",
+      "내성",
+      "보통",
+      "보통"
+    ],
+    "keyword": [
+      "침잠",
+      "침잠 횟수",
+      "진동 폭발",
+      "속박",
+      "공격 위력 감소"
+    ],
+    "passive": {
+      "name": "추위",
+      "content": "침잠이 5 이상 부여된 적에게 공격 적중 시 속박, 공격 위력 감소 1 부여\n(적 1명당 최대 3)"
+    },
+    "releaseDate": "2023-02-27",
+    "obtainingMethod": "시즌 1 무료 배틀 패스 54레벨 / 자아 파편 400 교환(시즌 2 이후)",
+    "cost": [
+      0,
+      0,
+      0,
+      0,
+      5,
+      0,
+      3
+    ],
+    "egoskills": [
+      {
+        "name": "얼음다리",
+        "power": "56(+1)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "우울",
+        "skillPower": 15,
+        "coinPower": 15,
+        "coinNum": 1,
+        "atkWeight": 3,
+        "construeLevel": 3,
+        "normalEffect": "대상의 체력이 50% 이상일 때 피해량 +30%",
+        "coin1Effect": "진동 폭발\n[적중시] 침잠 횟수 3 증가",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "얼음다리",
+        "power": "56(+1)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "우울",
+        "skillPower": 15,
+        "coinPower": 15,
+        "coinNum": 1,
+        "atkWeight": 3,
+        "construeLevel": 4,
+        "normalEffect": "대상의 체력이 50% 이상일 때 피해량 +30%",
+        "coin1Effect": "진동 폭발\n[적중시] 침잠 5 부여\n[적중시] 침잠 횟수 5 증가",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "egoCorSkills": [
+      {
+        "name": "얼음다리",
+        "power": "56(+1)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "우울",
+        "skillPower": 21,
+        "coinPower": 6,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "construeLevel": 3,
+        "normalEffect": "[피아식별불가]\n체력이 가장 많은 대상 공격\n대상의 체력이 50% 이상일 때 피해량 +30%",
+        "coin1Effect": "[적중시] 진동 폭발\n[적중시] 침잠 횟수 6 증가",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "얼음다리",
+        "power": "56(+1)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "우울",
+        "skillPower": 21,
+        "coinPower": 6,
+        "coinNum": 1,
+        "atkWeight": 3,
+        "construeLevel": 4,
+        "normalEffect": "[피아식별불가]\n체력이 가장 많은 대상 공격\n대상의 체력이 50% 이상일 때 피해량 +30%",
+        "coin1Effect": "[적중시] 진동 폭발\n[적중시] 침잠 10 부여\n[적중시] 침잠 횟수 8 증가",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/ego/14",
+  "timestamp": "2025-10-30T06:13:08.720Z",
+  "hash": "b2b181a31354bb9d25317db26c41bc8f9b1f8ca6ddbb6949e7308674fdc5573c",
+  "data": {
+    "id": 14,
+    "character": "히스클리프",
+    "name": "시체자루",
+    "image": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/EGO/시체자루/20701_cg.webp",
+    "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/EGO/시체자루/20701_awaken_profile.webp",
+    "corImage": "",
+    "grade": "ZAYIN",
+    "season": 1,
+    "resistance": [
+      "보통",
+      "취약",
+      "보통",
+      "취약",
+      "보통",
+      "보통",
+      "견딤"
+    ],
+    "keyword": [
+      "신속",
+      "공격 위력 증가"
+    ],
+    "passive": {
+      "name": "오기",
+      "content": "다른 아군이 적을 처치하면 다음 턴 시작 시 공격 위력 증가 1, 신속 1을 얻음 (최대 3)"
+    },
+    "releaseDate": "2023-02-27",
+    "obtainingMethod": "기본",
+    "cost": [
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    "egoskills": [
+      {
+        "name": "시체자루",
+        "power": "58(+3)",
+        "mentalConsume": 10,
+        "atkType": "타격",
+        "resource": "질투",
+        "skillPower": 15,
+        "coinPower": 9,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "construeLevel": 3,
+        "normalEffect": "",
+        "coin1Effect": "[적중시] 다음 턴에 공격 위력 증가 1 얻음\n[적중시] 다음 턴에 신속 3 얻음",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "시체자루",
+        "power": "58(+3)",
+        "mentalConsume": 10,
+        "atkType": "타격",
+        "resource": "질투",
+        "skillPower": 15,
+        "coinPower": 9,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "construeLevel": 4,
+        "normalEffect": "",
+        "coin1Effect": "[적중시] 다음 턴에 공격 위력 증가 1 얻음\n[적중시] 다음 턴에 신속 3 얻음\n[적 처치시] 다음 턴에 공격 위력 증가 2 얻음",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "egoCorSkills": []
+  }
+}

@@ -1,0 +1,4894 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/identity?minSpeed=1&maxSpeed=9&minWeight=1&maxWeight=9",
+  "timestamp": "2025-10-30T06:12:50.855Z",
+  "hash": "f7e9f568124ea964b3d9b157d65a4a3bfc4dfe515213681030845e2f9d24a03f",
+  "data": [
+    {
+      "id": 1,
+      "name": "LCB 수감자",
+      "character": "돈키호테",
+      "season": 1,
+      "grade": 1,
+      "affiliation": "LCB",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/LCB 수감자/10301_normal.webp",
+      "afterImage": null,
+      "keyword": [
+        "신속",
+        "공격 위력 증가",
+        "출혈",
+        "출혈 횟수"
+      ],
+      "resources": [
+        "색욕",
+        "질투",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "회피"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 2,
+      "name": "남부 시 협회 5과 부장",
+      "character": "돈키호테",
+      "season": 1,
+      "grade": 2,
+      "affiliation": "시 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/남부 시 협회 5과 부장/10303_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/남부 시 협회 5과 부장/10303_gacksung.webp",
+      "keyword": [
+        "신속",
+        "호흡"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "질투"
+      ],
+      "types": [
+        "참격",
+        "회피"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 3,
+      "name": "W사 3등급 정리 요원",
+      "character": "돈키호테",
+      "season": 1,
+      "grade": 3,
+      "affiliation": "W사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/W사 3등급 정리 요원/10302_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/W사 3등급 정리 요원/10302_gacksung.webp",
+      "keyword": [
+        "충전",
+        "파열",
+        "취약"
+      ],
+      "resources": [
+        "나태",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "관통",
+        "참격",
+        "회피"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 4,
+      "name": "N사 중간 망치",
+      "character": "돈키호테",
+      "season": 1,
+      "grade": 2,
+      "affiliation": "N사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/N사 중간 망치/10304_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/N사 중간 망치/10304_gacksung.webp",
+      "keyword": [
+        "못",
+        "광신",
+        "진동",
+        "진동 폭발",
+        "진동 횟수",
+        "공격 위력 감소",
+        "마비"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 2,
+      "maxSpeed": 5,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 5,
+      "name": "남부 섕크 협회 5과 부장",
+      "character": "돈키호테",
+      "season": 2,
+      "grade": 3,
+      "affiliation": "섕크 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/남부 섕크 협회 5과 부장/10305_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/남부 섕크 협회 5과 부장/10305_gacksung.webp",
+      "keyword": [
+        "결투 선포",
+        "신속",
+        "속박",
+        "정신력 회복"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "우울"
+      ],
+      "types": [
+        "관통",
+        "회피"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 6,
+      "name": "중지 작은 아우",
+      "character": "돈키호테",
+      "season": 3,
+      "grade": 3,
+      "affiliation": "중지",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/중지 작은 아우/10306_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/중지 작은 아우/10306_gacksung.webp",
+      "keyword": [
+        "출혈",
+        "피해량 감소",
+        "정신력 회복",
+        "공명",
+        "질투 피해량 증가",
+        "앙갚음대상",
+        "타격 피해량 증가"
+      ],
+      "resources": [
+        "분노",
+        "오만",
+        "질투"
+      ],
+      "types": [
+        "반격",
+        "타격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 7,
+      "name": "LCB 수감자",
+      "character": "파우스트",
+      "season": 1,
+      "grade": 1,
+      "affiliation": "LCB",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/LCB 수감자/10201_normal.webp",
+      "afterImage": null,
+      "keyword": [
+        "마비",
+        "공격 레벨 감소",
+        "공격 위력 감소"
+      ],
+      "resources": [
+        "나태",
+        "오만",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "타격",
+        "회피"
+      ],
+      "minSpeed": 2,
+      "maxSpeed": 4,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 8,
+      "name": "W사 2등급 정리 요원",
+      "character": "파우스트",
+      "season": 1,
+      "grade": 2,
+      "affiliation": "W사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/W사 2등급 정리 요원/10202_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/W사 2등급 정리 요원/10202_gacksung.webp",
+      "keyword": [
+        "충전",
+        "속박",
+        "공격 위력 감소",
+        "마비"
+      ],
+      "resources": [
+        "분노",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 2,
+      "maxSpeed": 4,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 9,
+      "name": "살아남은 로보토미 직원",
+      "character": "파우스트",
+      "season": 1,
+      "grade": 2,
+      "affiliation": "구 L사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/살아남은 로보토미 직원/10203_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/살아남은 로보토미 직원/10203_gacksung.webp",
+      "keyword": [
+        "파열",
+        "호흡",
+        "신속"
+      ],
+      "resources": [
+        "색욕",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "관통",
+        "참격",
+        "회피"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 10,
+      "name": "쥐는 자",
+      "character": "파우스트",
+      "season": 1,
+      "grade": 3,
+      "affiliation": "N사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/쥐는 자/10204_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/쥐는 자/10204_gacksung.webp",
+      "keyword": [
+        "못",
+        "출혈",
+        "마비",
+        "주시",
+        "관통 피해량 증가",
+        "타격 피해량 증가",
+        "광신"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "질투"
+      ],
+      "types": [
+        "관통",
+        "타격",
+        "회피"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 11,
+      "name": "남부 츠바이 협회 4과",
+      "character": "파우스트",
+      "season": 2,
+      "grade": 2,
+      "affiliation": "츠바이 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/남부 츠바이 협회 4과/10205_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/남부 츠바이 협회 4과/10205_gacksung.webp",
+      "keyword": [
+        "방어 레벨 증가",
+        "도발치",
+        "체력 회복",
+        "신속"
+      ],
+      "resources": [
+        "색욕",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "참격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 12,
+      "name": "남부 세븐 협회 4과",
+      "character": "파우스트",
+      "season": 2,
+      "grade": 3,
+      "affiliation": "세븐 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/남부 세븐 협회 4과/10206_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/남부 세븐 협회 4과/10206_gacksung.webp",
+      "keyword": [
+        "파열",
+        "파열 횟수",
+        "약점 분석",
+        "신속",
+        "참격 위력 증가",
+        "호흡"
+      ],
+      "resources": [
+        "색욕",
+        "우울",
+        "질투",
+        "탐식"
+      ],
+      "types": [
+        "방어",
+        "참격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 13,
+      "name": "로보토미 E.G.O::후회",
+      "character": "파우스트",
+      "season": 3,
+      "grade": 3,
+      "affiliation": "로보토미 본사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/로보토미 E.G.O 후회/10207_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/로보토미 E.G.O 후회/10207_gacksung.webp",
+      "keyword": [
+        "진동 횟수",
+        "진동",
+        "진동 폭발",
+        "더하기 코인 약화",
+        "속박",
+        "공격 레벨 감소",
+        "타격 위력 증가",
+        "방어 레벨 감소",
+        "가중치 증가"
+      ],
+      "resources": [
+        "나태",
+        "분노",
+        "오만",
+        "우울"
+      ],
+      "types": [
+        "반격",
+        "타격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 14,
+      "name": "LCB 수감자",
+      "character": "그레고르",
+      "season": 1,
+      "grade": 1,
+      "affiliation": "LCB",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/LCB 수감자/11201_normal.webp",
+      "afterImage": null,
+      "keyword": [
+        "파열",
+        "파열 횟수",
+        "관통 취약",
+        "체력 회복"
+      ],
+      "resources": [
+        "나태",
+        "우울",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "참격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 15,
+      "name": "남부 리우 협회 6과",
+      "character": "그레고르",
+      "season": 1,
+      "grade": 2,
+      "affiliation": "리우 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/남부 리우 협회 6과/11202_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/남부 리우 협회 6과/11202_gacksung.webp",
+      "keyword": [
+        "화상",
+        "공격 위력 증가"
+      ],
+      "resources": [
+        "나태",
+        "분노",
+        "색욕"
+      ],
+      "types": [
+        "방어",
+        "타��"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 16,
+      "name": "G사 일등대리",
+      "character": "그레고르",
+      "season": 1,
+      "grade": 3,
+      "affiliation": "구 G사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/G사 일등대리/11203_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/G사 일등대리/11203_gacksung.webp",
+      "keyword": [
+        "체력 회복",
+        "파열"
+      ],
+      "resources": [
+        "나태",
+        "색욕",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "참격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 17,
+      "name": "료.고.파. 조수",
+      "character": "그레고르",
+      "season": 1,
+      "grade": 2,
+      "affiliation": "23구 뒷골목",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/료.고.파. 조수/11204_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/료.고.파. 조수/11204_gacksung.webp",
+      "keyword": [
+        "속박",
+        "마비",
+        "출혈",
+        "체력 회복"
+      ],
+      "resources": [
+        "색욕",
+        "질투",
+        "탐식"
+      ],
+      "types": [
+        "방어",
+        "참격",
+        "타격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 18,
+      "name": "장미스패너 공방 해결사",
+      "character": "그레고르",
+      "season": 2,
+      "grade": 2,
+      "affiliation": "장미스패너 공방",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/장미스패너 공방 해결사/11205_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/장미스패너 공방 해결사/11205_gacksung.webp",
+      "keyword": [
+        "파열",
+        "파열 횟수",
+        "충전",
+        "진동 횟수",
+        "진동 폭발",
+        "진동"
+      ],
+      "resources": [
+        "우울",
+        "질투",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "참격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 19,
+      "name": "남부 츠바이 협회 4과",
+      "character": "그레고르",
+      "season": 2,
+      "grade": 3,
+      "affiliation": "츠바이 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/남부 츠바이 협회 4과/11206_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/남부 츠바이 협회 4과/11206_gacksung.webp",
+      "keyword": [
+        "방어 레벨 증가",
+        "도발치",
+        "신속"
+      ],
+      "resources": [
+        "나태",
+        "우울",
+        "탐식"
+      ],
+      "types": [
+        "방어",
+        "참격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 8,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 20,
+      "name": "쌍갈고리 해적단 부선장",
+      "character": "그레고르",
+      "season": 3,
+      "grade": 3,
+      "affiliation": "쌍갈고리 해적단",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/쌍갈고리 해적단 부선장/11207_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/쌍갈고리 해적단 부선장/11207_gacksung.webp",
+      "keyword": [
+        "부당 수익",
+        "호흡",
+        "호흡 횟수",
+        "출혈",
+        "출혈 횟수",
+        "탄환",
+        "더하기 코인 강화",
+        "관통 피해량 증가"
+      ],
+      "resources": [
+        "나태",
+        "오만",
+        "우울"
+      ],
+      "types": [
+        "관통",
+        "회피"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 21,
+      "name": "LCB 수감자",
+      "character": "히스클리프",
+      "season": 1,
+      "grade": 1,
+      "affiliation": "LCB",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/LCB 수감자/10701_normal.webp",
+      "afterImage": null,
+      "keyword": [
+        "진동",
+        "진동 폭발",
+        "공격 위력 증가",
+        "피해량 증가"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "질투"
+      ],
+      "types": [
+        "반격",
+        "타격"
+      ],
+      "minSpeed": 2,
+      "maxSpeed": 5,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 22,
+      "name": "남부 시 협회 5과",
+      "character": "히스클리프",
+      "season": 1,
+      "grade": 2,
+      "affiliation": "시 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/남부 시 협회 5과/10702_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/남부 시 협회 5과/10702_gacksung.webp",
+      "keyword": [
+        "호흡",
+        "호흡 횟수",
+        "가중치 증가"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "질투"
+      ],
+      "types": [
+        "관통",
+        "반격",
+        "참격"
+      ],
+      "minSpeed": 2,
+      "maxSpeed": 5,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 23,
+      "name": "R사 제 4무리 토끼팀",
+      "character": "히스클리프",
+      "season": 1,
+      "grade": 3,
+      "affiliation": "R사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/R사 제 4무리 토끼팀/10703_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/R사 제 4무리 토끼팀/10703_gacksung.webp",
+      "keyword": [
+        "탄환",
+        "충전",
+        "출혈",
+        "파열",
+        "신속",
+        "공격 위력 증가"
+      ],
+      "resources": [
+        "분노",
+        "질투",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "회피"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 24,
+      "name": "N사 작은 망치",
+      "character": "히스클리프",
+      "season": 1,
+      "grade": 2,
+      "affiliation": "N사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/N사 작은 망치/10704_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/N사 작은 망치/10704_gacksung.webp",
+      "keyword": [
+        "못",
+        "출혈",
+        "더하기 코인 약화",
+        "정신력 회복",
+        "타격 위력 증가"
+      ],
+      "resources": [
+        "색욕",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 25,
+      "name": "로보토미 E.G.O::여우비",
+      "character": "히스클리프",
+      "season": 2,
+      "grade": 3,
+      "affiliation": "기술해방연합",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/로보토미 E.G.O 여우비/10705_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/로보토미 E.G.O 여우비/10705_gacksung.webp",
+      "keyword": [
+        "침잠",
+        "침잠 횟수",
+        "파열",
+        "진동 폭발",
+        "마비",
+        "취약",
+        "타격 피해량 증가",
+        "보호"
+      ],
+      "resources": [
+        "나태",
+        "분노",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "관통",
+        "반격",
+        "타격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 5,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 26,
+      "name": "남부 세븐 협회 4과",
+      "character": "히스클리프",
+      "season": 2,
+      "grade": 2,
+      "affiliation": "세븐 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/남부 세븐 협회 4과/10706_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/남부 세븐 협회 4과/10706_gacksung.webp",
+      "keyword": [
+        "파열",
+        "파열 횟수",
+        "방어 레벨 감소"
+      ],
+      "resources": [
+        "분노",
+        "질투",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "참격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 27,
+      "name": "피쿼드호 작살잡이",
+      "character": "히스클리프",
+      "season": 3,
+      "grade": 3,
+      "affiliation": "피쿼드호",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/피쿼드호 작살잡이/10707_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/피쿼드호 작살잡이/10707_gacksung.webp",
+      "keyword": [
+        "공명",
+        "출혈",
+        "출혈 횟수",
+        "호흡",
+        "호흡 횟수",
+        "도발치",
+        "방어 레벨 증가",
+        "공격 레벨 증가",
+        "관통 피해량 증가"
+      ],
+      "resources": [
+        "분노",
+        "오만",
+        "질투"
+      ],
+      "types": [
+        "관통",
+        "반격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 28,
+      "name": "LCB 수감자",
+      "character": "홍루",
+      "season": 1,
+      "grade": 1,
+      "affiliation": "LCB",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/LCB 수감자/10601_normal.webp",
+      "afterImage": null,
+      "keyword": [
+        "침잠",
+        "파열",
+        "공격 위력 감소",
+        "정신력 회복"
+      ],
+      "resources": [
+        "나태",
+        "색욕",
+        "오만"
+      ],
+      "types": [
+        "참격",
+        "타격",
+        "회피"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 29,
+      "name": "흑운회 와카슈",
+      "character": "홍루",
+      "season": 1,
+      "grade": 2,
+      "affiliation": "흑운회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/흑운회 와카슈/10602_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/흑운회 와카슈/10602_gacksung.webp",
+      "keyword": [
+        "출혈",
+        "마비",
+        "코인 재사용/추가"
+      ],
+      "resources": [
+        "나태",
+        "색욕",
+        "오만"
+      ],
+      "types": [
+        "방어",
+        "참격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 30,
+      "name": "콩콩이파 두목",
+      "character": "홍루",
+      "season": 1,
+      "grade": 3,
+      "affiliation": "콩콩이파",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/콩콩이파 두목/10603_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/콩콩이파 두목/10603_gacksung.webp",
+      "keyword": [
+        "출혈",
+        "코인 재사용/추가",
+        "정신력 회복"
+      ],
+      "resources": [
+        "색욕",
+        "질투",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "참격",
+        "회피"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 31,
+      "name": "남부 리우 협회 5과",
+      "character": "홍루",
+      "season": 1,
+      "grade": 2,
+      "affiliation": "리우 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/남부 리우 협회 5과/10604_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/남부 리우 협회 5과/10604_gacksung.webp",
+      "keyword": [
+        "화상",
+        "화상 횟수",
+        "정신력 회복"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "우울"
+      ],
+      "types": [
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 32,
+      "name": "K사 3등급 적출직 직원",
+      "character": "홍루",
+      "season": 2,
+      "grade": 3,
+      "affiliation": "K사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/K사 3등급 적출직 직원/10605_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/K사 3등급 적출직 직원/10605_gacksung.webp",
+      "keyword": [
+        "K사 앰플",
+        "도발치",
+        "파열",
+        "파열 횟수"
+      ],
+      "resources": [
+        "나태",
+        "오만",
+        "탐식"
+      ],
+      "types": [
+        "방어",
+        "참격",
+        "타격"
+      ],
+      "minSpeed": 2,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 33,
+      "name": "W사 2등급 정리 요원",
+      "character": "홍루",
+      "season": 2,
+      "grade": 2,
+      "affiliation": "W사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/W사 2등급 정리 요원/10606_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/W사 2등급 정리 요원/10606_gacksung.webp",
+      "keyword": [
+        "충전",
+        "충전 역장",
+        "파열",
+        "신속"
+      ],
+      "resources": [
+        "분노",
+        "오만",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "참격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 34,
+      "name": "갈고리 사무소 해결사",
+      "character": "홍루",
+      "season": 3,
+      "grade": 2,
+      "affiliation": "도서관 옛 손님",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/갈고리 사무소 해결사/10607_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/갈고리 사무소 해결사/10607_gacksung.webp",
+      "keyword": [
+        "출혈",
+        "출혈 횟수",
+        "신속",
+        "공격 위력 증가",
+        "정신력 회복"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "오만"
+      ],
+      "types": [
+        "관통",
+        "회피"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 35,
+      "name": "LCB 수감자",
+      "character": "이스마엘",
+      "season": 1,
+      "grade": 1,
+      "affiliation": "LCB",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/LCB 수감자/10801_normal.webp",
+      "afterImage": null,
+      "keyword": [
+        "진동",
+        "진동 횟수",
+        "수비 위력 감소",
+        "진동 폭발",
+        "타격 취약"
+      ],
+      "resources": [
+        "분노",
+        "우울",
+        "탐식"
+      ],
+      "types": [
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 5,
+      "maxSpeed": 8,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 36,
+      "name": "남부 시 협회 5과",
+      "character": "이스마엘",
+      "season": 1,
+      "grade": 2,
+      "affiliation": "시 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/남부 시 협회 5과/10803_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/남부 시 협회 5과/10803_gacksung.webp",
+      "keyword": [
+        "호흡",
+        "호흡 횟수",
+        "코인 재사용/추가"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "질투"
+      ],
+      "types": [
+        "관통",
+        "반격",
+        "참격"
+      ],
+      "minSpeed": 2,
+      "maxSpeed": 5,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 37,
+      "name": "LCCB 대리",
+      "character": "이스마엘",
+      "season": 1,
+      "grade": 2,
+      "affiliation": "LCCB",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/LCCB 대리/10804_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/LCCB 대리/10804_gacksung.webp",
+      "keyword": [
+        "도발치",
+        "진동",
+        "진동 폭발",
+        "마비",
+        "탄환",
+        "공격 위력 감소",
+        "파열",
+        "취약"
+      ],
+      "resources": [
+        "오만",
+        "우울",
+        "탐식"
+      ],
+      "types": [
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 2,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 38,
+      "name": "R사 제 4무리 순록팀",
+      "character": "이스마엘",
+      "season": 1,
+      "grade": 3,
+      "affiliation": "R사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/R사 제 4무리 순록팀/10802_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/R사 제 4무리 순록팀/10802_gacksung.webp",
+      "keyword": [
+        "충전",
+        "침잠",
+        "침잠 횟수",
+        "피아 식별 불가",
+        "공격 위력 증가"
+      ],
+      "resources": [
+        "분노",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "타격",
+        "회피"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 39,
+      "name": "로보토미 E.G.O::출렁임",
+      "character": "이스마엘",
+      "season": 2,
+      "grade": 2,
+      "affiliation": "기술해방연합",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/로보토미 E.G.O 출렁임/10805_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/로보토미 E.G.O 출렁임/10805_gacksung.webp",
+      "keyword": [
+        "도발치",
+        "진동",
+        "진동 횟수",
+        "진동 폭발",
+        "파열"
+      ],
+      "resources": [
+        "분노",
+        "우울",
+        "탐식"
+      ],
+      "types": [
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 2,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 40,
+      "name": "남부 리우 협회 4과",
+      "character": "이스마엘",
+      "season": 1,
+      "grade": 3,
+      "affiliation": "리우 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/남부 리우 협회 4과/10806_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/남부 리우 협회 4과/10806_gacksung.webp",
+      "keyword": [
+        "화상",
+        "화상 횟수",
+        "더하기 코인 강화"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "질투"
+      ],
+      "types": [
+        "반격",
+        "타격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 41,
+      "name": "어금니 보트 센터 해결사",
+      "character": "이스마엘",
+      "season": 2,
+      "grade": 3,
+      "affiliation": "어금니 사무소",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/어금니 보트 센터 해결사/10807_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/어금니 보트 센터 해결사/10807_gacksung.webp",
+      "keyword": [
+        "진동 횟수",
+        "침잠",
+        "침참 횟수",
+        "방어 레벨 감소",
+        "취약",
+        "파열 보호"
+      ],
+      "resources": [
+        "나태",
+        "오만",
+        "우울"
+      ],
+      "types": [
+        "관통",
+        "회피"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 42,
+      "name": "LCB 수감자",
+      "character": "뫼르소",
+      "season": 1,
+      "grade": 1,
+      "affiliation": "LCB",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/LCB 수감자/10501_normal.webp",
+      "afterImage": null,
+      "keyword": [
+        "진동",
+        "진동 횟수",
+        "진동 폭발",
+        "수비 위력 증가",
+        "보호"
+      ],
+      "resources": [
+        "나태",
+        "오만",
+        "우울"
+      ],
+      "types": [
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 2,
+      "maxSpeed": 3,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 43,
+      "name": "남부 리우 협회 6과",
+      "character": "뫼르소",
+      "season": 1,
+      "grade": 2,
+      "affiliation": "리우 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/남부 리우 협회 6과/10502_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/남부 리우 협회 6과/10502_gacksung.webp",
+      "keyword": [
+        "화상",
+        "화상 횟수"
+      ],
+      "resources": [
+        "나태",
+        "분노",
+        "색욕"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 2,
+      "maxSpeed": 5,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 44,
+      "name": "W사 2등급 정리 요원",
+      "character": "뫼르소",
+      "season": 1,
+      "grade": 3,
+      "affiliation": "W사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/W사 2등급 정리 요원/10503_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/W사 2등급 정리 요원/10503_gacksung.webp",
+      "keyword": [
+        "충전",
+        "참격 보호",
+        "파열",
+        "참격 취약",
+        "방어 레벨 감소"
+      ],
+      "resources": [
+        "오만",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "방어",
+        "참격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 8,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 45,
+      "name": "N사 큰 망치",
+      "character": "뫼르소",
+      "season": 1,
+      "grade": 3,
+      "affiliation": "N사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/N사 큰 망치/10504_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/N사 큰 망치/10504_gacksung.webp",
+      "keyword": [
+        "도발치",
+        "못",
+        "속박",
+        "보호",
+        "광신",
+        "공격 위력 증가"
+      ],
+      "resources": [
+        "나태",
+        "분노",
+        "오만"
+      ],
+      "types": [
+        "관통",
+        "반격",
+        "타격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 5,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 46,
+      "name": "장미스��너 공방 해결사",
+      "character": "뫼르소",
+      "season": 2,
+      "grade": 2,
+      "affiliation": "장미스패너 공방",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/장미스패너 공방 해결사/10505_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/장미스패너 공방 해결사/10505_gacksung.webp",
+      "keyword": [
+        "진동",
+        "진동 폭발",
+        "공격 위력 감소",
+        "충전",
+        "체력 회복"
+      ],
+      "resources": [
+        "나태",
+        "오만",
+        "우울"
+      ],
+      "types": [
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 8,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 47,
+      "name": "R사 제 4무리 코뿔소팀",
+      "character": "뫼르소",
+      "season": 2,
+      "grade": 3,
+      "affiliation": "R사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/R사 제 4무리 코뿔소팀/10506_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/R사 제 4무리 코뿔소팀/10506_gacksung.webp",
+      "keyword": [
+        "충전",
+        "출혈 횟수",
+        "도발치"
+      ],
+      "resources": [
+        "색욕",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "방어",
+        "참격",
+        "타격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 5,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 48,
+      "name": "중지 작은 아우",
+      "character": "뫼르소",
+      "season": 3,
+      "grade": 2,
+      "affiliation": "중지",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/중지 작은 아우/10507_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/중지 작은 아우/10507_gacksung.webp",
+      "keyword": [
+        "앙갚음 대상",
+        "공명",
+        "질투 피해량 증가",
+        "질투 위력 증가",
+        "출혈",
+        "더하기 코인 약화",
+        "질투 취약",
+        "정신력 회복"
+      ],
+      "resources": [
+        "나태",
+        "분노",
+        "질투"
+      ],
+      "types": [
+        "반격",
+        "타격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 49,
+      "name": "LCB 수감자",
+      "character": "오티스",
+      "season": 1,
+      "grade": 1,
+      "affiliation": "LCB",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/LCB 수감자/11101_normal.webp",
+      "afterImage": null,
+      "keyword": [
+        "파열",
+        "파열 횟수"
+      ],
+      "resources": [
+        "나태",
+        "오만",
+        "우울"
+      ],
+      "types": [
+        "관통",
+        "참격",
+        "회피"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 50,
+      "name": "G사 부장",
+      "character": "오티스",
+      "season": 1,
+      "grade": 2,
+      "affiliation": "구 G사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/G사 부장/11103_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/G사 부장/11103_gacksung.webp",
+      "keyword": [
+        "침잠",
+        "보호",
+        "공격 위력 증가",
+        "수비 위력 증가",
+        "피해량 증가",
+        "공격 위력 감소",
+        "신속"
+      ],
+      "resources": [
+        "나태",
+        "우울",
+        "탐식"
+      ],
+      "types": [
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 8,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 51,
+      "name": "검계 살수",
+      "character": "오티스",
+      "season": 1,
+      "grade": 2,
+      "affiliation": "검계",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/검계 조직원/11102_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/검계 조직원/11102_gacksung.webp",
+      "keyword": [
+        "호흡",
+        "호흡 횟수",
+        "참격 피해량 증가"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "오만"
+      ],
+      "types": [
+        "관통",
+        "참격",
+        "회피"
+      ],
+      "minSpeed": 2,
+      "maxSpeed": 5,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 52,
+      "name": "남부 세븐 협회 6과 부장",
+      "character": "오티스",
+      "season": 1,
+      "grade": 3,
+      "affiliation": "세븐 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/남부 세븐 협회 6과 부장/11104_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/남부 세븐 협회 6과 부장/11104_gacksung.webp",
+      "keyword": [
+        "파열",
+        "파열 횟수",
+        "마비",
+        "방어 레벨 감소",
+        "공격 레벨 감소",
+        "약점 분석",
+        "신속",
+        "수비 위력 증가"
+      ],
+      "resources": [
+        "나태",
+        "색욕",
+        "탐식"
+      ],
+      "types": [
+        "방어",
+        "참격",
+        "타격"
+      ],
+      "minSpeed": 5,
+      "maxSpeed": 8,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 53,
+      "name": "어금니 사무소 해결사",
+      "character": "오티스",
+      "season": 2,
+      "grade": 3,
+      "affiliation": "어금니 사무소",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/어금니 사무소 해결사/11105_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/어금니 사무소 해결사/11105_gacksung.webp",
+      "keyword": [
+        "버림",
+        "진동",
+        "진동 횟수",
+        "진동 폭발",
+        "공격 레벨 증가"
+      ],
+      "resources": [
+        "나태",
+        "분노",
+        "색욕"
+      ],
+      "types": [
+        "방어",
+        "참격",
+        "타격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 54,
+      "name": "남부 섕크 협회 4과",
+      "character": "오티스",
+      "season": 3,
+      "grade": 2,
+      "affiliation": "섕크 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/남부 섕크 협회 4과/11106_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/남부 섕크 협회 4과/11106_gacksung.webp",
+      "keyword": [
+        "결투 선포",
+        "신속",
+        "도발치",
+        "호흡",
+        "호흡 횟수",
+        "속박"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "우울"
+      ],
+      "types": [
+        "관통",
+        "회피"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 55,
+      "name": "LCB 수감자",
+      "character": "로쟈",
+      "season": 1,
+      "grade": 1,
+      "affiliation": "LCB",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/LCB 수감자/10901_normal.webp",
+      "afterImage": null,
+      "keyword": [
+        "출혈",
+        "출혈 횟수"
+      ],
+      "resources": [
+        "분노",
+        "오만",
+        "탐식"
+      ],
+      "types": [
+        "반격",
+        "참격"
+      ],
+      "minSpeed": 2,
+      "maxSpeed": 5,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 56,
+      "name": "LCCB 대리",
+      "character": "로쟈",
+      "season": 1,
+      "grade": 2,
+      "affiliation": "LCCB",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/LCCB 대리/10903_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/LCCB 대리/10903_gacksung.webp",
+      "keyword": [
+        "마비",
+        "수비 위력 감소",
+        "방어 레벨 감소"
+      ],
+      "resources": [
+        "오만",
+        "질투",
+        "탐식"
+      ],
+      "types": [
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 57,
+      "name": "흑운회 와카슈",
+      "character": "로쟈",
+      "season": 1,
+      "grade": 3,
+      "affiliation": "흑운회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/흑운회 와카슈/10902_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/흑운회 와카슈/10902_gacksung.webp",
+      "keyword": [
+        "호흡",
+        "호흡 횟수",
+        "출혈",
+        "보호"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "우울"
+      ],
+      "types": [
+        "반격",
+        "참격"
+      ],
+      "minSpeed": 2,
+      "maxSpeed": 5,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 58,
+      "name": "N사 중간 망치",
+      "character": "로쟈",
+      "season": 1,
+      "grade": 2,
+      "affiliation": "N사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/N사 중간 망치/10904_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/N사 중간 망치/10904_gacksung.webp",
+      "keyword": [
+        "못",
+        "광신",
+        "출혈",
+        "마비",
+        "신속",
+        "피해량 증가"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "오만"
+      ],
+      "types": [
+        "관통",
+        "반격",
+        "타격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 59,
+      "name": "장미스패너 공방 대표",
+      "character": "로쟈",
+      "season": 2,
+      "grade": 3,
+      "affiliation": "장미스패너 공방",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/장미스패너 공방 대표/10905_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/장미스패너 공방 대표/10905_gacksung.webp",
+      "keyword": [
+        "진동",
+        "진동 횟수",
+        "진동 폭발",
+        "충전",
+        "신속",
+        "타격 피해량 증가"
+      ],
+      "resources": [
+        "나태",
+        "오만",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 60,
+      "name": "남부 츠바이 협회 5과",
+      "character": "로쟈",
+      "season": 2,
+      "grade": 2,
+      "affiliation": "츠바이 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/남부 츠바이 협회 5과/10906_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/남부 츠바이 협회 5과/10906_gacksung.webp",
+      "keyword": [
+        "도발치",
+        "호흡 횟수",
+        "취약"
+      ],
+      "resources": [
+        "나태",
+        "분노",
+        "우울"
+      ],
+      "types": [
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 2,
+      "maxSpeed": 4,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 61,
+      "name": "남부 디에치 협회 4과",
+      "character": "로��",
+      "season": 2,
+      "grade": 3,
+      "affiliation": "디에치 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/남부 디에치 협회 4과/10907_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/남부 디에치 협회 4과/10907_gacksung.webp",
+      "keyword": [
+        "탐구한 지식",
+        "버림",
+        "도발치",
+        "침잠",
+        "침잠 횟수",
+        "타격 피해량 증가"
+      ],
+      "resources": [
+        "나태",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 62,
+      "name": "LCB 수감자",
+      "character": "료슈",
+      "season": 1,
+      "grade": 1,
+      "affiliation": "LCB",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/LCB 수감자/10401_normal.webp",
+      "afterImage": null,
+      "keyword": [
+        "호흡",
+        "참격 피해량 증가"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "탐식"
+      ],
+      "types": [
+        "참격",
+        "회피"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 63,
+      "name": "남부 세븐 협회 6과",
+      "character": "료슈",
+      "season": 1,
+      "grade": 2,
+      "affiliation": "세븐 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/남부 세븐 협회 6과/10402_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/남부 세븐 협회 6과/10402_gacksung.webp",
+      "keyword": [
+        "파열",
+        "공격 위력 증가",
+        "방어 레벨 감소",
+        "참격 취약"
+      ],
+      "resources": [
+        "나태",
+        "오만",
+        "탐식"
+      ],
+      "types": [
+        "반격",
+        "참격",
+        "타격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 64,
+      "name": "흑운회 와카슈",
+      "character": "료슈",
+      "season": 1,
+      "grade": 3,
+      "affiliation": "흑운회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/흑운회 와카슈/10403_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/흑운회 와카슈/10403_gacksung.webp",
+      "keyword": [
+        "출혈",
+        "출혈 횟수",
+        "마비",
+        "피해량 감소",
+        "공격 레벨 감소"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "방어"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 65,
+      "name": "료.고.파. 주방장",
+      "character": "료슈",
+      "season": 1,
+      "grade": 3,
+      "affiliation": "23구 뒷골목",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/료.고.파. 주방장/10404_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/료.고.파. 주방장/10404_gacksung.webp",
+      "keyword": [
+        "갈증",
+        "출혈",
+        "출혈 횟수",
+        "속박",
+        "신속",
+        "체력 회복"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "질투"
+      ],
+      "types": [
+        "관통",
+        "참격",
+        "회피"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 66,
+      "name": "W사 3등급 정리 요원",
+      "character": "료슈",
+      "season": 2,
+      "grade": 3,
+      "affiliation": "W사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/W사 3등급 정리 요원/10405_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/W사 3등급 정리 요원/10405_gacksung.webp",
+      "keyword": [
+        "충전",
+        "참격 취약",
+        "신속",
+        "충전 역장"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "질투"
+      ],
+      "types": [
+        "참격",
+        "회피"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 67,
+      "name": "LCCB 대리",
+      "character": "료슈",
+      "season": 3,
+      "grade": 2,
+      "affiliation": "LCCB",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/LCCB 대리/10406_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/LCCB 대리/10406_gacksung.webp",
+      "keyword": [
+        "탄환",
+        "호흡",
+        "호흡 횟수",
+        "공격 레벨 감소",
+        "진동",
+        "진동 횟수",
+        "진동 폭발",
+        "파열",
+        "파열 횟수"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 68,
+      "name": "LCB 수감자",
+      "character": "싱클레어",
+      "season": 1,
+      "grade": 1,
+      "affiliation": "LCB",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/LCB 수감자/11001_normal.webp",
+      "afterImage": null,
+      "keyword": [
+        "파열",
+        "공격 위력 증가"
+      ],
+      "resources": [
+        "분노",
+        "오만",
+        "질투"
+      ],
+      "types": [
+        "반격",
+        "참격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 69,
+      "name": "남부 츠바이 협회 6과",
+      "character": "싱클레어",
+      "season": 1,
+      "grade": 2,
+      "affiliation": "츠바이 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/남부 츠바이 협회 6과/11003_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/남부 츠바이 협회 6과/11003_gacksung.webp",
+      "keyword": [
+        "도발치",
+        "보호",
+        "진동",
+        "진동 폭발",
+        "피해량 감소",
+        "타격 취약",
+        "수비 위력 증가"
+      ],
+      "resources": [
+        "나태",
+        "분노",
+        "우울"
+      ],
+      "types": [
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 2,
+      "maxSpeed": 4,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 70,
+      "name": "마리아치 보스",
+      "character": "싱클레어",
+      "season": 1,
+      "grade": 2,
+      "affiliation": "J사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/마리아치 보스/11004_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/마리아치 보스/11004_gacksung.webp",
+      "keyword": [
+        "침잠",
+        "침잠 횟수",
+        "호흡",
+        "호흡 횟수"
+      ],
+      "resources": [
+        "나태",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "타격",
+        "회피"
+      ],
+      "minSpeed": 2,
+      "maxSpeed": 3,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 71,
+      "name": "검계 살수",
+      "character": "싱클레어",
+      "season": 1,
+      "grade": 3,
+      "affiliation": "검계",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/검계 살수/11002_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/검계 살수/11002_gacksung.webp",
+      "keyword": [
+        "호흡",
+        "호흡 횟수",
+        "공격 위력 증가",
+        "마비",
+        "출혈",
+        "피해량 증가"
+      ],
+      "resources": [
+        "분노",
+        "오만",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "반격",
+        "참격"
+      ],
+      "minSpeed": 2,
+      "maxSpeed": 5,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 72,
+      "name": "쥐어들 자",
+      "character": "싱클레어",
+      "season": 1,
+      "grade": 3,
+      "affiliation": "N사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/쥐어들 자/11005_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/쥐어들 자/11005_gacksung.webp",
+      "keyword": [
+        "광신",
+        "화상",
+        "타격 위력 증가",
+        "출혈"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "오만",
+        "우울"
+      ],
+      "types": [
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 8,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 73,
+      "name": "로보토미 E.G.O::홍적",
+      "character": "싱클레어",
+      "season": 2,
+      "grade": 2,
+      "affiliation": "기술해방연합",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/로보토미 E.G.O 홍적/11006_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/로보토미 E.G.O 홍적/11006_gacksung.webp",
+      "keyword": [
+        "부적",
+        "파열",
+        "파열 횟수"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 74,
+      "name": "어금니 보트 센터 해결사",
+      "character": "싱클레어",
+      "season": 2,
+      "grade": 2,
+      "affiliation": "어금니 사무소",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/어금니 보트 센터 해결사/11007_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/어금니 보트 센터 해결사/11007_gacksung.webp",
+      "keyword": [
+        "진동",
+        "진동 횟수",
+        "진동 폭발",
+        "파열 보호"
+      ],
+      "resources": [
+        "우울",
+        "질투",
+        "탐식"
+      ],
+      "types": [
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 75,
+      "name": "남부 섕크 협회 4과 부장",
+      "character": "싱클레어",
+      "season": 3,
+      "grade": 3,
+      "affiliation": "섕크 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/남부 섕크 협회 4과 부장/11008_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/남부 섕크 협회 4과 부장/11008_gacksung.webp",
+      "keyword": [
+        "결투 선포",
+        "호흡",
+        "호흡 횟수",
+        "신속",
+        "1대1 대결",
+        "취약",
+        "관통 피해량 증가"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "회피"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 8,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 76,
+      "name": "LCB 수감자",
+      "character": "이상",
+      "season": 1,
+      "grade": 1,
+      "affiliation": "LCB",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/LCB 수감자/10101_normal.webp",
+      "afterImage": null,
+      "keyword": [
+        "침잠",
+        "침잠 횟수",
+        "취약",
+        "피해량 증가",
+        "정신력 회복"
+      ],
+      "resources": [
+        "나태",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "참격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 8,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 77,
+      "name": "남부 세븐 협회 6과",
+      "character": "이상",
+      "season": 1,
+      "grade": 2,
+      "affiliation": "세븐 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/남부 세븐 협회 6과/10102_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/남부 세븐 협회 6과/10102_gacksung.webp",
+      "keyword": [
+        "파열",
+        "파열 횟수",
+        "마비",
+        "취약",
+        "관통 취약"
+      ],
+      "resources": [
+        "나태",
+        "우울",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 5,
+      "maxSpeed": 8,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 78,
+      "name": "검계 살수",
+      "character": "이상",
+      "season": 1,
+      "grade": 3,
+      "affiliation": "검계",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/검계 살수/10103_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/검계 살수/10103_gacksung.webp",
+      "keyword": [
+        "호흡",
+        "호흡 횟수"
+      ],
+      "resources": [
+        "분노",
+        "오만",
+        "질투"
+      ],
+      "types": [
+        "반격",
+        "참격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 79,
+      "name": "개화 E.G.O::동백",
+      "character": "이상",
+      "season": 2,
+      "grade": 3,
+      "affiliation": "기술해방연합",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/개화 E.G.O 동백/10104_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/개화 E.G.O 동백/10104_gacksung.webp",
+      "keyword": [
+        "침잠",
+        "침잠 횟수",
+        "침잠쇄도",
+        "진동",
+        "진동 횟수",
+        "가중치 증가"
+      ],
+      "resources": [
+        "나태",
+        "오만",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "타격",
+        "회피"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 80,
+      "name": "어금니 사무소 해결사",
+      "character": "이상",
+      "season": 2,
+      "grade": 2,
+      "affiliation": "어금니 사무소",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/어금니 사무소 해결사/10105_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/어금니 사무소 해결사/10105_gacksung.webp",
+      "keyword": [
+        "진동",
+        "진동 횟수",
+        "진동 폭발",
+        "방어 레벨 감소",
+        "버림"
+      ],
+      "resources": [
+        "나태",
+        "분노",
+        "색욕"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 81,
+      "name": "W사 3등급 정리 요원",
+      "character": "이상",
+      "season": 3,
+      "grade": 3,
+      "affiliation": "W사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/W사 3등급 정리 요원/10106_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/W사 3등급 정리 요원/10106_gacksung.webp",
+      "keyword": [
+        "충전",
+        "파열",
+        "파열 횟수",
+        "속박",
+        "차원 균열",
+        "충전 역장",
+        "신속"
+      ],
+      "resources": [
+        "나태",
+        "우울",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "참격",
+        "회피"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 82,
+      "name": "피쿼드호 일등 항해사",
+      "character": "이상",
+      "season": 3,
+      "grade": 2,
+      "affiliation": "피쿼드호",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/피쿼드호 일등 항해사/10107_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/피쿼드호 일등 항해사/10107_gacksung.webp",
+      "keyword": [
+        "호흡",
+        "호흡 횟수",
+        "출혈",
+        "출혈 횟수",
+        "코인 재사용/추가",
+        "속박"
+      ],
+      "resources": [
+        "오만",
+        "질투",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "회피"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 83,
+      "name": "로보토미 E.G.O::마탄",
+      "character": "오티스",
+      "season": 3,
+      "grade": 3,
+      "affiliation": "로보토미 본사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/로보토미 E.G.O 마탄/11107_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/로보토미 E.G.O 마탄/11107_gacksung.webp",
+      "keyword": [
+        "흑염",
+        "마탄",
+        "화상",
+        "피아 식별 불가",
+        "호흡"
+      ],
+      "resources": [
+        "분노",
+        "오만"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 84,
+      "name": "로보토미 E.G.O::초롱",
+      "character": "돈키호테",
+      "season": 3,
+      "grade": 2,
+      "affiliation": "로보토미 본사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/로보토미 E.G.O 초롱/10307_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/로보토미 E.G.O 초롱/10307_gacksung.webp",
+      "keyword": [
+        "도발치",
+        "파열",
+        "파열 횟수",
+        "체력 회복",
+        "코인 재사용/추가"
+      ],
+      "resources": [
+        "색욕",
+        "우울",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "참격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 85,
+      "name": "남부 디에치 협회 4과",
+      "character": "홍루",
+      "season": 3,
+      "grade": 3,
+      "affiliation": "디에치 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/남부 디에치 협회 4과/10608_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/남부 디에치 협회 4과/10608_gacksung.webp",
+      "keyword": [
+        "탐구한 지식",
+        "버림",
+        "침잠",
+        "침잠 횟수",
+        "정신력 회복",
+        "코인 재사용/추가",
+        "피해량 증가"
+      ],
+      "resources": [
+        "나태",
+        "분노",
+        "우울"
+      ],
+      "types": [
+        "참격",
+        "타격",
+        "회피"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 86,
+      "name": "남부 디에치 협회 4과",
+      "character": "이상",
+      "season": 3,
+      "grade": 2,
+      "affiliation": "디에치 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/남부 디에치 협회 4과/10108_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/남부 디에치 협회 4과/10108_gacksung.webp",
+      "keyword": [
+        "탐구한 지식",
+        "버림",
+        "도발치",
+        "침잠 횟수",
+        "침잠"
+      ],
+      "resources": [
+        "나태",
+        "색욕",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 87,
+      "name": "검계 살수",
+      "character": "돈키호테",
+      "season": 3,
+      "grade": 2,
+      "affiliation": "검계",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/검계 살수/10308_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/검계 살수/10308_gacksung.webp",
+      "keyword": [
+        "호흡",
+        "호흡 횟수",
+        "참격 피해량 증가"
+      ],
+      "resources": [
+        "나태",
+        "오만",
+        "질투"
+      ],
+      "types": [
+        "관통",
+        "참격",
+        "회피"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 8,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 88,
+      "name": "검계 우두머리",
+      "character": "뫼르소",
+      "season": 3,
+      "grade": 3,
+      "affiliation": "검계",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/검계 우두머리/10508_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/검계 우두머리/10508_gacksung.webp",
+      "keyword": [
+        "본국검 - 세법 전수",
+        "본국검 - 자법 전수",
+        "본국검술",
+        "호흡",
+        "호흡 횟수",
+        "출혈",
+        "참격 위력 증가",
+        "마비",
+        "공명"
+      ],
+      "resources": [
+        "분노",
+        "오만",
+        "질투"
+      ],
+      "types": [
+        "반격",
+        "참격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 89,
+      "name": "검계 살수",
+      "character": "파우스트",
+      "season": 3,
+      "grade": 3,
+      "affiliation": "검계",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/검계 살수/10208_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/검계 살수/10208_gacksung.webp",
+      "keyword": [
+        "홍매화",
+        "호흡",
+        "호흡 횟수",
+        "속박",
+        "참격 취약",
+        "방어 레벨 감소"
+      ],
+      "resources": [
+        "나태",
+        "오만",
+        "우울"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "참격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 8,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 90,
+      "name": "흑운회 부조장",
+      "character": "그레고르",
+      "season": 3,
+      "grade": 2,
+      "affiliation": "흑운회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/흑운회 부조장/11208_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/흑운회 부조장/11208_gacksung.webp",
+      "keyword": [
+        "출혈",
+        "공격 레벨 감소",
+        "출혈 횟수",
+        "속박",
+        "공격 위력 감소",
+        "더하기 코인 약화"
+      ],
+      "resources": [
+        "나태",
+        "색욕",
+        "우울"
+      ],
+      "types": [
+        "방어",
+        "참격",
+        "타격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 91,
+      "name": "남부 리우 협회 4과 부장",
+      "character": "로쟈",
+      "season": 3,
+      "grade": 3,
+      "affiliation": "리우 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/남부 리우 협회 4과 부장/10908_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/남부 리우 협회 4과 부장/10908_gacksung.webp",
+      "keyword": [
+        "화상",
+        "화상 횟수",
+        "분노 피해량 증가",
+        "공격 위력 증가"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "오만"
+      ],
+      "types": [
+        "관통",
+        "반격",
+        "타격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 92,
+      "name": "남부 리우 협회 4과",
+      "character": "료슈",
+      "season": 3,
+      "grade": 2,
+      "affiliation": "리우 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/남부 리우 협회 4과/10407_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/남부 리우 협회 4과/10407_gacksung.webp",
+      "keyword": [
+        "화상",
+        "화상 횟수"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "참격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 93,
+      "name": "남부 외우피 협회 3과",
+      "character": "히스클리프",
+      "season": 3,
+      "grade": 3,
+      "affiliation": "외우피 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/남부 외우피 협회 3과/10708_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/남부 외우피 협회 3과/10708_gacksung.webp",
+      "keyword": [
+        "진동 - 붕괴",
+        "진폭 변환",
+        "진동",
+        "진동 횟수",
+        "진동 폭발"
+      ],
+      "resources": [
+        "오만",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "참격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 94,
+      "name": "워더링하이츠 치프 버틀러",
+      "character": "오티스",
+      "season": 4,
+      "grade": 3,
+      "affiliation": "워더링하이츠",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/워더링하이츠 치프 버틀러/11108_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/워더링하이츠 치프 버틀러/11108_gacksung.webp",
+      "keyword": [
+        "저택의 메아리",
+        "침잠",
+        "침잠 횟수",
+        "공격 레벨 증가",
+        "정신력 회복"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "우울"
+      ],
+      "types": [
+        "타격",
+        "회피"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 95,
+      "name": "데드레빗츠 보스",
+      "character": "뫼르소",
+      "season": 4,
+      "grade": 2,
+      "affiliation": "데드레빗츠",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/데드레빗츠 보스/10509_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/데드레빗츠 보스/10509_gacksung.webp",
+      "keyword": [
+        "파열",
+        "파열 횟수",
+        "공격 레벨 감소"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "반격",
+        "타격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 96,
+      "name": "에드가 가문 승계자",
+      "character": "그레고르",
+      "season": 4,
+      "grade": 3,
+      "affiliation": "에드가 가문",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/에드가 가문 승계자/11209_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/에드가 가문 승계자/11209_gacksung.webp",
+      "keyword": [
+        "침잠",
+        "침잠 횟수",
+        "더하기 코인 강화",
+        "신속",
+        "피해량 증가",
+        "취약",
+        "우울 피해량 증가"
+      ],
+      "resources": [
+        "색욕",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "참격",
+        "회피"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 97,
+      "name": "워더링하이츠 버틀러",
+      "character": "파우스트",
+      "season": 4,
+      "grade": 2,
+      "affiliation": "워더링하이츠",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/워더링하이츠 버틀러/10209_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/워더링하이츠 버틀러/10209_gacksung.webp",
+      "keyword": [
+        "저택의 메아리",
+        "침잠",
+        "침잠 횟수"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "우울"
+      ],
+      "types": [
+        "방어",
+        "참격",
+        "타격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 98,
+      "name": "에드가 가문 치프 버틀러",
+      "character": "료슈",
+      "season": 4,
+      "grade": 3,
+      "affiliation": "에드가 가문",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/에드가 가문 치프 버틀러/10408_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/에드가 가문 치프 버틀러/10408_gacksung.webp",
+      "keyword": [
+        "버.표",
+        "호흡",
+        "호흡 횟수",
+        "속박",
+        "신속",
+        "코인 재사용/추가",
+        "가중치 증가"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "오만"
+      ],
+      "types": [
+        "참격",
+        "회피"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 8,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 99,
+      "name": "에드가 가문 버틀러",
+      "character": "이스마엘",
+      "season": 4,
+      "grade": 2,
+      "affiliation": "에드가 가문",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/에드가 가문 버틀러/10809_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/에드가 가문 버틀러/10809_gacksung.webp",
+      "keyword": [
+        "호흡",
+        "호흡 횟수",
+        "침잠",
+        "침잠 횟수",
+        "신속",
+        "방어 레벨 감소",
+        "참격 취약",
+        "속박"
+      ],
+      "resources": [
+        "나태",
+        "우울",
+        "탐식"
+      ],
+      "types": [
+        "방어",
+        "참격",
+        "타격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 100,
+      "name": "약지 점묘파 스튜던트",
+      "character": "이상",
+      "season": 4,
+      "grade": 3,
+      "affiliation": "약지",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/약지 점묘파 스튜던트/10109_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/약지 점묘파 스튜던트/10109_gacksung.webp",
+      "keyword": [
+        "무작위 디버프",
+        "출혈",
+        "코인 재사용/추가",
+        "공격 레벨 증가"
+      ],
+      "resources": [
+        "나태",
+        "색욕",
+        "우울"
+      ],
+      "types": [
+        "관통",
+        "방어"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 101,
+      "name": "약지 점묘파 스튜던트",
+      "character": "오티스",
+      "season": 4,
+      "grade": 2,
+      "affiliation": "약지",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/약지 점묘파 스튜던트/11109_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/약지 점묘파 스튜던트/11109_gacksung.webp",
+      "keyword": [
+        "무작위 디버프",
+        "출혈",
+        "코인 재사용/추가",
+        "신속",
+        "관통 피해량 증가",
+        "관통 위력 증가"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "방어"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 102,
+      "name": "피쿼드호 선장",
+      "character": "이스마엘",
+      "season": 3,
+      "grade": 3,
+      "affiliation": "피쿼드호",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/피쿼드호 선장/10808_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/피쿼드호 선장/10808_gacksung.webp",
+      "keyword": [
+        "원호 공격",
+        "가열된 가스 작살",
+        "과열된 가스 작살",
+        "출혈",
+        "출혈 횟수",
+        "호흡",
+        "호흡 횟수",
+        "화상",
+        "화상 횟수",
+        "공격 레벨 증가",
+        "방어 레벨 증가",
+        "보호",
+        "관통 위력 증가",
+        "오만 위력 증가",
+        "공명",
+        "정신력 회복"
+      ],
+      "resources": [
+        "분노",
+        "오만",
+        "질투"
+      ],
+      "types": [
+        "관통",
+        "방어"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 103,
+      "name": "새벽 사무소 해결사",
+      "character": "싱클레어",
+      "season": 4,
+      "grade": 3,
+      "affiliation": "새벽 사무소",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/새벽 사무소 해결사/11009_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/새벽 사무소 해결사/11009_gacksung.webp",
+      "keyword": [
+        "불안정한 격정",
+        "화상",
+        "가중치 증가"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "참격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 110,
+      "name": "20구 유로지비",
+      "character": "홍루",
+      "season": 4,
+      "grade": 3,
+      "affiliation": "유로지비",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/20구 유로지비/10609_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/20구 유로지비/10609_gacksung.webp",
+      "keyword": [
+        "진동 - 반향",
+        "진폭 얽힘",
+        "진동",
+        "진동 횟수",
+        "진동 폭발",
+        "피해량 증가"
+      ],
+      "resources": [
+        "나태",
+        "우울",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 111,
+      "name": "20구 유로지비",
+      "character": "료슈",
+      "season": 4,
+      "grade": 2,
+      "affiliation": "유로지비",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/20구 유로지비/10409_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/20구 유로지비/10409_gacksung.webp",
+      "keyword": [
+        "진동",
+        "진동 횟수",
+        "진동 폭발"
+      ],
+      "resources": [
+        "나태",
+        "색욕",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 112,
+      "name": "T사 3등급 징수직 직원",
+      "character": "돈키호테",
+      "season": 4,
+      "grade": 3,
+      "affiliation": "T사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/T사 3등급 징수직 직원/10309_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/T사 3등급 징수직 직원/10309_gacksung.webp",
+      "keyword": [
+        "시간 대여",
+        "시간 유예",
+        "진동 - 사슬",
+        "진동",
+        "진동 횟수",
+        "진동 폭발",
+        "도발치",
+        "진폭 변환"
+      ],
+      "resources": [
+        "나태",
+        "오만",
+        "탐식"
+      ],
+      "types": [
+        "방어",
+        "참격",
+        "타격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 113,
+      "name": "T사 2등급 징수직 직원",
+      "character": "로쟈",
+      "season": 4,
+      "grade": 2,
+      "affiliation": "T사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/T사 2등급 징수직 직원/10909_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/T사 2등급 징수직 직원/10909_gacksung.webp",
+      "keyword": [
+        "시간 대여",
+        "시간 유예",
+        "진동",
+        "진동 횟수",
+        "진동 폭발"
+      ],
+      "resources": [
+        "나태",
+        "분노",
+        "질투"
+      ],
+      "types": [
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 114,
+      "name": "남부 디에치 협회 4과 부장",
+      "character": "뫼르소",
+      "season": 4,
+      "grade": 3,
+      "affiliation": "디에치 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/남부 디에치 협회 4과 부장/10510_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/남부 디에치 협회 4과 부장/10510_gacksung.webp",
+      "keyword": [
+        "버림",
+        "탐구한 지식",
+        "지식 단련",
+        "침잠 횟수",
+        "침잠",
+        "도발치",
+        "관통 피래향 증가",
+        "타격 피해량 증가"
+      ],
+      "resources": [
+        "나태",
+        "우울",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 115,
+      "name": "W사 3등급 정리 요원 팀장",
+      "character": "오티스",
+      "season": 4,
+      "grade": 3,
+      "affiliation": "W사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/W사 3등급 정리 요원 팀장/11110_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/W사 3등급 정리 요원 팀장/11110_gacksung.webp",
+      "keyword": [
+        "부하",
+        "충전",
+        " 충전 횟수",
+        "충전 역장",
+        "파열",
+        "속박",
+        "합 위력 증가",
+        "공명"
+      ],
+      "resources": [
+        "오만",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "방어",
+        "참격",
+        "타격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 116,
+      "name": "멀티크랙 사무소 대표",
+      "character": "파우스트",
+      "season": 4,
+      "grade": 3,
+      "affiliation": "멀티크랙 사무소",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/멀티크랙 사무소 대표/10210_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/멀티크랙 사무소 대표/10210_gacksung.webp",
+      "keyword": [
+        "충전",
+        "충전 횟수",
+        "질투 취약",
+        "공명"
+      ],
+      "resources": [
+        "색욕",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "방어",
+        "참격",
+        "타격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 117,
+      "name": "멀티크랙 사무소 해결사",
+      "character": "히스클리프",
+      "season": 4,
+      "grade": 2,
+      "affiliation": "멀티크랙 사무소",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/멀티크랙 사무소 해결사/10709_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/멀티크랙 사무소 해결사/10709_gacksung.webp",
+      "keyword": [
+        "광전",
+        "충전",
+        "충전 횟수",
+        "방어 레벨 감소",
+        "체력 회복 감소",
+        "타격 취약",
+        "신속",
+        "합 위력 증가"
+      ],
+      "resources": [
+        "분노",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "방어",
+        "참격",
+        "타격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 118,
+      "name": "와일드헌트",
+      "character": "히스클리프",
+      "season": 4,
+      "grade": 3,
+      "affiliation": "워더링하이츠",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/와일드헌트/10710_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/와일드헌트/10710_gacksung.webp",
+      "keyword": [
+        "관",
+        "와일드헌트",
+        "듀라한",
+        "다가오는 파탄",
+        "침잠",
+        "침잠 횟수",
+        "가중치 증가",
+        "정신력 회복",
+        "공격 레벨 증가",
+        "공격 위력 증가"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "반격",
+        "참격",
+        "타격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 8,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 119,
+      "name": "로보토미 E.G.O::적안 · 참회",
+      "character": "료슈",
+      "season": 4,
+      "grade": 3,
+      "affiliation": "로보토미 본사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/로보토미 E.G.O::적안 · 참회/10410_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/로보토미 E.G.O::적안 · 참회/10410_gacksung.webp",
+      "keyword": [
+        "적안",
+        "참회",
+        "하얗게 태워버렸군",
+        "출혈",
+        "신속",
+        "체력 회복",
+        "정신력 회복",
+        "속박",
+        "공격 위력 감소",
+        "공명"
+      ],
+      "resources": [
+        "색욕",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "반격",
+        "타격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 120,
+      "name": "로보토미 E.G.O::엄숙한 애도",
+      "character": "이상",
+      "season": 4,
+      "grade": 3,
+      "affiliation": "로보토미 본사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/로보토미 E.G.O::엄숙한 애도/10110_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/로보토미 E.G.O::엄숙한 애도/10110_gacksung.webp",
+      "keyword": [
+        "산나비·죽은나비",
+        "나비",
+        "재장전 - 이상",
+        "침잠",
+        "침잠 횟수",
+        "신속",
+        "공명"
+      ],
+      "resources": [
+        "나태",
+        "오만",
+        "우울"
+      ],
+      "types": [
+        "관통",
+        "방어"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 8,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 121,
+      "name": "북부 제뱌찌 협회 3과",
+      "character": "로쟈",
+      "season": 4,
+      "grade": 3,
+      "affiliation": "제뱌찌 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/북부 제뱌찌 협회 3과/10910_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/북부 제뱌찌 협회 3과/10910_gacksung.webp",
+      "keyword": [
+        "딜리버리 캐리어 - 로쟈",
+        "전략적 휴식 복지 모드",
+        "파열",
+        "신속",
+        "방어 레벨 감소",
+        "파열 횟수",
+        "합 위력 증가",
+        "코인 재사용/추가"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "탐식"
+      ],
+      "types": [
+        "반격",
+        "참격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 122,
+      "name": "서부 츠바이 협회 3과",
+      "character": "이스마엘",
+      "season": 4,
+      "grade": 3,
+      "affiliation": "츠바이 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/서부 츠바이 협회 3과/10810_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/서부 츠바이 협회 3과/10810_gacksung.webp",
+      "keyword": [
+        "방어 태세",
+        "파괴 불가 코인",
+        "합 가능 가드",
+        "도발치",
+        "방어 레벨 증가",
+        "진동",
+        "진동 횟수",
+        "진동 폭발",
+        "공격 위력 감소"
+      ],
+      "resources": [
+        "오만",
+        "질투",
+        "탐식"
+      ],
+      "types": [
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 123,
+      "name": "서부 섕크 협회 3과",
+      "character": "뫼르소",
+      "season": 5,
+      "grade": 3,
+      "affiliation": "섕크 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/서부 섕크 협회 3과/10511_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/서부 섕크 협회 3과/10511_gacksung.webp",
+      "keyword": [
+        "집중 공격",
+        "파열",
+        "파열 횟수",
+        "호흡",
+        "호흡 횟수",
+        "신속",
+        "코인 재사용/추가",
+        "정신력 회복"
+      ],
+      "resources": [
+        "오만",
+        "우울",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "회피"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 124,
+      "name": "서부 츠바이 협회 3과",
+      "character": "싱클레어",
+      "season": 5,
+      "grade": 2,
+      "affiliation": "츠바이 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/서부 츠바이 협회 3과/11010_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/서부 츠바이 협회 3과/11010_gacksung.webp",
+      "keyword": [
+        "파괴 불가 코인",
+        "합 가능 가드",
+        "도발치",
+        "방어 레벨 증가",
+        "진동",
+        "진동 횟수",
+        "진동 폭발",
+        "신속"
+      ],
+      "resources": [
+        "나태",
+        "색욕",
+        "우울"
+      ],
+      "types": [
+        "방어",
+        "참격",
+        "타격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 125,
+      "name": "라만차랜드 이발사",
+      "character": "오티스",
+      "season": 5,
+      "grade": 3,
+      "affiliation": "혈귀",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/라만차랜드 이발사/11111_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/라만차랜드 이발사/11111_gacksung.webp",
+      "keyword": [
+        "재봉 대상",
+        "핏빛 가위날",
+        "혈찬",
+        "누적 소모 혈찬",
+        "출혈",
+        "출혈 횟수",
+        "가중치 증가",
+        "체력 회복"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "탐식"
+      ],
+      "types": [
+        "반격",
+        "참격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 126,
+      "name": "송곳니 사냥 사무소 해결사",
+      "character": "홍루",
+      "season": 5,
+      "grade": 2,
+      "affiliation": "송곳니 사냥 사무소",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/송곳니 사냥 사무소 해결사/Fanghunt_Office_Fixer_Hong_Lu_Full.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/송곳니 사냥 사무소 해결사/Fanghunt_Office_Fixer_Hong_Lu_Full_Uptied.webp",
+      "keyword": [
+        "파열",
+        "파열 횟수",
+        "체력 회복 감소",
+        "코인 재사용/추가",
+        "방어 레벨 감소"
+      ],
+      "resources": [
+        "분노",
+        "오만",
+        "탐식"
+      ],
+      "types": [
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 127,
+      "name": "라만차랜드 신부",
+      "character": "그레고르",
+      "season": 5,
+      "grade": 3,
+      "affiliation": "혈귀",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/라만차랜드 신부/The_Priest_of_La_Manchaland_Gregor_Full.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/라만차랜드 신부/The_Priest_of_La_Manchaland_Gregor_Full_Uptied.webp",
+      "keyword": [
+        "닳아버린 마음",
+        "피로 물든 손",
+        "혈찬",
+        "누적 소모 혈찬",
+        "출혈",
+        "출혈 횟수",
+        "파열",
+        "파열 횟수",
+        "도발치",
+        "코인 재사용/추가",
+        "체력 회복"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "탐식"
+      ],
+      "types": [
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 128,
+      "name": "라만차랜드 공주",
+      "character": "로쟈",
+      "season": 5,
+      "grade": 3,
+      "affiliation": "혈귀",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/라만차랜드 공주/10911_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/라만차랜드 공주/10911_gacksung.webp",
+      "keyword": [
+        "피어나는 가시",
+        "축제의 열기",
+        "혈찬",
+        "누적 소모 혈찬",
+        "출혈",
+        "출혈 횟수",
+        "파열",
+        "파열 횟수",
+        "공격 위력 증가",
+        "체력 회복",
+        "공명"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "질투"
+      ],
+      "types": [
+        "관통",
+        "반격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 3
+    },
+    {
+      "id": 129,
+      "name": "북부 제뱌찌 협회 3과",
+      "character": "싱클레어",
+      "season": 5,
+      "grade": 3,
+      "affiliation": "제뱌찌 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/북부 제뱌찌 협회 3과/11011_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/북부 제뱌찌 협회 3과/11011_gaksung.webp",
+      "keyword": [
+        "딜리버리 캐리어 - 싱클레어",
+        "전략적 휴식 복지 모드",
+        "파열",
+        "파열 횟수",
+        "방어 레벨 감소",
+        "신속",
+        "합 위력 증가"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "탐식"
+      ],
+      "types": [
+        "반격",
+        "타격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 130,
+      "name": "라만차랜드 실장",
+      "character": "돈키호테",
+      "season": 5,
+      "grade": 3,
+      "affiliation": "혈귀",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/라만차랜드 실장/10310_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/라만차랜드 실장/10310_gaksung.webp",
+      "keyword": [
+        "경혈",
+        "일렁임[혈귀]",
+        "책임감",
+        "혈찬",
+        "누적 소모 혈찬",
+        "공용 누적 소모 혈찬",
+        "출혈",
+        "출혈 횟수",
+        "파괴 불가 코인",
+        "피해량 증가",
+        "체력 회복",
+        "가중치 증가"
+      ],
+      "resources": [
+        "나태",
+        "분노",
+        "색욕"
+      ],
+      "types": [
+        "관통",
+        "반격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 2
+    },
+    {
+      "id": 131,
+      "name": "마침표 사무소 해결사",
+      "character": "히스클리프",
+      "season": 5,
+      "grade": 3,
+      "affiliation": "마침표 사무소",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/마침표 사무소 해결사/10711_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/마침표 사무소 해결사/10711_gacksung.webp",
+      "keyword": [
+        "탄환 - 로직 아틀리에",
+        "집중[저격]",
+        "근접 지원",
+        "후방 지원 배치",
+        "파괴 불가 코인",
+        "합 가능 가드",
+        "탄환",
+        "재장전",
+        "호흡",
+        "호흡 횟수",
+        "신속",
+        "관통 취약",
+        "관통 내성 약화"
+      ],
+      "resources": [
+        "오만",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "회피"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 8,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 132,
+      "name": "마침표 사무소 대표",
+      "character": "홍루",
+      "season": 5,
+      "grade": 3,
+      "affiliation": "마침표 사무소",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/마침표 사무소 해결사/10611_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/마침표 사무소 해결사/10611_gacksung.webp",
+      "keyword": [
+        "타겟 포착",
+        "파괴 불가 코인",
+        "탄환",
+        "재장전",
+        "호흡",
+        "호흡 횟수",
+        "속박",
+        "공격 위력 감소",
+        "관통 취약",
+        "합 가능 가드",
+        "공명"
+      ],
+      "resources": [
+        "나태",
+        "오만",
+        "우울"
+      ],
+      "types": [
+        "관통",
+        "반격",
+        "참격",
+        "회피"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 133,
+      "name": "LCE E.G.O::초롱",
+      "character": "이상",
+      "season": 5,
+      "grade": 2,
+      "affiliation": "LCE",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/LCE E.G.O::초롱/10111_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/LCE E.G.O::초롱/10111_gacksung.webp",
+      "keyword": [
+        "미끼 요정",
+        "파괴 불가 코인",
+        "도발치",
+        "파열",
+        "파열 횟수",
+        "정신력 회복",
+        "속박",
+        "자원 변경"
+      ],
+      "resources": [
+        "나태",
+        "질투",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "반격",
+        "타격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 134,
+      "name": "LCE E.G.O::홍염살",
+      "character": "파우스트",
+      "season": 5,
+      "grade": 3,
+      "affiliation": "LCE",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/LCE E.G.O::홍염살/10211_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/LCE E.G.O::홍염살/10211_gacksung.webp",
+      "keyword": [
+        "화상",
+        "화상 횟수",
+        "공격 레벨 증가",
+        "자원 변경",
+        "가중치 증가"
+      ],
+      "resources": [
+        "나태",
+        "분노",
+        "오만"
+      ],
+      "types": [
+        "타격",
+        "회피"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 135,
+      "name": "흑운회 와카슈",
+      "character": "히스클리프",
+      "season": 5,
+      "grade": 3,
+      "affiliation": "흑운회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/흑운회 와카슈/10712_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/흑운회 와카슈/10712_gaksung.webp",
+      "keyword": [
+        "흑운도",
+        "임전",
+        "구름 장벽",
+        "출혈",
+        "출혈 횟수",
+        "수비 위력 증가",
+        "공격 레벨 감소",
+        "참격 취약",
+        "참격 위력 증가",
+        "코인 재사용/추가"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "오만"
+      ],
+      "types": [
+        "반격",
+        "참격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 136,
+      "name": "흑운회 부조장",
+      "character": "이스마엘",
+      "season": 5,
+      "grade": 3,
+      "affiliation": "흑운회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/흑운회 부조장/10811_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/흑운회 부조장/10811_gaksung.webp",
+      "keyword": [
+        "흑운도",
+        "임전",
+        "검은 구름",
+        "출혈",
+        "출혈 횟수",
+        "공격 레벨 감소",
+        "피해량 증가",
+        "참격 취약",
+        "참격 위력 증가",
+        "공명"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "질투"
+      ],
+      "types": [
+        "참격",
+        "회피"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 137,
+      "name": "남부 리우 협회 3과",
+      "character": "이상",
+      "season": 5,
+      "grade": 3,
+      "affiliation": "리우 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/남부 리우 협회 3과/10112_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/남부 리우 협회 3과/10112_gaksung.webp",
+      "keyword": [
+        "화상",
+        "화상 횟수",
+        "정신력 회복",
+        "공명"
+      ],
+      "resources": [
+        "나태",
+        "분노",
+        "질투"
+      ],
+      "types": [
+        "반격",
+        "참격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 138,
+      "name": "불주먹 사무소 생존자",
+      "character": "그레고르",
+      "season": 5,
+      "grade": 3,
+      "affiliation": "불주먹 사무소",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/불주먹 사무소 생존자/11211_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/불주먹 사무소 생존자/11211_gacksung.webp",
+      "keyword": [
+        "12구산 연료",
+        "과열 연료",
+        "화상",
+        "화상 횟수",
+        "타격 피해량 증가"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "우울"
+      ],
+      "types": [
+        "반격",
+        "타격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 139,
+      "name": "동부 섕크 협회 3과",
+      "character": "돈키호테",
+      "season": 5,
+      "grade": 3,
+      "affiliation": "섕크 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/동부 섕크 협회 3과/10311_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/동부 섕크 협회 3과/10311_gacksung.webp",
+      "keyword": [
+        "점혈 - 돈키호테",
+        "화상",
+        "화상 횟수",
+        "호흡",
+        "호흡 횟수",
+        "신속",
+        "방어 레벨 감소"
+      ],
+      "resources": [
+        "분노",
+        "오만",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "회피"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 140,
+      "name": "흑수 - 묘",
+      "character": "오티스",
+      "season": 5,
+      "grade": 3,
+      "affiliation": "흑수",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/흑수 - 묘/11112_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/흑수 - 묘/11112_gacksung.webp",
+      "keyword": [
+        "각력 [묘]",
+        "주살 [신속]",
+        "파열",
+        "파열 횟수",
+        "신속",
+        "코인 재사용/추가"
+      ],
+      "resources": [
+        "나태",
+        "우울",
+        "탐식"
+      ],
+      "types": [
+        "반격",
+        "참격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 141,
+      "name": "흑수 - 묘",
+      "character": "료슈",
+      "season": 5,
+      "grade": 3,
+      "affiliation": "흑수",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/흑수 - 묘/10411_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/흑수 - 묘/10411_gacksung.webp",
+      "keyword": [
+        "각력 [묘]",
+        "주살 [신속]",
+        "파열",
+        "파열 횟수",
+        "신속",
+        "코인 재사용/추가"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "탐식"
+      ],
+      "types": [
+        "반격",
+        "참격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 142,
+      "name": "중지 작은 아우",
+      "character": "싱클레어",
+      "season": 5,
+      "grade": 3,
+      "affiliation": "중지",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/중지 작은 아우/11012_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/중지 작은 아우/11012_gacksung.webp",
+      "keyword": [
+        "앙갚음 장부 [싱클레어]",
+        "복수 대상",
+        "출혈",
+        "도발치",
+        "방어 레벨 증가",
+        "공격 레벨 증가",
+        "정신력 회복",
+        "공명"
+      ],
+      "resources": [
+        "질투",
+        "탐식"
+      ],
+      "types": [
+        "반격",
+        "타격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 143,
+      "name": "R사 제 4무리 순록팀",
+      "character": "홍루",
+      "season": 5,
+      "grade": 3,
+      "affiliation": "R사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/R사 제 4무리 순록팀/10612_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/R사 제 4무리 순록팀/10612_gacksung.webp",
+      "keyword": [
+        "피아 식별 불가",
+        "광역 난사",
+        "충전",
+        "충전 횟수",
+        "침잠",
+        "침잠 횟수",
+        "가중치 증가"
+      ],
+      "resources": [
+        "분노",
+        "질투",
+        "탐식"
+      ],
+      "types": [
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 145,
+      "name": "흑수 - 사",
+      "character": "그레고르",
+      "season": 6,
+      "grade": 3,
+      "affiliation": "흑수",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/흑수-사/11212_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/흑수-사/11212_gacksung.webp",
+      "keyword": [
+        "주살 [독]",
+        "사완",
+        "파열",
+        "호흡",
+        "파괴 불가 코인",
+        "보유"
+      ],
+      "resources": [
+        "오만",
+        "질투",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "참격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 146,
+      "name": "흑수 - 사",
+      "character": "로쟈",
+      "season": 6,
+      "grade": 3,
+      "affiliation": "흑수",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/흑수-사/10912_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/흑수-사/10912_gacksung.webp",
+      "keyword": [
+        "주살 [독]",
+        "사완",
+        "광역난사",
+        "파열",
+        "호흡",
+        "파괴 불가 코인",
+        "보유"
+      ],
+      "resources": [
+        "우울",
+        "질투",
+        "탐식"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "참격"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 3
+    },
+    {
+      "id": 147,
+      "name": "흑수 - 묘 필두",
+      "character": "파우스트",
+      "season": 6,
+      "grade": 3,
+      "affiliation": "흑수",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/흑수 - 묘 필두/10212_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/흑수 - 묘 필두/10212_gacksung.webp",
+      "keyword": [
+        "주살 [신속]",
+        "주살 [파]",
+        "붕괴 표식",
+        "각력 [묘]",
+        "원호 방어",
+        "천구성도",
+        "파열",
+        "파열 횟수",
+        "코인 재사용/추가",
+        "신속",
+        "파괴 불가 코인",
+        "합 가능 가드",
+        "호흡",
+        "호흡 횟수",
+        "공격 레벨 증가",
+        "보호"
+      ],
+      "resources": [
+        "나태",
+        "오만",
+        "탐식"
+      ],
+      "types": [
+        "반격",
+        "방어",
+        "참격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 148,
+      "name": "가주 후보",
+      "character": "이스마엘",
+      "season": 6,
+      "grade": 3,
+      "affiliation": "가씨 가문",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/가주 후보/10812_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/가주 후보/10812_gacksung.webp",
+      "keyword": [
+        "시[始]",
+        "대[待]",
+        "원[援]",
+        "전장 퇴각",
+        "파열",
+        "파열 횟수",
+        "호흡",
+        "호흡 횟수",
+        "공격 레벨 증가",
+        "방어 레벨 감소",
+        "가중치 증가"
+      ],
+      "resources": [
+        "우울",
+        "질투",
+        "탐식"
+      ],
+      "types": [
+        "참격",
+        "타격",
+        "회피"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 149,
+      "name": "동부 엄지 솔다토 II",
+      "character": "싱클레어",
+      "season": 6,
+      "grade": 3,
+      "affiliation": "엄지",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/동부 엄지 솔다토 II/11013_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/동부 엄지 솔다토 II/11013_gacksung.webp",
+      "keyword": [
+        "진동 - 작열",
+        "작열 추진탄",
+        "탄환",
+        "화상",
+        "화상 횟수",
+        "진동",
+        "진동 횟수",
+        "파괴 불가 코인"
+      ],
+      "resources": [
+        "나태",
+        "분노",
+        "색욕",
+        "오만"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "참격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 150,
+      "name": "동부 엄지 카포 IIII",
+      "character": "뫼르소",
+      "season": 6,
+      "grade": 3,
+      "affiliation": "엄지",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/동부 엄지 카포 IIII/10512_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/동부 엄지 카포 IIII/10512_gacksung.webp",
+      "keyword": [
+        "진동 - 작열",
+        "호표탄",
+        "맹호표탄",
+        "강기 [剛氣]",
+        "강기 - 신 [剛氣-心]",
+        "오버히트",
+        "탄환",
+        "화상",
+        "화상 횟수",
+        "진동",
+        "진동 횟수"
+      ],
+      "resources": [
+        "나태",
+        "분노",
+        "색욕"
+      ],
+      "types": [
+        "참격",
+        "타격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 151,
+      "name": "N사 E.G.O::흉탄",
+      "character": "이상",
+      "season": 6,
+      "grade": 3,
+      "affiliation": "N사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/N사 E.G.O::흉탄/10113_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/N사 E.G.O::흉탄/10113_gacksung.webp",
+      "keyword": [
+        "흉탄",
+        "찢어진 추억",
+        "호흡",
+        "호흡 횟수",
+        "출혈",
+        "출혈 횟수",
+        "피아 식별 불가",
+        "파괴 불가 코인",
+        "가���치 증가",
+        "정신력 회복"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "오만"
+      ],
+      "types": [
+        "관통",
+        "타격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 2
+    },
+    {
+      "id": 152,
+      "name": "로보토미 E.G.O::눈물로 벼려낸 검",
+      "character": "로쟈",
+      "season": 6,
+      "grade": 3,
+      "affiliation": "로보토미 본사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/로보토미 E.G.O::눈물로 벼려낸 검/10913_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/로보토미 E.G.O::눈물로 벼려낸 검/10913_gacksung.webp",
+      "keyword": [
+        "지키는 검",
+        "깊은 눈물",
+        "눈물 벼리기",
+        "꿰뚫는 검",
+        "가호",
+        "절망",
+        "침잠",
+        "침잠 횟수",
+        "충전 횟수",
+        "보호",
+        "합 위력 증가",
+        "피해량 증가",
+        "코인 재사용/추가",
+        "정신력 회복",
+        "파괴 불가 코인"
+      ],
+      "resources": [
+        "오만",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "관통",
+        "반격",
+        "방어"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 153,
+      "name": "로보토미 E.G.O::사랑과 증오의 이름으로",
+      "character": "돈키호테",
+      "season": 6,
+      "grade": 3,
+      "affiliation": "로보토미 본사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/로보토미 E.G.O::사랑과 증오의 이름으로/10312_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/Identity/로보토미 E.G.O::사랑과 증오의 이름으로/10312_gacksung.webp",
+      "keyword": [
+        "마법소녀 등장!",
+        "매지컬 아르카나",
+        "악당 표식",
+        "역변 - 리버스드",
+        "히스테리",
+        "사랑 증오",
+        "파열",
+        "가중치 증가",
+        "침잠",
+        "충전 횟수"
+      ],
+      "resources": [
+        "분노",
+        "질투"
+      ],
+      "types": [
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 154,
+      "name": "T사 3등급 강력징수직 직원",
+      "character": "오티스",
+      "season": 6,
+      "grade": 3,
+      "affiliation": "T사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/T사 3등급 강력징수직 직원/11113_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/T사 3등급 강력징수직 직원/11113_gacksung.webp",
+      "keyword": [
+        "강력 징수 집행",
+        "시간 대여",
+        "시간 유예",
+        "진동 - 사슬",
+        "진폭 변환",
+        "진폭 얽힘",
+        "진동",
+        "진동 횟수",
+        "속박",
+        "파괴 불가 코인"
+      ],
+      "resources": [
+        "나태",
+        "색욕",
+        "오만"
+      ],
+      "types": [
+        "방어",
+        "타격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 155,
+      "name": "홍원 군주",
+      "character": "홍루",
+      "season": 6,
+      "grade": 3,
+      "affiliation": "H사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/홍원 군주/10613_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/Identity/홍원 군주/10613_gacksung.webp",
+      "keyword": [
+        "사중구활",
+        "존명",
+        "몰아침",
+        "뜻에 따라, 베겠습니다.",
+        "호위",
+        "모든 흑수의 주인",
+        "흑수환염",
+        "전장 퇴각",
+        "오혈",
+        "파열",
+        "파열 횟수",
+        "호흡",
+        "호흡 횟수",
+        "수비 위력 증가",
+        "참격 위력 증가",
+        "방어 레벨 감소",
+        "참격 내성 약화",
+        "공격 위력 증가",
+        "정신력 회복",
+        "가중치 증가"
+      ],
+      "resources": [
+        "오만",
+        "우울",
+        "탐식"
+      ],
+      "types": [
+        "반격",
+        "방어",
+        "참격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 8,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 156,
+      "name": "흑수 - 유",
+      "character": "싱클레어",
+      "season": 6,
+      "grade": 3,
+      "affiliation": "흑수",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/흑수 - 유/11013_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/Identity/흑수 - 유/11013_gaksung.webp",
+      "keyword": [
+        "혈염 [血炎]",
+        "파열",
+        "파열 횟수",
+        "화상",
+        "화상 횟수",
+        "광역 난사",
+        "분노 피해량 증가",
+        "탐식 피해량 증가",
+        "공격 레벨 증가",
+        "방어 레벨 증가"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "탐식"
+      ],
+      "types": [
+        "반격",
+        "참격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 3
+    },
+    {
+      "id": 157,
+      "name": "흑수 - 오 필두",
+      "character": "이상",
+      "season": 6,
+      "grade": 3,
+      "affiliation": "흑수",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/흑수 - 오 필두/10114_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/흑수 - 오 필두/10114_gaksung.webp",
+      "keyword": [
+        "각력 [오]",
+        "적진 주파",
+        "호령",
+        "뇌진탕",
+        "파열",
+        "파열 횟수",
+        "진동",
+        "진동 횟수",
+        "속박",
+        "파괴 불가 코인",
+        "합 가능 가드"
+      ],
+      "resources": [
+        "나태",
+        "질투",
+        "탐식"
+      ],
+      "types": [
+        "방어",
+        "참격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 3
+    },
+    {
+      "id": 158,
+      "name": "N사 E.G.O::경멸, 경외",
+      "character": "료슈",
+      "season": 6,
+      "grade": 3,
+      "affiliation": "N사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/N사 E.G.O::경멸, 경외/10412_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/N사 E.G.O::경멸, 경외/10412_gacksung.webp",
+      "keyword": [
+        "시선",
+        "경멸",
+        "진동 - 과다출혈",
+        "경멸의 시선",
+        "시선의 경멸",
+        "출혈",
+        "출혈 횟수",
+        "진동",
+        "진동 횟수",
+        "진동 폭발"
+      ],
+      "resources": [
+        "나태",
+        "분노",
+        "색욕",
+        "오만",
+        "질투"
+      ],
+      "types": [
+        "관통",
+        "방어"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 3
+    },
+    {
+      "id": 159,
+      "name": "동부 시 협회 3과",
+      "character": "파우스트",
+      "season": 6,
+      "grade": 3,
+      "affiliation": "시 협회",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/동부 시 협회 3과/10213_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/Identity/동부 시 협회 3과/10213_gacksung.webp",
+      "keyword": [
+        "화살 - 시",
+        "박힌 화살",
+        "목표 조준",
+        "저격 자세",
+        "절명",
+        "호흡",
+        "호흡 횟수",
+        "출혈",
+        "출혈 횟수",
+        "참격 피해량 증가",
+        "관통 피해량 증가"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "오만"
+      ],
+      "types": [
+        "관통",
+        "방어",
+        "참격",
+        "회피"
+      ],
+      "minSpeed": 3,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 160,
+      "name": "W사 4등급 정리 요원 - CCA",
+      "character": "히스클리프",
+      "season": 6,
+      "grade": 3,
+      "affiliation": "W사",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/W사 4등급 정리 요원 - CCA/10713_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/W사 4등급 정리 요원 - CCA/10713_gacksung.webp",
+      "keyword": [
+        "충전 역장",
+        "부하",
+        "과충전",
+        "충전",
+        "충전 횟수",
+        "파열",
+        "파열 횟수",
+        "방어 레벨 증가"
+      ],
+      "resources": [
+        "우울",
+        "질투",
+        "탐식"
+      ],
+      "types": [
+        "강화 방어",
+        "타격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 6,
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 161,
+      "name": "라만차랜드 왕자",
+      "character": "뫼르소",
+      "season": 6,
+      "grade": 3,
+      "affiliation": "혈귀",
+      "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/라만차랜드 왕자/10513_normal.webp",
+      "afterImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/라만차랜드 왕자/10513_gacksung.webp",
+      "keyword": [
+        "경혈 갑주",
+        "연기 집중",
+        "라만차 퍼레이드",
+        "혈찬",
+        "누적 소모 혈찬",
+        "출혈",
+        "출혈 횟수",
+        "파열",
+        "파열 횟수",
+        "체력 회복"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "질투"
+      ],
+      "types": [
+        "참격"
+      ],
+      "minSpeed": 4,
+      "maxSpeed": 7,
+      "minWeight": 1,
+      "maxWeight": 3
+    }
+  ]
+}

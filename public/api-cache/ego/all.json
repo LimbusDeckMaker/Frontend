@@ -1,0 +1,2647 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/ego",
+  "timestamp": "2025-10-30T06:13:07.624Z",
+  "hash": "2a20542550947193a07fa85b7347c1d9542a83cebd8b433d843c1cd80e2ae38f",
+  "data": [
+    {
+      "id": 1,
+      "name": "라 샹그레 데 산쵸",
+      "character": "돈키호테",
+      "season": 1,
+      "grade": "ZAYIN",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/EGO/라 샹그레 데 산쵸/20301_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/EGO/라 샹그레 데 산쵸/20301_awaken_profile.webp",
+      "keyword": [
+        "출혈",
+        "체력 회복"
+      ],
+      "resources": [
+        "색욕",
+        "오만"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 2,
+      "name": "물주머니",
+      "character": "돈키호테",
+      "season": 1,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/EGO/물주머니/20302_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/EGO/물주머니/20302_awaken_profile.webp",
+      "keyword": [
+        "진동 폭발",
+        "진동",
+        "침잠",
+        "정신력 피해"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "우울"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 3,
+      "name": "전봇대",
+      "character": "돈키호테",
+      "season": 1,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/EGO/전봇대/20303_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/EGO/전봇대/20303_awaken_profile.webp",
+      "keyword": [
+        "충전",
+        "취약",
+        "파열"
+      ],
+      "resources": [
+        "분노",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 4,
+      "name": "평생 스튜",
+      "character": "돈키호테",
+      "season": 1,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/EGO/평생 스튜/20304_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/EGO/평생 스튜/20304_awaken_profile.webp",
+      "keyword": [
+        "화상 횟수",
+        "자원 변경"
+      ],
+      "resources": [
+        "색욕"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 5,
+      "name": "표상 방출기",
+      "character": "파우스트",
+      "season": 1,
+      "grade": "ZAYIN",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/파우스트/EGO/표상 방출기/20201_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/EGO/표상 방출기/20201_awaken_profile.webp",
+      "keyword": [
+        "정신력 회복"
+      ],
+      "resources": [
+        "우울",
+        "탐식"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 6,
+      "name": "저주못",
+      "character": "파우스트",
+      "season": 1,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/파우스트/EGO/저주못/20203_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/EGO/저주못/20203_awaken_profile.webp",
+      "keyword": [
+        "저주",
+        "못",
+        "관통 취약"
+      ],
+      "resources": [
+        "질투"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 7,
+      "name": "물주머니",
+      "character": "파우스트",
+      "season": 1,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/파우스트/EGO/물주머니/20202_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/EGO/물주머니/20202_awaken_profile.webp",
+      "keyword": [
+        "정신력 회복",
+        "체력 회복",
+        "공격 위력 감소",
+        "보호"
+      ],
+      "resources": [
+        "색욕",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 5
+    },
+    {
+      "id": 8,
+      "name": "전봇대",
+      "character": "파우스트",
+      "season": 1,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/파우스트/EGO/전봇대/20204_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/EGO/전봇대/20204_awaken_profile.webp",
+      "keyword": [
+        "마비",
+        "충전",
+        "속박",
+        "질투 위력 증가",
+        "신속"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "질투"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 9,
+      "name": "9장 2절",
+      "character": "파우스트",
+      "season": 3,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/파우스트/EGO/9장 2절/20205_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/EGO/9장 2절/20205_awaken_profile.webp",
+      "keyword": [
+        "화상",
+        "방어 레벨 감소",
+        "속박",
+        "공명"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "탐식"
+      ],
+      "types": [
+        "참격"
+      ],
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 10,
+      "name": "어느날 갑자기",
+      "character": "그레고르",
+      "season": 1,
+      "grade": "ZAYIN",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/그레고르/EGO/어느날 갑자기/21201_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/EGO/어느날 갑자기/21201_awaken_profile.webp",
+      "keyword": [
+        "무작위 디버프",
+        "체력 회복",
+        "보호"
+      ],
+      "resources": [
+        "색욕",
+        "우울"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 11,
+      "name": "초롱",
+      "character": "그레고르",
+      "season": 1,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/그레고르/EGO/초롱/21203_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/EGO/초롱/21203_awaken_profile.webp",
+      "keyword": [
+        "체력 회복",
+        "파열",
+        "공명"
+      ],
+      "resources": [
+        "나태",
+        "탐식"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 3,
+      "maxWeight": 5
+    },
+    {
+      "id": 12,
+      "name": "눈속임",
+      "character": "그레고르",
+      "season": 1,
+      "grade": "ZAYIN",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/그레고르/EGO/눈속임/21202_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/EGO/눈속임/21202_awaken_profile.webp",
+      "keyword": [
+        "구더기",
+        "진동",
+        "진동 폭발",
+        "마비",
+        "출혈"
+      ],
+      "resources": [
+        "나태",
+        "탐식"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 13,
+      "name": "AEDD",
+      "character": "그레고르",
+      "season": 2,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/그레고르/EGO/AEDD/21204_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/EGO/AEDD/21204_awaken_profile.webp",
+      "keyword": [
+        "충전",
+        "방출 전류"
+      ],
+      "resources": [
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 1,
+      "maxWeight": 3
+    },
+    {
+      "id": 14,
+      "name": "시체자루",
+      "character": "히스클리프",
+      "season": 1,
+      "grade": "ZAYIN",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/EGO/시체자루/20701_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/EGO/시체자루/20701_awaken_profile.webp",
+      "keyword": [
+        "신속",
+        "공격 위력 증가"
+      ],
+      "resources": [
+        "색욕",
+        "질투"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 15,
+      "name": "전봇대",
+      "character": "히스클리프",
+      "season": 1,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/EGO/전봇대/20702_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/EGO/전봇대/20702_awaken_profile.webp",
+      "keyword": [
+        "충전",
+        "공명",
+        "취약"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "질투"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 16,
+      "name": "AEDD",
+      "character": "히스클리프",
+      "season": 2,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/EGO/AEDD/20703_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/EGO/AEDD/20703_awaken_profile.webp",
+      "keyword": [
+        "충전",
+        "신속",
+        "마비",
+        "우울 취약",
+        "체력 회복"
+      ],
+      "resources": [
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 1,
+      "maxWeight": 3
+    },
+    {
+      "id": 17,
+      "name": "공즉시색",
+      "character": "히스클리프",
+      "season": 2,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/EGO/공즉시색/20704_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/EGO/공즉시색/20704_awaken_profile.webp",
+      "keyword": [
+        "가중치 증가",
+        "공격 위력 감소",
+        "정신력 회복",
+        "방어 레벨 감소",
+        "방어 레벨 증가",
+        "피해량 증가",
+        "취약",
+        "체력 회복"
+      ],
+      "resources": [
+        "나태",
+        "분노",
+        "색욕",
+        "우울"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 18,
+      "name": "홀리데이",
+      "character": "히스클리프",
+      "season": 3,
+      "grade": "ZAYIN",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/EGO/홀리데이/20705_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/EGO/홀리데이/20705_awaken_profile.webp",
+      "keyword": [
+        "충전",
+        "호흡",
+        "신속",
+        "공격 레벨 증가",
+        "방어 레벨 증가",
+        "정신력 피해",
+        "공명",
+        "취약",
+        "무작위 디퍼브"
+      ],
+      "resources": [
+        "질투",
+        "탐식"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 2,
+      "maxWeight": 2
+    },
+    {
+      "id": 19,
+      "name": "허환경",
+      "character": "홍루",
+      "season": 1,
+      "grade": "ZAYIN",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/홍루/EGO/허환경/20601_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/EGO/허환경/20601_awaken_profile.webp",
+      "keyword": [
+        "침잠",
+        "정신력 회복"
+      ],
+      "resources": [
+        "색욕",
+        "우울"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 20,
+      "name": "분홍욕망",
+      "character": "홍루",
+      "season": 1,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/홍루/EGO/분홍욕망/20602_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/EGO/분홍욕망/20602_awaken_profile.webp",
+      "keyword": [
+        "수비 위력 감소",
+        "방어 레벨 감소",
+        "속박",
+        "색욕 취약"
+      ],
+      "resources": [
+        "색욕",
+        "질투"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 21,
+      "name": "차원찢개",
+      "character": "홍루",
+      "season": 1,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/홍루/EGO/차원찢개/20603_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/EGO/차원찢개/20603_awaken_profile.webp",
+      "keyword": [
+        "차원 균열",
+        "취약",
+        "충전",
+        "신속"
+      ],
+      "resources": [
+        "오만",
+        "탐식"
+      ],
+      "types": [
+        "참격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 22,
+      "name": "소다",
+      "character": "홍루",
+      "season": 2,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/홍루/EGO/소다/20604_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/EGO/소다/20604_awaken_profile.webp",
+      "keyword": [
+        "체력 회복",
+        "정신력 회복",
+        "속박",
+        "진동"
+      ],
+      "resources": [
+        "우울",
+        "질투",
+        "탐식"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 23,
+      "name": "들끓는 부식",
+      "character": "홍루",
+      "season": 3,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/홍루/EGO/들끓는 부식/20605_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/EGO/들끓는 부식/20605_awaken_profile.webp",
+      "keyword": [
+        "파열",
+        "가중치 증가",
+        "탐식 취약",
+        "속박",
+        "공명"
+      ],
+      "resources": [
+        "우울",
+        "탐식"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 2,
+      "maxWeight": 3
+    },
+    {
+      "id": 24,
+      "name": "작살박이",
+      "character": "이스마엘",
+      "season": 1,
+      "grade": "ZAYIN",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/EGO/작살박이/20801_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/EGO/작살박이/20801_awaken_profile.webp",
+      "keyword": [
+        "속박",
+        "진동",
+        "진동 폭발"
+      ],
+      "resources": [
+        "분노",
+        "우울"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 25,
+      "name": "홍염살",
+      "character": "이스마엘",
+      "season": 1,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/EGO/홍염살/20803_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/EGO/홍염살/20803_awaken_profile.webp",
+      "keyword": [
+        "화상",
+        "공명"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "질투"
+      ],
+      "types": [
+        "관통",
+        "타격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 5
+    },
+    {
+      "id": 26,
+      "name": "분홍욕망",
+      "character": "이스마엘",
+      "season": 1,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/EGO/분홍욕망/20802_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/EGO/분홍욕망/20802_awaken_profile.webp",
+      "keyword": [
+        "공격 레벨 감소",
+        "마비",
+        "속박"
+      ],
+      "resources": [
+        "분노",
+        "색욕"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 27,
+      "name": "카포테",
+      "character": "이스마엘",
+      "season": 2,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/EGO/카포테/20804_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/EGO/카포테/20804_awaken_profile.webp",
+      "keyword": [
+        "화상",
+        "분노 피해량 증가",
+        "분노 취약",
+        "진동 폭발",
+        "정신력 감소"
+      ],
+      "resources": [
+        "나태",
+        "분노",
+        "색욕"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 2,
+      "maxWeight": 4
+    },
+    {
+      "id": 28,
+      "name": "맹목",
+      "character": "이스마엘",
+      "season": 3,
+      "grade": "WAW",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/EGO/맹목/20805_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/EGO/맹목/20805_awaken_profile.webp",
+      "keyword": [
+        "정신력 회복",
+        "충전",
+        "호흡 횟수",
+        "관통 위력 증가",
+        "피해량 증가",
+        "호흡",
+        "오만 취약",
+        "체력 회복",
+        "신속",
+        "공격 레벨 증가"
+      ],
+      "resources": [
+        "분노",
+        "오만",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 7,
+      "maxWeight": 7
+    },
+    {
+      "id": 29,
+      "name": "타인의 사슬",
+      "character": "뫼르소",
+      "season": 1,
+      "grade": "ZAYIN",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/EGO/타인의 사슬/20501_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/EGO/타인의 사슬/20501_awaken_profile.webp",
+      "keyword": [
+        "속박",
+        "공격 위력 감소",
+        "보호"
+      ],
+      "resources": [
+        "나태",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 30,
+      "name": "집행",
+      "character": "뫼르소",
+      "season": 1,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/EGO/집행/20503_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/EGO/집행/20503_awaken_profile.webp",
+      "keyword": [
+        "체력 회복",
+        "보호",
+        "진동 폭발",
+        "피해량 증가",
+        "공격 위력 증가",
+        "수비 위력 증가"
+      ],
+      "resources": [
+        "나태",
+        "탐식"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 31,
+      "name": "나사빠진 일격",
+      "character": "뫼르소",
+      "season": 1,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/EGO/나사빠진 일격/20502_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/EGO/나사빠진 일격/20502_awaken_profile.webp",
+      "keyword": [
+        "시술",
+        "보호",
+        "마비",
+        "공격 위력 증가",
+        "수비 위력 증가",
+        "신속"
+      ],
+      "resources": [
+        "나태",
+        "오만",
+        "질투"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 2,
+      "maxWeight": 2
+    },
+    {
+      "id": 32,
+      "name": "카포테",
+      "character": "뫼르소",
+      "season": 2,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/EGO/카포테/20504_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/EGO/카포테/20504_awaken_profile.webp",
+      "keyword": [
+        "진동 폭발",
+        "화상",
+        "진동",
+        "화상 횟수",
+        "신속",
+        "분노 위력 증가",
+        "타격 위력 증가"
+      ],
+      "resources": [
+        "나태",
+        "분노",
+        "색욕"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 1,
+      "maxWeight": 3
+    },
+    {
+      "id": 33,
+      "name": "후회",
+      "character": "뫼르소",
+      "season": 3,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/EGO/후회/20505_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/EGO/후회/20505_awaken_profile.webp",
+      "keyword": [
+        "진동 폭발",
+        "속박",
+        "타격 위력 증가",
+        "진동 횟수",
+        "공명"
+      ],
+      "resources": [
+        "분노",
+        "오만"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 34,
+      "name": "토 파토스 마토스",
+      "character": "오티스",
+      "season": 1,
+      "grade": "ZAYIN",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/오티스/EGO/토 파토스 마토스/21101_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/EGO/토 파토스 마토스/21101_awaken_profile.webp",
+      "keyword": [
+        "파열",
+        "피해량 증가"
+      ],
+      "resources": [
+        "나태",
+        "오만"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 35,
+      "name": "공즉시색",
+      "character": "오티스",
+      "season": 1,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/오티스/EGO/공즉시색/21103_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/EGO/공즉시색/21103_awaken_profile.webp",
+      "keyword": [
+        "정신력 회복",
+        "공격 위력 증가",
+        "색욕 취약",
+        "취약",
+        "색욕 피해량 증가"
+      ],
+      "resources": [
+        "나태",
+        "색욕",
+        "오만"
+      ],
+      "types": [
+        "참격"
+      ],
+      "minWeight": 2,
+      "maxWeight": 2
+    },
+    {
+      "id": 36,
+      "name": "검은줄기",
+      "character": "오티스",
+      "season": 1,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/오티스/EGO/검은줄기/21102_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/EGO/검은줄기/21102_awaken_profile.webp",
+      "keyword": [
+        "관통 피해량 증가",
+        "파열",
+        "출혈",
+        "탐식 취약",
+        "속박",
+        "파열 횟수"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "우울",
+        "탐식"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 7,
+      "maxWeight": 7
+    },
+    {
+      "id": 37,
+      "name": "여우비",
+      "character": "오티스",
+      "season": 2,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/오티스/EGO/여우비/21104_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/EGO/여우비/21104_awaken_profile.webp",
+      "keyword": [
+        "호흡",
+        "침잠",
+        "속박",
+        "진동 폭발",
+        "진동 횟수",
+        "침잠",
+        "파열",
+        "침잠 횟수",
+        "파열 횟수",
+        "보호"
+      ],
+      "resources": [
+        "나태",
+        "우울",
+        "탐식"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 2,
+      "maxWeight": 2
+    },
+    {
+      "id": 38,
+      "name": "홀리데이",
+      "character": "오티스",
+      "season": 3,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/오티스/EGO/홀리데이/21105_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/EGO/홀리데이/21105_awaken_profile.webp",
+      "keyword": [
+        "진동 폭발",
+        "피해량 증가",
+        "정신력 회복",
+        "공명",
+        "취약",
+        "무작위 디버프"
+      ],
+      "resources": [
+        "나태",
+        "색욕",
+        "오만",
+        "질투"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 5
+    },
+    {
+      "id": 39,
+      "name": "던져지는 것",
+      "character": "로쟈",
+      "season": 1,
+      "grade": "ZAYIN",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/로쟈/EGO/던져지는 것/20901_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/EGO/던져지는 것/20901_awaken_profile.webp",
+      "keyword": [
+        "출혈"
+      ],
+      "resources": [
+        "오만",
+        "우울"
+      ],
+      "types": [
+        "참격"
+      ],
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 40,
+      "name": "4번째 성냥불",
+      "character": "로쟈",
+      "season": 1,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/로쟈/EGO/4번째 성냥불/20902_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/EGO/4번째 성냥불/20902_awaken_profile.webp",
+      "keyword": [
+        "화상",
+        "분노 취약",
+        "공명",
+        "체력 회복"
+      ],
+      "resources": [
+        "분노",
+        "오만",
+        "질투"
+      ],
+      "types": [
+        "참격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 5
+    },
+    {
+      "id": 41,
+      "name": "얼음다리",
+      "character": "로쟈",
+      "season": 1,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/로쟈/EGO/얼음다리/20903_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/EGO/얼음다리/20903_awaken_profile.webp",
+      "keyword": [
+        "침잠",
+        "침잠 횟수",
+        "진동 폭발",
+        "속박",
+        "공격 위력 감소"
+      ],
+      "resources": [
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 42,
+      "name": "들끓는 부식",
+      "character": "로쟈",
+      "season": 3,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/로쟈/EGO/들끓는 부식/20904_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/EGO/들끓는 부식/20904_awaken_profile.webp",
+      "keyword": [
+        "진동",
+        "진동 횟수",
+        "가중치 증가",
+        "진동 폭발",
+        "속박",
+        "방어 레벨 감소"
+      ],
+      "resources": [
+        "나태",
+        "오만",
+        "우울"
+      ],
+      "types": [
+        "관통",
+        "타격"
+      ],
+      "minWeight": 2,
+      "maxWeight": 2
+    },
+    {
+      "id": 43,
+      "name": "집행",
+      "character": "로쟈",
+      "season": 3,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/로쟈/EGO/집행/20905_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/EGO/집행/20905_awaken_profile.webp",
+      "keyword": [
+        "체력 회복",
+        "나태 취약",
+        "가중치 증가",
+        "진동 폭발",
+        "정신력 피해",
+        "정신력 회복"
+      ],
+      "resources": [
+        "나태",
+        "오만"
+      ],
+      "types": [
+        "참격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 44,
+      "name": "삼라염상",
+      "character": "료슈",
+      "season": 1,
+      "grade": "ZAYIN",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/료슈/EGO/삼라염상/20401_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/EGO/삼라염상/20401_awaken_profile.webp",
+      "keyword": [
+        "화상",
+        "취약"
+      ],
+      "resources": [
+        "분노",
+        "색욕"
+      ],
+      "types": [
+        "참격"
+      ],
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 45,
+      "name": "4번째 성냥불",
+      "character": "료슈",
+      "season": 1,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/료슈/EGO/4번째 성냥불/20402_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/EGO/4번째 성냥불/20402_awaken_profile.webp",
+      "keyword": [
+        "화상",
+        "피해량 증가",
+        "공격 위력 증가"
+      ],
+      "resources": [
+        "분노",
+        "오만"
+      ],
+      "types": [
+        "참격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 46,
+      "name": "적안",
+      "character": "료슈",
+      "season": 2,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/료슈/EGO/적안/20403_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/EGO/적안/20403_awaken_profile.webp",
+      "keyword": [
+        "속박",
+        "더하기 코인 약화",
+        "참격 취약"
+      ],
+      "resources": [
+        "색욕",
+        "질투",
+        "탐식"
+      ],
+      "types": [
+        "참격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 47,
+      "name": "적안(開)",
+      "character": "료슈",
+      "season": 2,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/료슈/EGO/적안(開)/20404_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/EGO/적안(開)/20404_awaken_profile.webp",
+      "keyword": [
+        "체력 회복",
+        "공격 위력 증가"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "질투"
+      ],
+      "types": [
+        "참격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 48,
+      "name": "소다",
+      "character": "료슈",
+      "season": 2,
+      "grade": "ZAYIN",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/료슈/EGO/소다/20405_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/EGO/소다/20405_awaken_profile.webp",
+      "keyword": [
+        "침잠",
+        "E.G.O 자원 획득량+",
+        "신속",
+        "수비 위력 감소"
+      ],
+      "resources": [
+        "오만",
+        "질투",
+        "탐식"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 2,
+      "maxWeight": 2
+    },
+    {
+      "id": 49,
+      "name": "맹목",
+      "character": "료슈",
+      "season": 3,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/료슈/EGO/맹목/20406_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/EGO/맹목/20406_awaken_profile.webp",
+      "keyword": [
+        "호흡",
+        "충전",
+        "호흡 횟수",
+        "오만 취약"
+      ],
+      "resources": [
+        "오만",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "참격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 50,
+      "name": "지식나무의 가지",
+      "character": "싱클레어",
+      "season": 1,
+      "grade": "ZAYIN",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/EGO/지식나무의 가지/21001_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/EGO/지식나무의 가지/21001_awaken_profile.webp",
+      "keyword": [
+        "파열",
+        "공격 위력 증가",
+        "보호",
+        "피해량 증가",
+        "정신력 회복"
+      ],
+      "resources": [
+        "분노",
+        "탐식"
+      ],
+      "types": [
+        "참격"
+      ],
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 51,
+      "name": "다가올날",
+      "character": "싱클레어",
+      "season": 1,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/EGO/다가올날/21002_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/EGO/다가올날/21002_awaken_profile.webp",
+      "keyword": [
+        "공격 위력 증가",
+        "체력 회복",
+        "출혈"
+      ],
+      "resources": [
+        "분노",
+        "색욕"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 52,
+      "name": "평생 스튜",
+      "character": "싱클레어",
+      "season": 1,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/EGO/평생 스튜/21003_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/EGO/평생 스튜/21003_awaken_profile.webp",
+      "keyword": [
+        "화상",
+        "체력 회복",
+        "E.G.O 자원 획득량+",
+        "신속",
+        "화상 횟수"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "탐식"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 7
+    },
+    {
+      "id": 53,
+      "name": "초롱",
+      "character": "싱클레어",
+      "season": 2,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/EGO/초롱/21004_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/EGO/초롱/21004_awaken_profile.webp",
+      "keyword": [
+        "파열",
+        "체력 회복",
+        "가중치 증가",
+        "방어 레벨 감소",
+        "공명"
+      ],
+      "resources": [
+        "색욕",
+        "우울",
+        "탐식"
+      ],
+      "types": [
+        "참격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 54,
+      "name": "9장 2절",
+      "character": "싱클레어",
+      "season": 3,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/EGO/9장 2절/21005_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/EGO/9장 2절/21005_awaken_profile.webp",
+      "keyword": [
+        "화상",
+        "공명",
+        "공격 가중치",
+        "공격 위력 감소",
+        "수비 위력 감소",
+        "색욕 취약",
+        "정신력 피해"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "질투"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 55,
+      "name": "오감도",
+      "character": "이상",
+      "season": 1,
+      "grade": "ZAYIN",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/이상/EGO/오감도/20101_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/이상/EGO/오감도/20101_awaken_profile.webp",
+      "keyword": [
+        "공격 위력 감소",
+        "신속",
+        "속박"
+      ],
+      "resources": [
+        "나태",
+        "분노"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 56,
+      "name": "소망석",
+      "character": "이상",
+      "season": 1,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/이상/EGO/소망석/20103_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/이상/EGO/소망석/20103_awaken_profile.webp",
+      "keyword": [
+        "나태 취약",
+        "마비",
+        "속박",
+        "타격 보호",
+        "나태 보호"
+      ],
+      "resources": [
+        "나태",
+        "우울"
+      ],
+      "types": [
+        "관통",
+        "타격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 57,
+      "name": "4번째 성냥불",
+      "character": "이상",
+      "season": 1,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/이상/EGO/4번째 성냥불/20102_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/이상/EGO/4번째 성냥불/20102_awaken_profile.webp",
+      "keyword": [
+        "화상",
+        "공명"
+      ],
+      "resources": [
+        "나태",
+        "분노",
+        "탐식"
+      ],
+      "types": [
+        "참격"
+      ],
+      "minWeight": 5,
+      "maxWeight": 5
+    },
+    {
+      "id": 58,
+      "name": "차원찢개",
+      "character": "이상",
+      "season": 1,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/이상/EGO/차원찢개/20104_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/이상/EGO/차원찢개/20104_awaken_profile.webp",
+      "keyword": [
+        "충전",
+        "차원 균열",
+        "파열",
+        "파열 횟수"
+      ],
+      "resources": [
+        "나태",
+        "탐식"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 59,
+      "name": "여우비",
+      "character": "이상",
+      "season": 2,
+      "grade": "WAW",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/이상/EGO/여우비/20105_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/이상/EGO/여우비/20105_awaken_profile.webp",
+      "keyword": [
+        "나태 위력 증가",
+        "나태 피해량 증가",
+        "보호",
+        "나태 취약",
+        "관통 취약",
+        "정신력 회복"
+      ],
+      "resources": [
+        "나태",
+        "오만",
+        "우울",
+        "탐식"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 7,
+      "maxWeight": 7
+    },
+    {
+      "id": 60,
+      "name": "소망석",
+      "character": "돈키호테",
+      "season": 3,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/EGO/소망석/20305_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/EGO/소망석/20305_awaken_profile.webp",
+      "keyword": [
+        "출혈 횟수",
+        "마비",
+        "진동",
+        "진동 폭발",
+        "호흡",
+        "호흡 횟수"
+      ],
+      "resources": [
+        "나태",
+        "분노",
+        "오만"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 61,
+      "name": "가시 화원",
+      "character": "그레고르",
+      "season": 3,
+      "grade": "WAW",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/그레고르/EGO/가시 화원/21205_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/EGO/가시 화원/21205_awaken_profile.webp",
+      "keyword": [
+        "공명",
+        "피해량 감소",
+        "속박",
+        "체력 회복",
+        "파열"
+      ],
+      "resources": [
+        "나태",
+        "분노",
+        "색욕",
+        "오만",
+        "우울",
+        "질투",
+        "탐식"
+      ],
+      "types": [
+        "참격"
+      ],
+      "minWeight": 4,
+      "maxWeight": 4
+    },
+    {
+      "id": 62,
+      "name": "날갯짓",
+      "character": "이스마엘",
+      "season": 4,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/EGO/날갯짓/20806_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/EGO/날갯짓/20806_awaken_profile.webp",
+      "keyword": [
+        "코인 재사용/추가",
+        "체력 회복",
+        "탐식 취약",
+        "출혈",
+        "공격 위력 증가",
+        "신속",
+        "공격 레벨 증가",
+        "공명"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "탐식"
+      ],
+      "types": [
+        "참격"
+      ],
+      "minWeight": 1,
+      "maxWeight": 3
+    },
+    {
+      "id": 63,
+      "name": "낮은울음",
+      "character": "홍루",
+      "season": 4,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/홍루/EGO/낮은 울음/20606_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/EGO/낮은 울음/20606_awaken_profile.webp",
+      "keyword": [
+        "진동 - 반향",
+        "진폭 변환",
+        "진동",
+        "진동 폭발",
+        "공명"
+      ],
+      "resources": [
+        "나태",
+        "오만",
+        "우울"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 64,
+      "name": "핏빛욕망",
+      "character": "로쟈",
+      "season": 4,
+      "grade": "WAW",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/로쟈/EGO/핏빛욕망/20906_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/EGO/핏빛욕망/20906_awaken_profile.webp",
+      "keyword": [
+        "출혈",
+        "공명"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "오만",
+        "질투"
+      ],
+      "types": [
+        "참격"
+      ],
+      "minWeight": 1,
+      "maxWeight": 5
+    },
+    {
+      "id": 65,
+      "name": "낮은울음",
+      "character": "싱클레어",
+      "season": 4,
+      "grade": "ZAYIN",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/EGO/낮은 울음/21006_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/EGO/낮은 울음/21006_awaken_profile.webp",
+      "keyword": [
+        "울음 방울",
+        "공명",
+        "가중치 증가",
+        "침잠",
+        "침잠 횟수"
+      ],
+      "resources": [
+        "나태",
+        "색욕",
+        "우울"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 66,
+      "name": "영속",
+      "character": "파우스트",
+      "season": 4,
+      "grade": "WAW",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/파우스트/EGO/영속/20206_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/EGO/영속/20206_awaken_profile.webp",
+      "keyword": [
+        "공명",
+        "진동 - 영속",
+        "진폭 얽힘",
+        "진동",
+        "진동 폭발",
+        "신속"
+      ],
+      "resources": [
+        "나태",
+        "색욕",
+        "오만",
+        "우울"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 1,
+      "maxWeight": 3
+    },
+    {
+      "id": 73,
+      "name": "지난 날",
+      "character": "이상",
+      "season": 4,
+      "grade": "ZAYIN",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/이상/EGO/지난 날/20106_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/이상/EGO/지난 날/20106_awaken_profile.webp",
+      "keyword": [
+        "침잠",
+        "공명",
+        "속박",
+        "가중치 증가"
+      ],
+      "resources": [
+        "나태",
+        "우울"
+      ],
+      "types": [
+        "관통",
+        "타격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 74,
+      "name": "지난 날",
+      "character": "그레고르",
+      "season": 4,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/그레고르/EGO/지난 날/21206_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/EGO/지난 날/21206_awaken_profile.webp",
+      "keyword": [
+        "저주",
+        "침잠",
+        "정신력 회복",
+        "우울 취약"
+      ],
+      "resources": [
+        "색욕",
+        "우울"
+      ],
+      "types": [
+        "관통",
+        "타격"
+      ],
+      "minWeight": 1,
+      "maxWeight": 3
+    },
+    {
+      "id": 75,
+      "name": "전기울음",
+      "character": "돈키호테",
+      "season": 4,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/EGO/전기울음/20306_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/EGO/전기울음/20306_awaken_profile.webp",
+      "keyword": [
+        "충전",
+        "공명",
+        "가중치 증가",
+        "공격 위력 증가"
+      ],
+      "resources": [
+        "오만",
+        "질투"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 2,
+      "maxWeight": 2
+    },
+    {
+      "id": 76,
+      "name": "전기울음",
+      "character": "뫼르소",
+      "season": 4,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/EGO/전기울음/20506_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/EGO/전기울음/20506_awaken_profile.webp",
+      "keyword": [
+        "충전",
+        "공명",
+        "질투 피해량 증가",
+        "파열",
+        "마비",
+        "공격 레벨 증가",
+        "방어 레벨 증가"
+      ],
+      "resources": [
+        "분노",
+        "질투"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 2,
+      "maxWeight": 2
+    },
+    {
+      "id": 77,
+      "name": "구속",
+      "character": "히스클리프",
+      "season": 4,
+      "grade": "WAW",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/EGO/구속/20706_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/EGO/구속/20706_awaken_profile.webp",
+      "keyword": [
+        "왕의 앞으로",
+        "묶인 왕의 앞으로",
+        "속박",
+        "공격 위력 증가",
+        "방어 레벨 증가",
+        "침잠",
+        "진동",
+        "진동 폭발",
+        "우울 피해량 증가"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 7,
+      "maxWeight": 7
+    },
+    {
+      "id": 78,
+      "name": "구속",
+      "character": "오티스",
+      "season": 4,
+      "grade": "WAW",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/오티스/EGO/구속/21106_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/EGO/구속/21106_awaken_profile.webp",
+      "keyword": [
+        "진동 - 균열",
+        "진폭 변환",
+        " 진동",
+        "진동 폭발",
+        "진동 횟수",
+        " 공명",
+        "자원 변경"
+      ],
+      "resources": [
+        "나태",
+        "분노",
+        "색욕",
+        "오만"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 5,
+      "maxWeight": 5
+    },
+    {
+      "id": 79,
+      "name": "경멸, 경외",
+      "character": "료슈",
+      "season": 4,
+      "grade": "WAW",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/료슈/EGO/경멸, 경외/20407_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/EGO/경멸, 경외/20407_awaken_profile.webp",
+      "keyword": [
+        "경멸의 시선",
+        "시선의 경멸",
+        "출혈",
+        "자원 변경",
+        "가중치 증가",
+        "공명"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "오만",
+        "질투"
+      ],
+      "types": [
+        "참격"
+      ],
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 80,
+      "name": "흉탄",
+      "character": "히스클리프",
+      "season": 4,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/EGO/흉탄/20707_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/EGO/흉탄/20707_awaken_profile.webp",
+      "keyword": [
+        "탄환",
+        "찢어진 추억",
+        "호흡",
+        "출혈",
+        "침잠",
+        "공명"
+      ],
+      "resources": [
+        "분노",
+        "오만",
+        "질투"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 1,
+      "maxWeight": 2
+    },
+    {
+      "id": 81,
+      "name": "차원찢개",
+      "character": "오티스",
+      "season": 4,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/오티스/EGO/차원찢개/21107_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/EGO/차원찢개/21107_awaken_profile.webp",
+      "keyword": [
+        "차원 균열",
+        "부하",
+        "충전",
+        "충전 횟수",
+        "가중치 증가",
+        "공명"
+      ],
+      "resources": [
+        "분노",
+        "오만",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "참격"
+      ],
+      "minWeight": 4,
+      "maxWeight": 4
+    },
+    {
+      "id": 82,
+      "name": "엄숙한 애도",
+      "character": "그레고르",
+      "season": 4,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/그레고르/EGO/엄숙한 애도/21207_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/EGO/엄숙한 애도/21207_awaken_profile.webp",
+      "keyword": [
+        "나비",
+        "정신력 회복",
+        "공격 위력 증가",
+        "코인 재사용/추가"
+      ],
+      "resources": [
+        "나태",
+        "색욕",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 5
+    },
+    {
+      "id": 83,
+      "name": "지난 날",
+      "character": "이스마엘",
+      "season": 4,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/EGO/지난 날/20807_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/EGO/지난 날/20807_awaken_profile.webp",
+      "keyword": [
+        "초청받지 않은 자",
+        "저택의 메아리",
+        "저주",
+        "공명",
+        "가중치 증가",
+        "체력 회복",
+        "침잠",
+        "침잠 횟수",
+        "우울 취약",
+        "정신력 회복"
+      ],
+      "resources": [
+        "나태",
+        "색욕",
+        "우울"
+      ],
+      "types": [
+        "참격"
+      ],
+      "minWeight": 1,
+      "maxWeight": 3
+    },
+    {
+      "id": 84,
+      "name": "올가미",
+      "character": "파우스트",
+      "season": 5,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/파우스트/EGO/올가미/20207_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/EGO/올가미/20207_awaken_profile.webp",
+      "keyword": [
+        "올가미",
+        "파열",
+        "파열 횟수",
+        "신속",
+        "가중치 증가",
+        "공명",
+        "탐식 위력 증가"
+      ],
+      "resources": [
+        "색욕",
+        "질투",
+        "탐식"
+      ],
+      "types": [
+        "참격"
+      ],
+      "minWeight": 1,
+      "maxWeight": 3
+    },
+    {
+      "id": 85,
+      "name": "올가미",
+      "character": "홍루",
+      "season": 5,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/홍루/EGO/올가미/20607_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/EGO/올가미/Lasso_Hong_Lu_Icon.webp",
+      "keyword": [
+        "올가미",
+        "파열",
+        "파열 횟수",
+        "출혈",
+        "출혈 횟수",
+        "신속",
+        "가중치 증가",
+        "공명",
+        "체력 회복 감소"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "탐식"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 2,
+      "maxWeight": 2
+    },
+    {
+      "id": 86,
+      "name": "저주못",
+      "character": "싱클레어",
+      "season": 5,
+      "grade": "TETH",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/EGO/저주못/21007_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/EGO/저주못/Hex_Nail_Sinclair_Icon.webp",
+      "keyword": [
+        "저주",
+        "못",
+        "출혈",
+        "가중치 증가",
+        "합 위력 감소",
+        "속박",
+        "방어 레벨 감소",
+        " 합 위력 증가",
+        "수비 위력 증가",
+        "보호"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "질투"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 1,
+      "maxWeight": 3
+    },
+    {
+      "id": 87,
+      "name": "저주못",
+      "character": "로쟈",
+      "season": 5,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/로쟈/EGO/저주못/20907_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/EGO/저주못/Hex_Nail_Rodion_Icon.webp",
+      "keyword": [
+        "저주",
+        "못",
+        "출혈",
+        "출혈 횟수",
+        "체력 회복",
+        "방어 레벨 감소"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "질투"
+      ],
+      "types": [
+        "참격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 88,
+      "name": "갈망 - 미르칼라",
+      "character": "뫼르소",
+      "season": 5,
+      "grade": "WAW",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/EGO/갈망 - 미르칼라/20507_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/EGO/갈망 - 미르칼라/20507_awaken_profile.webp",
+      "keyword": [
+        "파괴 불가 코인",
+        "장미 쐐기",
+        "출혈",
+        "공명"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "질투"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 89,
+      "name": "갈망 - 미르칼라",
+      "character": "돈키호테",
+      "season": 5,
+      "grade": "WAW",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/EGO/갈망 - 미르칼라/20307_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/EGO/갈망 - 미르칼라/20307_awaken_profile.webp",
+      "keyword": [
+        "파괴 불가 코인",
+        "혈찬",
+        "누적 소모 혈찬",
+        "공용 누적 소모 혈찬",
+        "목마른 장미",
+        "출혈",
+        "정신력 회복"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "질투",
+        "탐식"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 7,
+      "maxWeight": 7
+    },
+    {
+      "id": 90,
+      "name": "흉탄",
+      "character": "이상",
+      "season": 5,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/이상/EGO/흉탄/20107_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/이상/EGO/흉탄/20107_awaken_profile.webp",
+      "keyword": [
+        "찢어진 추억",
+        "공명",
+        "호흡",
+        "자원 변경",
+        "출혈"
+      ],
+      "resources": [
+        "분노",
+        "오만"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 7,
+      "maxWeight": 7
+    },
+    {
+      "id": 91,
+      "name": "쏠린 관성",
+      "character": "히스클리프",
+      "season": 5,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/EGO/쏠린 관성/Asymmetrical_Inertia_Heathcliff.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/EGO/쏠린 관성/Asymmetrical_Inertia_Heathcliff_Icon.webp",
+      "keyword": [
+        "진동 - 태엽감기",
+        "진폭 변환",
+        "진동",
+        "진동 횟수",
+        "진동 폭발",
+        "나태 취약",
+        "취약",
+        "공명"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 92,
+      "name": "크리스마스 악몽",
+      "character": "이스마엘",
+      "season": 5,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/EGO/크리스마스 악몽/Christmas_Nightmare_Ishmael_.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/EGO/크리스마스 악몽/Christmas_Nightmare_Ishmael_Icon.webp",
+      "keyword": [
+        "진동 횟수",
+        "진동 폭발",
+        "침잠",
+        "공명"
+      ],
+      "resources": [
+        "나태",
+        "오만",
+        "탐식"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 5
+    },
+    {
+      "id": 93,
+      "name": "크리스마스 악몽",
+      "character": "그레고르",
+      "season": 5,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/그레고르/EGO/크리스마스 악몽/Christmas_Nightmare_Gregor.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/EGO/크리스마스 악몽/Christmas_Nightmare_Gregor_Icon.webp",
+      "keyword": [
+        "진동",
+        "진동 폭발",
+        "진동 횟수",
+        "침잠",
+        "공격 위력 증가",
+        "공격 레벨 감소",
+        "방어 레벨 감소",
+        "체력 회복"
+      ],
+      "resources": [
+        "나태",
+        "오만",
+        "우울",
+        "탐식"
+      ],
+      "types": [
+        "참격"
+      ],
+      "minWeight": 5,
+      "maxWeight": 5
+    },
+    {
+      "id": 94,
+      "name": "마탄",
+      "character": "오티스",
+      "season": 5,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/오티스/EGO/마탄/21108_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/EGO/마탄/21108_awaken_profile.webp",
+      "keyword": [
+        "흑염",
+        "마탄",
+        "첫번째 마탄",
+        "두번째 마탄",
+        "세번째 마탄",
+        "네번째 마탄",
+        "다섯번째 마탄",
+        "여섯번째 마탄",
+        "일곱번째 마탄",
+        "화상",
+        "공명"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "오만"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 1,
+      "maxWeight": 1
+    },
+    {
+      "id": 95,
+      "name": "흉통",
+      "character": "료슈",
+      "season": 5,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/료슈/EGO/흉통/Thoracalgia_Ryōshū.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/EGO/흉통/Thoracalgia_Ryōshū_Icon.webp",
+      "keyword": [
+        "깊은 들숨",
+        "네뷸라이저 β",
+        "호흡",
+        "호흡 횟수",
+        "공명",
+        "자원 변경"
+      ],
+      "resources": [
+        "분노",
+        "색욕",
+        "오만"
+      ],
+      "types": [
+        "참격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 4
+    },
+    {
+      "id": 96,
+      "name": "흉통",
+      "character": "파우스트",
+      "season": 5,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/파우스트/EGO/흉통/20208_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/EGO/흉통/20208_awaken_profile.webp",
+      "keyword": [
+        "가쁜 날숨",
+        "네뷸라이저 α",
+        "호흡",
+        "호흡 횟수",
+        "오만 피해량 증가",
+        "공명",
+        "자원 변경"
+      ],
+      "resources": [
+        "나태",
+        "오만",
+        "우울"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 97,
+      "name": "지정 재판",
+      "character": "로쟈",
+      "season": 5,
+      "grade": "WAW",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/로쟈/EGO/지정 재판/20908_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/EGO/지정 재판/20908_awaken_profile.webp",
+      "keyword": [
+        "달궈진 새장",
+        "화상",
+        "공명",
+        "가중치 증가",
+        "파괴 불가 코인",
+        "분노 위력 증가",
+        "분노 피해량 증가",
+        "정신력 회복",
+        "체력 회복"
+      ],
+      "resources": [
+        "분노",
+        "오만"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 4,
+      "maxWeight": 4
+    },
+    {
+      "id": 98,
+      "name": "홍적",
+      "character": "돈키호테",
+      "season": 6,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/EGO/홍적/20308_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/EGO/홍적/20308_awaken_profile.webp",
+      "keyword": [
+        "잃어버린 저주 부적",
+        "파열",
+        "파열 횟수",
+        "공명",
+        "방어 레벨 감소"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "우울",
+        "탐식"
+      ],
+      "types": [
+        "참격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 99,
+      "name": "즉저살(蝍蛆殺)",
+      "character": "이스마엘",
+      "season": 6,
+      "grade": "ZAYIN",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/EGO/즉저살(蝍蛆殺)/20809_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/EGO/즉저살(蝍蛆殺)/20809_awaken_profile.webp",
+      "keyword": [
+        "지네 독",
+        "침잠",
+        "파열",
+        "공명",
+        "공격 레벨 증가"
+      ],
+      "resources": [
+        "나태",
+        "오만"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 100,
+      "name": "오혈읍루[汚血泣淚]",
+      "character": "싱클레어",
+      "season": 6,
+      "grade": "WAW",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/EGO/오혈읍루/21008_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/싱클레어/EGO/오혈읍루/21008_awaken_profile.webp",
+      "keyword": [
+        "매화침[埋花針]",
+        "불허[不許]",
+        "파열",
+        "파열 횟수",
+        "코인 재사용/추가",
+        "취약",
+        "공명"
+      ],
+      "resources": [
+        "색욕",
+        "오만",
+        "탐식"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 5,
+      "maxWeight": 7
+    },
+    {
+      "id": 101,
+      "name": "오혈읍루[汚血泣淚]",
+      "character": "홍루",
+      "season": 6,
+      "grade": "WAW",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/홍루/EGO/오혈읍루/20608_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/EGO/오혈읍루/20608_awaken_profile.webp",
+      "keyword": [
+        "매화첨[埋花櫼]",
+        "오혈",
+        "파열",
+        "파열 횟수",
+        "가중치 증가",
+        "공격 위력 감소",
+        "탐식 피해량 증가",
+        "관통 피해량 증가",
+        "신속",
+        "공명"
+      ],
+      "resources": [
+        "우울",
+        "질투",
+        "탐식"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 1,
+      "maxWeight": 7
+    },
+    {
+      "id": 102,
+      "name": "사랑과 증오의 이름으로",
+      "character": "돈키호테",
+      "season": 6,
+      "grade": "WAW",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/EGO/사랑과 증오의 이름으로/20309_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/EGO/사랑과 증오의 이름으로/20309_awaken_profile.webp",
+      "keyword": [
+        "마법소녀의 영창",
+        "마법소녀 등장!",
+        "매지컬 아르카나",
+        "악당 표식",
+        "역변 - 리버스드",
+        "히스테리",
+        "충전 횟수",
+        "파열",
+        "파열 횟수",
+        "가중치 증가"
+      ],
+      "resources": [
+        "분노",
+        "오만",
+        "우울",
+        "질투"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 5,
+      "maxWeight": 5
+    },
+    {
+      "id": 103,
+      "name": "분쇄될 과거",
+      "character": "뫼르소",
+      "season": 6,
+      "grade": "WAW",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/EGO/분쇄될 과거/20508_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/EGO/분쇄될 과거/20508_awaken_profile.webp",
+      "keyword": [
+        "축적된 과거",
+        "진폭 얽힘",
+        "진동",
+        "진동 횟수",
+        "피해량 증가",
+        "보호",
+        "공명",
+        "가중치 증가"
+      ],
+      "resources": [
+        "나태",
+        "분노",
+        "색욕",
+        "질투"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 6,
+      "maxWeight": 7
+    },
+    {
+      "id": 114,
+      "name": "파도의 만가",
+      "character": "이스마엘",
+      "season": 6,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/EGO/파도의 만가/20810_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/EGO/파도의 만가/20810_awaken_profile.webp",
+      "keyword": [
+        "침잠",
+        "속박",
+        "진동",
+        "진동 폭발",
+        "우울 취약",
+        "타격 피해량 증가",
+        "우울 피해량 증가",
+        "공명"
+      ],
+      "resources": [
+        "오만",
+        "우울"
+      ],
+      "types": [
+        "타격"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 115,
+      "name": "영작오",
+      "character": "홍루",
+      "season": 6,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/홍루/EGO/영작오/20609_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/EGO/영작오/20609_awaken_profile.webp",
+      "keyword": [
+        "시엔징",
+        "상급 시엔징",
+        "호흡",
+        "호흡 위력",
+        "침잠",
+        "침잠 횟수",
+        "가중치 증가",
+        "자원 변경"
+      ],
+      "resources": [
+        "나태",
+        "오만",
+        "우울"
+      ],
+      "types": [
+        "참격"
+      ],
+      "minWeight": 4,
+      "maxWeight": 5
+    },
+    {
+      "id": 116,
+      "name": "명령: 용해",
+      "character": "파우스트",
+      "season": 6,
+      "grade": "HE",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/파우스트/EGO/명령: 용해/20209_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/EGO/명령: 용해/20209_awaken_profile.webp",
+      "keyword": [
+        "경화막",
+        "화상",
+        "파열",
+        "파열 횟수",
+        "정신력 회복",
+        "체력 회복"
+      ],
+      "resources": [
+        "나태",
+        "오만",
+        "탐식"
+      ],
+      "types": [
+        "관통"
+      ],
+      "minWeight": 3,
+      "maxWeight": 3
+    },
+    {
+      "id": 117,
+      "name": "눈부시지 않은 영광",
+      "character": "그레고르",
+      "season": 6,
+      "grade": "WAW",
+      "image": "https://dvc5zchnvfexa.cloudfront.net/그레고르/EGO/눈부시지 않은 영광/21209_cg.webp",
+      "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/EGO/눈부시지 않은 영광/21209_awaken_profile.webp",
+      "keyword": [
+        "칼집 속 사람",
+        "화상",
+        "진동",
+        "진동 폭발",
+        "공격 레벨 증가",
+        "피해량 증가",
+        "자원 변경",
+        "정신력 회복"
+      ],
+      "resources": [
+        "나태",
+        "분노",
+        "오만"
+      ],
+      "types": [
+        "참격"
+      ],
+      "minWeight": 1,
+      "maxWeight": 3
+    }
+  ]
+}

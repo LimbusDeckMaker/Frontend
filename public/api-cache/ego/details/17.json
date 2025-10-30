@@ -1,0 +1,126 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/ego/17",
+  "timestamp": "2025-10-30T06:13:09.255Z",
+  "hash": "6dfb631b7d91711b7b5ab5bb89fd6b29034f6e1492480a6d7c7b2f489579c5b2",
+  "data": {
+    "id": 17,
+    "character": "히스클리프",
+    "name": "공즉시색",
+    "image": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/EGO/공즉시색/20704_cg.webp",
+    "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/EGO/공즉시색/20704_awaken_profile.webp",
+    "corImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/EGO/공즉시색/20704_e_cg.webp",
+    "grade": "HE",
+    "season": 2,
+    "resistance": [
+      "취약",
+      "내성",
+      "견딤",
+      "보통",
+      "보통",
+      "보통",
+      "취약"
+    ],
+    "keyword": [
+      "가중치 증가",
+      "공격 위력 감소",
+      "정신력 회복",
+      "방어 레벨 감소",
+      "방어 레벨 증가",
+      "피해량 증가",
+      "취약",
+      "체력 회복"
+    ],
+    "passive": {
+      "name": "참선",
+      "content": "흐트러짐 상태에서 회복될 때, 이번 전투 동안 최대 체력이 인격의 기본 최대 체력의 15%만큼 증가. 이후 체력을 현재 최대 체력의 15%만큼 회복.\n현재 체력이 현재 최대 체력의 30% 미만일 경우, 대신 25%만큼 회복.(스테이지당 최대 3회 발동. 전투 종료 시 최대 체력 증가가 해제되며, 해제 시점의 체력 비율에 맞게 현재 체력이 조정됨.)"
+    },
+    "releaseDate": "2023-10-12",
+    "obtainingMethod": "추출(상시) / 자아 파편 400 교환(상시)",
+    "cost": [
+      2,
+      2,
+      2,
+      0,
+      2,
+      0,
+      0
+    ],
+    "egoskills": [
+      {
+        "name": "공즉시색",
+        "power": "54(-1)",
+        "mentalConsume": 25,
+        "atkType": "타격",
+        "resource": "색욕",
+        "skillPower": 18,
+        "coinPower": 8,
+        "coinNum": 1,
+        "atkWeight": 3,
+        "construeLevel": 3,
+        "normalEffect": "[공격 시작 전] 자신의 정신력이 15 이상이면 공격 가중치 +1",
+        "coin1Effect": "[적중시] 다음 턴에 공격 위력 감소 2 부여]\n[공격 종료 시] 자신을 제외하고 정신력이 가장 낮은 아군 4명의 정신력 17 회복",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "공즉시색",
+        "power": "54(-1)",
+        "mentalConsume": 25,
+        "atkType": "타격",
+        "resource": "색욕",
+        "skillPower": 18,
+        "coinPower": 8,
+        "coinNum": 1,
+        "atkWeight": 3,
+        "construeLevel": 4,
+        "normalEffect": "[공격 시작 전] 자신의 정신력이 15 이상이면 공격 가중치 +2",
+        "coin1Effect": "[적중시] 다음 턴에 공격 위력 감소 2 부여]\n[공격 종료 시] 자신을 제외하고 정신력이 가장 낮은 아군 4명의 정신력 25 회복",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "egoCorSkills": [
+      {
+        "name": "공즉시색",
+        "power": "54(-1)",
+        "mentalConsume": 30,
+        "atkType": "타격",
+        "resource": "색욕",
+        "skillPower": 33,
+        "coinPower": -15,
+        "coinNum": 1,
+        "atkWeight": 3,
+        "construeLevel": 3,
+        "normalEffect": "[피아식별불가]\n무작위 대상 공격\n[공격 시작 전] 자신의 정신력이 -15 이하면, 공격 가중치 +1",
+        "coin1Effect": "[적중시] 자신을 제외한 아군 1명에게 방어 레벨 감소 3 부여\n[적중시] 다음 턴에 방어 레벨 증가 2 얻음\n[적중시] 다음 턴에 피해량 증가 1 얻음\n[뒷면 적중시] 자신의 정신력 4 회복",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "공즉시색",
+        "power": "54(-1)",
+        "mentalConsume": 30,
+        "atkType": "타격",
+        "resource": "색욕",
+        "skillPower": 33,
+        "coinPower": -15,
+        "coinNum": 1,
+        "atkWeight": 3,
+        "construeLevel": 4,
+        "normalEffect": "[피아식별불가]\n무작위 대상 공격\n[공격 시작 전] 자신의 정신력이 -15 이하면, 공격 가중치 +2",
+        "coin1Effect": "[적중시] 자신을 제외한 아군 1명에게 방어 레벨 감소 3 부여\n[적중시] 다음 턴에 방어 레벨 증가 2 얻음\n[적중시] 다음 턴에 피해량 증가 1 얻음\n[뒷면 적중시] 자신의 정신력 4 회복\n[뒷면 적중시] 취약 1 부여",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ]
+  }
+}

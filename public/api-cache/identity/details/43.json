@@ -1,0 +1,233 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/identity/43",
+  "timestamp": "2025-10-30T06:12:55.251Z",
+  "hash": "75541e450425ecd03ae1711e69303938427a78517ac0994150a54e8968bb1bfb",
+  "data": {
+    "id": 43,
+    "character": "뫼르소",
+    "name": "남부 리우 협회 6과",
+    "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/남부 리우 협회 6과/10502_normal.webp",
+    "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/남부 리우 협회 6과/10502_normal_info.webp",
+    "afterImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/남부 리우 협회 6과/10502_gacksung.webp",
+    "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/남부 리우 협회 6과/10502_gacksung_info.webp",
+    "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/남부 리우 협회 6과/10502_gacksung_profile.webp",
+    "affiliation": "리우 협회",
+    "grade": 2,
+    "season": 1,
+    "releaseDate": "2023-02-27",
+    "obtainingMethod": "추출(상시) / 파편 150 교환(상시)",
+    "resistance": [
+      "보통",
+      "취약",
+      "내성"
+    ],
+    "keyword": [
+      "화상",
+      "화상 횟수"
+    ],
+    "status": {
+      "life": "237",
+      "speed": "2-5",
+      "defend": "56(+1)"
+    },
+    "identitySkill1s": [
+      {
+        "name": "돌파",
+        "power": "56(+1)",
+        "type": "타격",
+        "resource": "색욕",
+        "skillSeq": 1,
+        "quantity": 3,
+        "skillPower": 3,
+        "coinPower": 4,
+        "coinNum": 2,
+        "atkWeight": 1,
+        "level": 3,
+        "normalEffect": "",
+        "coin1Effect": "[적중시] 화상 1 부여",
+        "coin2Effect": "[적중시] 화상 1 부여",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "돌파",
+        "power": "56(+1)",
+        "type": "타격",
+        "resource": "색욕",
+        "skillSeq": 1,
+        "quantity": 3,
+        "skillPower": 3,
+        "coinPower": 4,
+        "coinNum": 2,
+        "atkWeight": 1,
+        "level": 4,
+        "normalEffect": "",
+        "coin1Effect": "[적중시] 화상 1 부여",
+        "coin2Effect": "[적중시] 화상 2 부여",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "identitySkill2s": [
+      {
+        "name": "진각",
+        "power": "56(+1)",
+        "type": "타격",
+        "resource": "나태",
+        "skillSeq": 2,
+        "quantity": 2,
+        "skillPower": 6,
+        "coinPower": 2,
+        "coinNum": 2,
+        "atkWeight": 1,
+        "level": 3,
+        "normalEffect": "",
+        "coin1Effect": "[적중시] 화상 2 부여\n[적중시] 대상의 화상이 6이상일 때, 무작위 적 2명에게 화상 2 부여",
+        "coin2Effect": "[적중시] 화상 1 부여",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "진각",
+        "power": "56(+1)",
+        "type": "타격",
+        "resource": "나태",
+        "skillSeq": 2,
+        "quantity": 2,
+        "skillPower": 7,
+        "coinPower": 2,
+        "coinNum": 2,
+        "atkWeight": 1,
+        "level": 4,
+        "normalEffect": "",
+        "coin1Effect": "[적중시] 화상 2 부여\n[적중시] 대상의 화상이 6이상일 때, 무작위 적 2명에게 화상 3 부여",
+        "coin2Effect": "[적중시] 화상 1 부여",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "identitySkill3s": [
+      {
+        "name": "연무붕권",
+        "power": "56(+1)",
+        "type": "관통",
+        "resource": "분노",
+        "skillSeq": 3,
+        "quantity": 1,
+        "skillPower": 5,
+        "coinPower": 3,
+        "coinNum": 3,
+        "atkWeight": 1,
+        "level": 3,
+        "normalEffect": "",
+        "coin1Effect": "[앞면 적중시] 화상 3 부여",
+        "coin2Effect": "[적중시] 화상 횟수 3 증가\n[적중시] 대상의 화상이 6이상일 때, 무작위 적 2명에게 화상 3 부여",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "연무붕권",
+        "power": "56(+1)",
+        "type": "관통",
+        "resource": "분노",
+        "skillSeq": 3,
+        "quantity": 1,
+        "skillPower": 5,
+        "coinPower": 3,
+        "coinNum": 3,
+        "atkWeight": 1,
+        "level": 4,
+        "normalEffect": "대상의 화상 위력이 5 이상이면, 코인 위력 +1",
+        "coin1Effect": "[앞면 적중시] 화상 3 부여",
+        "coin2Effect": "[적중시] 화상 횟수 3 증가\n[적중시] 대상의 화상이 6이상일 때, 무작위 적 2명에게 화상 3 부여",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "identityDefSkills": [
+      {
+        "name": "가드",
+        "power": "56(+1)",
+        "type": "방어",
+        "resource": "없음",
+        "skillSeq": 4,
+        "quantity": null,
+        "skillPower": 8,
+        "coinPower": 5,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "level": 3,
+        "normalEffect": "",
+        "coin1Effect": "",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "가드",
+        "power": "56(+1)",
+        "type": "방어",
+        "resource": "색욕",
+        "skillSeq": 4,
+        "quantity": null,
+        "skillPower": 8,
+        "coinPower": 8,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "level": 4,
+        "normalEffect": "",
+        "coin1Effect": "",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "identityPassives": [
+      {
+        "name": "태산",
+        "isMain": true,
+        "resource": "색욕",
+        "resQuantity": 4,
+        "activeCond": "보유",
+        "effect": "피격 시 무작위 대상에게 화상 1 부여 (최대 4회)",
+        "level": 3
+      },
+      {
+        "name": "태산",
+        "isMain": true,
+        "resource": "색욕",
+        "resQuantity": 4,
+        "activeCond": "보유",
+        "effect": "피격 시 무작위 대상에게 화상 1 부여 (최대 4회)",
+        "level": 4
+      },
+      {
+        "name": "마찰 타격점",
+        "isMain": false,
+        "resource": "색욕",
+        "resQuantity": 4,
+        "activeCond": "보유",
+        "effect": "속도가 가장 낮은 아군 1명 화상 부여 값 +1",
+        "level": 3
+      },
+      {
+        "name": "마찰 타격점",
+        "isMain": false,
+        "resource": "색욕",
+        "resQuantity": 4,
+        "activeCond": "보유",
+        "effect": "속도가 가장 낮은 아군 1명 화상 부여 값 +1",
+        "level": 4
+      }
+    ]
+  }
+}

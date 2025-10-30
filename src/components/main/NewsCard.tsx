@@ -1,7 +1,8 @@
 "use client";
 
-import { getNotice } from "@/api/mainApi";
-import { useState, useEffect } from "react";
+import { fetchNews } from "@/api/mainApi";
+import { useSmartQuery } from "@/hooks/useSmartQuery";
+import { loadNewsCache } from "@/utils/cacheUtils";
 
 interface News {
   id: number;
@@ -11,20 +12,20 @@ interface News {
 }
 
 const NewsCard = () => {
-  const [data, setData] = useState<News[]>([]);
+  // useSmartQuery로 캐시 우선 로딩 및 SWR 패턴 적용
+  const {
+    data: newsData,
+    isLoading,
+    error,
+  } = useSmartQuery<{ data: News[] }>({
+    queryKey: ["news"],
+    apiFn: fetchNews,
+    cacheLoader: loadNewsCache,
+    cachePath: "main/news.json",
+  });
 
-  useEffect(() => {
-    const fetchNews = async () => {
-      try {
-        const data = await getNotice();
-        setData(data);
-      } catch (err) {
-        console.error(err);
-      }
-    };
-
-    fetchNews();
-  }, []);
+  // data 추출
+  const data = newsData?.data || [];
 
   return (
     <div className="w-full h-fit bg-primary-300 text-primary-100 rounded-md p-4 md:p-6 lg:p-10 flex flex-col justify-between">
@@ -32,14 +33,36 @@ const NewsCard = () => {
         최신 소식
       </h2>
       <div className="font-body mt-4 flex flex-col justify-between flex-grow">
-        {data?.map((news: News, index: number) => (
-          <div key={news.id}>
-            <p className="text-xs text-primary-200">{news.date}</p>
-            <div className="text-sm truncate block w-full">{news.title}</div>
-            {index < 2 && <hr className="border-t border-primary-200 my-4" />}
+        {isLoading && data.length === 0 ? (
+          <div className="flex items-center justify-center py-4 text-primary-200">
+            로딩 중...
           </div>
-        ))}
+        ) : error && data.length === 0 ? (
+          <div className="flex items-center justify-center py-4 text-red-400">
+            최신 소식을 불러올 수 없습니다.
+          </div>
+        ) : data.length === 0 ? (
+          <div className="flex items-center justify-center py-4 text-primary-200">
+            소식이 없습니다.
+          </div>
+        ) : (
+          data.map((news: News, index: number) => (
+            <div key={news.id}>
+              <p className="text-xs text-primary-200">{news.date}</p>
+              <div className="text-sm truncate block w-full">{news.title}</div>
+              {index < data.length - 1 && index < 2 && (
+                <hr className="border-t border-primary-200 my-4" />
+              )}
+            </div>
+          ))
+        )}
       </div>
+      {/* API 호출 실패 시에도 캐시된 데이터로 표시 중임을 알림 */}
+      {error && data.length > 0 && (
+        <div className="text-xs text-yellow-400 mt-2 text-center">
+          ⚠️ 최신 데이터를 불러올 수 없어 캐시된 데이터를 표시합니다.
+        </div>
+      )}
     </div>
   );
 };

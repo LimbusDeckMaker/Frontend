@@ -4,8 +4,8 @@ export interface IdentityData {
   name: string;
   beforeImage: string;
   beforeZoomImage: string;
-  afterImage: string;
-  afterZoomImage: string;
+  afterImage: string | null;
+  afterZoomImage: string | null;
   afterProfileImage: string;
   affiliation: string;
   grade: number;
@@ -36,7 +36,7 @@ export interface Skill {
   skillPower: number;
   coinPower: number;
   coinNum: number;
-  atkWeight: number;
+  atkWeight: number | null;
   level: number;
   normalEffect: string;
   coin1Effect: string;

@@ -1,0 +1,1849 @@
+{
+  "version": "1.0.0",
+  "buildTime": "2025-10-30T06:13:18.878Z",
+  "environment": "development",
+  "apiBaseUrl": "https://baslimbus.store",
+  "caches": {
+    "news": {
+      "status": "success",
+      "endpoint": "/main/news",
+      "timestamp": "2025-10-30T06:12:48.796Z",
+      "hash": "234efdf91d349d26d153aee15cbd37a6dcf7a3fb1e187f747d0663637e494132",
+      "size": 778
+    },
+    "notice": {
+      "status": "success",
+      "endpoint": "/board/notice",
+      "timestamp": "2025-10-30T06:12:48.809Z",
+      "hash": "aed2b301242e601f037ce46585d0ac6db1d7a6330115c8c6fde3126209cbfb32",
+      "size": 627
+    },
+    "youtube": {
+      "status": "success",
+      "endpoint": "/main/youtube",
+      "timestamp": "2025-10-30T06:12:48.824Z",
+      "hash": "ded219d3075e49985c8a52d6b71fd965af848e21f524fd98f37ff1392c0a0e29",
+      "size": 25
+    },
+    "rerollTier": {
+      "status": "success",
+      "endpoint": "/dictionary/tier/identity/reroll",
+      "timestamp": "2025-10-30T06:12:48.980Z",
+      "hash": "64611fccb025c90e449c300aed98bf07cd7ca3055dbac5659b595c071b11d01e",
+      "size": 23311
+    },
+    "keywordTier": {
+      "status": "success",
+      "endpoint": "/dictionary/tier/identity/keyword",
+      "timestamp": "2025-10-30T06:12:49.451Z",
+      "hash": "c8377fd11ea397590fd7e79551b718d950da50f7fa823f574c44aef20bb0f6cd",
+      "size": 75569
+    },
+    "identityAll": {
+      "status": "success",
+      "endpoint": "/dictionary/identity?minSpeed=1&maxSpeed=9&minWeight=1&maxWeight=9",
+      "timestamp": "2025-10-30T06:12:50.857Z",
+      "hash": "f7e9f568124ea964b3d9b157d65a4a3bfc4dfe515213681030845e2f9d24a03f",
+      "size": 68206
+    },
+    "identity-1": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/1",
+      "timestamp": "2025-10-30T06:12:50.902Z",
+      "hash": "9ccc174bbfdde7e84fc5ffb9e76f4996497f27b4964950d54ca760e8f740c75d",
+      "size": 3485
+    },
+    "identity-2": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/2",
+      "timestamp": "2025-10-30T06:12:50.916Z",
+      "hash": "c4f979f61ca956d7775bf468fcee210f374c1a8f2a3d97275993db3eac55b798",
+      "size": 3725
+    },
+    "identity-5": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/5",
+      "timestamp": "2025-10-30T06:12:50.920Z",
+      "hash": "a9bcf780bdc461139f67fab85eef075ec3a2e75ff5e696c479437d39c7f238b1",
+      "size": 4248
+    },
+    "identity-3": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/3",
+      "timestamp": "2025-10-30T06:12:50.920Z",
+      "hash": "5eeca8411cc611b91d3bdade4385a0ab0cd1acd611a5ddaa055b3a8e3f9dda67",
+      "size": 3829
+    },
+    "identity-4": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/4",
+      "timestamp": "2025-10-30T06:12:50.920Z",
+      "hash": "2fbe5f355d54131f363861043118817d751819b2feef78633029a578730d902c",
+      "size": 4018
+    },
+    "identity-9": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/9",
+      "timestamp": "2025-10-30T06:12:51.458Z",
+      "hash": "af09dcd7eb6a7138a8263dbe912b30ece48ddac5a25b64ac59aadf58897d5eb9",
+      "size": 3736
+    },
+    "identity-6": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/6",
+      "timestamp": "2025-10-30T06:12:51.458Z",
+      "hash": "1a9e96b29ea4d7bb43af853c1591a499c4bf4c623fb3d9b3c5a28523b9bd582d",
+      "size": 4912
+    },
+    "identity-8": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/8",
+      "timestamp": "2025-10-30T06:12:51.458Z",
+      "hash": "37dd19f1a9b8e868b1d4cd2f653f13bba53d772864c0592763f470e45d8b70a6",
+      "size": 3775
+    },
+    "identity-7": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/7",
+      "timestamp": "2025-10-30T06:12:51.459Z",
+      "hash": "9a2ce7d41fe4b03b67e2ffd470e97330accc82ed7f9e8970ed30d24ba53ca881",
+      "size": 3501
+    },
+    "identity-10": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/10",
+      "timestamp": "2025-10-30T06:12:51.460Z",
+      "hash": "5913d721b0a2c7f508f01ba0057c12d0e4cdaf0dbc0c130d5ac261adab32a83c",
+      "size": 4057
+    },
+    "identity-13": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/13",
+      "timestamp": "2025-10-30T06:12:51.999Z",
+      "hash": "2df6b0172e2970f5b7ebbc0a95d021a06ddcf36a33fe044a838a3824ec109e69",
+      "size": 5052
+    },
+    "identity-12": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/12",
+      "timestamp": "2025-10-30T06:12:51.999Z",
+      "hash": "a992d09e215f9cff75f97658fbd17947034deb592336f415bcf70d2f0575ef9d",
+      "size": 4334
+    },
+    "identity-11": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/11",
+      "timestamp": "2025-10-30T06:12:52.000Z",
+      "hash": "981faf891511a373670185cd88436d016a75808b3da2dabb872fbc1f9ebc143b",
+      "size": 4304
+    },
+    "identity-14": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/14",
+      "timestamp": "2025-10-30T06:12:52.000Z",
+      "hash": "02cf0cb1d4f79bd0e994fd7b9995ed8a4d282799fcc19b5c22287a4b9f837b03",
+      "size": 3521
+    },
+    "identity-15": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/15",
+      "timestamp": "2025-10-30T06:12:52.002Z",
+      "hash": "ba25ebaadcc9c415819f6a4f6ce91d03f4a18ebe301bd2e25f003f9127cdcf56",
+      "size": 3923
+    },
+    "identity-17": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/17",
+      "timestamp": "2025-10-30T06:12:52.542Z",
+      "hash": "42937020a46d0ded8478db2fca1a714d20ffe9abdf5a4102ec33460cde6b9a2a",
+      "size": 3950
+    },
+    "identity-19": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/19",
+      "timestamp": "2025-10-30T06:12:52.545Z",
+      "hash": "b8410c4a63d4a9f4cd4370ac427a47a27a86d04f204cef65ad0a369ec7023c26",
+      "size": 4569
+    },
+    "identity-20": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/20",
+      "timestamp": "2025-10-30T06:12:52.545Z",
+      "hash": "5044025ce4e6febb6e332504abc45ee726fea83b8683675fa8106078de56f9e4",
+      "size": 4680
+    },
+    "identity-16": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/16",
+      "timestamp": "2025-10-30T06:12:52.545Z",
+      "hash": "84449d7abb2f4baba4211c7256bfcb80679236b00232b9b9fe225c91a63d4b46",
+      "size": 3971
+    },
+    "identity-18": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/18",
+      "timestamp": "2025-10-30T06:12:52.545Z",
+      "hash": "a7e59a66f73eabc50b8ad0982debad123459d7138c096a5340cca9c096cf56a2",
+      "size": 4149
+    },
+    "identity-24": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/24",
+      "timestamp": "2025-10-30T06:12:53.088Z",
+      "hash": "3a38b7fd8045d58203679c9fc300dcfc101909965c3aa3dc234c829eba685172",
+      "size": 3917
+    },
+    "identity-23": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/23",
+      "timestamp": "2025-10-30T06:12:53.089Z",
+      "hash": "57b44226e01b69d02990585e67d83081a9d765e8e27e56d834bfa7b217141681",
+      "size": 4045
+    },
+    "identity-21": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/21",
+      "timestamp": "2025-10-30T06:12:53.091Z",
+      "hash": "40117f50b4328dc7728274870dc57719bfccaf1590110f9e1ef4709aa2461b04",
+      "size": 3457
+    },
+    "identity-22": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/22",
+      "timestamp": "2025-10-30T06:12:53.094Z",
+      "hash": "3cda16de762d7f949378c32ae2b5ef6be9c229fae1eeaa71e0544038f2e434f1",
+      "size": 3926
+    },
+    "identity-25": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/25",
+      "timestamp": "2025-10-30T06:12:53.094Z",
+      "hash": "a1289e4466c06c88a0b05c759693d972ba8478a88e701bad61edbd78d1811002",
+      "size": 4477
+    },
+    "identity-26": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/26",
+      "timestamp": "2025-10-30T06:12:53.624Z",
+      "hash": "c8f0a636502e32150f833b6138b24142d0e051c6b47f2d94dda3646d1ff9f8e9",
+      "size": 4172
+    },
+    "identity-27": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/27",
+      "timestamp": "2025-10-30T06:12:53.628Z",
+      "hash": "dffa3897dd5ff61e3fb47a4494fd1c293229a5766de3a23756e4a496b9a9875e",
+      "size": 4799
+    },
+    "identity-29": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/29",
+      "timestamp": "2025-10-30T06:12:53.628Z",
+      "hash": "28e9f9b24f7f6e5e60ade5d80fb430196303d1bc4e37ded18c69f13c55be1004",
+      "size": 3773
+    },
+    "identity-28": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/28",
+      "timestamp": "2025-10-30T06:12:53.628Z",
+      "hash": "18103220b91e5e27826e9526f6db30f5398842deec9074086fc335df6d55cc29",
+      "size": 3509
+    },
+    "identity-30": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/30",
+      "timestamp": "2025-10-30T06:12:53.629Z",
+      "hash": "abdb7a9ca871047636986a6edab80265b9bfd5e45db37dcf08ff04e9921a9ebc",
+      "size": 4096
+    },
+    "identity-31": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/31",
+      "timestamp": "2025-10-30T06:12:54.168Z",
+      "hash": "94119c1d37d76c98ea637c32cc30ac7851e1265ea56a5d9dfb59f0b9a04d7ed1",
+      "size": 4070
+    },
+    "identity-33": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/33",
+      "timestamp": "2025-10-30T06:12:54.168Z",
+      "hash": "8cebb00ffa7913c760f1d065469f8efd36e3187c0e7a5269c9ee64ae175a2866",
+      "size": 4293
+    },
+    "identity-35": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/35",
+      "timestamp": "2025-10-30T06:12:54.169Z",
+      "hash": "86656db8ffbbde450d35c545a9fc5e92f5df231a17fcbd195b495b6f365aa68e",
+      "size": 3467
+    },
+    "identity-34": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/34",
+      "timestamp": "2025-10-30T06:12:54.169Z",
+      "hash": "3ca7a0f065048fe766b780cb68b30d48ab3e1556728c4702080a96544e6cf129",
+      "size": 4318
+    },
+    "identity-32": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/32",
+      "timestamp": "2025-10-30T06:12:54.172Z",
+      "hash": "597e2a34202fdc5a6b5e15e28c41e147f463fc1814c6070b5e681ce3a6ac9db5",
+      "size": 4242
+    },
+    "identity-38": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/38",
+      "timestamp": "2025-10-30T06:12:54.711Z",
+      "hash": "9fa94958543936352d912fbd30b60f4ad35325db4afd343bc7771f109d7986f3",
+      "size": 4253
+    },
+    "identity-37": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/37",
+      "timestamp": "2025-10-30T06:12:54.713Z",
+      "hash": "a29c353c6f974532f4734c9ed9ad4a7f2c6c67440e632c172722569b4f43bb2b",
+      "size": 4037
+    },
+    "identity-40": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/40",
+      "timestamp": "2025-10-30T06:12:54.713Z",
+      "hash": "d3883dcf4176d4948aeaa88508e3ab7dda5bb878e733e43cec79912fa8b1cb55",
+      "size": 4040
+    },
+    "identity-36": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/36",
+      "timestamp": "2025-10-30T06:12:54.713Z",
+      "hash": "abeb26397123c9c2fd1a6496ab39eb242c5e0e12459b7ec39eac53336382a0c6",
+      "size": 3926
+    },
+    "identity-39": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/39",
+      "timestamp": "2025-10-30T06:12:54.714Z",
+      "hash": "3389d0eb08fdc367eed6a69b9b5fc4c1622adc8644cadd5e6be35b261eef0d17",
+      "size": 4030
+    },
+    "identity-42": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/42",
+      "timestamp": "2025-10-30T06:12:55.251Z",
+      "hash": "f1999151e91ff4017431580ba88548efd1b6bd665c57059c41789c1ba42f036f",
+      "size": 3568
+    },
+    "identity-43": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/43",
+      "timestamp": "2025-10-30T06:12:55.251Z",
+      "hash": "75541e450425ecd03ae1711e69303938427a78517ac0994150a54e8968bb1bfb",
+      "size": 3808
+    },
+    "identity-44": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/44",
+      "timestamp": "2025-10-30T06:12:55.252Z",
+      "hash": "798a74b62dc19a2074a0a97aab0dff58e8aa803a687933dfccfe7db34e48eb17",
+      "size": 4089
+    },
+    "identity-45": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/45",
+      "timestamp": "2025-10-30T06:12:55.254Z",
+      "hash": "57f7ca01a9e15f78036b11444c84c164f66664b8b513613cef5970de6dbb1bab",
+      "size": 4265
+    },
+    "identity-41": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/41",
+      "timestamp": "2025-10-30T06:12:55.254Z",
+      "hash": "9467b923dde50eaab9dcaea13ac2a47edea81c460cfcc56291e381626b762f6c",
+      "size": 4348
+    },
+    "identity-50": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/50",
+      "timestamp": "2025-10-30T06:12:55.794Z",
+      "hash": "cb48a33652551cf983c39a45c0a43bfdc5ce7cbc133bcd8e51fbce86a74d9dff",
+      "size": 3889
+    },
+    "identity-48": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/48",
+      "timestamp": "2025-10-30T06:12:55.794Z",
+      "hash": "bc8a078368271be57b89ac635f1223662a22a38f4617cf138f26b36063f99cd2",
+      "size": 4446
+    },
+    "identity-49": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/49",
+      "timestamp": "2025-10-30T06:12:55.796Z",
+      "hash": "3982ea9b97bd7cdfc002f15b6c5875237d476348d172ee31cc5bb939915c8b9b",
+      "size": 3478
+    },
+    "identity-46": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/46",
+      "timestamp": "2025-10-30T06:12:55.796Z",
+      "hash": "8e6d6a437424a28987f2d1c4361124860b888183380a71eb41ffb5d722457728",
+      "size": 4324
+    },
+    "identity-47": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/47",
+      "timestamp": "2025-10-30T06:12:55.797Z",
+      "hash": "779305351c1f24af7b335e60cd5cf2bf82eb8df58faf399d3d7e4606b7cbfc3d",
+      "size": 4471
+    },
+    "identity-52": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/52",
+      "timestamp": "2025-10-30T06:12:56.339Z",
+      "hash": "827c7c22014e097f23b0c6e7be300971ee1051fe44359e829d4aa10504cd1f83",
+      "size": 4125
+    },
+    "identity-51": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/51",
+      "timestamp": "2025-10-30T06:12:56.339Z",
+      "hash": "a2a253b99242c29c40e435f6470a0ba7325e25efd777dfc50728e3ae8cfe9124",
+      "size": 3759
+    },
+    "identity-54": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/54",
+      "timestamp": "2025-10-30T06:12:56.339Z",
+      "hash": "461ada574475fdb329996c18ae05194420d4f150e528e910c4cd7e05063b8b69",
+      "size": 4426
+    },
+    "identity-55": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/55",
+      "timestamp": "2025-10-30T06:12:56.339Z",
+      "hash": "7e83dfb6f11070d5c354acb66c46d9adc13c6fe0f6291f6f43ffa307d9098756",
+      "size": 3502
+    },
+    "identity-53": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/53",
+      "timestamp": "2025-10-30T06:12:56.340Z",
+      "hash": "0c91cac40622d0ade20a07db95f868fb08bb6468a39ff392ccdd3da92f6c3a0b",
+      "size": 4561
+    },
+    "identity-59": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/59",
+      "timestamp": "2025-10-30T06:12:56.880Z",
+      "hash": "31f6c3f204725d6224f8c0471eb0a8adfcce5cffd35a46e40755df99887fb255",
+      "size": 4454
+    },
+    "identity-56": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/56",
+      "timestamp": "2025-10-30T06:12:56.881Z",
+      "hash": "978ef3f34228f9c3ddfbba4db9d989fbbf50401e17a6bd2daefbd48056608f7f",
+      "size": 3824
+    },
+    "identity-57": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/57",
+      "timestamp": "2025-10-30T06:12:56.881Z",
+      "hash": "f0340b3b0fb2d946ef4b9cdfebb4adbac7c5126be85764ca7e03360bed4a3532",
+      "size": 3862
+    },
+    "identity-58": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/58",
+      "timestamp": "2025-10-30T06:12:56.881Z",
+      "hash": "f1d2a3f70e63d3a5268fe49667ad273dfc442e440ee65614687dcd7bbec24317",
+      "size": 3996
+    },
+    "identity-60": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/60",
+      "timestamp": "2025-10-30T06:12:56.882Z",
+      "hash": "9af531acca1f029ccf35635ac175ee9fae6d3178e04115d465805a66a3d58c96",
+      "size": 3982
+    },
+    "identity-64": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/64",
+      "timestamp": "2025-10-30T06:12:57.425Z",
+      "hash": "6c37971863888d9a91a9128ef9c8f65abd7250efaa0268914fc95845efad9ceb",
+      "size": 3743
+    },
+    "identity-62": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/62",
+      "timestamp": "2025-10-30T06:12:57.425Z",
+      "hash": "a0c8a6aa7a412186e7bf55a493a8254a46a14afe44f4719ea825f5de79962d0f",
+      "size": 3515
+    },
+    "identity-65": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/65",
+      "timestamp": "2025-10-30T06:12:57.428Z",
+      "hash": "e6320437f5adb51900df1a2ea1834ef848c30910d89c99c8e28dc389b2331e60",
+      "size": 4130
+    },
+    "identity-63": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/63",
+      "timestamp": "2025-10-30T06:12:57.428Z",
+      "hash": "58777ae7c27617a27f31f1a1bf6f8b3fa083ac32161ff61a557e0ac1dd34a062",
+      "size": 3753
+    },
+    "identity-61": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/61",
+      "timestamp": "2025-10-30T06:12:57.428Z",
+      "hash": "9311460fefc26787450ced4436919797ae8e7c9adca9e9d76914b548fb23bd37",
+      "size": 4965
+    },
+    "identity-69": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/69",
+      "timestamp": "2025-10-30T06:12:57.967Z",
+      "hash": "cd52633c36087de73598a05d5a6b3ff7a53b158185875cfaaac7b6acb9bdcdee",
+      "size": 3961
+    },
+    "identity-66": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/66",
+      "timestamp": "2025-10-30T06:12:57.969Z",
+      "hash": "554d4f0e82609d12434544e7ce248e1170281cc3e7db3f8411e85a4ea3f549b0",
+      "size": 4592
+    },
+    "identity-70": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/70",
+      "timestamp": "2025-10-30T06:12:57.969Z",
+      "hash": "17e7499338048504a7febc4a5935f9c5772c936f2d8749fc8069615587c8506d",
+      "size": 3953
+    },
+    "identity-68": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/68",
+      "timestamp": "2025-10-30T06:12:57.969Z",
+      "hash": "77e010d7f7dc1ac0f75bc54370eb400de3be382a1cf81452a55a38816cacba11",
+      "size": 3461
+    },
+    "identity-67": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/67",
+      "timestamp": "2025-10-30T06:12:57.970Z",
+      "hash": "750253d3ce644f66e354a92fe9146e7561e658e63fc69838aecb9910ea17ff3e",
+      "size": 4437
+    },
+    "identity-74": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/74",
+      "timestamp": "2025-10-30T06:12:58.510Z",
+      "hash": "c5952d8d0625e2259682f70adba6a13270d4fca4e24279ed8363bcc6a7429caa",
+      "size": 4306
+    },
+    "identity-75": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/75",
+      "timestamp": "2025-10-30T06:12:58.510Z",
+      "hash": "d73ddafaa497c694cb6f59f7fb2daf117f226ad00a78531491498b060cd83170",
+      "size": 4429
+    },
+    "identity-71": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/71",
+      "timestamp": "2025-10-30T06:12:58.510Z",
+      "hash": "e22fcaacfc740fc3e98454f328192ad29a903e35590bee31bd3aea45a335ba58",
+      "size": 3903
+    },
+    "identity-72": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/72",
+      "timestamp": "2025-10-30T06:12:58.510Z",
+      "hash": "73da4de9bfb361a0e43f3a2dfe8dab2af78571c0bf86bcc6ec93bd773bd75b7a",
+      "size": 4379
+    },
+    "identity-73": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/73",
+      "timestamp": "2025-10-30T06:12:58.510Z",
+      "hash": "fcdfd9353b6442f3405d4bdf7d794740818a75b409e9afc4b068faffc4f60810",
+      "size": 3945
+    },
+    "identity-79": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/79",
+      "timestamp": "2025-10-30T06:12:59.047Z",
+      "hash": "04571b2e81c80f2800a392339675a2caffbf42a9e192c6dcf1ed7e94973530a6",
+      "size": 4189
+    },
+    "identity-77": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/77",
+      "timestamp": "2025-10-30T06:12:59.052Z",
+      "hash": "5591301ecee5defb72f1645ed621666ba894f3ec55d55b3f1be7a74c42036c7d",
+      "size": 3729
+    },
+    "identity-76": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/76",
+      "timestamp": "2025-10-30T06:12:59.052Z",
+      "hash": "979584f680eb9410f4bfa792df76798119130edd1b205400c90241d3342b1616",
+      "size": 3504
+    },
+    "identity-78": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/78",
+      "timestamp": "2025-10-30T06:12:59.052Z",
+      "hash": "36a6f95998c23060a6c211cfee021651b0454b948f15b8b6247d8a3b52aa6d41",
+      "size": 3647
+    },
+    "identity-80": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/80",
+      "timestamp": "2025-10-30T06:12:59.053Z",
+      "hash": "58869c488741a22d8702440ff0b89f6b8c6d842df5078a3e47ec9000cc546ec3",
+      "size": 4524
+    },
+    "identity-82": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/82",
+      "timestamp": "2025-10-30T06:12:59.591Z",
+      "hash": "3d2fa058819423f002cdaae9c76920ece0091584a913b9a378c1685fbc303b55",
+      "size": 4094
+    },
+    "identity-83": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/83",
+      "timestamp": "2025-10-30T06:12:59.591Z",
+      "hash": "3c6ca8c5e979befee20e9cd6f537a42aac7ff283e06898287126b277c1079216",
+      "size": 4518
+    },
+    "identity-81": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/81",
+      "timestamp": "2025-10-30T06:12:59.591Z",
+      "hash": "5221b68e8191cce0ec379993e4648473e6ab43c025b4c765c8cdb820dcfb2d8c",
+      "size": 4764
+    },
+    "identity-84": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/84",
+      "timestamp": "2025-10-30T06:12:59.591Z",
+      "hash": "48509c4fac8615ed853b3d845d8814bd87e0672cdb75b88c3aa6abe65168224c",
+      "size": 4625
+    },
+    "identity-85": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/85",
+      "timestamp": "2025-10-30T06:12:59.592Z",
+      "hash": "f39791fa2736578187f8c0c6f687dc4cfebbc6cacc990c53713181baeb500545",
+      "size": 4467
+    },
+    "identity-89": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/89",
+      "timestamp": "2025-10-30T06:13:00.131Z",
+      "hash": "aa4bdecca15d9551ccabc5143241d3c934c31bb8aaf7a4a856a7632a7e39bc94",
+      "size": 4424
+    },
+    "identity-88": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/88",
+      "timestamp": "2025-10-30T06:13:00.131Z",
+      "hash": "8afc77b24b86e5e268ac677e8b0271394c5d9a487a81840bb9dec2ab691c175a",
+      "size": 6556
+    },
+    "identity-87": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/87",
+      "timestamp": "2025-10-30T06:13:00.131Z",
+      "hash": "f9aea2d00909aac0b6babd6fc12f4c0f457f4fc93e0b3132665e59be02ba2892",
+      "size": 4383
+    },
+    "identity-90": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/90",
+      "timestamp": "2025-10-30T06:13:00.131Z",
+      "hash": "bafaec5009e9f49756cc6593dda742c1de8dfe5adc5614381ef73bb1a6be33fe",
+      "size": 4378
+    },
+    "identity-86": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/86",
+      "timestamp": "2025-10-30T06:13:00.131Z",
+      "hash": "841712dfb6de66bbffd896f0ebf714464d308f150b330a84d51e5af31027afb3",
+      "size": 4615
+    },
+    "identity-95": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/95",
+      "timestamp": "2025-10-30T06:13:00.675Z",
+      "hash": "4c917e1e1282d37df3fe9a74fb528b7409619895d7726c088e86d43d44dc240d",
+      "size": 4116
+    },
+    "identity-92": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/92",
+      "timestamp": "2025-10-30T06:13:00.675Z",
+      "hash": "7c227f03fef1a60b9fccba062ecc4341ce1c381560f1f80c31aa56a7e28034ad",
+      "size": 4212
+    },
+    "identity-91": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/91",
+      "timestamp": "2025-10-30T06:13:00.675Z",
+      "hash": "a5ba07df85dc98612fe4b6746bec0464a519e6eba472e90a0be34a275908278d",
+      "size": 4474
+    },
+    "identity-94": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/94",
+      "timestamp": "2025-10-30T06:13:00.675Z",
+      "hash": "5bb8df3de2f8cc0b991582ff5cc2b41a8d8bc553d07b106e02cc6bbc5b8b38a7",
+      "size": 4347
+    },
+    "identity-93": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/93",
+      "timestamp": "2025-10-30T06:13:00.676Z",
+      "hash": "12b478ae47c2c27ce50f179fa8d00ecd54406ac79b221ffa279f16770adca4d8",
+      "size": 4111
+    },
+    "identity-97": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/97",
+      "timestamp": "2025-10-30T06:13:01.217Z",
+      "hash": "0d6d3a7cc0bc384154d95adbd7d238139d7fbfd449bbea4089a0baf49753ffdb",
+      "size": 4079
+    },
+    "identity-100": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/100",
+      "timestamp": "2025-10-30T06:13:01.217Z",
+      "hash": "dc54dabbea3940283978f2e257ae1a73423472471c10a8015929f7539c3f2f64",
+      "size": 5527
+    },
+    "identity-96": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/96",
+      "timestamp": "2025-10-30T06:13:01.218Z",
+      "hash": "56329efc7a35dfccef9febd76af1cc9f38cdc01156bc2b2bc1699b845cd86365",
+      "size": 4628
+    },
+    "identity-99": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/99",
+      "timestamp": "2025-10-30T06:13:01.218Z",
+      "hash": "ae66fb1e4d41ad2b6d8ec39e6a0566088e06822d8309b69a742e73530d856807",
+      "size": 4320
+    },
+    "identity-98": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/98",
+      "timestamp": "2025-10-30T06:13:01.218Z",
+      "hash": "85cd76a02352f37aa82811d4daf42fb2aba9ea1cf22badb1c4b53f8ee3a84cb8",
+      "size": 4926
+    },
+    "identity-110": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/110",
+      "timestamp": "2025-10-30T06:13:01.757Z",
+      "hash": "9178a375e92ad55eff04c7805a530a75a43266bacd9cc66dfb48dcf4bddf8733",
+      "size": 4787
+    },
+    "identity-111": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/111",
+      "timestamp": "2025-10-30T06:13:01.757Z",
+      "hash": "ef32811d40a340bb4cd862f4d485851bda7e219e5619d0656c524ef3b3603714",
+      "size": 4669
+    },
+    "identity-101": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/101",
+      "timestamp": "2025-10-30T06:13:01.758Z",
+      "hash": "8887e3225a01329583e4ad23c3469f4f7c37d8730f6d87775c8ee840ce96b2d7",
+      "size": 5097
+    },
+    "identity-102": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/102",
+      "timestamp": "2025-10-30T06:13:01.758Z",
+      "hash": "74306580e8fa068ecd0f712a754a84d671ba493f605901b502b18c5881b7c27b",
+      "size": 5381
+    },
+    "identity-103": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/103",
+      "timestamp": "2025-10-30T06:13:01.758Z",
+      "hash": "e38e7ca5fb7853b2ad9342a60089547c9dabe6549f49235d269738e12f4d6048",
+      "size": 6680
+    },
+    "identity-114": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/114",
+      "timestamp": "2025-10-30T06:13:02.296Z",
+      "hash": "054923db0642a354498e0c69f68282cfb9fcaa0c57f2c90e1c47191492deff95",
+      "size": 5257
+    },
+    "identity-115": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/115",
+      "timestamp": "2025-10-30T06:13:02.297Z",
+      "hash": "1757c2cbea3868d8360d5a0f1ee2c592e97b5fcd825f5beeb21d4d79f6ca3577",
+      "size": 5244
+    },
+    "identity-112": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/112",
+      "timestamp": "2025-10-30T06:13:02.298Z",
+      "hash": "27f027c22cb56fb5d12fa7fd05c3dedb468a54b3f7921c24d3e5a36df536157c",
+      "size": 5125
+    },
+    "identity-116": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/116",
+      "timestamp": "2025-10-30T06:13:02.298Z",
+      "hash": "a0bd3925f27865bf227b9d27d7212dfd49a677e214f95bf6e13fd90ed1e8035c",
+      "size": 4867
+    },
+    "identity-113": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/113",
+      "timestamp": "2025-10-30T06:13:02.298Z",
+      "hash": "8d6eb5d62782748816091c08ac3c60d3da8ad578643759a0a4f8789edc789d0a",
+      "size": 4949
+    },
+    "identity-117": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/117",
+      "timestamp": "2025-10-30T06:13:02.837Z",
+      "hash": "41d89f2c2aee27d09451b9ebc070e8a9f44def7d809799a747926e40e5359364",
+      "size": 4669
+    },
+    "identity-121": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/121",
+      "timestamp": "2025-10-30T06:13:02.838Z",
+      "hash": "53c5889fe2ef27ff7d43db4565d2c04951635e460f88145ba1bcd57b7f9e0c58",
+      "size": 7354
+    },
+    "identity-119": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/119",
+      "timestamp": "2025-10-30T06:13:02.838Z",
+      "hash": "52f91b8335482317bab48b3572bde3a82ad5f18f12db5ac73057ca7d47b8a32a",
+      "size": 7153
+    },
+    "identity-120": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/120",
+      "timestamp": "2025-10-30T06:13:02.838Z",
+      "hash": "0b988050c5fce212cdb89be3024a9dd20b83685b27dcd7026578cd719f7df8e4",
+      "size": 6252
+    },
+    "identity-118": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/118",
+      "timestamp": "2025-10-30T06:13:02.840Z",
+      "hash": "49c2f32b0eceb0222ce8225efde5b60812ad0410a528fc71fd8a5e31c2cdc459",
+      "size": 7856
+    },
+    "identity-125": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/125",
+      "timestamp": "2025-10-30T06:13:03.374Z",
+      "hash": "e3d139aec196a5c9c42218657b64f68ca1a721cb0c7b740c0c6d38e201542e03",
+      "size": 6409
+    },
+    "identity-123": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/123",
+      "timestamp": "2025-10-30T06:13:03.374Z",
+      "hash": "cdce17d22f8af969afbe541557380db6a094956809335cff9639cb047496a4c0",
+      "size": 5334
+    },
+    "identity-126": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/126",
+      "timestamp": "2025-10-30T06:13:03.374Z",
+      "hash": "3266b9b9bfac27a939b7d1271fb0cf0f8334b7b3e7ca5e94a71c688f4956886c",
+      "size": 4929
+    },
+    "identity-124": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/124",
+      "timestamp": "2025-10-30T06:13:03.375Z",
+      "hash": "cf2fe3fd8e330fd14c658c6abb7bb3b58260906528f13be004cd8a741030754c",
+      "size": 5179
+    },
+    "identity-122": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/122",
+      "timestamp": "2025-10-30T06:13:03.375Z",
+      "hash": "1f499a8c511d319336db787862fa593a35dd8ca28998994f70f74338d3095eac",
+      "size": 5537
+    },
+    "identity-131": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/131",
+      "timestamp": "2025-10-30T06:13:03.916Z",
+      "hash": "6d565742cbbf1866dc12408f78a13bc359691a0e844842edbb5ed28b484195ce",
+      "size": 8117
+    },
+    "identity-128": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/128",
+      "timestamp": "2025-10-30T06:13:03.917Z",
+      "hash": "0b6b704bdd7f39180d8e17c997db737e5a29d62ada7898b99fbfe38c7986e174",
+      "size": 7457
+    },
+    "identity-129": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/129",
+      "timestamp": "2025-10-30T06:13:03.917Z",
+      "hash": "7fdb37ac58c3248afb221e55e2c099f26074fc70c468c2983f83e9e98cd7de73",
+      "size": 7655
+    },
+    "identity-127": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/127",
+      "timestamp": "2025-10-30T06:13:03.917Z",
+      "hash": "a165031e2353571b977e0b7a66b6b1c9a3e3be4f06c8473d760bce542e1ae57b",
+      "size": 6252
+    },
+    "identity-130": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/130",
+      "timestamp": "2025-10-30T06:13:03.923Z",
+      "hash": "d698f87aaad18b9a6b3abfb468c2b4cf0a8a2bb2883060c9ebd9c86cad654d11",
+      "size": 11997
+    },
+    "identity-135": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/135",
+      "timestamp": "2025-10-30T06:13:04.464Z",
+      "hash": "2d8cc9d1273f3389a89602e5ae9adde0464a759fde3e394c07523f5e31559643",
+      "size": 5897
+    },
+    "identity-136": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/136",
+      "timestamp": "2025-10-30T06:13:04.464Z",
+      "hash": "af906254aa45a488efcaf5d6f1537746f7d566f578f41622f217711b2ad8393a",
+      "size": 5299
+    },
+    "identity-134": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/134",
+      "timestamp": "2025-10-30T06:13:04.464Z",
+      "hash": "513a9021ecde8a9e3498b58a27f0a56af392ecf76af426f7118a2b206a4f5ef7",
+      "size": 7316
+    },
+    "identity-132": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/132",
+      "timestamp": "2025-10-30T06:13:04.464Z",
+      "hash": "f177ef649fa2169ab234a3a086a3b745f9b1b6e1394d315a6c7a1d68aa0dc6dd",
+      "size": 8789
+    },
+    "identity-133": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/133",
+      "timestamp": "2025-10-30T06:13:04.465Z",
+      "hash": "bddd599070c3ffc70faf84d4d186e9aed75ccc8951849a44a61f46e45c05d939",
+      "size": 5773
+    },
+    "identity-138": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/138",
+      "timestamp": "2025-10-30T06:13:05.005Z",
+      "hash": "e32b79af9ecc20eb996dfb83fec7dbee7b36e63369a674b4127f1e2f06f37852",
+      "size": 6038
+    },
+    "identity-139": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/139",
+      "timestamp": "2025-10-30T06:13:05.005Z",
+      "hash": "1edf0e2c56beccbfc2463a87b80b6775cc9d37eb1d91296160f914606fb41254",
+      "size": 5006
+    },
+    "identity-140": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/140",
+      "timestamp": "2025-10-30T06:13:05.005Z",
+      "hash": "e36612de1fd482d2cbc0e8fb1423f63d75b0d16532dd0c816920110af4ff7056",
+      "size": 4996
+    },
+    "identity-137": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/137",
+      "timestamp": "2025-10-30T06:13:05.006Z",
+      "hash": "16188019d7b730f2c6f7fc7631d6a5957dc13c48f051b91bdbf4b98d18edfdba",
+      "size": 5068
+    },
+    "identity-141": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/141",
+      "timestamp": "2025-10-30T06:13:05.006Z",
+      "hash": "01102187dad95b98c6e18493c018b5001906a6acbddb71ddd559f8160ba05743",
+      "size": 5137
+    },
+    "identity-143": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/143",
+      "timestamp": "2025-10-30T06:13:05.545Z",
+      "hash": "67436aa617b59ef13267ebc6a684892300fc65aa0a766598f6ef4d2f65dace28",
+      "size": 5346
+    },
+    "identity-146": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/146",
+      "timestamp": "2025-10-30T06:13:05.545Z",
+      "hash": "491b7f635966e1b293b148579d764da3b55e979d6e85144695c199019a079d6f",
+      "size": 4843
+    },
+    "identity-142": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/142",
+      "timestamp": "2025-10-30T06:13:05.545Z",
+      "hash": "bb7fe0122306acec5b7a486599e7587d0769e25c330e4d23c8c92a58205f652c",
+      "size": 5305
+    },
+    "identity-147": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/147",
+      "timestamp": "2025-10-30T06:13:05.545Z",
+      "hash": "a12348215c6bfcac359d9bed570b1142921aeede50860cd5a71517b7bff19e4d",
+      "size": 8443
+    },
+    "identity-145": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/145",
+      "timestamp": "2025-10-30T06:13:05.545Z",
+      "hash": "4608bab2cc6207b71edf1ddd17043133157d6839d145d08ac49a5ff9bd9ce101",
+      "size": 5148
+    },
+    "identity-150": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/150",
+      "timestamp": "2025-10-30T06:13:06.082Z",
+      "hash": "bcdfe9f887036f43cb65fc2cbe7718b24ec82853b56b882e90e24e698142402f",
+      "size": 7774
+    },
+    "identity-148": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/148",
+      "timestamp": "2025-10-30T06:13:06.082Z",
+      "hash": "b55a979ccdd20ee47cf6144e4287b943e0df127e1194b53c0a98fc8897650dbf",
+      "size": 7937
+    },
+    "identity-151": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/151",
+      "timestamp": "2025-10-30T06:13:06.082Z",
+      "hash": "5d5c289ab3c07b8b87549630df3d9dea4c183eb5634cd4dfc2d6ff6dfd0e7b1f",
+      "size": 7385
+    },
+    "identity-149": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/149",
+      "timestamp": "2025-10-30T06:13:06.083Z",
+      "hash": "3d64a6bfbe28bd8a0670c118de7d9becf7d44963b010a9d761fad03e911d239e",
+      "size": 6690
+    },
+    "identity-152": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/152",
+      "timestamp": "2025-10-30T06:13:06.091Z",
+      "hash": "59b51c4333207d42fb9bbda149882edaab0e9a8e5fea200bf8c18b66a89b0c8d",
+      "size": 11674
+    },
+    "identity-156": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/156",
+      "timestamp": "2025-10-30T06:13:06.632Z",
+      "hash": "7ab43bd5bc60f12e47e9d054daa551f979b35a209a8789782c308b1c270f610b",
+      "size": 6189
+    },
+    "identity-157": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/157",
+      "timestamp": "2025-10-30T06:13:06.634Z",
+      "hash": "f7ad6d5885ba6890764d84fc20476ba999c71d7eb4d0147f9ab42faa36d99923",
+      "size": 8373
+    },
+    "identity-154": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/154",
+      "timestamp": "2025-10-30T06:13:06.641Z",
+      "hash": "020806f4aeda99c1737a998e86c9fde1a62dddc0d623fb85f17e0a9ea05b7562",
+      "size": 5758
+    },
+    "identity-153": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/153",
+      "timestamp": "2025-10-30T06:13:06.641Z",
+      "hash": "77ed04f7184b1e6e413fec6f8c96f8b62956c984c2bdde7f9a646a59f47369a4",
+      "size": 9704
+    },
+    "identity-155": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/155",
+      "timestamp": "2025-10-30T06:13:06.643Z",
+      "hash": "b5e91a5ee5387d4b8c9995115121c8425d61dd1b56ee31af201a08d8bd12d5c8",
+      "size": 10596
+    },
+    "identity-160": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/160",
+      "timestamp": "2025-10-30T06:13:07.183Z",
+      "hash": "24a359bc4020081364191b82640401f8cff5e43d412e5f922fee6235f61c0416",
+      "size": 6067
+    },
+    "identity-159": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/159",
+      "timestamp": "2025-10-30T06:13:07.183Z",
+      "hash": "3228aa035d1b0c36269527d25ab25315354653033701e38f95727b9706ec9507",
+      "size": 8379
+    },
+    "identity-161": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/161",
+      "timestamp": "2025-10-30T06:13:07.187Z",
+      "hash": "c9c3d57a170606f0d4974b9dc010968cdc04f0f60b4bc8201e33fd22218e67e7",
+      "size": 9189
+    },
+    "identity-158": {
+      "status": "success",
+      "endpoint": "/dictionary/identity/158",
+      "timestamp": "2025-10-30T06:13:07.188Z",
+      "hash": "3113e55d1d852989eccc85757f8dc613ffaf185368f9b628056c705142cc753e",
+      "size": 10885
+    },
+    "egoAll": {
+      "status": "success",
+      "endpoint": "/dictionary/ego",
+      "timestamp": "2025-10-30T06:13:07.626Z",
+      "hash": "2a20542550947193a07fa85b7347c1d9542a83cebd8b433d843c1cd80e2ae38f",
+      "size": 36059
+    },
+    "ego-3": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/3",
+      "timestamp": "2025-10-30T06:13:07.649Z",
+      "hash": "341a16f4789b10117a9288cee9204af5bb66d0f73c4e7ae76b54b64ad6a4fea5",
+      "size": 1890
+    },
+    "ego-2": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/2",
+      "timestamp": "2025-10-30T06:13:07.649Z",
+      "hash": "414739be572810605899a853f2062816642d9d281d709b59e6c0f6a4b9981667",
+      "size": 2063
+    },
+    "ego-4": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/4",
+      "timestamp": "2025-10-30T06:13:07.651Z",
+      "hash": "fe571cacec9eaa9dd26d0bdacad24eccb346c5666712098919af83508b6feb81",
+      "size": 2099
+    },
+    "ego-5": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/5",
+      "timestamp": "2025-10-30T06:13:07.653Z",
+      "hash": "f9eb3798d7767c88e6bf799edb0d60c92bf551951ddfd1195a27642e56f12598",
+      "size": 1135
+    },
+    "ego-1": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/1",
+      "timestamp": "2025-10-30T06:13:07.654Z",
+      "hash": "8e9b4e28046d7623de0ccec0131d94e5bce6e990c95748aee8294962de1acf0c",
+      "size": 1119
+    },
+    "ego-6": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/6",
+      "timestamp": "2025-10-30T06:13:08.187Z",
+      "hash": "520b0eb362302ced3c28192b8d7ad382471a2e1ef2b41d2e66c10f9113220478",
+      "size": 1953
+    },
+    "ego-8": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/8",
+      "timestamp": "2025-10-30T06:13:08.187Z",
+      "hash": "dcaa76b7254ecac6461a70e9c8a70c13f3e53e2db1ede32e4c17992cb5a5b865",
+      "size": 2070
+    },
+    "ego-10": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/10",
+      "timestamp": "2025-10-30T06:13:08.187Z",
+      "hash": "a88886978d1976fc24b2f3d4df38d914e2d2b4d73f880f6bdcacf07db00bfc27",
+      "size": 1186
+    },
+    "ego-9": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/9",
+      "timestamp": "2025-10-30T06:13:08.188Z",
+      "hash": "09a4fef286dc2efa9430c8a20553e47110884482bfae9108afcd7c9d5fb2f99a",
+      "size": 2241
+    },
+    "ego-7": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/7",
+      "timestamp": "2025-10-30T06:13:08.189Z",
+      "hash": "b6f95c7592b4c1507cb68e29dd1ca3e2a6bd8ae73029132f984f6f134fd5feed",
+      "size": 1965
+    },
+    "ego-14": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/14",
+      "timestamp": "2025-10-30T06:13:08.723Z",
+      "hash": "b2b181a31354bb9d25317db26c41bc8f9b1f8ca6ddbb6949e7308674fdc5573c",
+      "size": 1165
+    },
+    "ego-12": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/12",
+      "timestamp": "2025-10-30T06:13:08.723Z",
+      "hash": "eb205632bceedd33b8b5ab1d0ac4059411f6b9bfdb21750c5f24e05452bd4430",
+      "size": 1860
+    },
+    "ego-11": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/11",
+      "timestamp": "2025-10-30T06:13:08.723Z",
+      "hash": "fc30d3ee93a7739ddd479370b2fac59e17383c1dd3582462aa54ac050aa0164b",
+      "size": 1819
+    },
+    "ego-13": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/13",
+      "timestamp": "2025-10-30T06:13:08.723Z",
+      "hash": "c91d26687e7d66004b859f3971b7ea4c24d3f022cbad045fc90af821d7a8dc0e",
+      "size": 1939
+    },
+    "ego-15": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/15",
+      "timestamp": "2025-10-30T06:13:08.723Z",
+      "hash": "d9806bd69c1d1e93c107b0a95567af57add300b39db245bde604208d30a09d5c",
+      "size": 2004
+    },
+    "ego-17": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/17",
+      "timestamp": "2025-10-30T06:13:09.256Z",
+      "hash": "6dfb631b7d91711b7b5ab5bb89fd6b29034f6e1492480a6d7c7b2f489579c5b2",
+      "size": 2429
+    },
+    "ego-16": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/16",
+      "timestamp": "2025-10-30T06:13:09.257Z",
+      "hash": "cf3fcb44782e4271837565d7826b2a176c9770bb65511aac951a2f1d594d0555",
+      "size": 2327
+    },
+    "ego-19": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/19",
+      "timestamp": "2025-10-30T06:13:09.257Z",
+      "hash": "b59c070c50162b0223c6261baaa08f9cb044f4d6a536cf96414b5e3daff4a331",
+      "size": 1167
+    },
+    "ego-18": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/18",
+      "timestamp": "2025-10-30T06:13:09.258Z",
+      "hash": "3363689074f370bb94c5ce03665a4218aa2ff206d5d6160887bc5d5c45dcc051",
+      "size": 2451
+    },
+    "ego-20": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/20",
+      "timestamp": "2025-10-30T06:13:09.259Z",
+      "hash": "fb4597eaf1f4ad2ded380188c8ec0e827e979b5f956f506032d4158b4872f23a",
+      "size": 1950
+    },
+    "ego-24": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/24",
+      "timestamp": "2025-10-30T06:13:09.788Z",
+      "hash": "58fc34ed810847119e42f285ba0a44dc94bc9d82114cef92900678200f20004e",
+      "size": 1166
+    },
+    "ego-21": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/21",
+      "timestamp": "2025-10-30T06:13:09.789Z",
+      "hash": "60bbbaaa6573ff2931b56c458c70392c4cb4e9b95de91693ebf0e8d29ddd973c",
+      "size": 2125
+    },
+    "ego-22": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/22",
+      "timestamp": "2025-10-30T06:13:09.790Z",
+      "hash": "8892c281cab72547bdd236823073a2fac18cab477b28214ce166925fe03cfe91",
+      "size": 2124
+    },
+    "ego-23": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/23",
+      "timestamp": "2025-10-30T06:13:09.790Z",
+      "hash": "00052d3004715656835c052d8fa284f33fe2f5c1221be86ce1cff59bc76d3baa",
+      "size": 2312
+    },
+    "ego-25": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/25",
+      "timestamp": "2025-10-30T06:13:09.791Z",
+      "hash": "42edcefdf7b0da2fcde06837ed1e2b4efe3316cfb2c178e418c878ac28c4e78d",
+      "size": 2070
+    },
+    "ego-27": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/27",
+      "timestamp": "2025-10-30T06:13:10.323Z",
+      "hash": "72212c3ead49fc5274b2c1d2d03e2dc7f324f1f1058573355e3f6dc4dfeff3f3",
+      "size": 2174
+    },
+    "ego-26": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/26",
+      "timestamp": "2025-10-30T06:13:10.323Z",
+      "hash": "5c380560547c027162d70a07e773e3c4fa0b15033851c7958bf9db19ed9bb7da",
+      "size": 1969
+    },
+    "ego-30": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/30",
+      "timestamp": "2025-10-30T06:13:10.323Z",
+      "hash": "c3ce5799259589c550877110e96d9540bf244828fbf636d0277cdb3107c10fac",
+      "size": 2053
+    },
+    "ego-28": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/28",
+      "timestamp": "2025-10-30T06:13:10.324Z",
+      "hash": "db1d3ba752f996ef4d05719e2ac207260c0f6551c84996461ec024947cf7f1ec",
+      "size": 2333
+    },
+    "ego-29": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/29",
+      "timestamp": "2025-10-30T06:13:10.326Z",
+      "hash": "4af28393a93c44536ea23d747bb2422fafa9bad381084397bbf9c8fe703af71a",
+      "size": 1281
+    },
+    "ego-34": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/34",
+      "timestamp": "2025-10-30T06:13:10.851Z",
+      "hash": "971f92cb6819f8bee84e1a2ce38fe6a9af60624f8077953849ba112405b3707a",
+      "size": 1179
+    },
+    "ego-35": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/35",
+      "timestamp": "2025-10-30T06:13:10.854Z",
+      "hash": "c33ccfc14c6151bf6b650f622229113d655a8560c8ffaad01decbd47ea015c43",
+      "size": 2047
+    },
+    "ego-32": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/32",
+      "timestamp": "2025-10-30T06:13:10.854Z",
+      "hash": "dab127e30bdfe1ab7ce438b5ee73b863c120ef60d3b1678da1fd6746de7c0dfb",
+      "size": 2516
+    },
+    "ego-31": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/31",
+      "timestamp": "2025-10-30T06:13:10.854Z",
+      "hash": "c52b2a79672ea2f28834df805c1b3a8890f2f7f278d580a335ca1b4a876c25b9",
+      "size": 1984
+    },
+    "ego-33": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/33",
+      "timestamp": "2025-10-30T06:13:10.854Z",
+      "hash": "f001ca8ea0d1fa1614198f52a7876686f3952d2a6148206f37114f3a44b46b5d",
+      "size": 2522
+    },
+    "ego-37": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/37",
+      "timestamp": "2025-10-30T06:13:11.387Z",
+      "hash": "4835b0751c5be4557e4347fc998771f8ce4136c08ade977e7774c0c83042b26d",
+      "size": 2154
+    },
+    "ego-36": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/36",
+      "timestamp": "2025-10-30T06:13:11.387Z",
+      "hash": "47cd546f558a5b75ce86a63b9bf7f3379799360eedb555bdb67128c90b0cdfd9",
+      "size": 1917
+    },
+    "ego-38": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/38",
+      "timestamp": "2025-10-30T06:13:11.389Z",
+      "hash": "e77d818b253dfb492b3177a51ab76532b913397d4c9d80adcc3438ad0b9dfbba",
+      "size": 2331
+    },
+    "ego-40": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/40",
+      "timestamp": "2025-10-30T06:13:11.389Z",
+      "hash": "f7a51c83e1c6bb610b5d4ba25bcc2e7d41764596e71aad7b35c0697deb16a9a9",
+      "size": 1874
+    },
+    "ego-39": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/39",
+      "timestamp": "2025-10-30T06:13:11.389Z",
+      "hash": "160ae4d4bcb8acc7f32cfcc3b37229c3a4d0bb6b7217098b3cf29968334d01f5",
+      "size": 1140
+    },
+    "ego-45": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/45",
+      "timestamp": "2025-10-30T06:13:11.918Z",
+      "hash": "9ae37f4b3ac2bd4b2916415ab771a0dfc7a33ea35af18bda88f2ca9e5a47d29f",
+      "size": 2135
+    },
+    "ego-44": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/44",
+      "timestamp": "2025-10-30T06:13:11.925Z",
+      "hash": "9e434e6706201ce4dd062e92fa25bc40cf8ad05c7dbcc63e4fc2a1972c15a353",
+      "size": 1116
+    },
+    "ego-42": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/42",
+      "timestamp": "2025-10-30T06:13:11.925Z",
+      "hash": "8fb71959bf75c360277083d650fc36e304f6f3fe92e68f6a4fc7eb50165e4ad6",
+      "size": 2248
+    },
+    "ego-43": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/43",
+      "timestamp": "2025-10-30T06:13:11.925Z",
+      "hash": "e6897f1a7914c77c6336c38e85bc536d002323f30bf50125ff4708d199c770b4",
+      "size": 2292
+    },
+    "ego-41": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/41",
+      "timestamp": "2025-10-30T06:13:11.925Z",
+      "hash": "0fff0246edf1e9079d3f0f6073eec83c35f2252d1eef24416a64d48a9d865037",
+      "size": 1977
+    },
+    "ego-49": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/49",
+      "timestamp": "2025-10-30T06:13:12.453Z",
+      "hash": "5ca2b8630464d3c686b938ad30b78fc7fdc42688def5075d6b79c28c0629edbe",
+      "size": 2251
+    },
+    "ego-46": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/46",
+      "timestamp": "2025-10-30T06:13:12.453Z",
+      "hash": "c0f8524812de187712861c4ed830c012202f5d40fbf932f5397f6886a4fd067b",
+      "size": 2088
+    },
+    "ego-50": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/50",
+      "timestamp": "2025-10-30T06:13:12.455Z",
+      "hash": "eb8bd9ec1bab48f72bc44da934807d3c5d201517b3e46e8a888527bb3be42f1b",
+      "size": 1264
+    },
+    "ego-47": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/47",
+      "timestamp": "2025-10-30T06:13:12.457Z",
+      "hash": "ff694d7dd48378d005633fda69b33d7499454479fec92c748b3a677c4891b859",
+      "size": 2291
+    },
+    "ego-48": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/48",
+      "timestamp": "2025-10-30T06:13:12.457Z",
+      "hash": "54668089ba2fea6be5dc472a28a62fe3a5ae753700d72a3a0ceb4adc721c6271",
+      "size": 1996
+    },
+    "ego-51": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/51",
+      "timestamp": "2025-10-30T06:13:12.986Z",
+      "hash": "d3bc382f29fcb44d274edad925cc489c567129f3713a1f7a16b2962b0a7c4935",
+      "size": 2035
+    },
+    "ego-52": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/52",
+      "timestamp": "2025-10-30T06:13:12.987Z",
+      "hash": "27135ebe1d1f98f1a70eb3a1e7e7c1f70eff33b6b9a9693613eecb2e26b4453c",
+      "size": 2176
+    },
+    "ego-53": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/53",
+      "timestamp": "2025-10-30T06:13:12.987Z",
+      "hash": "308fb9a3ee2c12435b2190837200352c4a277dc63966fd0f571421516d539067",
+      "size": 2148
+    },
+    "ego-55": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/55",
+      "timestamp": "2025-10-30T06:13:12.987Z",
+      "hash": "8a801055d3f233e3d35e7ce4526a3b42eb3529b575ce0268c5720a2b77e1bdde",
+      "size": 1162
+    },
+    "ego-54": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/54",
+      "timestamp": "2025-10-30T06:13:12.987Z",
+      "hash": "c15230e42e1d7d12d17f287648289f72fe9bd45a1186836b79711d16339a9fa7",
+      "size": 2386
+    },
+    "ego-57": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/57",
+      "timestamp": "2025-10-30T06:13:13.513Z",
+      "hash": "88bb46c073c8529fa822d55a67321d13f1aa6d6d6dcef20369f9ec482f78ec43",
+      "size": 1810
+    },
+    "ego-56": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/56",
+      "timestamp": "2025-10-30T06:13:13.513Z",
+      "hash": "23dcad49a4fab951c77d4cfa0783cd45d2cce2b058535d94392a1407ce1362dc",
+      "size": 1892
+    },
+    "ego-60": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/60",
+      "timestamp": "2025-10-30T06:13:13.515Z",
+      "hash": "ea071fa828f96acd23a1374511dfb4528fdffa573c15da67115f2a775b582d8d",
+      "size": 1949
+    },
+    "ego-59": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/59",
+      "timestamp": "2025-10-30T06:13:13.515Z",
+      "hash": "1f3d614ce53967981b89a7ea7cfcc2fbbf6ee7d66be713076cb39556a2499872",
+      "size": 2059
+    },
+    "ego-58": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/58",
+      "timestamp": "2025-10-30T06:13:13.517Z",
+      "hash": "0772f03e6ebcb32914397613df7ad264862e93a27f810d8e6b747952fd59341f",
+      "size": 2379
+    },
+    "ego-61": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/61",
+      "timestamp": "2025-10-30T06:13:14.048Z",
+      "hash": "dd9b73a677415ceb1d522a7da729eba86357ae6dc2b8e199ca3322defc5b0b1e",
+      "size": 2727
+    },
+    "ego-62": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/62",
+      "timestamp": "2025-10-30T06:13:14.048Z",
+      "hash": "5e6a65ed7e9c4c46272931c226975d419e6f4bb488124224feddee06749f993c",
+      "size": 3153
+    },
+    "ego-65": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/65",
+      "timestamp": "2025-10-30T06:13:14.048Z",
+      "hash": "03167a13994c9226e8d4bfe5b6144a6559f98600c1625cc6cc68c95a9ac4f31a",
+      "size": 2789
+    },
+    "ego-64": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/64",
+      "timestamp": "2025-10-30T06:13:14.049Z",
+      "hash": "0bc433985049559e9f205647e645d4c8a2120d0e80819b70c5273152332c3621",
+      "size": 2502
+    },
+    "ego-63": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/63",
+      "timestamp": "2025-10-30T06:13:14.049Z",
+      "hash": "f8777ade817744afe1b4abc6fc542fcd84ef54e136b9de2f8b9c5a71955ed683",
+      "size": 2597
+    },
+    "ego-75": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/75",
+      "timestamp": "2025-10-30T06:13:14.581Z",
+      "hash": "c44e9c662d92e6af22c00e33800d5c697ca8d43a4d08acce513f1c2d1169dcb9",
+      "size": 2602
+    },
+    "ego-74": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/74",
+      "timestamp": "2025-10-30T06:13:14.581Z",
+      "hash": "5b69b93149910fdf0c615728a15227943fc902a46ff82235c45bc05cb253b0df",
+      "size": 2363
+    },
+    "ego-66": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/66",
+      "timestamp": "2025-10-30T06:13:14.582Z",
+      "hash": "6be1b2d28eb20256dddcfb70c6333334261922f3ec0e71abbf934753da8d67a4",
+      "size": 3141
+    },
+    "ego-73": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/73",
+      "timestamp": "2025-10-30T06:13:14.589Z",
+      "hash": "fe7b1937156b8b72b6ba7c5e02f46d5cdb3274e1e4dd8c72643b9791c8d50a10",
+      "size": 2121
+    },
+    "ego-76": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/76",
+      "timestamp": "2025-10-30T06:13:14.589Z",
+      "hash": "1d9f73b3dd13891fb902e95a918a8643119eab8beab777ff3c573c71d3d1201c",
+      "size": 2564
+    },
+    "ego-81": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/81",
+      "timestamp": "2025-10-30T06:13:15.120Z",
+      "hash": "e800ee1b0c8725c94d69daf507355ee28a0ca0b0e911c57394ec642b96395837",
+      "size": 2958
+    },
+    "ego-78": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/78",
+      "timestamp": "2025-10-30T06:13:15.120Z",
+      "hash": "80e9f74e29c73658e3ba3d41162c8ff6a4a57a0399f732e94572d9ba0574853e",
+      "size": 2452
+    },
+    "ego-80": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/80",
+      "timestamp": "2025-10-30T06:13:15.125Z",
+      "hash": "5cd583b5d49148f0c8e505236eb7712562e003fe202ef11d7f26ccaa26adb1f2",
+      "size": 2836
+    },
+    "ego-79": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/79",
+      "timestamp": "2025-10-30T06:13:15.126Z",
+      "hash": "987c5db38b9a2a5b437d3322a4ff33bf43beafe6df7238b371c09b20ddecc7b7",
+      "size": 2531
+    },
+    "ego-77": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/77",
+      "timestamp": "2025-10-30T06:13:15.126Z",
+      "hash": "4c8eb312c57a6f666421a166968a5dc2d5ace54b9467c5933ad2db0b036916af",
+      "size": 2577
+    },
+    "ego-84": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/84",
+      "timestamp": "2025-10-30T06:13:15.657Z",
+      "hash": "c6a720c3fb74e5b9b0222b4fb714a2f1d13e88eb2d03a59e66c2621a46b31934",
+      "size": 2470
+    },
+    "ego-86": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/86",
+      "timestamp": "2025-10-30T06:13:15.657Z",
+      "hash": "b31cdb2ac870567fc1713a6b8cf94f9a5db63ceb18839af59d0343a0c073b9de",
+      "size": 2697
+    },
+    "ego-83": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/83",
+      "timestamp": "2025-10-30T06:13:15.658Z",
+      "hash": "ce339dadc9f952ac7224b77d6fc6341ca9cb2e5a3fbae7c27ec793c1721a3d66",
+      "size": 3002
+    },
+    "ego-85": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/85",
+      "timestamp": "2025-10-30T06:13:15.658Z",
+      "hash": "50adfbf4bbcc4b1d44e1e9c5b16eb8eab595e64fb4bc1a4ec77178688d1dc0a4",
+      "size": 2743
+    },
+    "ego-82": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/82",
+      "timestamp": "2025-10-30T06:13:15.660Z",
+      "hash": "22b8a47b0642d09e4cdddf60fa5a36c24af96dc17b1834285f748be5b2bfa395",
+      "size": 2934
+    },
+    "ego-88": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/88",
+      "timestamp": "2025-10-30T06:13:16.187Z",
+      "hash": "4338e087ad1ca1be5ed2fc8a0137617df1dcf3b4602a41855630d4cde6f55482",
+      "size": 3485
+    },
+    "ego-91": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/91",
+      "timestamp": "2025-10-30T06:13:16.187Z",
+      "hash": "4131f7d97842fbf89c39dc28a379f1891091a9710656c228702c39b5615363a9",
+      "size": 2976
+    },
+    "ego-89": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/89",
+      "timestamp": "2025-10-30T06:13:16.187Z",
+      "hash": "f01f948febf780ccd53ed7090bb820a5f589dbbcbbd7ddfd4abd1874a9ff942b",
+      "size": 3389
+    },
+    "ego-90": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/90",
+      "timestamp": "2025-10-30T06:13:16.187Z",
+      "hash": "69167ea3c5455ecb889fda91b6ce8acf2e8e8645228dfb6b3884b07777db56b8",
+      "size": 3618
+    },
+    "ego-87": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/87",
+      "timestamp": "2025-10-30T06:13:16.187Z",
+      "hash": "81cc0cd11f4710ff885dd73e0be2a9e369ac8c529e5cc135767a85f3da4e4467",
+      "size": 2640
+    },
+    "ego-94": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/94",
+      "timestamp": "2025-10-30T06:13:16.731Z",
+      "hash": "c9fd4cd5bb93ea1813750532f497c4261bb7ea425420423a932e2b9fbd775a68",
+      "size": 3179
+    },
+    "ego-92": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/92",
+      "timestamp": "2025-10-30T06:13:16.731Z",
+      "hash": "2b2b25c55daaf61ca7e6e7c60cb8aea5a907f55b59b35eaa4fe700f8d08a1b03",
+      "size": 3205
+    },
+    "ego-95": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/95",
+      "timestamp": "2025-10-30T06:13:16.731Z",
+      "hash": "fbd422a5581204940c66baebaf4a4ecfce6f3dbb5abf38129e523de90d157459",
+      "size": 3293
+    },
+    "ego-93": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/93",
+      "timestamp": "2025-10-30T06:13:16.732Z",
+      "hash": "483b166678cc74e3122d73cf09c5f6f33107111062001cef4102cb9936128601",
+      "size": 3088
+    },
+    "ego-96": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/96",
+      "timestamp": "2025-10-30T06:13:16.732Z",
+      "hash": "99d041f65349d0ac7fde0e2993784c12739a73f901e30c619cc11efc8a57a41b",
+      "size": 2832
+    },
+    "ego-101": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/101",
+      "timestamp": "2025-10-30T06:13:17.262Z",
+      "hash": "3d6a3de436f4eda30d8440c5578cc7e32f282137f378e5ad6c08a6f8ad4178d9",
+      "size": 3892
+    },
+    "ego-99": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/99",
+      "timestamp": "2025-10-30T06:13:17.262Z",
+      "hash": "c1e5ffcd9cce3e196c45d06bb9facf53ce0ee0d4ff409b33f02f6629ae3fd155",
+      "size": 2353
+    },
+    "ego-97": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/97",
+      "timestamp": "2025-10-30T06:13:17.262Z",
+      "hash": "b672f4271f3e5fa1f9e3cc88d35875827c243c91961d396b15d506d14236d47c",
+      "size": 2951
+    },
+    "ego-100": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/100",
+      "timestamp": "2025-10-30T06:13:17.262Z",
+      "hash": "f58572a902caed7f68599ece396f068ccf846e251095f32256fe4b26516b68e8",
+      "size": 3352
+    },
+    "ego-98": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/98",
+      "timestamp": "2025-10-30T06:13:17.262Z",
+      "hash": "5b1d6b11c7504fa6263d92f0b901cd64f41d1fb7becf5597eab3896342d782f8",
+      "size": 2510
+    },
+    "ego-115": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/115",
+      "timestamp": "2025-10-30T06:13:17.793Z",
+      "hash": "162925bc9b1f2bec4a5caa23b2f19392632bc815ceb2e4affe07c28e0db8d1c3",
+      "size": 3276
+    },
+    "ego-103": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/103",
+      "timestamp": "2025-10-30T06:13:17.795Z",
+      "hash": "55842365787eac9bb0d9949d390077e4c2118b2e632db4bf80d55fba25419d34",
+      "size": 3955
+    },
+    "ego-102": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/102",
+      "timestamp": "2025-10-30T06:13:17.795Z",
+      "hash": "75a3d280dbdc4e15d6882f640e577bb9d889ea9e1c2c9fa8d56fb83d662b5d33",
+      "size": 4072
+    },
+    "ego-116": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/116",
+      "timestamp": "2025-10-30T06:13:17.797Z",
+      "hash": "03130310aaecdb3fed2ab628d5d8420c3e23aa1d47ef342f91b45b8368eee23b",
+      "size": 3231
+    },
+    "ego-114": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/114",
+      "timestamp": "2025-10-30T06:13:17.797Z",
+      "hash": "73997fff7e14f123e45d4c1583428badfcacc20f75e46f3ea376aec20b9827d7",
+      "size": 3837
+    },
+    "ego-117": {
+      "status": "success",
+      "endpoint": "/dictionary/ego/117",
+      "timestamp": "2025-10-30T06:13:18.323Z",
+      "hash": "11be9e2af78363eacda68c34506c7cf35c528ef8c17f3c1cceb8e22e0b981625",
+      "size": 5993
+    },
+    "passive": {
+      "status": "success",
+      "endpoint": "/dictionary/skill/6",
+      "timestamp": "2025-10-30T06:13:18.876Z",
+      "hash": "a0928b2110637ab236c1eb86d27f64f0639daaa5dcd0e74c23c70959aa3f608d",
+      "size": 108309
+    }
+  }
+}

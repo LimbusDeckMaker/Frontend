@@ -1,0 +1,123 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/ego/16",
+  "timestamp": "2025-10-30T06:13:09.255Z",
+  "hash": "cf3fcb44782e4271837565d7826b2a176c9770bb65511aac951a2f1d594d0555",
+  "data": {
+    "id": 16,
+    "character": "히스클리프",
+    "name": "AEDD",
+    "image": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/EGO/AEDD/20703_cg.webp",
+    "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/EGO/AEDD/20703_awaken_profile.webp",
+    "corImage": "https://dvc5zchnvfexa.cloudfront.net/히스클리프/EGO/AEDD/20703_e_cg.webp",
+    "grade": "TETH",
+    "season": 2,
+    "resistance": [
+      "내성",
+      "보통",
+      "취약",
+      "보통",
+      "취약",
+      "보통",
+      "보통"
+    ],
+    "keyword": [
+      "충전",
+      "신속",
+      "마비",
+      "우울 취약",
+      "체력 회복"
+    ],
+    "passive": {
+      "name": "신경질적인 방전",
+      "content": "피격 시 충전 횟수를 1 소모하여 최대 체력의 2.5%만큼 체력 회복\n피격시 체력이 40% 미만인 경우 충전 횟수가 1 증가한 뒤, 체력 회복 효과가 발동됨(충전 횟수는 턴 당 최대 10까지 증가 가능)"
+    },
+    "releaseDate": "2023-06-08",
+    "obtainingMethod": "시즌 2 무료 배틀 패스 30레벨 / 자아 파편 400 교환(시즌 3 이후)",
+    "cost": [
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      2
+    ],
+    "egoskills": [
+      {
+        "name": "AEDD",
+        "power": "55(0)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "우울",
+        "skillPower": 22,
+        "coinPower": 7,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "construeLevel": 3,
+        "normalEffect": "[공격 시작 전] 자신의 잃은 체력의 10%당 충전 횟수 1 증가(최대 7) 다음 턴에 신속 2를 얻음",
+        "coin1Effect": "[적중시] 마비 3, 우울 취약 1 부여",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "AEDD",
+        "power": "55(0)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "우울",
+        "skillPower": 22,
+        "coinPower": 7,
+        "coinNum": 1,
+        "atkWeight": 3,
+        "construeLevel": 4,
+        "normalEffect": "[공격 시작 전] 자신의 잃은 체력의 10%당 충전 횟수 1 증가(최대 7) 다음 턴에 신속 2를 얻음",
+        "coin1Effect": "[적중시] 마비 3, 우울 취약 1 부여",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "egoCorSkills": [
+      {
+        "name": "AEDD",
+        "power": "57(+2)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "우울",
+        "skillPower": 29,
+        "coinPower": -7,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "construeLevel": 3,
+        "normalEffect": "[피아식별불가]\n무작위 대상 공격\n[공격 시작 전] 자신의 잃은 체력의 10%당 충전 횟수 1 증가(최대 7) 다음 턴에 신속 2를 얻음",
+        "coin1Effect": "[적중시] 충전 횟수를 전부 소모하여 피해량의 (소모한 충전 횟수 x 2.5)%만큼 우울 속성 추가 피해를 줌 (최대 50%)\n[뒷면 적중시] 체력을 전체 체력의 10%만큼 소모하여 자신의 충전 횟수 10 증가",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "AEDD",
+        "power": "57(+2)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "우울",
+        "skillPower": 29,
+        "coinPower": -7,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "construeLevel": 4,
+        "normalEffect": "[피아식별불가]\n무작위 대상 공격\n[공격 시작 전] 자신의 잃은 체력의 10%당 충전 횟수 1 증가(최대 7) 다음 턴에 신속 2를 얻음",
+        "coin1Effect": "[적중시] 충전 횟수를 전부 소모하여 피해량의 (소모한 충전 횟수 x 2.5)%만큼 우울 속성 추가 피해를 줌 (최대 50%)\n[공격 종료시] 충전 횟수 전부 소모\n[뒷면 공격 종료시] 체력을 전체 체력의 10%만큼 소모하여 자신의 충전 횟수 10 증가",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ]
+  }
+}

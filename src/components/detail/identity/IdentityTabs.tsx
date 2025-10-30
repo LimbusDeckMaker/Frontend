@@ -11,8 +11,9 @@ import {
 } from "@material-tailwind/react";
 import { useParams } from "next/navigation";
 import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
-import { useState, useEffect } from "react";
 import { getIdentityDetail } from "@/api/detailAPI";
+import { useSmartQuery } from "@/hooks/useSmartQuery";
+import { loadIdentityDetailCache } from "@/utils/cacheUtils";
 import IdentityInfoBox from "@/components/detail/identity/IdentityInfoBox";
 import IdentitySkills from "@/components/detail/identity/IdentitySkills";
 import IdentityPassive from "@/components/detail/identity/IdentityPassive";
@@ -22,36 +23,34 @@ import ErrorMessage from "@/ui/ErrorMessage";
 import useStore from "@/zustand/store";
 import keyword_data from "@/constants/keyword.json";
 import { IdentityData } from "@/interfaces/identityDetail";
-import { ApiError } from "@/interfaces/apiError";
 
 const IdentityTabs = () => {
   const id = useParams().id;
   const setSynchronization = useStore((state) => state.setSynchronizationState);
   const synchronization = useStore((state) => state.synchronizationState);
-  const [identityData, setIdentityData] = useState<IdentityData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<ApiError | null>(null);
+  
+  // useSmartQuery로 캐시 우선 로딩 및 SWR 패턴 적용
+  const {
+    data: identityData,
+    isLoading: loading,
+    error,
+  } = useSmartQuery<IdentityData>({
+    queryKey: ["identity-detail", Number(id)],
+    apiFn: () => getIdentityDetail(Number(id)),
+    cacheLoader: () => loadIdentityDetailCache(Number(id)),
+    cachePath: `identity/details/${id}.json`,
+  });
 
-  useEffect(() => {
-    const fetchIdentityDetail = async () => {
-      try {
-        const data = await getIdentityDetail(Number(id));
-        setIdentityData(data);
-      } catch (err) {
-        if (err instanceof Error) {
-          setError({ message: err.message });
-        } else {
-          setError({ message: "An unknown error occurred" });
-        }
-      } finally {
-        setLoading(false);
-      }
-    };
+  // 디버깅
+  console.log("IdentityTabs - identityData:", identityData);
+  console.log("IdentityTabs - loading:", loading);
+  console.log("IdentityTabs - error:", error);
 
-    fetchIdentityDetail();
-  }, [id]);
+  // identityData.data로 실제 데이터 추출
+  const data = identityData?.data;
 
-  if (loading) {
+  // 캐시 데이터가 없을 때만 로딩 표시
+  if (loading && !data) {
     return (
       <div className="flex justify-center items-center h-96">
         <Spinner className="w-8 h-8 text-primary-200" />
@@ -59,7 +58,8 @@ const IdentityTabs = () => {
     );
   }
 
-  if (error) {
+  // 캐시 데이터도 없고 에러가 발생한 경우에만 에러 표시
+  if (error && !data) {
     return (
       <div className="text-primary-200 text-center w-full my-8">
         <ErrorMessage />
@@ -67,35 +67,35 @@ const IdentityTabs = () => {
     );
   }
 
-  const keywordInfo = identityData?.keyword.some((kw: string) =>
+  const keywordInfo = data?.keyword?.some((kw: string) =>
     keyword_data.some((item) => item.name === kw && item.content)
-  );
+  ) ?? false;
 
-  const identitySkills = identityData
+  const identitySkills = data
     ? [
-        identityData.identitySkill1s,
-        identityData.identitySkill2s,
-        identityData.identitySkill3s,
-        identityData.identityDefSkills,
-      ]
+        data.identitySkill1s,
+        data.identitySkill2s,
+        data.identitySkill3s,
+        data.identityDefSkills,
+      ].filter((skill) => skill !== undefined && skill !== null)
     : [];
 
   return (
     <div className="w-full mb-8">
       <Tabs value="스킬" orientation="horizontal" className="lg:flex">
         <div className="flex flex-col lg:items-start items-center gap-3 mt-4">
-          {identityData && (
+          {data && (
             <IdentityInfoBox
-              character={identityData.character}
-              name={identityData.name}
-              afterProfileImage={identityData.afterProfileImage}
-              affiliation={identityData.affiliation}
-              grade={identityData.grade}
-              season={identityData.season}
-              releaseDate={identityData.releaseDate}
-              obtainingMethod={identityData.obtainingMethod}
-              resistance={identityData.resistance}
-              status={identityData.status}
+              character={data.character}
+              name={data.name}
+              afterProfileImage={data.afterProfileImage}
+              affiliation={data.affiliation}
+              grade={data.grade}
+              season={data.season}
+              releaseDate={data.releaseDate}
+              obtainingMethod={data.obtainingMethod}
+              resistance={data.resistance}
+              status={data.status}
             />
           )}
           <TabsHeader
@@ -159,14 +159,14 @@ const IdentityTabs = () => {
                 {value === "스킬" && (
                   <IdentitySkills identitySkills={identitySkills} />
                 )}
-                {value === "패시브" && identityData && (
+                {value === "패시브" && data && (
                   <IdentityPassive
-                    identityPassives={identityData.identityPassives}
+                    identityPassives={data.identityPassives || []}
                   />
                 )}
                 {value === "키워드" &&
-                  (keywordInfo && identityData ? (
-                    <Keyword keywords={identityData.keyword} />
+                  (keywordInfo && data ? (
+                    <Keyword keywords={data.keyword} />
                   ) : (
                     <div className="text-primary-200 text-center w-full my-8">
                       키워드가 없습니다.

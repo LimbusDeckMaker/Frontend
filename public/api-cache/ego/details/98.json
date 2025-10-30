@@ -1,0 +1,123 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/ego/98",
+  "timestamp": "2025-10-30T06:13:17.261Z",
+  "hash": "5b1d6b11c7504fa6263d92f0b901cd64f41d1fb7becf5597eab3896342d782f8",
+  "data": {
+    "id": 98,
+    "character": "돈키호테",
+    "name": "홍적",
+    "image": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/EGO/홍적/20308_cg.webp",
+    "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/EGO/홍적/20308_awaken_profile.webp",
+    "corImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/EGO/홍적/20308_e_cg.webp",
+    "grade": "HE",
+    "season": 6,
+    "resistance": [
+      "취약",
+      "견딤",
+      "보통",
+      "보통",
+      "보통",
+      "취약",
+      "보통"
+    ],
+    "keyword": [
+      "잃어버린 저주 부적",
+      "파열",
+      "파열 횟수",
+      "공명",
+      "방어 레벨 감소"
+    ],
+    "passive": {
+      "name": "쇠약부",
+      "content": "자신의 스킬 적중시 대상의 파열이 15 이상이거나 크리티컬 피해를 입혔다면 방어 레벨 감소 1 부여 (최대 6)\n- 이 패시브 효과가 적용되면, E.G.O 기프트 낡은 목각 인형 효과와 중첩되어 발동되지 않음."
+    },
+    "releaseDate": "2025-05-22",
+    "obtainingMethod": "시즌 6 무료 배틀 패스 30레벨 / 자아 파편 400 교환(시즌 7 이후)",
+    "cost": [
+      0,
+      1,
+      0,
+      5,
+      2,
+      1,
+      0
+    ],
+    "egoskills": [
+      {
+        "name": "홍적",
+        "power": "58(+3)",
+        "mentalConsume": 25,
+        "atkType": "참격",
+        "resource": "탐식",
+        "skillPower": 16,
+        "coinPower": 4,
+        "coinNum": 2,
+        "atkWeight": 3,
+        "construeLevel": 3,
+        "normalEffect": "",
+        "coin1Effect": "[적중시] 얽혀버린 저주 부적을 4 + (탐식 공명 수)만큼 부여함 (최대 10)",
+        "coin2Effect": "얽혀버린 저주 부적 당 피해량 +3% (최대 30%)\n[적중시] 파열을 (대상의 얽혀버린 저주 부적 / 2)만큼 부여 (최대 3, 소수점 버림)\n[적중시] 파열 횟수를 (대상의 얽혀버린 저주 부적 / 4)만큼 부여 (최대 2, 소수점 버림)",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "홍적",
+        "power": "58(+3)",
+        "mentalConsume": 25,
+        "atkType": "참격",
+        "resource": "탐식",
+        "skillPower": 16,
+        "coinPower": 4,
+        "coinNum": 2,
+        "atkWeight": 3,
+        "construeLevel": 4,
+        "normalEffect": "",
+        "coin1Effect": "[적중시] 얽혀버린 저주 부적을 4 + (탐식 공명 수)만큼 부여함 (최대 10)",
+        "coin2Effect": "얽혀버린 저주 부적 당 피해량 +5% (최대 50%)\n[적중시] 파열을 (대상의 얽혀버린 저주 부적 / 2)만큼 부여 (최대 4, 소수점 버림)\n[적중시] 파열 횟수를 (대상의 얽혀버린 저주 부적 / 4)만큼 부여 (최대 2, 소수점 버림)",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "egoCorSkills": [
+      {
+        "name": "홍적",
+        "power": "60(+5)",
+        "mentalConsume": 30,
+        "atkType": "참격",
+        "resource": "탐식",
+        "skillPower": 26,
+        "coinPower": -10,
+        "coinNum": 2,
+        "atkWeight": 3,
+        "construeLevel": 3,
+        "normalEffect": "[피아식별불가]\n무작위 대상 공격",
+        "coin1Effect": "[적중시] 얽혀버린 저주 부적을 6 + (탐식 공명 수)만큼 부여함 (최대 10)",
+        "coin2Effect": "얽혀버린 저주 부적 당 피해량 +10% (최대 100%)\n[적중시] 파열을 (대상의 얽혀버린 저주 부적 / 2)만큼 부여 (최대 3, 소수점 버림)\n[적중시] 파열 횟수를 (대상의 얽혀버린 저주 부적 / 4)만큼 부여 (최대 2, 소수점 버림)",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "홍적",
+        "power": "60(+5)",
+        "mentalConsume": 30,
+        "atkType": "참격",
+        "resource": "탐식",
+        "skillPower": 26,
+        "coinPower": -10,
+        "coinNum": 2,
+        "atkWeight": 3,
+        "construeLevel": 4,
+        "normalEffect": "[피아식별불가]\n무작위 대상 공격",
+        "coin1Effect": "[적중시] 얽혀버린 저주 부적을 6 + (탐식 공명 수)만큼 부여함 (최대 10)",
+        "coin2Effect": "얽혀버린 저주 부적 당 피해량 +10% (최대 100%)\n[적중시] 파열을 (대상의 얽혀버린 저주 부적 / 2)만큼 부여 (최대 4, 소수점 버림)\n[적중시] 파열 횟수를 (대상의 얽혀버린 저주 부적 / 4)만큼 부여 (최대 2, 소수점 버림)",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ]
+  }
+}

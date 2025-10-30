@@ -1,0 +1,123 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/ego/33",
+  "timestamp": "2025-10-30T06:13:10.853Z",
+  "hash": "f001ca8ea0d1fa1614198f52a7876686f3952d2a6148206f37114f3a44b46b5d",
+  "data": {
+    "id": 33,
+    "character": "뫼르소",
+    "name": "후회",
+    "image": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/EGO/후회/20505_cg.webp",
+    "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/EGO/후회/20505_awaken_profile.webp",
+    "corImage": "https://dvc5zchnvfexa.cloudfront.net/뫼르소/EGO/후회/20505_e_cg.webp",
+    "grade": "TETH",
+    "season": 3,
+    "resistance": [
+      "보통",
+      "보통",
+      "보통",
+      "보통",
+      "내성",
+      "취약",
+      "취약"
+    ],
+    "keyword": [
+      "진동 폭발",
+      "속박",
+      "타격 위력 증가",
+      "진동 횟수",
+      "공명"
+    ],
+    "passive": {
+      "name": "구속당한 분노",
+      "content": "자신의 조작 패널에서 첫 번째에 위치한 스킬의 기본 위력 1 감소, 코인 위력 2 증가\n턴 시작 시 자신의 속도가 4 이하면, 타격 위력 증가 1을 얻음"
+    },
+    "releaseDate": "2023-10-23",
+    "obtainingMethod": "발푸르기스의 밤 기간 내 추출 / 발푸르기스의 밤 기간 내 자아 파편 400 교환(2회차 이후)",
+    "cost": [
+      3,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0
+    ],
+    "egoskills": [
+      {
+        "name": "후회",
+        "power": "57(+2)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "분노",
+        "skillPower": 20,
+        "coinPower": 10,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "construeLevel": 3,
+        "normalEffect": "[공격 시작 전] 자신에게 부여된 해제 가능한 부정적인 효과 중 무작위 1개 제거",
+        "coin1Effect": "[적중시] 3+(분노 완전 공명의 수)/2만큼 진동 횟수 증가\n[적중시] 진동 폭발\n진동 폭발 시 대상에게 흐트러짐 구간이 없는 경우, 최종 흐트러짐 손상의 (6 + 2×(분노 완전 공명 수))%만큼 분노 피해를 줌",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "후회",
+        "power": "57(+2)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "분노",
+        "skillPower": 20,
+        "coinPower": 10,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "construeLevel": 4,
+        "normalEffect": "[공격 시작 전] 자신에게 부여된 해제 가능한 부정적인 효과 중 무작위 2개 제거",
+        "coin1Effect": "[적중시] 3+(분노 완전 공명의 수)/3만큼 진동 횟수 증가\n[적중시] 진동 폭발\n진동 폭발 시 대상에게 흐트러짐 구간이 없는 경우, 최종 흐트러짐 손상의 (12 + 3×(분노 완전 공명 수))%만큼 분노 피해를 줌",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "egoCorSkills": [
+      {
+        "name": "후회",
+        "power": "60(+5)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "분노",
+        "skillPower": 30,
+        "coinPower": -10,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "construeLevel": 3,
+        "normalEffect": "[피아식별불가]\n무작위 대상 공격\n[공격 시작 전] 자신에게 부정적인 효과가 부여되어 있으면 공격 가중치 +1",
+        "coin1Effect": "[적중시] 진동 폭발\n진동 폭발 시 진동 수치의 40%만큼 흐트러짐 손상 증가\n대상에게 남아있는 흐트러짐 구간이 없는 경우, 대신 최종 흐트러짐 손상의 (6 + 2×(분노 완전 공명 수))%만큼 분노 피해를 줌\n진동 횟수 1 감소\n[공격 종료 시] 다음 턴에 속박 3, 타격 위력 증가 1를 얻음",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "후회",
+        "power": "60(+5)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "분노",
+        "skillPower": 30,
+        "coinPower": -10,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "construeLevel": 4,
+        "normalEffect": "[피아식별불가]\n무작위 대상 공격\n[공격 시작 전] 자신에게 부정적인 효과가 부여되어 있으면 공격 가중치 +2",
+        "coin1Effect": "[적중시] 진동 폭발\n진동 폭발 시 진동 수치의 50%만큼 흐트러짐 손상 증가\n대상에게 남아있는 흐트러짐 구간이 없는 경우, 대신 최종 흐트러짐 손상의 (12 + 3×(분노 완전 공명 수))%만큼 분노 피해를 줌\n진동 횟수 1 감소\n[공격 종료 시] 다음 턴에 속박 3, 타격 위력 증가 1를 얻음",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ]
+  }
+}

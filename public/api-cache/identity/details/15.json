@@ -1,0 +1,233 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/identity/15",
+  "timestamp": "2025-10-30T06:12:52.002Z",
+  "hash": "ba25ebaadcc9c415819f6a4f6ce91d03f4a18ebe301bd2e25f003f9127cdcf56",
+  "data": {
+    "id": 15,
+    "character": "그레고르",
+    "name": "남부 리우 협회 6과",
+    "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/남부 리우 협회 6과/11202_normal.webp",
+    "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/남부 리우 협회 6과/11202_normal_info.webp",
+    "afterImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/남부 리우 협회 6과/11202_gacksung.webp",
+    "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/남부 리우 협회 6과/11202_gacksung_info.webp",
+    "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/Identity/남부 리우 협회 6과/11202_gacksung_profile.webp",
+    "affiliation": "리우 협회",
+    "grade": 2,
+    "season": 1,
+    "releaseDate": "2023-02-27",
+    "obtainingMethod": "추출 / 파편 150 교환(상시)",
+    "resistance": [
+      "보통",
+      "취약",
+      "내성"
+    ],
+    "keyword": [
+      "화상",
+      "공격 위력 증가"
+    ],
+    "status": {
+      "life": "182",
+      "speed": "3-7",
+      "defend": "54(-4)"
+    },
+    "identitySkill1s": [
+      {
+        "name": "일점 찌르기",
+        "power": "60(+5)",
+        "type": "타격",
+        "resource": "분노",
+        "skillSeq": 1,
+        "quantity": 3,
+        "skillPower": 4,
+        "coinPower": 2,
+        "coinNum": 2,
+        "atkWeight": 1,
+        "level": 3,
+        "normalEffect": "",
+        "coin1Effect": "[적중시] 화상 1 부여",
+        "coin2Effect": "[적중시] 화상 1 부여",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "일점 찌르기",
+        "power": "60(+5)",
+        "type": "타격",
+        "resource": "분노",
+        "skillSeq": 1,
+        "quantity": 3,
+        "skillPower": 4,
+        "coinPower": 2,
+        "coinNum": 2,
+        "atkWeight": 1,
+        "level": 4,
+        "normalEffect": "대상의 화상이 6 이상이면, 코인 위력 +1",
+        "coin1Effect": "[적중시] 화상 1 부여\n[앞면 적중시] 화상 1 부여",
+        "coin2Effect": "[적중시] 화상 1 부여\n[앞면 적중시] 화상 1 부여",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "identitySkill2s": [
+      {
+        "name": "몰아치기",
+        "power": "60(+5)",
+        "type": "타격",
+        "resource": "색욕",
+        "skillSeq": 2,
+        "quantity": 2,
+        "skillPower": 5,
+        "coinPower": 1,
+        "coinNum": 3,
+        "atkWeight": 1,
+        "level": 3,
+        "normalEffect": "",
+        "coin1Effect": "[앞면 적중시] 화상 1 부여",
+        "coin2Effect": "[앞면 적중시] 화상 1 부여",
+        "coin3Effect": "[적중시] 화상 3 부여\n[적중시] 대상의 화상이 6 이상일 때, 다음 턴에 공격 위력 증가 1 얻음",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "몰아치기",
+        "power": "60(+5)",
+        "type": "타격",
+        "resource": "색욕",
+        "skillSeq": 2,
+        "quantity": 2,
+        "skillPower": 5,
+        "coinPower": 2,
+        "coinNum": 3,
+        "atkWeight": 1,
+        "level": 4,
+        "normalEffect": "대상의 화상이 6 이상이면, 코인 위력 +1",
+        "coin1Effect": "[적중시] 화상 1 부여",
+        "coin2Effect": "[적중시] 화상 1 부여",
+        "coin3Effect": "[적중시] 화상 3 부여\n[적중시] 대상의 화상이 6 이상일 때, 다음 턴에 공격 위력 증가 1 얻음",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "identitySkill3s": [
+      {
+        "name": "연무 장타",
+        "power": "60(+5)",
+        "type": "타격",
+        "resource": "나태",
+        "skillSeq": 3,
+        "quantity": 1,
+        "skillPower": 4,
+        "coinPower": 2,
+        "coinNum": 4,
+        "atkWeight": 1,
+        "level": 3,
+        "normalEffect": "",
+        "coin1Effect": "[앞면 적중시] 화상 1 부여",
+        "coin2Effect": "[앞면 적중시] 화상 1 부여",
+        "coin3Effect": "[앞면 적중시] 화상 1 부여",
+        "coin4Effect": "[적중시] 화상 1 부여",
+        "coin5Effect": ""
+      },
+      {
+        "name": "연무 장타",
+        "power": "60(+5)",
+        "type": "타격",
+        "resource": "나태",
+        "skillSeq": 3,
+        "quantity": 1,
+        "skillPower": 4,
+        "coinPower": 2,
+        "coinNum": 4,
+        "atkWeight": 1,
+        "level": 4,
+        "normalEffect": "대상의 화상이 6 이상이면, 피해량 +10%",
+        "coin1Effect": "[적중시] 화상 1 부여",
+        "coin2Effect": "[적중시] 화상 1 부여",
+        "coin3Effect": "[적중시] 화상 1 부여",
+        "coin4Effect": "[적중시] 화상 1 부여",
+        "coin5Effect": ""
+      }
+    ],
+    "identityDefSkills": [
+      {
+        "name": "가드",
+        "power": "53(-2)",
+        "type": "방어",
+        "resource": "없음",
+        "skillSeq": 4,
+        "quantity": null,
+        "skillPower": 8,
+        "coinPower": 5,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "level": 3,
+        "normalEffect": "",
+        "coin1Effect": "",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "가드",
+        "power": "53(-2)",
+        "type": "방어",
+        "resource": "나태",
+        "skillSeq": 4,
+        "quantity": null,
+        "skillPower": 8,
+        "coinPower": 5,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "level": 4,
+        "normalEffect": "",
+        "coin1Effect": "",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "identityPassives": [
+      {
+        "name": "발화",
+        "isMain": true,
+        "resource": "나태",
+        "resQuantity": 3,
+        "activeCond": "보유",
+        "effect": "스킬의 3번째 코인부터 적중 시 화상 1 부여",
+        "level": 3
+      },
+      {
+        "name": "발화",
+        "isMain": true,
+        "resource": "나태",
+        "resQuantity": 3,
+        "activeCond": "보유",
+        "effect": "스킬의 3번째 코인부터 적중 시 화상 1 부여",
+        "level": 4
+      },
+      {
+        "name": "내달리는 마음",
+        "isMain": false,
+        "resource": "나태",
+        "resQuantity": 5,
+        "activeCond": "보유",
+        "effect": "속도가 가장 낮은 아군 1명 3번째 코인 이후부터 피해량 +30%",
+        "level": 3
+      },
+      {
+        "name": "내달리는 마음",
+        "isMain": false,
+        "resource": "나태",
+        "resQuantity": 5,
+        "activeCond": "보유",
+        "effect": "속도가 가장 낮은 아군 1명 3번째 코인 이후부터 피해량 +30%",
+        "level": 4
+      }
+    ]
+  }
+}

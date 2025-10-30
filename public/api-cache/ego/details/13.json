@@ -1,0 +1,120 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/ego/13",
+  "timestamp": "2025-10-30T06:13:08.721Z",
+  "hash": "c91d26687e7d66004b859f3971b7ea4c24d3f022cbad045fc90af821d7a8dc0e",
+  "data": {
+    "id": 13,
+    "character": "그레고르",
+    "name": "AEDD",
+    "image": "https://dvc5zchnvfexa.cloudfront.net/그레고르/EGO/AEDD/21204_cg.webp",
+    "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/EGO/AEDD/21204_awaken_profile.webp",
+    "corImage": "https://dvc5zchnvfexa.cloudfront.net/그레고르/EGO/AEDD/21204_e_cg.webp",
+    "grade": "HE",
+    "season": 2,
+    "resistance": [
+      "내성",
+      "보통",
+      "취약",
+      "보통",
+      "취약",
+      "보통",
+      "견딤"
+    ],
+    "keyword": [
+      "충전",
+      "방출 전류"
+    ],
+    "passive": {
+      "name": "교류 방출",
+      "content": "앞면 적중 시 자신의 충전 횟수를 2 소모하여 충전을 보유한 아군 중 충전 횟수가 제일 적은 아군 1명의 충전 횟수 1 증가"
+    },
+    "releaseDate": "2023-06-15",
+    "obtainingMethod": "시즌 2 무료 배틀 패스 50레벨 / 자아 파편 400 교환(시즌 3 이후)",
+    "cost": [
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      3
+    ],
+    "egoskills": [
+      {
+        "name": "AEDD",
+        "power": "55(0)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "우울",
+        "skillPower": 22,
+        "coinPower": 5,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "construeLevel": 3,
+        "normalEffect": "[공격 시작 전] 자신의 충전 횟수 7 증가",
+        "coin1Effect": "[적중시] 방출 전류 10 부여",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "AEDD",
+        "power": "55(0)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "우울",
+        "skillPower": 22,
+        "coinPower": 5,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "construeLevel": 4,
+        "normalEffect": "[공격 시작 전] 자신의 충전 횟수 10 증가",
+        "coin1Effect": "[적중시] 방출 전류 15 부여",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "egoCorSkills": [
+      {
+        "name": "AEDD",
+        "power": "55(0)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "우울",
+        "skillPower": 24,
+        "coinPower": 7,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "construeLevel": 3,
+        "normalEffect": "[피아식별불가]\n충전을 보유한 무작위 대상 우선 공격\n[공격 시작 전] 자신의 충전 횟수 10 증가",
+        "coin1Effect": "[적중시] 방출 전류 15 부여, 대상의 충전 횟수 5 증가",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "AEDD",
+        "power": "55(0)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "우울",
+        "skillPower": 24,
+        "coinPower": 7,
+        "coinNum": 1,
+        "atkWeight": 3,
+        "construeLevel": 4,
+        "normalEffect": "[피아식별불가]\n충전을 보유한 무작위 대상 우선 공격\n[공격 시작 전] 자신의 충전 횟수 10 증가",
+        "coin1Effect": "[적중시] 방출 전류 15 부여, 대상의 충전 횟수 7 증가",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ]
+  }
+}

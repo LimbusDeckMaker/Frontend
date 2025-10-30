@@ -1,0 +1,124 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/ego/81",
+  "timestamp": "2025-10-30T06:13:15.118Z",
+  "hash": "e800ee1b0c8725c94d69daf507355ee28a0ca0b0e911c57394ec642b96395837",
+  "data": {
+    "id": 81,
+    "character": "오티스",
+    "name": "차원찢개",
+    "image": "https://dvc5zchnvfexa.cloudfront.net/오티스/EGO/차원찢개/21107_cg.webp",
+    "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/EGO/차원찢개/21107_awaken_profile.webp",
+    "corImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/EGO/차원찢개/21107_e_cg.webp",
+    "grade": "HE",
+    "season": 4,
+    "resistance": [
+      "취약",
+      "견딤",
+      "보통",
+      "보통",
+      "취약",
+      "보통",
+      "내성"
+    ],
+    "keyword": [
+      "차원 균열",
+      "부하",
+      "충전",
+      "충전 횟수",
+      "가중치 증가",
+      "공명"
+    ],
+    "passive": {
+      "name": "헤매이는 자",
+      "content": "충전 횟수 최대치 +5 증가\n(충전 - 1)당 충전 횟수를 소모하는 스킬의 피해량 +2% (최대 10%)"
+    },
+    "releaseDate": "2024-08-08",
+    "obtainingMethod": "이벤트 추출(시즌 4) / 자아 파편 400 교환(시즌 4, 시즌 6 이후)",
+    "cost": [
+      1,
+      0,
+      0,
+      0,
+      3,
+      1,
+      4
+    ],
+    "egoskills": [
+      {
+        "name": "차원찢개",
+        "power": "60(+5)",
+        "mentalConsume": 25,
+        "atkType": "참격",
+        "resource": "질투",
+        "skillPower": 21,
+        "coinPower": 9,
+        "coinNum": 1,
+        "atkWeight": 4,
+        "construeLevel": 3,
+        "normalEffect": "[공격 시작 전] 최대 공명이 3 이상이면, 공격 가중치 1 증가\n[공격 시작 전] 보유한 충전 횟수가 10 미만이면, 최대 체력의 15%만큼 체력을 소모하여 충전 횟수를 10 얻음 (이 피해로 체역이 0이 되지않음, 소수점 버림)\n[공격 시작 전] 충전 횟수를 최대 40 소모하여 소모한 충전 횟수당 피해량 +1% (최대 20%)",
+        "coin1Effect": "[적중시] (충전 - 1)만큼 차원 균열 부여 (최대 2)\n[적중시] 충전만큼 다음 턴에 신속 1, 부하를 1 얻음 (한 스킬당 최대 2)\n[적 처치시] 충전 횟수 2 증가",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "차원찢개",
+        "power": "60(+5)",
+        "mentalConsume": 25,
+        "atkType": "참격",
+        "resource": "질투",
+        "skillPower": 21,
+        "coinPower": 9,
+        "coinNum": 1,
+        "atkWeight": 4,
+        "construeLevel": 4,
+        "normalEffect": "[공격 시작 전] (최대 공명 수 - 2)만큼 공격 가중치 증가 (최대 2)\n[공격 시작 전] 보유한 충전 횟수가 10 미만이면, 최대 체력의 10%만큼 체력을 소모하여 충전 횟수를 10 얻음 (이 피해로 체역이 0이 되지않음, 소수점 버림)\n[공격 시작 전] 충전 횟수를 최대 40 소모하여 소모한 충전 횟수당 피해량 +1% (최대 30%)",
+        "coin1Effect": "[적중시] (충전 - 1)만큼 차원 균열 부여 (최대 2)\n[적중시] 충전만큼 다음 턴에 신속 1, 부하를 1 얻음 (한 스킬당 최대 3)\n[적 처치시] 충전 횟수 2 증가",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "egoCorSkills": [
+      {
+        "name": "차원찢개",
+        "power": "60(+5)",
+        "mentalConsume": 30,
+        "atkType": "참격",
+        "resource": "질투",
+        "skillPower": 32,
+        "coinPower": -13,
+        "coinNum": 1,
+        "atkWeight": 4,
+        "construeLevel": 3,
+        "normalEffect": "[피아식별불가]\n무작위 대상 공격\n[공격 시작 전] 최대 공명이 4 이상이면, 공격 가중치 1 증가\n[공격 시작 전] 보유한 충전 횟수가 최대치 미만이면, 최대 체력의 (부족한 충전 횟수 * 1.2)%만큼 체력을 소모하여 충전 횟수를 최대치까지 얻음 (최대 충전 횟수 획득량: 30. 이 피해로 체력이 0이 되지않음, 소수점 버림)\n[공격 시작 전] 충전 횟수를 최대 40 소모하여 소모한 충전 횟수당 피해량 +2% (최대 40%)",
+        "coin1Effect": "[적중시] (충전 - 1)만큼 차원 균열 부여 (최대 2)\n[적중시] 충전만큼 다음 턴에 신속 1, 부하 1 얻음 (한 스킬당 최대 2)\n[적 처치시] 충전 횟수 2 증가",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "차원찢개",
+        "power": "60(+5)",
+        "mentalConsume": 30,
+        "atkType": "참격",
+        "resource": "질투",
+        "skillPower": 32,
+        "coinPower": -13,
+        "coinNum": 1,
+        "atkWeight": 4,
+        "construeLevel": 4,
+        "normalEffect": "[피아식별불가]\n무작위 대상 공격\n[공격 시작 전] (최대 공명 수 - 2)만큼 공격 가중치 증가 (최대 2)\n[공격 시작 전] 보유한 충전 횟수가 최대치 미만이면, 최대 체력의 (부족한 충전 횟수)%만큼 체력을 소모하여 충전 횟수를 최대치까지 얻음 (최대 충전 횟수 획득량: 30. 이 피해로 체력이 0이 되지않음, 소수점 버림)\n[공격 시작 전] 충전 횟수를 최대 40 소모하여 소모한 충전 횟수당 피해량 +2% (최대 60%)",
+        "coin1Effect": "[적중시] (충전 - 1)만큼 차원 균열 부여 (최대 4)\n[적중시] 충전만큼 다음 턴에 신속 1, 부하 1 얻음 (한 스킬당 최대 3)\n[적 처치시] 충전 횟수 2 증가",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ]
+  }
+}

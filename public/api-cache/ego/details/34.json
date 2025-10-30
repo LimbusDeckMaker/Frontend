@@ -1,0 +1,83 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/ego/34",
+  "timestamp": "2025-10-30T06:13:10.850Z",
+  "hash": "971f92cb6819f8bee84e1a2ce38fe6a9af60624f8077953849ba112405b3707a",
+  "data": {
+    "id": 34,
+    "character": "오티스",
+    "name": "토 파토스 마토스",
+    "image": "https://dvc5zchnvfexa.cloudfront.net/오티스/EGO/토 파토스 마토스/21101_cg.webp",
+    "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/EGO/토 파토스 마토스/21101_awaken_profile.webp",
+    "corImage": "",
+    "grade": "ZAYIN",
+    "season": 1,
+    "resistance": [
+      "보통",
+      "취약",
+      "보통",
+      "보통",
+      "보통",
+      "견딤",
+      "취약"
+    ],
+    "keyword": [
+      "파열",
+      "피해량 증가"
+    ],
+    "passive": {
+      "name": "완벽한 전술",
+      "content": "매 턴마다 한 번도 피격당하지 않을 경우, 다음 턴에 피해량 증가 1을 얻음(최대 3회 중첩 가능)"
+    },
+    "releaseDate": "2023-02-27",
+    "obtainingMethod": "기본",
+    "cost": [
+      0,
+      0,
+      2,
+      0,
+      0,
+      2,
+      0
+    ],
+    "egoskills": [
+      {
+        "name": "토 파토스 마토스",
+        "power": "58(+3)",
+        "mentalConsume": 10,
+        "atkType": "관통",
+        "resource": "오만",
+        "skillPower": 20,
+        "coinPower": 3,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "construeLevel": 3,
+        "normalEffect": "대상의 체력이 50% 미만일 때 피해량 +30%",
+        "coin1Effect": "[적중시] 파열 4 부여",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "토 파토스 마토스",
+        "power": "58(+3)",
+        "mentalConsume": 10,
+        "atkType": "관통",
+        "resource": "오만",
+        "skillPower": 20,
+        "coinPower": 3,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "construeLevel": 4,
+        "normalEffect": "대상의 체력이 50% 미만일 때 피해량 +30%",
+        "coin1Effect": "[적중시] 파열 4 부여\n[적 처치시] 무작위 아군 1명에게 피해량 증가 1 부여",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "egoCorSkills": []
+  }
+}

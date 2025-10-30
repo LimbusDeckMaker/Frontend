@@ -1,0 +1,125 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/ego/96",
+  "timestamp": "2025-10-30T06:13:16.716Z",
+  "hash": "99d041f65349d0ac7fde0e2993784c12739a73f901e30c619cc11efc8a57a41b",
+  "data": {
+    "id": 96,
+    "character": "파우스트",
+    "name": "흉통",
+    "image": "https://dvc5zchnvfexa.cloudfront.net/파우스트/EGO/흉통/20208_cg.webp",
+    "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/EGO/흉통/20208_awaken_profile.webp",
+    "corImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/EGO/흉통/20208_e_cg.webp",
+    "grade": "HE",
+    "season": 5,
+    "resistance": [
+      "견딤",
+      "보통",
+      "취약",
+      "취약",
+      "보통",
+      "내성",
+      "보통"
+    ],
+    "keyword": [
+      "가쁜 날숨",
+      "네뷸라이저 α",
+      "호흡",
+      "호흡 횟수",
+      "오만 피해량 증가",
+      "공명",
+      "자원 변경"
+    ],
+    "passive": {
+      "name": "숨",
+      "content": "이 E.G.O 스킬을 사용한 다음 턴 시작 시, 네뷸라이저 α 1 얻음 (턴 당 1회)\n- 이 수치는 이번 전투 동안 누적됨\n전투 시작 시 네뷸라이저 α의 효과로 아군에게 호흡 횟수를 10 부여할 때마다 네뷸라이저 α 1 얻음\n턴 종료 시 아군 (최대 공명 수)명의 체력을 현재 체력 비율이 가장 낮은 순으로 최대 체력의 (네뷸라이저 α 수치)%만큼 회복 (최대 6명)\n- 회복 대상의 호흡 위력이 20 이상이면, 회복 1회 추가 발동"
+    },
+    "releaseDate": "2025-02-20",
+    "obtainingMethod": "추출(시즌 5 이후) / 자아 파편 400 교환(시즌 5, 시즌 7 이후)",
+    "cost": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      5,
+      0
+    ],
+    "egoskills": [
+      {
+        "name": "흉통",
+        "power": "57(+2)",
+        "mentalConsume": 20,
+        "atkType": "관통",
+        "resource": "오만",
+        "skillPower": 6,
+        "coinPower": 5,
+        "coinNum": 2,
+        "atkWeight": 3,
+        "construeLevel": 3,
+        "normalEffect": "[공격 시작 전] 모든 아군에게 호흡 위력을 (최대 공명 수)만큼 부여 (최대 부여량 : 6)\n- 오만 공명 3 이상이면, 부여 대상의 호흡 횟수 1 증가, 부여 대상에게 다음 턴에 가쁜 날숨 1 부여",
+        "coin1Effect": "[적중시] 자신의 호흡 횟수 1 증가",
+        "coin2Effect": "크리티컬 피해량 +(호흡 위력과 호흡 횟수의 합)% (최대 20%)",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "흉통",
+        "power": "57(+2)",
+        "mentalConsume": 20,
+        "atkType": "관통",
+        "resource": "오만",
+        "skillPower": 8,
+        "coinPower": 5,
+        "coinNum": 2,
+        "atkWeight": 3,
+        "construeLevel": 4,
+        "normalEffect": "[공격 시작 전] 모든 아군에게 호흡 위력을 (최대 공명 수)만큼 부여 (최대 부여량 : 6)\n- 오만 공명 3 이상이면, 부여 대상의 호흡 횟수 1 증가, 부여 대상에게 다음 턴에 가쁜 날숨 1 부여",
+        "coin1Effect": "[적중시] 자신의 호흡 횟수 1 증가",
+        "coin2Effect": "크리티컬 피해량 +(호흡 위력과 호흡 횟수의 합)% (최대 40%)",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "egoCorSkills": [
+      {
+        "name": "흉통",
+        "power": "57(+2)",
+        "mentalConsume": 25,
+        "atkType": "관통",
+        "resource": "오만",
+        "skillPower": 20,
+        "coinPower": -8,
+        "coinNum": 2,
+        "atkWeight": 3,
+        "construeLevel": 3,
+        "normalEffect": "[피아식별불가]\n무작위 대상 공격\n[공격 시작 전] 자신의 호흡 위력이 20 미만이면, 호흡 위력을 20까지 얻고 최대 체력의 (얻은 호흡 위력 × 2)%만큼 체력 소모\n- 이 효과로 흐트러지거나 사망하지 않음\n[공격 시작 전] 모든 아군에게 호흡 위력을 (최대 공명 수)만큼 부여 (최대 부여량 : 6)\n- 오만 공명 3 이상이면, 부여 대상의 호흡 횟수 1 증가, 부여 대상에게 다음 턴에 가쁜 날숨 1, 오만 피해량 증가 1 부여",
+        "coin1Effect": "[적중시] 자신의 호흡 횟수 1 증가",
+        "coin2Effect": "크리티컬 피해량 +(호흡 위력과 호흡 횟수의 합)% (최대 20%)",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "흉통",
+        "power": "57(+2)",
+        "mentalConsume": 25,
+        "atkType": "관통",
+        "resource": "오만",
+        "skillPower": 24,
+        "coinPower": -8,
+        "coinNum": 2,
+        "atkWeight": 3,
+        "construeLevel": 4,
+        "normalEffect": "[피아식별불가]\n무작위 대상 공격\n[공격 시작 전] 자신의 호흡 위력이 20 미만이면, 호흡 위력을 20까지 얻고 최대 체력의 (얻은 호흡 위력 × 2)%만큼 체력 소모\n- 이 ���과로 흐트러지거나 사망하지 않음\n[공격 시작 전] 모든 아군에게 호흡 위력을 (최대 공명 수)만큼 부여 (최대 부여량 : 6)\n- 오만 공명 3 이상이면, 부여 대상의 호흡 횟수 1 증가, 부여 대상에게 다음 턴에 가쁜 날숨 1, 오만 피해량 증가 1 부여",
+        "coin1Effect": "[적중시] 자신의 호흡 횟수 1 증가",
+        "coin2Effect": "크리티컬 피해량 +(호흡 위력과 호흡 횟수의 합)% (최대 40%)",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ]
+  }
+}

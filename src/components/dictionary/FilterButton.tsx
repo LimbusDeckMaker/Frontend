@@ -46,7 +46,7 @@ const FilterButton = ({
       >
         {type === "text" || type === "largeText" ? (
           <span className="text-xl text-white">{name}</span>
-        ) : (
+        ) : imgSrc ? (
           <Image
             src={imgSrc}
             alt={name}
@@ -59,7 +59,7 @@ const FilterButton = ({
             quality={10}
             loading="lazy"
           />
-        )}
+        ) : null}
       </Button>
     </Tooltip>
   );

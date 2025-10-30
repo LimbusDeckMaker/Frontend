@@ -1,0 +1,233 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/identity/49",
+  "timestamp": "2025-10-30T06:12:55.795Z",
+  "hash": "3982ea9b97bd7cdfc002f15b6c5875237d476348d172ee31cc5bb939915c8b9b",
+  "data": {
+    "id": 49,
+    "character": "오티스",
+    "name": "LCB 수감자",
+    "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/LCB 수감자/11101_normal.webp",
+    "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/LCB 수감자/11101_normal_info.webp",
+    "afterImage": null,
+    "afterZoomImage": null,
+    "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/Identity/LCB 수감자/11101_gacksung_profile.webp",
+    "affiliation": "LCB",
+    "grade": 1,
+    "season": 1,
+    "releaseDate": "2023-02-27",
+    "obtainingMethod": "기본",
+    "resistance": [
+      "내성",
+      "보통",
+      "취약"
+    ],
+    "keyword": [
+      "파열",
+      "파열 횟수"
+    ],
+    "status": {
+      "life": "174",
+      "speed": "3-7",
+      "defend": "51(-4)"
+    },
+    "identitySkill1s": [
+      {
+        "name": "칼날 빼기",
+        "power": "58(+3)",
+        "type": "관통",
+        "resource": "나태",
+        "skillSeq": 1,
+        "quantity": 3,
+        "skillPower": 3,
+        "coinPower": 2,
+        "coinNum": 3,
+        "atkWeight": 1,
+        "level": 3,
+        "normalEffect": "",
+        "coin1Effect": "",
+        "coin2Effect": "[적중시] 파열 2 부여",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "칼날 빼기",
+        "power": "58(+3)",
+        "type": "관통",
+        "resource": "나태",
+        "skillSeq": 1,
+        "quantity": 3,
+        "skillPower": 3,
+        "coinPower": 2,
+        "coinNum": 3,
+        "atkWeight": 1,
+        "level": 4,
+        "normalEffect": "",
+        "coin1Effect": "",
+        "coin2Effect": "[적중시] 파열 2 부여",
+        "coin3Effect": "[앞면 적중시] 파열 1 부여",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "identitySkill2s": [
+      {
+        "name": "배후 베기",
+        "power": "58(+3)",
+        "type": "참격",
+        "resource": "오만",
+        "skillSeq": 2,
+        "quantity": 2,
+        "skillPower": 5,
+        "coinPower": 3,
+        "coinNum": 2,
+        "atkWeight": 1,
+        "level": 3,
+        "normalEffect": "",
+        "coin1Effect": "대상보다 속도가 빠르면 피해량 +20%",
+        "coin2Effect": "대상보다 속도가 빠르면 피해량 +20%",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "배후 베기",
+        "power": "58(+3)",
+        "type": "참격",
+        "resource": "오만",
+        "skillSeq": 2,
+        "quantity": 2,
+        "skillPower": 5,
+        "coinPower": 4,
+        "coinNum": 2,
+        "atkWeight": 1,
+        "level": 4,
+        "normalEffect": "",
+        "coin1Effect": "대상보다 속도가 빠르면 피해량 +20%",
+        "coin2Effect": "대상보다 속도가 빠르면 피해량 +20%",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "identitySkill3s": [
+      {
+        "name": "뚫어내기",
+        "power": "58(+3)",
+        "type": "관통",
+        "resource": "우울",
+        "skillSeq": 3,
+        "quantity": 1,
+        "skillPower": 6,
+        "coinPower": 14,
+        "coinNum": 3,
+        "atkWeight": 1,
+        "level": 3,
+        "normalEffect": "대상의 체력이 50% 이상일 때 피해량 20%",
+        "coin1Effect": "",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "뚫어내기",
+        "power": "58(+3)",
+        "type": "관통",
+        "resource": "우울",
+        "skillSeq": 3,
+        "quantity": 1,
+        "skillPower": 7,
+        "coinPower": 14,
+        "coinNum": 3,
+        "atkWeight": 1,
+        "level": 4,
+        "normalEffect": "대상의 체력이 50% 이상일 때 피해량 20%",
+        "coin1Effect": "[적중시] 파열 횟수 1 증가",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "identityDefSkills": [
+      {
+        "name": "회피",
+        "power": "52(-3)",
+        "type": "회피",
+        "resource": "없음",
+        "skillSeq": 4,
+        "quantity": null,
+        "skillPower": 2,
+        "coinPower": 10,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "level": 3,
+        "normalEffect": "",
+        "coin1Effect": "",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "회피",
+        "power": "52(-3)",
+        "type": "회피",
+        "resource": "나태",
+        "skillSeq": 4,
+        "quantity": null,
+        "skillPower": 2,
+        "coinPower": 10,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "level": 4,
+        "normalEffect": "",
+        "coin1Effect": "",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "identityPassives": [
+      {
+        "name": "처형",
+        "isMain": true,
+        "resource": "나태",
+        "resQuantity": 4,
+        "activeCond": "보유",
+        "effect": "대상의 정신력이 0 미만일 때 피해량 +10%",
+        "level": 3
+      },
+      {
+        "name": "처형",
+        "isMain": true,
+        "resource": "나태",
+        "resQuantity": 4,
+        "activeCond": "보유",
+        "effect": "대상의 정신력이 0 미만일 때 피해량 +10%",
+        "level": 4
+      },
+      {
+        "name": "군인정신",
+        "isMain": false,
+        "resource": "나태",
+        "resQuantity": 5,
+        "activeCond": "보유",
+        "effect": "현재 체력이 가장 높은 아군 1명 정신력이 0 미만인 적 공격 시 피해량 +30%",
+        "level": 3
+      },
+      {
+        "name": "군인정신",
+        "isMain": false,
+        "resource": "나태",
+        "resQuantity": 5,
+        "activeCond": "보유",
+        "effect": "현재 체력이 가장 높은 아군 1명 정신력이 0 미만인 적 공격 시 피해량 +30%",
+        "level": 4
+      }
+    ]
+  }
+}

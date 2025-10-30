@@ -1,0 +1,233 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/identity/78",
+  "timestamp": "2025-10-30T06:12:59.051Z",
+  "hash": "36a6f95998c23060a6c211cfee021651b0454b948f15b8b6247d8a3b52aa6d41",
+  "data": {
+    "id": 78,
+    "character": "이상",
+    "name": "검계 살수",
+    "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/검계 살수/10103_normal.webp",
+    "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/검계 살수/10103_normal_info.webp",
+    "afterImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/검계 살수/10103_gacksung.webp",
+    "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/검계 살수/10103_gacksung_info.webp",
+    "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/이상/Identity/검계 살수/10103_gacksung_profile.webp",
+    "affiliation": "검계",
+    "grade": 3,
+    "season": 1,
+    "releaseDate": "2023-02-27",
+    "obtainingMethod": "사전 예약 보상 / 추출 / 파편 400 교환(상시)",
+    "resistance": [
+      "내성",
+      "취약",
+      "보통"
+    ],
+    "keyword": [
+      "호흡",
+      "호흡 횟수"
+    ],
+    "status": {
+      "life": "191",
+      "speed": "3-7",
+      "defend": "51(-4)"
+    },
+    "identitySkill1s": [
+      {
+        "name": "격세",
+        "power": "60(+5)",
+        "type": "참격",
+        "resource": "오만",
+        "skillSeq": 1,
+        "quantity": 3,
+        "skillPower": 5,
+        "coinPower": 6,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "level": 3,
+        "normalEffect": "",
+        "coin1Effect": "[적중시] 다음 턴에 호흡 3 얻음",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "격세",
+        "power": "60(+5)",
+        "type": "참격",
+        "resource": "오만",
+        "skillSeq": 1,
+        "quantity": 3,
+        "skillPower": 6,
+        "coinPower": 7,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "level": 4,
+        "normalEffect": "[사용시] 호흡 횟수 2 얻음",
+        "coin1Effect": "[적중시] 다음 턴에 호흡 3 얻음",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "identitySkill2s": [
+      {
+        "name": "두의틀기",
+        "power": "60(+5)",
+        "type": "참격",
+        "resource": "분노",
+        "skillSeq": 2,
+        "quantity": 2,
+        "skillPower": 7,
+        "coinPower": 1,
+        "coinNum": 2,
+        "atkWeight": 1,
+        "level": 3,
+        "normalEffect": "[합 승리시] 다음 턴에 자신의 호흡 횟수 2 증가",
+        "coin1Effect": "",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "두의틀기",
+        "power": "60(+5)",
+        "type": "참격",
+        "resource": "분노",
+        "skillSeq": 2,
+        "quantity": 2,
+        "skillPower": 7,
+        "coinPower": 2,
+        "coinNum": 2,
+        "atkWeight": 1,
+        "level": 4,
+        "normalEffect": "[합 승리시] 다음 턴에 자신의 호흡 횟수 2 증가",
+        "coin1Effect": "",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "identitySkill3s": [
+      {
+        "name": "이면찬자",
+        "power": "60(+5)",
+        "type": "참격",
+        "resource": "질투",
+        "skillSeq": 3,
+        "quantity": 1,
+        "skillPower": 8,
+        "coinPower": 1,
+        "coinNum": 3,
+        "atkWeight": 1,
+        "level": 3,
+        "normalEffect": "",
+        "coin1Effect": "[앞면 적중시] 다음 턴에 호흡 2 얻음",
+        "coin2Effect": "크리티컬 발동 시 피해량 +50%",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "이면찬자",
+        "power": "60(+5)",
+        "type": "참격",
+        "resource": "질투",
+        "skillSeq": 3,
+        "quantity": 1,
+        "skillPower": 8,
+        "coinPower": 2,
+        "coinNum": 3,
+        "atkWeight": 1,
+        "level": 4,
+        "normalEffect": "[사용시] 호흡 2 얻음",
+        "coin1Effect": "[앞면 적중시] 다음 턴에 호흡 2 얻음",
+        "coin2Effect": "크리티컬 발동 시 피해량 +70%",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "identityDefSkills": [
+      {
+        "name": "반격",
+        "power": "60(+5)",
+        "type": "반격",
+        "resource": "오만",
+        "skillSeq": 4,
+        "quantity": null,
+        "skillPower": 10,
+        "coinPower": 8,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "level": 3,
+        "normalEffect": "",
+        "coin1Effect": "",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "반격",
+        "power": "60(+5)",
+        "type": "반격",
+        "resource": "오만",
+        "skillSeq": 4,
+        "quantity": null,
+        "skillPower": 10,
+        "coinPower": 8,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "level": 4,
+        "normalEffect": "",
+        "coin1Effect": "크리티컬 발동 시 피해량 +70%",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "identityPassives": [
+      {
+        "name": "냉정",
+        "isMain": true,
+        "resource": "오만",
+        "resQuantity": 4,
+        "activeCond": "보유",
+        "effect": "합 승리 시 호흡 횟수 1 증가",
+        "level": 3
+      },
+      {
+        "name": "냉정",
+        "isMain": true,
+        "resource": "오만",
+        "resQuantity": 4,
+        "activeCond": "보유",
+        "effect": "합 승리 시 호흡 횟수 1 증가\n호흡 횟수 5당 코인 위력 +1(최대 3)",
+        "level": 4
+      },
+      {
+        "name": "사사",
+        "isMain": false,
+        "resource": "오만",
+        "resQuantity": 3,
+        "activeCond": "보유",
+        "effect": "정신력이 가장 높은 아군 1명 스킬의 효과로 얻는 호흡 횟수 +1",
+        "level": 3
+      },
+      {
+        "name": "사사",
+        "isMain": false,
+        "resource": "오만",
+        "resQuantity": 3,
+        "activeCond": "보유",
+        "effect": "정신력이 가장 높은 아군 1명 스킬의 효과로 얻는 호흡 횟수 +1",
+        "level": 4
+      }
+    ]
+  }
+}

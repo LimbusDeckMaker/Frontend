@@ -143,11 +143,15 @@ const FilterButtonGroup = ({
                   content.findIndex((c) => c.name === item.name) + 1
               )
             : getEngName(item.name);
+          
+          // src가 빈 문자열이면 imgSrc도 빈 문자열로 설정 (text 타입에서는 사용 안 됨)
+          const imgSrc = src ? `${src}${fileBase}.webp` : "";
+          
           return (
             <FilterButton
               key={`button:${index}`}
               name={item.name}
-              imgSrc={`${src}${fileBase}.webp`}
+              imgSrc={imgSrc}
               type={buttonType}
               isSelected={buttons[index].isSelected}
               onClick={() => toggleButton(item.name)}

@@ -1,156 +1,99 @@
-import { IdentityOptions } from "@/interfaces/identity";
-import { EgoOptions } from "@/interfaces/ego";
-import { PasiveOptions } from "@/interfaces/passive";
+import { IdentityOptions, Identity } from "@/interfaces/identity";
+import { EgoOptions, EgoData } from "@/interfaces/ego";
+import { PasiveOptions, PassiveData } from "@/interfaces/passive";
+import {
+  loadIdentityListCache,
+  loadEgoListCache,
+  loadPassiveCache,
+} from "@/utils/cacheUtils";
+import {
+  filterIdentities,
+  filterEgos,
+  filterPassives,
+} from "@/utils/filterUtils";
 
-function getLength(value: string | number | string[]): number {
-  if (typeof value === "string" || Array.isArray(value)) {
-    return value.length;
-  } else if (typeof value === "number") {
-    return 1; // 숫자 타입의 값은 항상 유효한 값으로 간주
-  } else {
-    return 0;
+/**
+ * 캐시 우선 + 서버 장애 대응 래퍼
+ */
+async function fetchWithCacheFallback<T>(
+  cacheLoader: () => Promise<T | null>,
+  apiUrl: string,
+  errorMessage: string = "데이터를 불러올 수 없습니다"
+): Promise<T> {
+  // 1. 캐시 로드 시도
+  const cachedData = await cacheLoader();
+  
+  // 2. 캐시가 있으면 반환 (빠른 응답)
+  if (cachedData) {
+    console.log("✅ Using cached data");
+    return cachedData;
+  }
+
+  // 3. 캐시 없으면 API 호출
+  try {
+    console.log("📡 Fetching from API");
+    const response = await fetch(apiUrl, {
+      cache: "no-cache",
+      next: { revalidate: 3600 },
+    });
+    
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    
+    return await response.json();
+  } catch (error) {
+    // 4. API 실패 시 캐시 재확인 (race condition 대응)
+    const fallbackCache = await cacheLoader();
+    if (fallbackCache) {
+      console.warn("⚠️ API failed - falling back to cache", error);
+      return fallbackCache;
+    }
+    
+    console.error("❌ Both cache and API failed", error);
+    throw new Error(errorMessage);
   }
 }
 
-export const getIdentity = async (options: IdentityOptions) => {
-  const query = Object.entries(options)
-    .filter(
-      ([_, value]) =>
-        value !== undefined &&
-        value !== null &&
-        value !== "" &&
-        getLength(value) &&
-        _
-    )
-    .map(([key, value]) => {
-      if (Array.isArray(value)) {
-        if (key === "etcKeyword") {
-          const encodedValues = value
-            .map((val) => encodeURIComponent(val))
-            .join(",");
-          return `keyword=${encodedValues}`;
-        } else {
-          const encodedValues = value
-            .map((val) => encodeURIComponent(val))
-            .join(",");
-          return `${key}=${encodedValues}`;
-        }
-      }
-      return `${key}=${encodeURIComponent(value)}`;
-    })
-    .join("&");
+export const getIdentity = async (
+  options: IdentityOptions
+): Promise<Identity[]> => {
+  const allIdentities = await fetchWithCacheFallback<Identity[]>(
+    loadIdentityListCache,
+    `${process.env.NEXT_PUBLIC_API_URL}/dictionary/identity?minSpeed=1&maxSpeed=9&minWeight=1&maxWeight=9`,
+    "인격 데이터를 불러올 수 없습니다"
+  );
 
-  const uri = query
-    ? `${process.env.NEXT_PUBLIC_API_URL}/dictionary/identity?${query}`
-    : `${process.env.NEXT_PUBLIC_API_URL}/dictionary/identity`;
-
-  const response = await fetch(uri, {
-    cache: "no-cache",
-    next: { revalidate: 3600 },
-  });
-  if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
-  }
-  return response.json();
+  console.log("Filtering identities on client side");
+  return filterIdentities(allIdentities, options);
 };
 
-export const getEgo = async (options: EgoOptions) => {
-  // 옵션들을 쿼리 문자열로 변환
-  const query = Object.entries(options)
-    .filter(
-      ([_, value]) =>
-        value !== undefined &&
-        value !== null &&
-        value !== "" &&
-        getLength(value) !== 0 &&
-        _
-    )
-    .map(([key, value]) => {
-      if (Array.isArray(value)) {
-        if (key === "etcKeyword") {
-          const encodedValues = value
-            .map((val) => encodeURIComponent(val))
-            .join(",");
-          return `keyword=${encodedValues}`;
-        } else {
-          const encodedValues = value
-            .map((val) => encodeURIComponent(val))
-            .join(",");
-          return `${key}=${encodedValues}`;
-        }
-      }
-      return `${key}=${encodeURIComponent(value)}`;
-    })
-    .join("&");
+export const getEgo = async (options: EgoOptions): Promise<EgoData[]> => {
+  const allEgos = await fetchWithCacheFallback<EgoData[]>(
+    loadEgoListCache,
+    `${process.env.NEXT_PUBLIC_API_URL}/dictionary/ego`,
+    "E.G.O 데이터를 불러올 수 없습니다"
+  );
 
-  // 배열이 아닌 경우: 속도랑 가중치 현재 API 에러로 제외하고 호출
-  const uri = query
-    ? `${process.env.NEXT_PUBLIC_API_URL}/dictionary/ego?${query}`
-    : `${process.env.NEXT_PUBLIC_API_URL}/dictionary/ego`;
-
-  const response = await fetch(uri, {
-    cache: "no-cache",
-    next: { revalidate: 3600 },
-  });
-  if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
-  }
-  return response.json();
+  console.log("✅ Filtering E.G.O on client side");
+  return filterEgos(allEgos, options);
 };
 
-export const getPassive = async (options: PasiveOptions) => {
-  // 옵션들을 쿼리 문자열로 변환
-  const query = Object.entries(options)
-    .filter(
-      ([_, value]) =>
-        value !== undefined &&
-        value !== null &&
-        value !== "" &&
-        getLength(value) !== 0 &&
-        _
-    )
-    .map(([key, value]) => {
-      if (Array.isArray(value)) {
-        if (key === "etcKeyword") {
-          const encodedValues = value
-            .map((val) => encodeURIComponent(val))
-            .join(",");
-          return `keyword=${encodedValues}`;
-        } else {
-          const encodedValues = value
-            .map((val) => encodeURIComponent(val))
-            .join(",");
-          return `${key}=${encodedValues}`;
-        }
-      }
-      return `${key}=${encodeURIComponent(value)}`;
-    })
-    .join("&");
+export const getPassive = async (options: PasiveOptions): Promise<PassiveData[]> => {
+  const allPassives = await fetchWithCacheFallback<PassiveData[]>(
+    loadPassiveCache,
+    `${process.env.NEXT_PUBLIC_API_URL}/dictionary/skill/6`,
+    "패시브 데이터를 불러올 수 없습니다"
+  );
 
-  // 배열이 아닌 경우: 속도랑 가중치 현재 API 에러로 제외하고 호출
-  const uri = query
-    ? `${process.env.NEXT_PUBLIC_API_URL}/dictionary/skill/6?${query}`
-    : `${process.env.NEXT_PUBLIC_API_URL}/dictionary/skill/6`;
-
-  const response = await fetch(uri, {
-    cache: "no-cache",
-    next: { revalidate: 3600 },
-  });
-  if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
-  }
-  return response.json();
+  console.log("Filtering passives on client side");
+  return filterPassives(allPassives, options);
 };
 
-export const getAllIdentity = async () => {
-  const uri = `${process.env.NEXT_PUBLIC_API_URL}/dictionary/identity?minSpeed=1&maxSpeed=9&minWeight=1&maxWeight=9`;
-
-  const response = await fetch(uri, {
-    cache: "no-cache",
-    next: { revalidate: 86400 },
-  });
-  if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
-  }
-  return response.json();
+export const getAllIdentity = async (): Promise<Identity[]> => {
+  return fetchWithCacheFallback<Identity[]>(
+    loadIdentityListCache,
+    `${process.env.NEXT_PUBLIC_API_URL}/dictionary/identity?minSpeed=1&maxSpeed=9&minWeight=1&maxWeight=9`,
+    "전체 인격 데이터를 불러올 수 없습니다"
+  );
 };

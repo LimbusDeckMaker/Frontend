@@ -1,0 +1,233 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/identity/62",
+  "timestamp": "2025-10-30T06:12:57.425Z",
+  "hash": "a0c8a6aa7a412186e7bf55a493a8254a46a14afe44f4719ea825f5de79962d0f",
+  "data": {
+    "id": 62,
+    "character": "료슈",
+    "name": "LCB 수감자",
+    "beforeImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/LCB 수감자/10401_normal.webp",
+    "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/LCB 수감자/10401_normal_info.webp",
+    "afterImage": null,
+    "afterZoomImage": null,
+    "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/LCB 수감자/10401_gacksung_profile.webp",
+    "affiliation": "LCB",
+    "grade": 1,
+    "season": 1,
+    "releaseDate": "2023-02-27",
+    "obtainingMethod": "기본",
+    "resistance": [
+      "내성",
+      "보통",
+      "취약"
+    ],
+    "keyword": [
+      "호흡",
+      "참격 피해량 증가"
+    ],
+    "status": {
+      "life": "191",
+      "speed": "3-6",
+      "defend": "51(-4)"
+    },
+    "identitySkill1s": [
+      {
+        "name": "칠하기",
+        "power": "57(+2)",
+        "type": "참격",
+        "resource": "탐식",
+        "skillSeq": 1,
+        "quantity": 3,
+        "skillPower": 3,
+        "coinPower": 7,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "level": 3,
+        "normalEffect": "",
+        "coin1Effect": "[적중시] 다음 턴에 호흡 2 얻음",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "칠하기",
+        "power": "57(+2)",
+        "type": "참격",
+        "resource": "탐식",
+        "skillSeq": 1,
+        "quantity": 3,
+        "skillPower": 4,
+        "coinPower": 7,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "level": 4,
+        "normalEffect": "",
+        "coin1Effect": "[적중시] 다음 턴에 호흡 2 얻음",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "identitySkill2s": [
+      {
+        "name": "흩뿌리기",
+        "power": "57(+2)",
+        "type": "참격",
+        "resource": "색욕",
+        "skillSeq": 2,
+        "quantity": 2,
+        "skillPower": 4,
+        "coinPower": 4,
+        "coinNum": 2,
+        "atkWeight": 1,
+        "level": 3,
+        "normalEffect": "",
+        "coin1Effect": "대상이 이번 턴에 피해를 받은 상태면 피해량 +30%",
+        "coin2Effect": "대상이 이번 턴에 피해를 받은 상태면 피해량 +30%",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "흩뿌리기",
+        "power": "57(+2)",
+        "type": "참격",
+        "resource": "색욕",
+        "skillSeq": 2,
+        "quantity": 2,
+        "skillPower": 4,
+        "coinPower": 5,
+        "coinNum": 2,
+        "atkWeight": 1,
+        "level": 4,
+        "normalEffect": "",
+        "coin1Effect": "대상이 이번 턴에 피해를 받은 상태면 피해량 +30%",
+        "coin2Effect": "대상이 이번 턴에 피해를 받은 상태면 피해량 +30%",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "identitySkill3s": [
+      {
+        "name": "그려내기",
+        "power": "57(+2)",
+        "type": "참격",
+        "resource": "오만",
+        "skillSeq": 3,
+        "quantity": 1,
+        "skillPower": 5,
+        "coinPower": 2,
+        "coinNum": 3,
+        "atkWeight": 1,
+        "level": 3,
+        "normalEffect": "[전투 시작시] 참격 피해량 증가 2를 얻음",
+        "coin1Effect": "",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "그려내기",
+        "power": "57(+2)",
+        "type": "참격",
+        "resource": "오만",
+        "skillSeq": 3,
+        "quantity": 1,
+        "skillPower": 5,
+        "coinPower": 3,
+        "coinNum": 3,
+        "atkWeight": 1,
+        "level": 4,
+        "normalEffect": "[전투 시작시] 참격 피해량 증가 2를 얻음",
+        "coin1Effect": "",
+        "coin2Effect": "[적중시] 다음 턴에 호흡 2 얻음",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "identityDefSkills": [
+      {
+        "name": "회피",
+        "power": "53(-2)",
+        "type": "회피",
+        "resource": "없음",
+        "skillSeq": 4,
+        "quantity": null,
+        "skillPower": 2,
+        "coinPower": 10,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "level": 3,
+        "normalEffect": "",
+        "coin1Effect": "",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "회피",
+        "power": "53(-2)",
+        "type": "회피",
+        "resource": "탐식",
+        "skillSeq": 4,
+        "quantity": null,
+        "skillPower": 2,
+        "coinPower": 10,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "level": 4,
+        "normalEffect": "",
+        "coin1Effect": "",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "identityPassives": [
+      {
+        "name": "무차별적 예술",
+        "isMain": true,
+        "resource": "탐식",
+        "resQuantity": 3,
+        "activeCond": "공명",
+        "effect": "자신이 받는 피해량 +25%, 가하는 피해량 +25%",
+        "level": 3
+      },
+      {
+        "name": "무차별적 예술",
+        "isMain": true,
+        "resource": "탐식",
+        "resQuantity": 3,
+        "activeCond": "공명",
+        "effect": "자신이 받는 피해량 +25%, 가하는 피해량 +25%",
+        "level": 4
+      },
+      {
+        "name": "등떠밀기",
+        "isMain": false,
+        "resource": "탐식",
+        "resQuantity": 3,
+        "activeCond": "공명",
+        "effect": "최대 체력이 가장 낮은 아군 1명 가하는 피해량 +20%, 받는 피해량 +20%",
+        "level": 3
+      },
+      {
+        "name": "등떠밀기",
+        "isMain": false,
+        "resource": "탐식",
+        "resQuantity": 3,
+        "activeCond": "공명",
+        "effect": "최대 체력이 가장 낮은 아군 1명 가하는 피해량 +20%, 받는 피해량 +20%",
+        "level": 4
+      }
+    ]
+  }
+}

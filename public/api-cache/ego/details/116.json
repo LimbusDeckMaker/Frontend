@@ -1,0 +1,124 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/ego/116",
+  "timestamp": "2025-10-30T06:13:17.796Z",
+  "hash": "03130310aaecdb3fed2ab628d5d8420c3e23aa1d47ef342f91b45b8368eee23b",
+  "data": {
+    "id": 116,
+    "character": "파우스트",
+    "name": "명령: 용해",
+    "image": "https://dvc5zchnvfexa.cloudfront.net/파우스트/EGO/명령: 용해/20209_cg.webp",
+    "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/EGO/명령: 용해/20209_awaken_profile.webp",
+    "corImage": "https://dvc5zchnvfexa.cloudfront.net/파우스트/EGO/명령: 용해/20209_e_cg.webp",
+    "grade": "HE",
+    "season": 6,
+    "resistance": [
+      "견딤",
+      "취약",
+      "취약",
+      "내성",
+      "보통",
+      "보통",
+      "보통"
+    ],
+    "keyword": [
+      "경화막",
+      "화상",
+      "파열",
+      "파열 횟수",
+      "정신력 회복",
+      "체력 회복"
+    ],
+    "passive": {
+      "name": "의사",
+      "content": "턴 시작 시, 자신과 현재 체력 비율이 가장 낮은 아군의 체력을 자신의 최대 체력의 (경화막 수치)%만큼 회복\n- 자신의 체력이 최대일 경우, 대신 현재 체력 비율이 가장 낮은 다른 아군 2명의 체력 회복\n- 회복받는 대상의 체력이 25% 이하거나 흐트러짐 상태면, 이 효과로 회복되는 수치가 1.5배 증가\n\n턴 종료 시 이번 전투에서 파우스트가 가장 마지막에 사용한 E.G.O 스킬이 명령 : 용해일 경우 경화막 효과의 턴 종료 시 감소량이 1로 변경\n- 이 효과는 E.G.O 스킬을 사용한 턴부터 즉시 적용"
+    },
+    "releaseDate": "2025-09-25",
+    "obtainingMethod": "선의의 순례 신규 E.G.O 추출",
+    "cost": [
+      0,
+      0,
+      1,
+      5,
+      0,
+      2,
+      0
+    ],
+    "egoskills": [
+      {
+        "name": "명령: 용해",
+        "power": "57(+2)",
+        "mentalConsume": 20,
+        "atkType": "관통",
+        "resource": "탐식",
+        "skillPower": 14,
+        "coinPower": 13,
+        "coinNum": 1,
+        "atkWeight": 3,
+        "construeLevel": 3,
+        "normalEffect": "메인 타겟에게 화상 또는 파열이 있으면, 최종 위력 +2\n[공격 시작 전] 메인 타겟의 파열 위력과 파열 횟수의 합 1당 피해량 +%(최대 15%)\n경화막이 있으면, 이 효과와 최댓값이 1.5배로 증가\n[공격 종료시] 경화막 10 얻음\n[공격 종료시] 자신과 현재 체력 비율이 낮은 아군 체력을 자신의 최대 체력의 20%만큼 회복\n- 자신이 최대 체력일 경우, 대신 아군 2명의 체력 회복\n[공격 종료시] 자신을 포함하여 현재 정신력이 가장 낮은 아군 2명의 정신력 10 회복",
+        "coin1Effect": "[적중시] 파열 2 부여\n[적중시] 화상 2 부여",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "명령: 용해",
+        "power": "57(+2)",
+        "mentalConsume": 20,
+        "atkType": "관통",
+        "resource": "탐식",
+        "skillPower": 17,
+        "coinPower": 13,
+        "coinNum": 1,
+        "atkWeight": 3,
+        "construeLevel": 4,
+        "normalEffect": "메인 타겟에게 화상 또는 파열이 있으면, 최종 위력 +3\n[공격 시작 전] 메인 타겟의 파열 위력과 파열 횟수의 합 1당 피해량 +%(최대 25%)\n경화막이 있으면, 이 효과와 최댓값이 2배로 증가\n[공격 종료시] 경화막 10 얻음\n[공격 종료시] 자신과 현재 체력 비율이 낮은 아군 체력을 자신의 최대 체력의 30%만큼 회복\n- 자신이 최대 체력일 경우, 대신 아군 2명의 체력 회복\n[공격 종료시] 자신을 포함하여 현재 정신력이 가장 낮은 아군 2명의 정신력 15 회복",
+        "coin1Effect": "[적중시] 파열 3 부여\n[적중시] 화상 3 부여",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "egoCorSkills": [
+      {
+        "name": "명령: 용해",
+        "power": "59(+4)",
+        "mentalConsume": 25,
+        "atkType": "관통",
+        "resource": "탐식",
+        "skillPower": 2,
+        "coinPower": 3,
+        "coinNum": 4,
+        "atkWeight": 3,
+        "construeLevel": 3,
+        "normalEffect": "[피아식별불가]\n무작위 대상 공격\n메인 타겟에게 파열 위력과 파열 횟수의 합 6 이상이면, 기본 위력 +1\n[공격 시작 전] 최대 공명 수 3당 공격 가중치 +1\n[공격 종료시] 경화막 7 얻음\n[공격 종료시] 이 스킬 피해로 흐트러지거나 사망한 대상이 없으면, 최대 체력의 20%만큼 체력 피해를 입고 그 수치만큼 보호막 얻음\n- 이 효과로 사망하지 않으며, 이후 턴 종료 ��� 경화막 수치가 최대가 되고 다음 턴에 피해량 증가 2 얻음(턴당 1회)",
+        "coin1Effect": "[적중시] 파열 1 부여",
+        "coin2Effect": "",
+        "coin3Effect": "파괴 불가 코인\n[적중시] 파열 횟수 1 증가",
+        "coin4Effect": "파괴 불가 코인\n[적중시] 화상 2 부여",
+        "coin5Effect": ""
+      },
+      {
+        "name": "명령: 용해",
+        "power": "59(+4)",
+        "mentalConsume": 25,
+        "atkType": "관통",
+        "resource": "탐식",
+        "skillPower": 3,
+        "coinPower": 4,
+        "coinNum": 4,
+        "atkWeight": 3,
+        "construeLevel": 4,
+        "normalEffect": "[피아식별불가]\n무작위 대상 공격\n메인 타겟에게 파열 위력과 파열 횟수의 합 6당, 기본 위력 +1(최대 2)\n[공격 시작 전] 최대 공명 수 3당 공격 가중치 +1(최대 2)\n[공격 종료시] 경화막 10 얻음\n[공격 종료시] 이 스킬 피해로 흐트러지거나 사망한 대상이 없으면, 최대 체력의 20%만큼 체력 피해를 입고 그(수치X2)만큼 보호막 얻음\n- 이 효과로 사망하지 않으며, 이후 턴 종료 시 경화막 수치가 최대가 되고 다음 턴에 피해량 증가 2 얻음(턴당 1회)",
+        "coin1Effect": "[적중시] 파열 1 부여",
+        "coin2Effect": "[적중시] 파열 1 부여",
+        "coin3Effect": "파괴 불가 코인\n[적중시] 파열 횟수 2 증가",
+        "coin4Effect": "파괴 불가 코인\n[코인 시작 시] 이 스킬로 흐트러지거나 사망한 대상이 없으면, 피해량 증가 +30%\n[적중시] 화상 3 부여",
+        "coin5Effect": ""
+      }
+    ]
+  }
+}

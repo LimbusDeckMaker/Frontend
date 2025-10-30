@@ -1,0 +1,121 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/ego/3",
+  "timestamp": "2025-10-30T06:13:07.649Z",
+  "hash": "341a16f4789b10117a9288cee9204af5bb66d0f73c4e7ae76b54b64ad6a4fea5",
+  "data": {
+    "id": 3,
+    "character": "돈키호테",
+    "name": "전봇대",
+    "image": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/EGO/전봇대/20303_cg.webp",
+    "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/EGO/전봇대/20303_awaken_profile.webp",
+    "corImage": "https://dvc5zchnvfexa.cloudfront.net/돈키호테/EGO/전봇대/20303_e_cg.webp",
+    "grade": "HE",
+    "season": 1,
+    "resistance": [
+      "보통",
+      "보통",
+      "취약",
+      "취약",
+      "보통",
+      "견딤",
+      "내성"
+    ],
+    "keyword": [
+      "충전",
+      "취약",
+      "파열"
+    ],
+    "passive": {
+      "name": "무작위 방출",
+      "content": "전투 시작 시 충전을 보유한 무작위 아군의 충전 횟수가 (질투 완전 공명 수/2)만큼 증가"
+    },
+    "releaseDate": "2023-03-30",
+    "obtainingMethod": "추출(상시) / 자아 파편 400 교환(상시)",
+    "cost": [
+      1,
+      0,
+      0,
+      0,
+      2,
+      0,
+      2
+    ],
+    "egoskills": [
+      {
+        "name": "전봇대",
+        "power": "55(0)",
+        "mentalConsume": 20,
+        "atkType": "관통",
+        "resource": "질투",
+        "skillPower": 18,
+        "coinPower": 8,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "construeLevel": 3,
+        "normalEffect": "",
+        "coin1Effect": "[적중시] 충전 횟수 10을 얻음\n[앞면 적중시] 질투 공명 수에 비례하여 모든 아군에게 충전 횟수 부여",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "전봇대",
+        "power": "55(0)",
+        "mentalConsume": 20,
+        "atkType": "관통",
+        "resource": "질투",
+        "skillPower": 18,
+        "coinPower": 8,
+        "coinNum": 1,
+        "atkWeight": 3,
+        "construeLevel": 4,
+        "normalEffect": "",
+        "coin1Effect": "[적중시] 충전 횟수 10을 얻음\n[공격 종료시] 질투 공명 수에 비례하여 모든 아군에게 충전 횟수 부여",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "egoCorSkills": [
+      {
+        "name": "전봇대",
+        "power": "55(0)",
+        "mentalConsume": 20,
+        "atkType": "관통",
+        "resource": "질투",
+        "skillPower": 19,
+        "coinPower": 10,
+        "coinNum": 1,
+        "atkWeight": 1,
+        "construeLevel": 3,
+        "normalEffect": "",
+        "coin1Effect": "[적중시] 충전 횟수 10, 파열 10을 얻음\n[앞면 적중시] 모든 아군에게 취약 5, 파열 10, 충전 횟수 10 부여",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "전봇대",
+        "power": "55(0)",
+        "mentalConsume": 20,
+        "atkType": "관통",
+        "resource": "질투",
+        "skillPower": 19,
+        "coinPower": 10,
+        "coinNum": 1,
+        "atkWeight": 3,
+        "construeLevel": 4,
+        "normalEffect": "",
+        "coin1Effect": "[적중시] 충전 횟수 10, 파열 10을 얻음\n[공격 종료시] 모든 아군에게 취약 5, 파열 10, 충전 횟수 12 부여",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ]
+  }
+}

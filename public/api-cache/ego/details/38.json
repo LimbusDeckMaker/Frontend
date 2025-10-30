@@ -1,0 +1,124 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/ego/38",
+  "timestamp": "2025-10-30T06:13:11.388Z",
+  "hash": "e77d818b253dfb492b3177a51ab76532b913397d4c9d80adcc3438ad0b9dfbba",
+  "data": {
+    "id": 38,
+    "character": "오티스",
+    "name": "홀리데이",
+    "image": "https://dvc5zchnvfexa.cloudfront.net/오티스/EGO/홀리데이/21105_cg.webp",
+    "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/EGO/홀리데이/21105_awaken_profile.webp",
+    "corImage": "https://dvc5zchnvfexa.cloudfront.net/오티스/EGO/홀리데이/21105_e_cg.webp",
+    "grade": "HE",
+    "season": 3,
+    "resistance": [
+      "내성",
+      "보통",
+      "보통",
+      "견딤",
+      "취약",
+      "보통",
+      "취약"
+    ],
+    "keyword": [
+      "진동 폭발",
+      "피해량 증가",
+      "정신력 회복",
+      "공명",
+      "취약",
+      "무작위 디버프"
+    ],
+    "passive": {
+      "name": "평등한 선물",
+      "content": "자신을 제외한 아군에게 스킬, 코인 효과로 긍정적인 버프를 부여할 때 무작위 적 1명에게 화상, 출혈, 진동, 파열, 침잠 중 무작위 1개 효과의 위력 1 부여 (턴 당 최대 5회 발동. 적 1명 당 최대 5회 부여 가능. 환상체의 경우 무작위 부위에 부여됨)"
+    },
+    "releaseDate": "2023-12-28",
+    "obtainingMethod": "이벤트 추출(시즌 3) / 자아 파편 400 교환(시즌 3, 시즌 5 이후)",
+    "cost": [
+      0,
+      2,
+      1,
+      0,
+      0,
+      3,
+      2
+    ],
+    "egoskills": [
+      {
+        "name": "홀리데이",
+        "power": "53(-2)",
+        "mentalConsume": 25,
+        "atkType": "타격",
+        "resource": "분노",
+        "skillPower": 20,
+        "coinPower": 11,
+        "coinNum": 1,
+        "atkWeight": 3,
+        "construeLevel": 3,
+        "normalEffect": "",
+        "coin1Effect": "[적중시] 진동 폭발\n[공격 종료시] 현재 정신력이 가장 낮은 아군 3명에게 가장 높은 공명 속성의 피해량 증가를 1 부여\n[공격 종료시] 현재 정신력이 가장 낮은 아군 4명의 정신력 20 회복",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "홀리데이",
+        "power": "53(-2)",
+        "mentalConsume": 25,
+        "atkType": "타격",
+        "resource": "분노",
+        "skillPower": 20,
+        "coinPower": 11,
+        "coinNum": 1,
+        "atkWeight": 3,
+        "construeLevel": 4,
+        "normalEffect": "",
+        "coin1Effect": "[적중시] 진동 폭발\n[공격 종료시] 현재 정신력이 가장 낮은 아군 4명에게 가장 높은 공명 속성의 피해량 증가를 1 부여\n[공격 종료시] 현재 정신력이 가장 낮은 아군 4명의 정신력 20 회복",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "egoCorSkills": [
+      {
+        "name": "홀리데이",
+        "power": "58(+3)",
+        "mentalConsume": 25,
+        "atkType": "타격",
+        "resource": "분노",
+        "skillPower": 34,
+        "coinPower": -5,
+        "coinNum": 1,
+        "atkWeight": 4,
+        "construeLevel": 3,
+        "normalEffect": "[피아식별불가]\n무작위 대상 공격\n[공격 시작 전] 자신의 체력이 최대 체력의 10%만큼 감소",
+        "coin1Effect": "[뒷면 적중시] 대상에게 정신력 10 피해\n[뒷면 적중시] 진동 폭발\n[뒷면 적중시] 가장 높은 공명 속성의 취약을 2 부여\n[뒷면 공격 종료 시] 가장 높은 공명 속성의 피해량 증가를 1 얻음",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "홀리데이",
+        "power": "58(+3)",
+        "mentalConsume": 25,
+        "atkType": "타격",
+        "resource": "분노",
+        "skillPower": 34,
+        "coinPower": -5,
+        "coinNum": 1,
+        "atkWeight": 5,
+        "construeLevel": 4,
+        "normalEffect": "[피아식별불가]\n무작위 대상 공격\n[공격 시작 전] 자신의 체력이 최대 체력의 10%만큼 감소",
+        "coin1Effect": "[적중시] 대상에게 정신력 10 피해\n[적중시] 진동 폭발\n[적중시] 가장 높은 공명 속성의 취약을 2 부여\n[뒷면 공격 종료 시] 가장 높은 공명 속성의 피해량 증가를 1 얻음",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ]
+  }
+}

@@ -12,7 +12,8 @@ import {
 import { useParams } from "next/navigation";
 import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
 import { getEgoDetail } from "@/api/detailAPI";
-import { useState, useEffect } from "react";
+import { useSmartQuery } from "@/hooks/useSmartQuery";
+import { loadEgoDetailCache } from "@/utils/cacheUtils";
 import EgoInfoBox from "@/components/detail/ego/EgoInfoBox";
 import EgoSkills from "@/components/detail/ego/EgoSkills";
 import EgoPassive from "@/components/detail/ego/EgoPassive";
@@ -22,36 +23,29 @@ import ErrorMessage from "@/ui/ErrorMessage";
 import useStore from "@/zustand/store";
 import keyword_data from "@/constants/keyword.json";
 import { EgoDetail } from "@/interfaces/egoDetail";
-import { ApiError } from "@/interfaces/apiError";
 
 const EgoTabs = () => {
   const id = useParams().id;
   const setSynchronization = useStore((state) => state.setSynchronizationState);
   const synchronization = useStore((state) => state.synchronizationState);
-  const [EgoData, setEgoData] = useState<EgoDetail | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<ApiError | null>(null);
+  
+  // useSmartQuery로 캐시 우선 로딩 및 SWR 패턴 적용
+  const {
+    data: egoData,
+    isLoading: loading,
+    error,
+  } = useSmartQuery<{ data: EgoDetail }>({
+    queryKey: ["ego-detail", Number(id)],
+    apiFn: () => getEgoDetail(Number(id)),
+    cacheLoader: () => loadEgoDetailCache(Number(id)),
+    cachePath: `ego/details/${id}.json`,
+  });
 
-  useEffect(() => {
-    const fetchEgoDetail = async () => {
-      try {
-        const data = await getEgoDetail(Number(id));
-        setEgoData(data);
-      } catch (err) {
-        if (err instanceof Error) {
-          setError({ message: err.message });
-        } else {
-          setError({ message: "An unknown error occurred" });
-        }
-      } finally {
-        setLoading(false);
-      }
-    };
+  // data 추출
+  const data = egoData?.data;
 
-    fetchEgoDetail();
-  }, [id]);
-
-  if (loading) {
+  // 캐시 데이터가 없을 때만 로딩 표시
+  if (loading && !data) {
     return (
       <div className="flex justify-center items-center h-96">
         <Spinner className="w-8 h-8 text-primary-200" />
@@ -59,15 +53,8 @@ const EgoTabs = () => {
     );
   }
 
-  if (loading) {
-    return (
-      <div className="flex justify-center items-center h-96">
-        <Spinner className="w-8 h-8 text-primary-200" />
-      </div>
-    );
-  }
-
-  if (error) {
+  // 캐시 데이터도 없고 에러가 발생한 경우에만 에러 표시
+  if (error && !data) {
     return (
       <div className="text-primary-200 text-center w-full my-8">
         <ErrorMessage />
@@ -75,25 +62,25 @@ const EgoTabs = () => {
     );
   }
 
-  const keywordInfo = EgoData?.keyword.some((kw: string) =>
+  const keywordInfo = data?.keyword?.some((kw: string) =>
     keyword_data.some((item) => item.name === kw && item.content)
-  );
+  ) ?? false;
 
   return (
     <div className="w-full mb-8">
       <Tabs value="스킬" orientation="horizontal" className="lg:flex">
         <div className="flex flex-col lg:items-start items-center gap-3 mt-4">
-          {EgoData && (
+          {data && (
             <EgoInfoBox
-              character={EgoData.character}
-              name={EgoData.name}
-              zoomImage={EgoData.zoomImage}
-              grade={EgoData.grade}
-              season={EgoData.season}
-              resistance={EgoData.resistance}
-              releaseDate={EgoData.releaseDate}
-              obtainingMethod={EgoData.obtainingMethod}
-              cost={EgoData.cost}
+              character={data.character}
+              name={data.name}
+              zoomImage={data.zoomImage}
+              grade={data.grade}
+              season={data.season}
+              resistance={data.resistance}
+              releaseDate={data.releaseDate}
+              obtainingMethod={data.obtainingMethod}
+              cost={data.cost}
             />
           )}
 
@@ -159,21 +146,21 @@ const EgoTabs = () => {
 
               <div className="py-1">
                 {value === "스킬" &&
-                  EgoData?.egoskills &&
-                  EgoData?.egoCorSkills && (
+                  data?.egoskills &&
+                  data?.egoCorSkills && (
                     <EgoSkills
                       EgoSkills={{
-                        EgoSkill1s: [EgoData.egoskills],
-                        EgoSkill2s: [EgoData.egoCorSkills],
+                        EgoSkill1s: [data.egoskills],
+                        EgoSkill2s: [data.egoCorSkills],
                       }}
                     />
                   )}
-                {value === "패시브" && EgoData?.passive && (
-                  <EgoPassive Egodata={EgoData.passive} />
+                {value === "패시브" && data?.passive && (
+                  <EgoPassive Egodata={data.passive} />
                 )}
                 {value === "키워드" &&
-                  (keywordInfo && EgoData ? (
-                    <Keyword keywords={EgoData.keyword} />
+                  (keywordInfo && data ? (
+                    <Keyword keywords={data.keyword} />
                   ) : (
                     <div className="text-primary-200 text-center w-full my-8">
                       키워드가 없습니다.

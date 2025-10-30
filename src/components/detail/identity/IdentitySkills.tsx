@@ -13,6 +13,10 @@ const IdentitySkills = ({ identitySkills }: Props) => {
   const splitIntoPairs = (skillsArray: Skill[][]): Skill[][] => {
     const result: Skill[][] = [];
     for (const skills of skillsArray) {
+      // skills가 undefined이거나 null인 경우 건너뛰기
+      if (!skills || !Array.isArray(skills)) {
+        continue;
+      }
       for (let i = 0; i < skills.length; i += 2) {
         result.push(skills.slice(i, i + 2));
       }

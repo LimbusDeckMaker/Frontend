@@ -1,0 +1,123 @@
+{
+  "version": "1.0.0",
+  "endpoint": "/dictionary/ego/63",
+  "timestamp": "2025-10-30T06:13:14.048Z",
+  "hash": "f8777ade817744afe1b4abc6fc542fcd84ef54e136b9de2f8b9c5a71955ed683",
+  "data": {
+    "id": 63,
+    "character": "홍루",
+    "name": "낮은울음",
+    "image": "https://dvc5zchnvfexa.cloudfront.net/홍루/EGO/낮은 울음/20606_cg.webp",
+    "zoomImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/EGO/낮은 울음/20606_awaken_profile.webp",
+    "corImage": "https://dvc5zchnvfexa.cloudfront.net/홍루/EGO/낮은 울음/20606_e_cg.webp",
+    "grade": "TETH",
+    "season": 4,
+    "resistance": [
+      "보통",
+      "취약",
+      "내성",
+      "보통",
+      "보통",
+      "보통",
+      "취약"
+    ],
+    "keyword": [
+      "진동 - 반향",
+      "진폭 변환",
+      "진동",
+      "진동 폭발",
+      "공명"
+    ],
+    "passive": {
+      "name": "우울감",
+      "content": "자신이 적에게 스킬을 사용하여 진동 폭발 부여 시, 다음 턴에 공격 레벨 감소 1, 방어 레벨 감소 2 부여 (턴 당 최대 3회. E.G.O 스킬 포함)"
+    },
+    "releaseDate": "2024-05-30",
+    "obtainingMethod": "추출(상시) / 자아 파편 400 교환(상시)",
+    "cost": [
+      0,
+      0,
+      3,
+      0,
+      3,
+      2,
+      0
+    ],
+    "egoskills": [
+      {
+        "name": "낮은울음",
+        "power": "55(0)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "나태",
+        "skillPower": 18,
+        "coinPower": 8,
+        "coinNum": 1,
+        "atkWeight": 3,
+        "construeLevel": 3,
+        "normalEffect": "대상에게 진동이 있으면, 피해량 +(대상의 진동 위력과 진동 횟수의 합 / 2)% (최대 25%)\n- 최대 공명 수가 4 이상이면, 대신 피해량 +(5 + 대상의 진동 위력과 진동 횟수의 합 / 2)% (최대 35%)",
+        "coin1Effect": "[적중시] 진동 3, 진동 횟수 2 부여\n[적중시] 진동 - 반향으로 진폭 변환\n[적중시] 진동 폭발. 대상의 진동 횟수 1 감소",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "낮은울음",
+        "power": "55(0)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "나태",
+        "skillPower": 18,
+        "coinPower": 8,
+        "coinNum": 1,
+        "atkWeight": 3,
+        "construeLevel": 4,
+        "normalEffect": "대상에게 진동이 있으면, 피해량 +(5 + 대상의 진동 위력과 진동 횟수의 합 / 2)% (최대 30%)\n- 최대 공명 수가 4 이상이면, 대신 피해량 +(7.5 + 대상의 진동 위력과 진동 횟수의 합 / 1.5)% (최대 40%)",
+        "coin1Effect": "[적중시] 진동 3, 진동 횟수 3 부여\n[적중시] 진동 - 반향으로 진폭 변환\n[적중시] 진동 폭발. 대상의 진동 횟수 1 감소",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ],
+    "egoCorSkills": [
+      {
+        "name": "낮은울음",
+        "power": "57(+2)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "나태",
+        "skillPower": 26,
+        "coinPower": -8,
+        "coinNum": 1,
+        "atkWeight": 3,
+        "construeLevel": 3,
+        "normalEffect": "[피아식별불가]\n무작위 대상 공격\n대상에게 진동이 있으면, 피해량 +(대상의 진동 위력과 진동 횟수의 합 / 2)% (최대 30%)\n- 최대 공명 수가 4 이상이면, 대신 피해량 +(5 + 대상의 진동 위력과 진동 횟수의 합 / 2)% (최대 40%)",
+        "coin1Effect": "[적중시] 진동 3, 진동 횟수 3 부여\n[적중시] 진동 - 반향으로 진폭 변환\n[적중시] 진동 폭발. 대상의 진동 횟수 1 감소\n[적중시] 진동 폭발. 대상의 진동 횟수 1 감소",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      },
+      {
+        "name": "낮은울음",
+        "power": "57(+2)",
+        "mentalConsume": 20,
+        "atkType": "타격",
+        "resource": "나태",
+        "skillPower": 26,
+        "coinPower": -8,
+        "coinNum": 1,
+        "atkWeight": 3,
+        "construeLevel": 4,
+        "normalEffect": "[피아식별불가]\n무작위 대상 공격\n대상에게 진동이 있으면, 피해량 +(5 + 대상의 진동 위력과 진동 횟수의 합 / 2)% (최대 40%)\n- 최대 공명 수가 4 이상이면, 대신 피해량 +(7.5 + 대상의 진동 위력과 진동 횟수의 합 / 1.5)% (최대 50%)",
+        "coin1Effect": "[적중시] 진동 6, 진동 횟수 6 부여\n[적중시] 진동 - 반향으로 진폭 변환\n[적중시] 진동 폭발. 대상의 진동 횟수 1 감소\n[적중시] 진동 폭발. 대상의 진동 횟수 1 감소",
+        "coin2Effect": "",
+        "coin3Effect": "",
+        "coin4Effect": "",
+        "coin5Effect": ""
+      }
+    ]
+  }
+}
