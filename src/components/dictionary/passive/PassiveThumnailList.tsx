@@ -11,7 +11,6 @@ import useStore from "@/zustand/store";
 import ErrorMessage from "@/ui/ErrorMessage";
 import Filter from "./PassiveFilter";
 import { PassiveData } from "@/interfaces/passive";
-import { ApiError } from "@/interfaces/apiError";
 import PassiveThumbnailCard from "./PassiveThumnailCard";
 
 interface FilterModalProps {
@@ -24,7 +23,9 @@ const FilterModal: React.FC<FilterModalProps> = ({
   setOpenFilter,
 }) => {
   const handleBackgroundClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (e.target === e.currentTarget) {setOpenFilter(false);}
+    if (e.target === e.currentTarget) {
+      setOpenFilter(false);
+    }
   };
 
   return (
@@ -73,34 +74,46 @@ const PassiveThumbnailList: React.FC = () => {
 
   // 필터링된 데이터 (options 기반)
   const filteredData = useMemo(() => {
-    if (!allData) return [];
+    if (!allData) {
+      return [];
+    }
     
     return allData.filter((item: PassiveData) => {
       // grade 필터 (문자열 배열을 숫자로 변환하여 비교)
       if (options.grade && options.grade.length > 0) {
         const gradeNumbers = options.grade.map(g => parseInt(g));
-        if (!gradeNumbers.includes(item.grade)) return false;
+        if (!gradeNumbers.includes(item.grade)) {
+          return false;
+        }
       }
       
       // season 필터 (문자열 배열을 숫자로 변환하여 비교)
       if (options.season && options.season.length > 0) {
         const seasonNumbers = options.season.map(s => parseInt(s));
-        if (!seasonNumbers.includes(item.season)) return false;
+        if (!seasonNumbers.includes(item.season)) {
+          return false;
+        }
       }
       
       // sinner 필터 (실제 데이터에서는 sinnerName 필드)
-      if (options.sinner && options.sinner.length > 0 && !options.sinner.includes(item.sinnerName)) return false;
+      if (options.sinner && options.sinner.length > 0 && !options.sinner.includes(item.sinnerName)) {
+        return false;
+      }
       
       // keyword 필터
       if (options.keyword && options.keyword.length > 0) {
         const hasKeyword = options.keyword.some(kw => item.keyword.includes(kw));
-        if (!hasKeyword) return false;
+        if (!hasKeyword) {
+          return false;
+        }
       }
       
       // etcKeyword 필터 (keyword 배열에서도 검색)
       if (options.etcKeyword && options.etcKeyword.length > 0) {
         const hasEtcKeyword = options.etcKeyword.some(kw => item.keyword.includes(kw));
-        if (!hasEtcKeyword) return false;
+        if (!hasEtcKeyword) {
+          return false;
+        }
       }
       
       return true;
@@ -109,8 +122,12 @@ const PassiveThumbnailList: React.FC = () => {
 
   // 검색어 필터링
   const searchFilteredData = useMemo(() => {
-    if (!filteredData) return [];
-    if (!searchTerm) return filteredData;
+    if (!filteredData) {
+      return [];
+    }
+    if (!searchTerm) {
+      return filteredData;
+    }
     
     const term = searchTerm.trim().toLowerCase();
     return filteredData.filter((item: PassiveData) => {
@@ -152,9 +169,13 @@ const PassiveThumbnailList: React.FC = () => {
     };
     const observer = new IntersectionObserver(handleObserver, option);
     const currentElem = observerElem.current;
-    if (currentElem) observer.observe(currentElem);
+    if (currentElem) {
+      observer.observe(currentElem);
+    }
     return () => {
-      if (currentElem) observer.unobserve(currentElem);
+      if (currentElem) {
+        observer.unobserve(currentElem);
+      }
     };
   }, [handleObserver]);
 

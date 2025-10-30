@@ -11,7 +11,6 @@ import EgoThumbnailCard from "./EgoThumbnailCard";
 import ErrorMessage from "@/ui/ErrorMessage";
 import Filter from "./EgoFilter";
 import { EgoData } from "@/interfaces/ego";
-import { ApiError } from "@/interfaces/apiError";
 
 interface FilterModalProps {
   openFilter: boolean;
@@ -73,54 +72,78 @@ const TopTitleAndThumnailList = () => {
 
   // 필터링된 데이터 (options 기반)
   const filteredData = useMemo(() => {
-    if (!allData) return [];
+    if (!allData) {
+      return [];
+    }
     
     return allData.filter((item: EgoData) => {
       // minSpeed, maxSpeed 필터
-      if (options.minSpeed !== undefined && item.minSpeed < options.minSpeed) return false;
-      if (options.maxSpeed !== undefined && item.maxSpeed > options.maxSpeed) return false;
+      if (options.minSpeed !== undefined && item.minSpeed < options.minSpeed) {
+        return false;
+      }
+      if (options.maxSpeed !== undefined && item.maxSpeed > options.maxSpeed) {
+        return false;
+      }
       
       // minWeight, maxWeight 필터
-      if (options.minWeight !== undefined && item.minWeight < options.minWeight) return false;
-      if (options.maxWeight !== undefined && item.maxWeight > options.maxWeight) return false;
+      if (options.minWeight !== undefined && item.minWeight < options.minWeight) {
+        return false;
+      }
+      if (options.maxWeight !== undefined && item.maxWeight > options.maxWeight) {
+        return false;
+      }
       
       // grade 필터 (문자열 배열을 숫자로 변환하여 비교)
       if (options.grade && options.grade.length > 0) {
         const gradeNumbers = options.grade.map(g => parseInt(g));
-        if (!gradeNumbers.includes(item.grade)) return false;
+        if (!gradeNumbers.includes(item.grade)) {
+          return false;
+        }
       }
       
       // season 필터 (문자열 배열을 숫자로 변환하여 비교)
       if (options.season && options.season.length > 0) {
         const seasonNumbers = options.season.map(s => parseInt(s));
-        if (!seasonNumbers.includes(item.season)) return false;
+        if (!seasonNumbers.includes(item.season)) {
+          return false;
+        }
       }
       
       // sinner 필터 (실제 데이터에서는 character 필드)
-      if (options.sinner && options.sinner.length > 0 && !options.sinner.includes(item.character)) return false;
+      if (options.sinner && options.sinner.length > 0 && !options.sinner.includes(item.character)) {
+        return false;
+      }
       
       // keyword 필터
       if (options.keyword && options.keyword.length > 0) {
         const hasKeyword = options.keyword.some(kw => item.keyword.includes(kw));
-        if (!hasKeyword) return false;
+        if (!hasKeyword) {
+          return false;
+        }
       }
       
       // etcKeyword 필터 (keyword 배열에서도 검색)
       if (options.etcKeyword && options.etcKeyword.length > 0) {
         const hasEtcKeyword = options.etcKeyword.some(kw => item.keyword.includes(kw));
-        if (!hasEtcKeyword) return false;
+        if (!hasEtcKeyword) {
+          return false;
+        }
       }
       
       // resources 필터
       if (options.resources && options.resources.length > 0) {
         const hasResource = options.resources.some(res => item.resources.includes(res));
-        if (!hasResource) return false;
+        if (!hasResource) {
+          return false;
+        }
       }
       
       // types 필터
       if (options.types && options.types.length > 0) {
         const hasType = options.types.some(type => item.types.includes(type));
-        if (!hasType) return false;
+        if (!hasType) {
+          return false;
+        }
       }
       
       return true;
@@ -129,8 +152,12 @@ const TopTitleAndThumnailList = () => {
 
   // 검색어 필터링
   const searchFilteredData = useMemo(() => {
-    if (!filteredData) return [];
-    if (!searchTerm) return filteredData;
+    if (!filteredData) {
+      return [];
+    }
+    if (!searchTerm) {
+      return filteredData;
+    }
     
     return filteredData.filter((item: EgoData) =>
       item.name.toLowerCase().includes(searchTerm.toLowerCase())
@@ -166,9 +193,13 @@ const TopTitleAndThumnailList = () => {
     };
     const observer = new IntersectionObserver(handleObserver, option);
     const currentElem = observerElem.current;
-    if (currentElem) observer.observe(currentElem);
+    if (currentElem) {
+      observer.observe(currentElem);
+    }
     return () => {
-      if (currentElem) observer.unobserve(currentElem);
+      if (currentElem) {
+        observer.unobserve(currentElem);
+      }
     };
   }, [handleObserver]);
 

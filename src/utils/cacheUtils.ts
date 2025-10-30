@@ -50,7 +50,7 @@ export async function loadFromCache<T>(cachePath: string): Promise<T | null> {
     const cacheFile: CacheFile<T> = await response.json();
     
     return cacheFile.data;
-  } catch (error) {
+  } catch {
     return null;
   }
 }
@@ -74,7 +74,7 @@ export function updateCache<T>(cachePath: string, data: T): void {
       version: "runtime",
     };
     localStorage.setItem(localStorageKey, JSON.stringify(cacheEntry));
-  } catch (error) {
+  } catch {
     // 에러 무시 (localStorage quota 초과 등)
   }
 }
@@ -183,7 +183,7 @@ export async function loadNewsCache(): Promise<Array<{ id: number; title: string
 
     // 2. 번들에 포함된 데이터 반환 (네트워크 요청 없음!)
     return newsCache.data as any;
-  } catch (error) {
+  } catch {
     return null;
   }
 }
@@ -194,7 +194,7 @@ export async function loadNewsCache(): Promise<Array<{ id: number; title: string
 export function loadNewsCacheSync(): Array<{ id: number; title: string; content: string; date: string; }> | null {
   try {
     return newsCache.data as any;
-  } catch (error) {
+  } catch {
     return null;
   }
 }
@@ -213,7 +213,7 @@ export async function loadNoticeCache(): Promise<Array<{ id: number; title: stri
 
     // 2. 번들에 포함된 데이터 반환 (네트워크 요청 없음!)
     return noticeCache.data as any;
-  } catch (error) {
+  } catch {
     return null;
   }
 }
@@ -224,8 +224,7 @@ export async function loadNoticeCache(): Promise<Array<{ id: number; title: stri
 export function loadNoticeCacheSync(): Array<{ id: number; title: string; content: string; date: string; }> | null {
   try {
     return noticeCache.data as any;
-  } catch (error) {
-    console.error(`❌ Sync cache load error for main/notice.json:`, error);
+  } catch {
     return null;
   }
 }
@@ -242,7 +241,7 @@ export async function loadYoutubeCache(): Promise<unknown | null> {
 
     // 2. 번들에 포함된 데이터 반환 (네트워크 요청 없음!)
     return youtubeCache.data;
-  } catch (error) {
+  } catch {
     return null;
   }
 }
