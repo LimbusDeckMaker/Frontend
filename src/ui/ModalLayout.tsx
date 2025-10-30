@@ -18,9 +18,9 @@ export default function ModalLayout({
 }: PropsWithChildren<ModalLayoutProps>) {
   // ESC로 닫기
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {return;}
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {onClose();}
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -47,7 +47,7 @@ export default function ModalLayout({
     }
   }, [isOpen]);
 
-  if (!isOpen) return null;
+  if (!isOpen) {return null;}
 
   return createPortal(
     <div

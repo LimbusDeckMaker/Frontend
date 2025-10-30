@@ -74,20 +74,20 @@ const KeywordTierTable = () => {
         const charge = new Map<number, TierData>(); // 충전 (F)
 
         const put = (bucket: Map<number, TierData>, td: TierData) => {
-          if (!bucket.has(td.id)) bucket.set(td.id, td);
+          if (!bucket.has(td.id)) {bucket.set(td.id, td);}
         };
 
         for (const v of visible) {
           const td = mapToTierData(v);
           // 하나의 인격이 여러 키워드에 들어갈 수 있음
           for (const k of td.keywordType) {
-            if (k === "출혈") put(bleed, td);
-            else if (k === "화상") put(burn, td);
-            else if (k === "진동") put(vib, td);
-            else if (k === "파열") put(rupture, td);
-            else if (k === "침잠") put(sink, td);
-            else if (k === "호흡") put(breath, td);
-            else if (k === "충전") put(charge, td);
+            if (k === "출혈") {put(bleed, td);}
+            else if (k === "화상") {put(burn, td);}
+            else if (k === "진동") {put(vib, td);}
+            else if (k === "파열") {put(rupture, td);}
+            else if (k === "침잠") {put(sink, td);}
+            else if (k === "호흡") {put(breath, td);}
+            else if (k === "충전") {put(charge, td);}
           }
         }
 

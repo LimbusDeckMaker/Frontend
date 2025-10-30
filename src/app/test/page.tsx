@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { getIdentityDetail } from "@/api/detailAPI";
 import { useQuery } from "@tanstack/react-query";
-import { Main_Keys } from "@/constants/queryKeys";
+import { MAIN_KEYS } from "@/constants/queryKeys";
 import { getYoutube } from "@/api/mainApi";
 
 const TestPage = () => {
@@ -76,7 +76,7 @@ const TestPage = () => {
   const [videoId, setVideoId] = useState<string>("");
 
   const { data } = useQuery({
-    queryKey: Main_Keys.youtube,
+    queryKey: MAIN_KEYS.youtube,
     queryFn: getYoutube,
     staleTime: 1000 * 60 * 30,
     refetchOnWindowFocus: false,
@@ -125,8 +125,8 @@ const TestPage = () => {
     fetchIdentityDetail();
   }, []);
 
-  if (loading) return <div>Loading...</div>;
-  if (error) return <div>Error: {error.message}</div>;
+  if (loading) {return <div>Loading...</div>;}
+  if (error) {return <div>Error: {error.message}</div>;}
 
   return (
     <div>

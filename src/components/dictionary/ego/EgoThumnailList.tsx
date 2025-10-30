@@ -95,9 +95,9 @@ const TopTitleAndThumnailList = () => {
     };
     const observer = new IntersectionObserver(handleObserver, option);
     const currentElem = observerElem.current;
-    if (currentElem) observer.observe(currentElem);
+    if (currentElem) {observer.observe(currentElem);}
     return () => {
-      if (currentElem) observer.unobserve(currentElem);
+      if (currentElem) {observer.unobserve(currentElem);}
     };
   }, [handleObserver]);
 

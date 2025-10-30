@@ -23,7 +23,7 @@ const gradeOrder: Record<Grade, number> = {
 };
 
 const getGrade = (src?: string | null): Grade => {
-  if (!src) return "UNKNOWN";
+  if (!src) {return "UNKNOWN";}
   const token = src.split("/").pop()?.split(".")[0];
   switch (token) {
     case "WAW":
@@ -64,7 +64,7 @@ export default function CardSelectSection({
       __grade: getGrade(it.gradeImgSrc),
     }));
 
-    if (!isEGO) return base;
+    if (!isEGO) {return base;}
 
     return [...base].sort((a, b) => {
       const oa = gradeOrder[a.__grade] ?? 99;

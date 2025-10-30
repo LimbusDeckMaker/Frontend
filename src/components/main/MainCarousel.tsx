@@ -43,14 +43,14 @@ const MainCarousel = () => {
   }, [banners.length]);
 
   const handlePrev = useCallback(() => {
-    if (!flicking) return;
+    if (!flicking) {return;}
     void flicking
       .prev()
       .catch((err: unknown) => console.error("Prev error:", err));
   }, [flicking]);
 
   const handleNext = useCallback(() => {
-    if (!flicking) return;
+    if (!flicking) {return;}
     void flicking
       .next()
       .catch((err: unknown) => console.error("Next error:", err));
@@ -58,7 +58,7 @@ const MainCarousel = () => {
 
   const handleDotClick = useCallback(
     (index: number) => {
-      if (!flicking) return;
+      if (!flicking) {return;}
       void flicking
         .moveTo(index)
         .catch((err: unknown) => console.error("MoveTo error:", err));
@@ -140,7 +140,7 @@ interface ArrowProps {
 }
 
 const Arrow = ({ handlePrev }: ArrowProps) => {
-  const isLeftArrow = !!handlePrev;
+  const isLeftArrow = Boolean(handlePrev);
   return (
     <svg
       width="32"

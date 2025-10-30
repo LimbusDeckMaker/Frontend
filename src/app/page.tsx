@@ -1,4 +1,4 @@
-import React from "react";
+import React, { lazy } from "react";
 import MainCarousel from "@/components/main/MainCarousel";
 import MenuCard from "@/components/main/MenuCard";
 import Notice from "@/components/main/Notice";
@@ -7,7 +7,6 @@ import Donation from "@/components/main/Donation";
 import { FaSquareXTwitter, FaSquareYoutube } from "react-icons/fa6";
 import Image from "next/image";
 // import Skeleton from "@/components/main/Skeleton";
-import { lazy } from "react";
 // import Link from "next/link";
 
 const YoutubePlay = lazy(() => import("@/components/main/YoutubePlay"));

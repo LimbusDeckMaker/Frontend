@@ -54,7 +54,7 @@ const TierTable = () => {
         const uniqById = Array.from(
           mapped
             .reduce((acc, cur) => {
-              if (!acc.has(cur.id)) acc.set(cur.id, cur);
+              if (!acc.has(cur.id)) {acc.set(cur.id, cur);}
               return acc;
             }, new Map<number, TierData>())
             .values()

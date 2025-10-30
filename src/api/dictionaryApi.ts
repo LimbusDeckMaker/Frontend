@@ -18,7 +18,7 @@ import {
 async function fetchWithCacheFallback<T>(
   cacheLoader: () => Promise<T | null>,
   apiUrl: string,
-  errorMessage: string = "데이터를 불러올 수 없습니다"
+  errorMessage = "데이터를 불러올 수 없습니다"
 ): Promise<T> {
   // 1. 캐시 로드 시도
   const cachedData = await cacheLoader();

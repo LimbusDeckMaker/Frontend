@@ -32,7 +32,7 @@ const YoutubePlayerContent = () => {
 
   // 응답 데이터 구조 검증 및 정규화
   const isValidSingle = (data: unknown): data is YoutubeVideo =>
-    !!data && typeof data === "object" && "videoId" in data;
+    Boolean(data) && typeof data === "object" && "videoId" in data;
 
   const isValidArray = (data: unknown): data is YoutubeVideo[] =>
     Array.isArray(data) && data.length > 0 && isValidSingle(data[0]);

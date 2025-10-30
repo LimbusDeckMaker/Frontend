@@ -105,7 +105,7 @@ export default function CardModal({
       searchData.identityListInfoDto.find(
         (i) => i.identityName === identityName
       ) || null;
-    if (!obj) return;
+    if (!obj) {return;}
 
     setSelectedIdentityObj(obj);
     onSelectionChange({
@@ -119,7 +119,7 @@ export default function CardModal({
     const obj = searchData.egoListInfoDto.find(
       (e) => e.name === egoName && e.grade === grade
     );
-    if (!obj) return;
+    if (!obj) {return;}
     const exists = selectedEgosObjs.some((e) => e.id === obj.id);
     if (exists && grade === "ZAYIN") {
       const zayinCount = selectedEgosObjs.filter(
@@ -170,14 +170,14 @@ export default function CardModal({
     const found = searchData.identityListInfoDto.find(
       (i) => i.identityId === key
     );
-    if (!found) return;
+    if (!found) {return;}
     // 기존 함수 재사용 (이름 기반)
     handleIdentitySelect(found.identityName);
   };
 
   const onSelectEgo = (key: string | number) => {
     const found = searchData.egoListInfoDto.find((e) => e.id === key);
-    if (!found) return;
+    if (!found) {return;}
     // 기존 함수 재사용 (이름/등급 기반)
     handleEgoSelect(found.name, found.grade);
   };

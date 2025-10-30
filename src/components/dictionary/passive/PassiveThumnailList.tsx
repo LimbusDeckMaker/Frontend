@@ -22,7 +22,7 @@ const FilterModal: React.FC<FilterModalProps> = ({
   setOpenFilter,
 }) => {
   const handleBackgroundClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (e.target === e.currentTarget) setOpenFilter(false);
+    if (e.target === e.currentTarget) {setOpenFilter(false);}
   };
 
   return (
@@ -96,9 +96,9 @@ const PassiveThumbnailList: React.FC = () => {
     };
     const observer = new IntersectionObserver(handleObserver, option);
     const currentElem = observerElem.current;
-    if (currentElem) observer.observe(currentElem);
+    if (currentElem) {observer.observe(currentElem);}
     return () => {
-      if (currentElem) observer.unobserve(currentElem);
+      if (currentElem) {observer.unobserve(currentElem);}
     };
   }, [handleObserver]);
 
@@ -159,7 +159,7 @@ const PassiveThumbnailList: React.FC = () => {
 
     const term = searchTerm.trim().toLowerCase();
     const filtered = data.filter((item) => {
-      if (!term) return true;
+      if (!term) {return true;}
       const matchSinner = item.sinnerName.toLowerCase().includes(term);
       const matchIdentity = item.identityName.toLowerCase().includes(term);
       const matchKeyword = item.keyword.some((k) =>

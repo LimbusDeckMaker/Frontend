@@ -7,7 +7,7 @@
 //   isExistence: ({ groupId, title }: { groupId: number; title: string }) => ['isExistence', { groupId, title }] as const,
 // };
 
-export const Main_Keys = {
+export const MAIN_KEYS = {
   youtube: ['youtube'] as const,
   news: ['news'] as const,
 }

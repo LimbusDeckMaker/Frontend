@@ -16,9 +16,9 @@ const TierCard = ({ data, isSync }: { data: TierData; isSync: boolean }) => {
   const isPreviousSeason = item.beforeSeason === true;
 
   const getBottomStripClass = () => {
-    if (isWalpurgis) return "bg-green-900";
-    if (isRecentEvent) return "bg-red-900";
-    if (isPreviousSeason) return "bg-yellow-700";
+    if (isWalpurgis) {return "bg-green-900";}
+    if (isRecentEvent) {return "bg-red-900";}
+    if (isPreviousSeason) {return "bg-yellow-700";}
     return "";
   };
 

@@ -40,7 +40,7 @@ export interface EgoCardData {
 const readString = (o: Record<string, unknown>, keys: string[]): string => {
   for (const k of keys) {
     const v = o[k];
-    if (typeof v === "string" && v) return v;
+    if (typeof v === "string" && v) {return v;}
   }
   return "";
 };
@@ -53,7 +53,7 @@ const readNumArray = (o: Record<string, unknown>, key: string): number[] => {
 };
 
 const mapSelectionToEgoCardsArray = (
-  list: (SelectionData | null)[]
+  list: Array<SelectionData | null>
 ): EgoCardData[][] =>
   list.map((sel) =>
     (sel?.selectedEgos ?? []).map((e) => {
@@ -87,7 +87,7 @@ export default function DeckBuildingWrap() {
     orderIndex: null,
   });
   const [selectionArray, setSelectionArray] = useState<
-    (SelectionData | null)[]
+    Array<SelectionData | null>
   >(() => Array(12).fill(null));
   const [isLoadingDeck, setIsLoadingDeck] = useState(false);
   const [isPostingDeck, setIsPostingDeck] = useState(false);
@@ -179,7 +179,7 @@ export default function DeckBuildingWrap() {
   // 마우스 누름
   const onMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
     const el = scrollRef.current;
-    if (!el) return;
+    if (!el) {return;}
     isDownRef.current = true;
     setDragging(true);
     startXRef.current = e.pageX - el.offsetLeft;
@@ -195,7 +195,7 @@ export default function DeckBuildingWrap() {
   // 마우스 이동
   const onMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const el = scrollRef.current;
-    if (!isDownRef.current || !el) return;
+    if (!isDownRef.current || !el) {return;}
     e.preventDefault();
     const x = e.pageX - el.offsetLeft;
     const walk = x - startXRef.current;
@@ -364,7 +364,7 @@ export default function DeckBuildingWrap() {
   };
 
   const handleCopy = async () => {
-    if (!uuid) return;
+    if (!uuid) {return;}
     try {
       await navigator.clipboard.writeText(uuid);
     } catch {
@@ -463,16 +463,16 @@ export default function DeckBuildingWrap() {
               dragging ? styles.dragging : ""
             }`}
             onMouseDown={(e) => {
-              if (!openModal) onMouseDown(e);
+              if (!openModal) {onMouseDown(e);}
             }}
             onMouseLeave={() => {
-              if (!openModal) onMouseUpOrLeave();
+              if (!openModal) {onMouseUpOrLeave();}
             }}
             onMouseUp={() => {
-              if (!openModal) onMouseUpOrLeave();
+              if (!openModal) {onMouseUpOrLeave();}
             }}
             onMouseMove={(e) => {
-              if (!openModal) onMouseMove(e);
+              if (!openModal) {onMouseMove(e);}
             }}
           >
             <div className="grid grid-cols-6 grid-rows-2 w-max gap-4 pt-2 mx-auto">
@@ -493,7 +493,7 @@ export default function DeckBuildingWrap() {
               }}
               onClose={(identityId, imgUrl, useCase, orderIndex) => {
                 setOpenModal(false);
-                if (!identityId) return;
+                if (!identityId) {return;}
 
                 // 카드 정보 반영
                 setCards((prev) => {

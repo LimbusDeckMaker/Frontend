@@ -51,6 +51,6 @@ export function splitIdentityName(
     curLen += widthLen;
   }
 
-  if (curWords.length) lines.push(curWords.join(" "));
+  if (curWords.length) {lines.push(curWords.join(" "));}
   return lines;
 }
