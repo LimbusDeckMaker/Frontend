@@ -13,7 +13,7 @@ import { useParams } from "next/navigation";
 import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
 import { getEgoDetail } from "@/api/detailAPI";
 import { useCacheFirstQuery } from "@/hooks/useCacheFirstQuery";
-import { loadEgoDetailCache } from "@/utils/cacheUtils";
+import { loadEgoDetailCache, loadEgoDetailCacheSync } from "@/utils/cacheUtils";
 import EgoInfoBox from "@/components/detail/ego/EgoInfoBox";
 import EgoSkills from "@/components/detail/ego/EgoSkills";
 import EgoPassive from "@/components/detail/ego/EgoPassive";
@@ -34,15 +34,21 @@ const EgoTabs = () => {
     data: egoData,
     isLoading: loading,
     error,
-  } = useCacheFirstQuery<{ data: EgoDetail }>({
+  } = useCacheFirstQuery<EgoDetail>({
     queryKey: ["ego-detail", Number(id)],
     apiFn: () => getEgoDetail(Number(id)),
-    cacheLoader: () => loadEgoDetailCache(Number(id)),
+    cacheLoader: () => loadEgoDetailCache(Number(id)) as Promise<EgoDetail | null>,
+    syncCacheLoader: () => loadEgoDetailCacheSync(Number(id)) as EgoDetail | null,
     cachePath: `ego/details/${id}.json`,
   });
 
-  // data 추출
-  const data = egoData?.data;
+  // 디버깅
+  console.log("EgoTabs - egoData:", egoData);
+  console.log("EgoTabs - loading:", loading);
+  console.log("EgoTabs - error:", error);
+
+  // egoData는 이미 EgoDetail 타입 (data 속성 없음)
+  const data = egoData;
 
   // 캐시 데이터가 없을 때만 로딩 표시
   if (loading && !data) {

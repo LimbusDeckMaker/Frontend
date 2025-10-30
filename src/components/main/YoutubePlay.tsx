@@ -18,17 +18,15 @@ const YoutubePlayerContent = () => {
     data: response,
     isLoading,
     error,
-  } = useCacheFirstQuery<{ data: YoutubeVideo | YoutubeVideo[] } | YoutubeVideo | YoutubeVideo[]>({
+  } = useCacheFirstQuery<YoutubeVideo>({
     queryKey: ["youtube"],
     apiFn: fetchYoutube,
-    cacheLoader: loadYoutubeCache as () => Promise<{ data: YoutubeVideo | YoutubeVideo[] } | YoutubeVideo | YoutubeVideo[] | null>,
+    cacheLoader: loadYoutubeCache as () => Promise<YoutubeVideo | null>,
     cachePath: "main/youtube.json",
   });
 
-  // data 추출 (wrapper가 있을 수도, 없을 수도 있음)
-  const rawData = response && typeof response === 'object' && 'data' in response 
-    ? response.data 
-    : response;
+  // response는 이미 YoutubeVideo 타입
+  const rawData = response;
 
   // 응답 데이터 구조 검증 및 정규화
   const isValidSingle = (data: unknown): data is YoutubeVideo =>

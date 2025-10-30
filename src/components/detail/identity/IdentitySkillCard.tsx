@@ -2,30 +2,12 @@ import React from "react";
 import KeywordHighlighted from "../KeywordHighlighted";
 import Image from "next/image";
 import useGetEngName from "@/hooks/useGetEngName";
+import type { Skill } from "@/interfaces/identityDetail";
 
 interface SkillCardProps {
   type: string;
   synchronization: number; // 3동기화 기준 0, 4동기화 기준 1
   skill: Skill[];
-}
-
-interface Skill {
-  name: string;
-  power: string;
-  type: string;
-  resource: string;
-  skillSeq: number;
-  skillPower: number;
-  coinPower: number;
-  coinNum: number;
-  atkWeight: number;
-  level: number;
-  normalEffect: string;
-  coin1Effect: string;
-  coin2Effect: string;
-  coin3Effect: string;
-  coin4Effect: string;
-  coin5Effect: string;
 }
 
 const IdentitySkillCard = ({
@@ -108,7 +90,7 @@ const IdentitySkillCard = ({
             </span>
             <span className="flex items-center">
               <span className="w-[3em]">가중치 </span>
-              {[...Array(currentSkill.atkWeight)].map((_, index) => (
+              {[...Array(currentSkill.atkWeight ?? 0)].map((_, index) => (
                 <div
                   key={index}
                   className="w-2 h-2 sm:w-3 sm:h-3 bg-yellow-600 ml-[3px] mb-0.5"

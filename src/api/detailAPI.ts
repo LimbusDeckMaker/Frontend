@@ -72,20 +72,34 @@ async function fetchWithCacheFallback<T>(
   }
 }
 
-export const getIdentityDetail = async (id: number): Promise<{ data: IdentityData }> => {
+export const getIdentityDetail = async (id: number): Promise<IdentityData> => {
   const result = await fetchWithCacheFallback(
     createIdCacheLoader(loadIdentityDetailCache)(id),
     `${process.env.NEXT_PUBLIC_API_URL}/dictionary/identity/${id}`,
     `인격 상세 정보(ID: ${id})를 불러올 수 없습니다`
   );
-  return result as { data: IdentityData };
+  
+  // API 응답이 { data: IdentityData } 형태면 data 추출
+  if (result && typeof result === 'object' && 'data' in result) {
+    return (result as { data: IdentityData }).data;
+  }
+  
+  // 캐시 데이터는 이미 IdentityData 형태
+  return result as IdentityData;
 };
 
-export const getEgoDetail = async (id: number): Promise<{ data: EgoDetail }> => {
+export const getEgoDetail = async (id: number): Promise<EgoDetail> => {
   const result = await fetchWithCacheFallback(
     createIdCacheLoader(loadEgoDetailCache)(id),
     `${process.env.NEXT_PUBLIC_API_URL}/dictionary/ego/${id}`,
     `E.G.O 상세 정보(ID: ${id})를 불러올 수 없습니다`
   );
-  return result as { data: EgoDetail };
+  
+  // API 응답이 { data: EgoDetail } 형태면 data 추출
+  if (result && typeof result === 'object' && 'data' in result) {
+    return (result as { data: EgoDetail }).data;
+  }
+  
+  // 캐시 데이터는 이미 EgoDetail 형태
+  return result as EgoDetail;
 };

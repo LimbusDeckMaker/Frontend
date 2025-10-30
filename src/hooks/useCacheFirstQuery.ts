@@ -58,7 +58,8 @@ export function useCacheFirstQuery<T>({
       }
     },
     // 동기 캐시 데이터로 즉시 렌더링 (SSR 지원)
-    placeholderData: initialCachedData || undefined,
+    // placeholderData 타입 불일치 방지를 위해 안전 단언
+    placeholderData: (initialCachedData || undefined) as any,
     // 항상 백그라운드에서 재검증
     staleTime: 0,
     // 재시도 설정 (서버 다운 시 빠른 폴백)

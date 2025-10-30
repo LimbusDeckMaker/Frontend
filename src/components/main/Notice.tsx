@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { useCacheFirstQuery } from "@/hooks/useCacheFirstQuery";
 import { fetchNotice } from "@/api/mainApi";
-import { loadNoticeCache } from "@/utils/cacheUtils";
+import { loadNoticeCache, loadNoticeCacheSync } from "@/utils/cacheUtils";
 import ModalLayout from "@/ui/ModalLayout";
 
 interface NoticeItem {
@@ -20,15 +20,24 @@ const Notice = () => {
     data: noticeData,
     isLoading,
     error,
-  } = useCacheFirstQuery<{ data: NoticeItem[] }>({
+  } = useCacheFirstQuery<NoticeItem[]>({
     queryKey: ["notice"],
     apiFn: fetchNotice,
-    cacheLoader: loadNoticeCache,
+    cacheLoader: loadNoticeCache as () => Promise<NoticeItem[] | null>,
+    syncCacheLoader: loadNoticeCacheSync as () => NoticeItem[] | null,
     cachePath: "main/notice.json",
   });
 
-  // data 추출
-  const notices = noticeData?.data || [];
+  // 디버깅: noticeData의 실제 타입 확인
+  console.log('🔍 Notice Debug:', {
+    noticeData,
+    type: typeof noticeData,
+    isArray: Array.isArray(noticeData),
+    keys: noticeData ? Object.keys(noticeData) : null
+  });
+
+  // noticeData는 이미 NoticeItem[] 타입
+  const notices = Array.isArray(noticeData) ? noticeData : [];
 
   const handleNoticeClick = (notice: NoticeItem) => {
     setSelectedNotice(notice);

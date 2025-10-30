@@ -2,7 +2,7 @@
 
 import { fetchNews } from "@/api/mainApi";
 import { useCacheFirstQuery } from "@/hooks/useCacheFirstQuery";
-import { loadNewsCache } from "@/utils/cacheUtils";
+import { loadNewsCache, loadNewsCacheSync } from "@/utils/cacheUtils";
 
 interface News {
   id: number;
@@ -17,15 +17,16 @@ const NewsCard = () => {
     data: newsData,
     isLoading,
     error,
-  } = useCacheFirstQuery<{ data: News[] }>({
+  } = useCacheFirstQuery<News[]>({
     queryKey: ["news"],
     apiFn: fetchNews,
-    cacheLoader: loadNewsCache,
+    cacheLoader: loadNewsCache as () => Promise<News[] | null>,
+    syncCacheLoader: loadNewsCacheSync as () => News[] | null,
     cachePath: "main/news.json",
   });
 
-  // data 추출
-  const data = newsData?.data || [];
+  // newsData는 이미 News[] 타입
+  const data = newsData || [];
 
   return (
     <div className="w-full h-fit bg-primary-300 text-primary-100 rounded-md p-4 md:p-6 lg:p-10 flex flex-col justify-between">

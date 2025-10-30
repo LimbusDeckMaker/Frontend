@@ -50,7 +50,7 @@ const IdentityTabs = () => {
   console.log("IdentityTabs - identityData keys:", identityData ? Object.keys(identityData) : 'null');
 
   // identityData는 이미 IdentityData 타입 (data 속성 없음)
-  const data = identityData;
+  const data = identityData as IdentityData | undefined;
 
   // 로딩 중이고 데이터도 없으면 로딩 표시
   if (loading && !data) {
@@ -94,7 +94,7 @@ const IdentityTabs = () => {
     : [];
 
   return (
-    <div className="w-full mb-8">
+    <div className="w/full mb-8">
       <Tabs value="스킬" orientation="horizontal" className="lg:flex">
         <div className="flex flex-col lg:items-start items-center gap-3 mt-4">
           {data && (
