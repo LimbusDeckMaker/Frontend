@@ -10,7 +10,7 @@ import useStore from "@/zustand/store";
 import EgoThumbnailCard from "./EgoThumbnailCard";
 import ErrorMessage from "@/ui/ErrorMessage";
 import Filter from "./EgoFilter";
-import { EgoData } from "@/interfaces/ego";
+import { Ego } from "@/interfaces/ego";
 
 interface FilterModalProps {
   openFilter: boolean;
@@ -76,20 +76,20 @@ const TopTitleAndThumnailList = () => {
       return [];
     }
     
-    return allData.filter((item: EgoData) => {
+    return allData.filter((item: Ego) => {
       // minSpeed, maxSpeed 필터
-      if (options.minSpeed !== undefined && item.minSpeed < options.minSpeed) {
+      if (typeof options.minSpeed === 'number' && item.minSpeed < options.minSpeed) {
         return false;
       }
-      if (options.maxSpeed !== undefined && item.maxSpeed > options.maxSpeed) {
+      if (typeof options.maxSpeed === 'number' && item.maxSpeed > options.maxSpeed) {
         return false;
       }
       
       // minWeight, maxWeight 필터
-      if (options.minWeight !== undefined && item.minWeight < options.minWeight) {
+      if (typeof options.minWeight === 'number' && item.minWeight < options.minWeight) {
         return false;
       }
-      if (options.maxWeight !== undefined && item.maxWeight > options.maxWeight) {
+      if (typeof options.maxWeight === 'number' && item.maxWeight > options.maxWeight) {
         return false;
       }
       
@@ -159,7 +159,7 @@ const TopTitleAndThumnailList = () => {
       return filteredData;
     }
     
-    return filteredData.filter((item: EgoData) =>
+    return filteredData.filter((item: Ego) =>
       item.name.toLowerCase().includes(searchTerm.toLowerCase())
     );
   }, [filteredData, searchTerm]);
@@ -258,7 +258,7 @@ const TopTitleAndThumnailList = () => {
       ) : (
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 my-8">
           {paginatedData.length > 0 ? (
-            paginatedData.map((item: EgoData, index: number) => (
+            paginatedData.map((item: Ego, index: number) => (
               <EgoThumbnailCard
                 key={index}
                 id={item.id}

@@ -4,6 +4,9 @@
  * useCacheFirstQuery 훅과 함께 사용
  */
 
+import { Identity } from "@/interfaces/identity";
+import { Ego } from "@/interfaces/ego";
+
 interface News {
   id: number;
   title: string;
@@ -22,24 +25,6 @@ interface Youtube {
   videoId: string;
 }
 
-interface Identity {
-  id: number;
-  name: string;
-  character: string;
-  season: number;
-  grade: number;
-  affiliation: string;
-  beforeImage: string;
-  afterImage: string | null;
-  keyword: string[];
-  resources: string[];
-  types: string[];
-  minSpeed: number;
-  maxSpeed: number;
-  minWeight: number;
-  maxWeight: number;
-}
-
 export const fetchIdentityList = async (): Promise<Identity[]> => {
   const url = `${process.env.NEXT_PUBLIC_API_URL}/dictionary/identity?minSpeed=1&maxSpeed=9&minWeight=1&maxWeight=9`;
   const response = await fetch(url, {
@@ -52,23 +37,6 @@ export const fetchIdentityList = async (): Promise<Identity[]> => {
 
   return await response.json();
 };
-
-interface Ego {
-  id: number;
-  name: string;
-  character: string;
-  season: number;
-  grade: number;
-  image: string;
-  zoomImage: string;
-  keyword: string[];
-  resources: string[];
-  types: string[];
-  minSpeed: number;
-  maxSpeed: number;
-  minWeight: number;
-  maxWeight: number;
-}
 
 export const fetchEgoList = async (): Promise<Ego[]> => {
   const url = `${process.env.NEXT_PUBLIC_API_URL}/dictionary/ego?minSpeed=1&maxSpeed=9&minWeight=1&maxWeight=9`;

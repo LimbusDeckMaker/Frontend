@@ -2,7 +2,7 @@ import {
   loadIdentityDetailCache,
   loadEgoDetailCache,
 } from "@/utils/cacheUtils";
-import { IdentityData } from "@/interfaces/identityDetail";
+import { IdentityDetail } from "@/interfaces/identityDetail";
 import { EgoDetail } from "@/interfaces/egoDetail";
 
 /**
@@ -72,20 +72,20 @@ async function fetchWithCacheFallback<T>(
   }
 }
 
-export const getIdentityDetail = async (id: number): Promise<IdentityData> => {
+export const getIdentityDetail = async (id: number): Promise<IdentityDetail> => {
   const result = await fetchWithCacheFallback(
     createIdCacheLoader(loadIdentityDetailCache)(id),
     `${process.env.NEXT_PUBLIC_API_URL}/dictionary/identity/${id}`,
     `인격 상세 정보(ID: ${id})를 불러올 수 없습니다`
   );
   
-  // API 응답이 { data: IdentityData } 형태면 data 추출
+  // API 응답이 { data: IdentityDetail } 형태면 data 추출
   if (result && typeof result === 'object' && 'data' in result) {
-    return (result as { data: IdentityData }).data;
+    return (result as { data: IdentityDetail }).data;
   }
   
-  // 캐시 데이터는 이미 IdentityData 형태
-  return result as IdentityData;
+  // 캐시 데이터는 이미 IdentityDetail 형태
+  return result as IdentityDetail;
 };
 
 export const getEgoDetail = async (id: number): Promise<EgoDetail> => {

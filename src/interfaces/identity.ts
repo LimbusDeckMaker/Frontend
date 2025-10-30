@@ -30,6 +30,26 @@ export interface TierData {
   season: number;
 }
 
+// API 응답 및 필터링용 전체 타입 (캐시 데이터와 동일)
+export interface Identity {
+  id: number;
+  name: string;
+  character: string;
+  season: number;
+  grade: number;
+  affiliation: string;
+  beforeImage: string;
+  afterImage: string | null;
+  keyword: string[];
+  resources: string[];
+  types: string[];
+  minSpeed: number;
+  maxSpeed: number;
+  minWeight: number;
+  maxWeight: number;
+}
+
+// 썸네일 카드용 간단한 타입 (Identity의 서브셋)
 export interface IdentityData {
   id: number;
   name: string;
@@ -37,21 +57,13 @@ export interface IdentityData {
   character: string;
   beforeImage: string;
   afterImage: string;
-}
-
-export interface Identity {
-  id: number;
-  name: string;
-  character: string;
   season: number;
-  beforeImage: string;
-  afterImage: string;
-  speed: number;
-  weight: number;
-  grade: string;
+  minSpeed: number;
+  maxSpeed: number;
+  minWeight: number;
+  maxWeight: number;
   affiliation: string;
-  keyword: string;
-  etcKeyword: string[];
+  keyword: string[];
   resources: string[];
   types: string[];
 }

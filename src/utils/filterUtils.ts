@@ -53,10 +53,10 @@ export function filterIdentities(
       }
     }
 
-    // 기타 키워드 필터 (etcKeyword)
+    // 기타 키워드 필터 (etcKeyword) - keyword 배열에서 검색
     if (options.etcKeyword && options.etcKeyword.length > 0) {
       const hasEtcKeyword = options.etcKeyword.some((kw) =>
-        identity.etcKeyword.includes(kw)
+        identity.keyword.includes(kw)
       );
       if (!hasEtcKeyword) {
         return false;
@@ -84,18 +84,18 @@ export function filterIdentities(
     }
 
     // 속도 범위 필터 (minSpeed, maxSpeed)
-    if (options.minSpeed !== undefined && identity.speed < options.minSpeed) {
+    if (typeof options.minSpeed === 'number' && identity.minSpeed < options.minSpeed) {
       return false;
     }
-    if (options.maxSpeed !== undefined && identity.speed > options.maxSpeed) {
+    if (typeof options.maxSpeed === 'number' && identity.maxSpeed > options.maxSpeed) {
       return false;
     }
 
     // 가중치 범위 필터 (minWeight, maxWeight)
-    if (options.minWeight !== undefined && identity.weight < options.minWeight) {
+    if (typeof options.minWeight === 'number' && identity.minWeight < options.minWeight) {
       return false;
     }
-    if (options.maxWeight !== undefined && identity.weight > options.maxWeight) {
+    if (typeof options.maxWeight === 'number' && identity.maxWeight > options.maxWeight) {
       return false;
     }
 
@@ -129,7 +129,7 @@ export function filterEgos(allEgos: EgoData[], options: EgoOptions): EgoData[] {
 
     // 시즌 필터 (season)
     if (options.season && options.season.length > 0) {
-      if (!options.season.includes(ego.season.toString())) {
+      if (ego.season !== undefined && !options.season.includes(ego.season.toString())) {
         return false;
       }
     }
@@ -180,10 +180,10 @@ export function filterEgos(allEgos: EgoData[], options: EgoOptions): EgoData[] {
     }
 
     // 가중치 범위 필터 (minWeight, maxWeight)
-    if (options.minWeight !== undefined && ego.weight < options.minWeight) {
+    if (options.minWeight !== undefined && ego.weight !== undefined && ego.weight < options.minWeight) {
       return false;
     }
-    if (options.maxWeight !== undefined && ego.weight > options.maxWeight) {
+    if (options.maxWeight !== undefined && ego.weight !== undefined && ego.weight > options.maxWeight) {
       return false;
     }
 

@@ -12,7 +12,7 @@ import IdentityThumbnailCard from "./IdentityThumbnailCard";
 import ErrorMessage from "@/ui/ErrorMessage";
 import nicknamesData from "@/constants/nicknames.json";
 import Filter from "./IdentityFilter";
-import { IdentityData } from "@/interfaces/identity";
+import { Identity } from "@/interfaces/identity";
 
 interface FilterModalProps {
   openFilter: boolean;
@@ -67,11 +67,15 @@ const TopTitleAndThumnailList = () => {
   const observerElem = useRef<HTMLDivElement | null>(null);
 
   // 캐시 기반 데이터 로딩
-  const { data: allData, isLoading, error } = useCacheFirstQuery({
-    queryKey: ['identity', 'all'],
+  const {
+    data: allData,
+    isLoading,
+    error,
+  } = useCacheFirstQuery<Identity[]>({
+    queryKey: ["identity", "all"],
     apiFn: fetchIdentityList,
     cacheLoader: loadIdentityListCache,
-    cachePath: 'identity/all.json',
+    cachePath: "identity/all.json",
   });
 
   // 필터링된 데이터 (options 기반)
@@ -79,82 +83,102 @@ const TopTitleAndThumnailList = () => {
     if (!allData) {
       return [];
     }
-    
-    return allData.filter((item: IdentityData) => {
-      // minSpeed, maxSpeed 필터
+
+    return allData.filter((item: Identity) => {
+      // minSpeed, maxSpeed 필터 (아이템의 min/max 기준 비교)
       if (options.minSpeed !== undefined && item.minSpeed < options.minSpeed) {
         return false;
       }
       if (options.maxSpeed !== undefined && item.maxSpeed > options.maxSpeed) {
         return false;
       }
-      
-      // minWeight, maxWeight 필터
-      if (options.minWeight !== undefined && item.minWeight < options.minWeight) {
+
+      // minWeight, maxWeight 필터 (아이템의 min/max 기준 비교)
+      if (
+        options.minWeight !== undefined &&
+        item.minWeight < options.minWeight
+      ) {
         return false;
       }
-      if (options.maxWeight !== undefined && item.maxWeight > options.maxWeight) {
+      if (
+        options.maxWeight !== undefined &&
+        item.maxWeight > options.maxWeight
+      ) {
         return false;
       }
-      
+
       // grade 필터 (문자열 배열을 숫자로 변환하여 비교)
       if (options.grade && options.grade.length > 0) {
-        const gradeNumbers = options.grade.map(g => parseInt(g));
+        const gradeNumbers = options.grade.map((g) => parseInt(g));
         if (!gradeNumbers.includes(item.grade)) {
           return false;
         }
       }
-      
+
       // season 필터 (문자열 배열을 숫자로 변환하여 비교)
       if (options.season && options.season.length > 0) {
-        const seasonNumbers = options.season.map(s => parseInt(s));
+        const seasonNumbers = options.season.map((s) => parseInt(s));
         if (!seasonNumbers.includes(item.season)) {
           return false;
         }
       }
-      
+
       // sinner 필터 (실제 데이터에서는 character 필드)
-      if (options.sinner && options.sinner.length > 0 && !options.sinner.includes(item.character)) {
+      if (
+        options.sinner &&
+        options.sinner.length > 0 &&
+        !options.sinner.includes(item.character)
+      ) {
         return false;
       }
-      
+
       // affiliation 필터
-      if (options.affiliation && options.affiliation.length > 0 && !options.affiliation.includes(item.affiliation)) {
+      if (
+        options.affiliation &&
+        options.affiliation.length > 0 &&
+        !options.affiliation.includes(item.affiliation)
+      ) {
         return false;
       }
-      
+
       // keyword 필터
       if (options.keyword && options.keyword.length > 0) {
-        const hasKeyword = options.keyword.some(kw => item.keyword.includes(kw));
+        const hasKeyword = options.keyword.some((kw) =>
+          item.keyword.includes(kw)
+        );
         if (!hasKeyword) {
           return false;
         }
       }
-      
+
       // etcKeyword 필터 (keyword 배열에서도 검색)
       if (options.etcKeyword && options.etcKeyword.length > 0) {
-        const hasEtcKeyword = options.etcKeyword.some(kw => item.keyword.includes(kw));
+        const hasEtcKeyword = options.etcKeyword.some((kw) =>
+          item.keyword.includes(kw)
+        );
         if (!hasEtcKeyword) {
           return false;
         }
       }
-      
+
       // resources 필터
       if (options.resources && options.resources.length > 0) {
-        const hasResource = options.resources.some(res => item.resources.includes(res));
+        const hasResource = options.resources.some((res) =>
+          item.resources.includes(res)
+        );
         if (!hasResource) {
           return false;
         }
       }
-      
+
       // types 필터
       if (options.types && options.types.length > 0) {
-        const hasType = options.types.some(type => item.types.includes(type));
+        const hasType = options.types.some((type) => item.types.includes(type));
         if (!hasType) {
           return false;
         }
       }
-      
+
       return true;
     });
   }, [allData, options]);
@@ -167,12 +191,15 @@ const TopTitleAndThumnailList = () => {
     if (!searchTerm) {
       return filteredData;
     }
-    
-    return filteredData.filter((item: IdentityData) => {
-      const nameMatch = item.name.toLowerCase().includes(searchTerm.toLowerCase());
-      const nicknameMatch = nicknames[item.id]?.some((nickname) =>
-        nickname.toLowerCase().includes(searchTerm.toLowerCase())
-      ) || false;
+
+    return filteredData.filter((item: Identity) => {
+      const nameMatch = item.name
+        .toLowerCase()
+        .includes(searchTerm.toLowerCase());
+      const nicknameMatch =
+        nicknames[item.id]?.some((nickname) =>
+          nickname.toLowerCase().includes(searchTerm.toLowerCase())
+        ) || false;
       return nameMatch || nicknameMatch;
     });
   }, [filteredData, searchTerm, nicknames]);
@@ -186,7 +213,11 @@ const TopTitleAndThumnailList = () => {
   const handleObserver = useCallback(
     (entries: IntersectionObserverEntry[]) => {
       const target = entries[0];
-      if (target.isIntersecting && !isLoading && paginatedData.length < searchFilteredData.length) {
+      if (
+        target.isIntersecting &&
+        !isLoading &&
+        paginatedData.length < searchFilteredData.length
+      ) {
         setPage((prev) => prev + 1);
       }
     },
@@ -297,7 +328,7 @@ const TopTitleAndThumnailList = () => {
         <>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 my-8">
             {paginatedData.length > 0 ? (
-              paginatedData.map((item: IdentityData, index: number) => (
+              paginatedData.map((item: Identity, index: number) => (
                 <IdentityThumbnailCard
                   key={index}
                   id={item.id}
@@ -305,7 +336,7 @@ const TopTitleAndThumnailList = () => {
                   name={item.name}
                   character={item.character}
                   imageBefore={item.beforeImage}
-                  imageAfter={item.afterImage}
+                  imageAfter={item.afterImage || item.beforeImage}
                   isSync={isSync}
                 />
               ))

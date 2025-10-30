@@ -1,4 +1,4 @@
-export interface IdentityData {
+export interface IdentityDetail {
   id: number;
   character: string;
   name: string;

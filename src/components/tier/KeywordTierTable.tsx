@@ -11,14 +11,13 @@ type KeywordTierItem = {
   identityId: number;
   identityName: string;
   afterProfileImage: string;
-  afterZoomImage?: string;
-  beforeZoomImage?: string;
-  beforeProfileImage: string;
-  grade: "S" | "A" | "B" | null; // API에서는 null 가능
-  type: "통상" | "이벤트" | "발푸르기스의 밤";
-  keywordType: string[]; // ["출혈","화상",...]
-  beforeSeason: boolean;
+  beforeProfileImage?: string;
+  grade: string;
+  keyword: string[];
+  keywordType?: string[];
   season: number;
+  beforeSeason?: boolean;
+  type?: string;
 };
 
 // 발푸르기스 노출 토글
@@ -40,26 +39,19 @@ const KeywordTierTable = () => {
       try {
         const list: KeywordTierItem[] = await getKeywordTier();
 
-        // 1) 발푸르기스 필터링
-        const visible = WALPURGIS_ON
-          ? list
-          : list.filter((v) => v.type !== "발푸르기스의 밤");
-
-        // 2) API → TierData 매핑
+        // API → TierData 매핑
         const mapToTierData = (v: KeywordTierItem): TierData => ({
           id: v.identityId,
           name: v.identityName,
-          beforeImage: v.beforeProfileImage?.trim(),
+          beforeImage: v.afterProfileImage?.trim(),
           afterImage: v.afterProfileImage?.trim(),
-          beforeZoomImage: v.beforeZoomImage,
-          afterZoomImage: v.afterZoomImage,
-          // grade는 이 화면에서 직접 쓰진 않지만 타입 충족을 위해 기본값 부여
+          beforeZoomImage: undefined,
+          afterZoomImage: undefined,
           grade: (v.grade ?? "A") as "S" | "A" | "B",
-          type: v.type,
-          keywordType: v.keywordType ?? [],
-          beforeSeason: v.beforeSeason,
+          type: "통상",
+          keywordType: v.keyword ?? [],
+          beforeSeason: false,
           sinnerName: v.sinnerName,
-          // 레거시 호환(optional)
           character: v.sinnerName,
           season: v.season,
         });
@@ -74,20 +66,30 @@ const KeywordTierTable = () => {
         const charge = new Map<number, TierData>(); // 충전 (F)
 
         const put = (bucket: Map<number, TierData>, td: TierData) => {
-          if (!bucket.has(td.id)) {bucket.set(td.id, td);}
+          if (!bucket.has(td.id)) {
+            bucket.set(td.id, td);
+          }
         };
 
-        for (const v of visible) {
+        for (const v of list) {
           const td = mapToTierData(v);
           // 하나의 인격이 여러 키워드에 들어갈 수 있음
           for (const k of td.keywordType) {
-            if (k === "출혈") {put(bleed, td);}
-            else if (k === "화상") {put(burn, td);}
-            else if (k === "진동") {put(vib, td);}
-            else if (k === "파열") {put(rupture, td);}
-            else if (k === "침잠") {put(sink, td);}
-            else if (k === "호흡") {put(breath, td);}
-            else if (k === "충전") {put(charge, td);}
+            if (k === "출혈") {
+              put(bleed, td);
+            } else if (k === "화상") {
+              put(burn, td);
+            } else if (k === "진동") {
+              put(vib, td);
+            } else if (k === "파열") {
+              put(rupture, td);
+            } else if (k === "침잠") {
+              put(sink, td);
+            } else if (k === "호흡") {
+              put(breath, td);
+            } else if (k === "충전") {
+              put(charge, td);
+            }
           }
         }
 

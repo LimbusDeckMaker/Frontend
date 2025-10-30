@@ -22,7 +22,7 @@ import Keyword from "@/components/detail/Keyword";
 import ErrorMessage from "@/ui/ErrorMessage";
 import useStore from "@/zustand/store";
 import keyword_data from "@/constants/keyword.json";
-import { IdentityData } from "@/interfaces/identityDetail";
+import { IdentityDetail } from "@/interfaces/identityDetail";
 
 const IdentityTabs = () => {
   const id = useParams().id;
@@ -34,7 +34,7 @@ const IdentityTabs = () => {
     data: identityData,
     isLoading: loading,
     error,
-  } = useCacheFirstQuery<IdentityData>({
+  } = useCacheFirstQuery<IdentityDetail>({
     queryKey: ["identity-detail", Number(id)],
     apiFn: () => getIdentityDetail(Number(id)),
     cacheLoader: () => loadIdentityDetailCache(Number(id)),
@@ -49,8 +49,8 @@ const IdentityTabs = () => {
   console.log("IdentityTabs - typeof identityData:", typeof identityData);
   console.log("IdentityTabs - identityData keys:", identityData ? Object.keys(identityData) : 'null');
 
-  // identityData는 이미 IdentityData 타입 (data 속성 없음)
-  const data = identityData as IdentityData | undefined;
+  // identityData는 이미 IdentityDetail 타입 (data 속성 없음)
+  const data = identityData as IdentityDetail | undefined;
 
   // 로딩 중이고 데이터도 없으면 로딩 표시
   if (loading && !data) {

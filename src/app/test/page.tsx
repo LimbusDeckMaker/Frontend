@@ -5,72 +5,15 @@ import { getIdentityDetail } from "@/api/detailAPI";
 import { useQuery } from "@tanstack/react-query";
 import { MAIN_KEYS } from "@/constants/queryKeys";
 import { getYoutube } from "@/api/mainApi";
+import { IdentityDetail } from "@/interfaces/identityDetail";
 
 const TestPage = () => {
-  interface IdentityData {
-    id: number;
-    character: string;
-    name: string;
-    beforeImage: string;
-    beforeZoomImage: string;
-    afterImage: string;
-    afterZoomImage: string;
-    afterProfileImage: string;
-    affiliation: string;
-    grade: number;
-    season: number;
-    releaseDate: string;
-    obtainingMethod: string;
-    resistance: string[];
-    keyword: string[];
-    status: {
-      life: string;
-      speed: string;
-      defend: string;
-    };
-    identitySkill1s: Skill[];
-    identitySkill2s: Skill[];
-    identitySkill3s: Skill[];
-    identityDefSkills: Skill[];
-    identityPassives: Passive[];
-  }
-
-  interface Skill {
-    name: string;
-    power: string;
-    type: string;
-    resource: string;
-    skillSeq: number;
-    quantity: number | null;
-    skillPower: number;
-    coinPower: number;
-    coinNum: number;
-    atkWeight: number;
-    level: number;
-    normalEffect: string;
-    coin1Effect: string;
-    coin2Effect: string;
-    coin3Effect: string;
-    coin4Effect: string;
-    coin5Effect: string;
-  }
-
-  interface Passive {
-    name: string;
-    isMain: boolean;
-    resource: string;
-    resQuantity: number;
-    activeCond: string;
-    effect: string;
-    level: number;
-  }
-
   interface ApiError {
     message: string;
     status?: number;
   }
 
-  const [identityData, setIdentityData] = useState<IdentityData | null>(null);
+  const [identityData, setIdentityData] = useState<IdentityDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<ApiError | null>(null);
   const [videoId, setVideoId] = useState<string>("");
@@ -110,7 +53,9 @@ const TestPage = () => {
     const fetchIdentityDetail = async () => {
       try {
         const data = await getIdentityDetail(133);
-        setIdentityData(data);
+        if (data) {
+          setIdentityData(data);
+        }
       } catch (err) {
         if (err instanceof Error) {
           setError({ message: err.message });

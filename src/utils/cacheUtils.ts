@@ -2,7 +2,7 @@
 // 빌드 시점에 생성된 캐시 데이터를 불러오는 함수들
 
 import { Identity } from "@/interfaces/identity";
-import { IdentityData } from "@/interfaces/identityDetail";
+import { IdentityDetail } from "@/interfaces/identityDetail";
 import { EgoData } from "@/interfaces/ego";
 import { EgoDetail } from "@/interfaces/egoDetail";
 import { PassiveData } from "@/interfaces/passive";
@@ -97,7 +97,7 @@ export async function loadIdentityListCache(): Promise<Identity[] | null> {
  * Identity 상세 정보 캐시 로드
  * 우선순위: 1) 번들 (동기) 2) localStorage 3) 빌드 캐시
  */
-export async function loadIdentityDetailCache(id: number): Promise<IdentityData | null> {
+export async function loadIdentityDetailCache(id: number): Promise<IdentityDetail | null> {
   // 1. 번들에서 먼저 확인 (0ms, 네트워크 요청 없음!)
   if (hasIdentityInBundle(id)) {
     const bundleData = getIdentityFromBundle(id);
@@ -105,14 +105,14 @@ export async function loadIdentityDetailCache(id: number): Promise<IdentityData 
   }
 
   // 2. 없으면 기존 캐시 로직 사용
-  return loadFromCache<IdentityData>(`identity/details/${id}.json`);
+  return loadFromCache<IdentityDetail>(`identity/details/${id}.json`);
 }
 
 /**
  * Identity 상세 정보 동기 캐시 로드 (번들만)
  * SSR에서 즉시 사용 가능
  */
-export function loadIdentityDetailCacheSync(id: number): IdentityData | null {
+export function loadIdentityDetailCacheSync(id: number): IdentityDetail | null {
   if (hasIdentityInBundle(id)) {
     const bundleData = getIdentityFromBundle(id);
     return bundleData;

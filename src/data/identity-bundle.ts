@@ -11,7 +11,7 @@
  * - ID range: 1 - 161
  */
 
-import { IdentityData } from '@/interfaces/identityDetail';
+import { IdentityDetail } from '@/interfaces/identityDetail';
 
 // 캐시 파일 wrapper 타입
 interface CachedIdentityData {
@@ -19,7 +19,7 @@ interface CachedIdentityData {
   endpoint: string;
   timestamp: string;
   hash: string;
-  data: IdentityData;
+  data: IdentityDetail;
 }
 
 // JSON imports
@@ -337,7 +337,7 @@ export const identityBundle: Record<string, CachedIdentityData> = {
 };
 
 // Helper functions
-export function getIdentityFromBundle(id: number): IdentityData | null {
+export function getIdentityFromBundle(id: number): IdentityDetail | null {
   const cached = identityBundle[String(id)];
   return cached?.data || null;
 }

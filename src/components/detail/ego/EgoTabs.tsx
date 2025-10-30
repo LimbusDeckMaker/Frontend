@@ -37,8 +37,8 @@ const EgoTabs = () => {
   } = useCacheFirstQuery<EgoDetail>({
     queryKey: ["ego-detail", Number(id)],
     apiFn: () => getEgoDetail(Number(id)),
-    cacheLoader: () => loadEgoDetailCache(Number(id)) as Promise<EgoDetail | null>,
-    syncCacheLoader: () => loadEgoDetailCacheSync(Number(id)) as EgoDetail | null,
+    cacheLoader: () => loadEgoDetailCache(Number(id)),
+    syncCacheLoader: () => loadEgoDetailCacheSync(),
     cachePath: `ego/details/${id}.json`,
   });
 

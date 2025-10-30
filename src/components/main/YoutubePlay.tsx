@@ -30,14 +30,17 @@ const YoutubePlayerContent = () => {
 
   // 응답 데이터 구조 검증 및 정규화
   const isValidSingle = (data: unknown): data is YoutubeVideo =>
-    Boolean(data) && typeof data === "object" && "videoId" in data;
+    Boolean(data) &&
+    typeof data === "object" &&
+    data !== null &&
+    "videoId" in data;
 
   const isValidArray = (data: unknown): data is YoutubeVideo[] =>
     Array.isArray(data) && data.length > 0 && isValidSingle(data[0]);
 
   let videoData: YoutubeVideo = { videoId: "HTRQgFYCXHY" }; // 기본값
 
-  if (rawData) {
+  if (rawData && response) {
     if (isValidSingle(rawData)) {
       videoData = rawData;
     } else if (isValidArray(rawData)) {
@@ -47,11 +50,19 @@ const YoutubePlayerContent = () => {
 
   // 로딩 중이거나 에러가 있어도 캐시된 데이터로 렌더링
   if (isLoading && !rawData) {
-    return <div className="flex items-center justify-center py-8 text-primary-100">로딩 중...</div>;
+    return (
+      <div className="flex items-center justify-center py-8 text-primary-100">
+        로딩 중...
+      </div>
+    );
   }
 
   if (error && !rawData) {
-    return <div className="flex items-center justify-center py-8 text-red-400">영상을 불러올 수 없습니다.</div>;
+    return (
+      <div className="flex items-center justify-center py-8 text-red-400">
+        영상을 불러올 수 없습니다.
+      </div>
+    );
   }
 
   return (
