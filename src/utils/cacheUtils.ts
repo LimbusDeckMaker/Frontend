@@ -92,7 +92,7 @@ export async function loadIdentityListCache(): Promise<Identity[] | null> {
 
 /**
  * Identity 상세 정보 캐시 로드
- * 우선순위: 1) 번들 2) localStorage 3) 빌드 캐시
+ * 우선순위: 1) 번들 (동기) 2) localStorage 3) 빌드 캐시
  */
 export async function loadIdentityDetailCache(id: number): Promise<IdentityData | null> {
   // 1. 번들에서 먼저 확인 (0ms, 네트워크 요청 없음!)
@@ -105,6 +105,19 @@ export async function loadIdentityDetailCache(id: number): Promise<IdentityData 
   // 2. 없으면 기존 캐시 로직 사용
   console.warn(`⚠️ Identity ${id} not in bundle, falling back to fetch`);
   return loadFromCache<IdentityData>(`identity/details/${id}.json`);
+}
+
+/**
+ * Identity 상세 정보 동기 캐시 로드 (번들만)
+ * SSR에서 즉시 사용 가능
+ */
+export function loadIdentityDetailCacheSync(id: number): IdentityData | null {
+  if (hasIdentityInBundle(id)) {
+    const bundleData = getIdentityFromBundle(id);
+    console.log(`⚡ Bundle hit (sync): identity-${id} (0ms)`);
+    return bundleData;
+  }
+  return null;
 }
 
 /**

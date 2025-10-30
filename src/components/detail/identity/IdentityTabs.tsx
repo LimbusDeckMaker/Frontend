@@ -13,7 +13,7 @@ import { useParams } from "next/navigation";
 import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
 import { getIdentityDetail } from "@/api/detailAPI";
 import { useCacheFirstQuery } from "@/hooks/useCacheFirstQuery";
-import { loadIdentityDetailCache } from "@/utils/cacheUtils";
+import { loadIdentityDetailCache, loadIdentityDetailCacheSync } from "@/utils/cacheUtils";
 import IdentityInfoBox from "@/components/detail/identity/IdentityInfoBox";
 import IdentitySkills from "@/components/detail/identity/IdentitySkills";
 import IdentityPassive from "@/components/detail/identity/IdentityPassive";
@@ -38,6 +38,7 @@ const IdentityTabs = () => {
     queryKey: ["identity-detail", Number(id)],
     apiFn: () => getIdentityDetail(Number(id)),
     cacheLoader: () => loadIdentityDetailCache(Number(id)),
+    syncCacheLoader: () => loadIdentityDetailCacheSync(Number(id)), // SSR 지원
     cachePath: `identity/details/${id}.json`,
   });
 
@@ -45,12 +46,15 @@ const IdentityTabs = () => {
   console.log("IdentityTabs - identityData:", identityData);
   console.log("IdentityTabs - loading:", loading);
   console.log("IdentityTabs - error:", error);
+  console.log("IdentityTabs - typeof identityData:", typeof identityData);
+  console.log("IdentityTabs - identityData keys:", identityData ? Object.keys(identityData) : 'null');
 
-  // identityData.data로 실제 데이터 추출
-  const data = identityData?.data;
+  // identityData는 이미 IdentityData 타입 (data 속성 없음)
+  const data = identityData;
 
-  // 캐시 데이터가 없을 때만 로딩 표시
+  // 로딩 중이고 데이터도 없으면 로딩 표시
   if (loading && !data) {
+    console.log("IdentityTabs - Showing loading spinner");
     return (
       <div className="flex justify-center items-center h-96">
         <Spinner className="w-8 h-8 text-primary-200" />
@@ -58,14 +62,23 @@ const IdentityTabs = () => {
     );
   }
 
-  // 캐시 데이터도 없고 에러가 발생한 경우에만 에러 표시
+  // 에러가 있고 데이터도 없으면 에러 표시
   if (error && !data) {
+    console.log("IdentityTabs - Showing error message");
     return (
       <div className="text-primary-200 text-center w-full my-8">
         <ErrorMessage />
       </div>
     );
   }
+
+  // 데이터가 없으면 아무것도 렌더링하지 않음
+  if (!data) {
+    console.log("IdentityTabs - No data available, returning null");
+    return null;
+  }
+
+  console.log("IdentityTabs - Rendering with data:", data.id, data.name);
 
   const keywordInfo = data?.keyword?.some((kw: string) =>
     keyword_data.some((item) => item.name === kw && item.content)
