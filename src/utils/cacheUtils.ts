@@ -146,7 +146,7 @@ export async function loadEgoDetailCache(id: number): Promise<EgoDetail | null> 
  * E.G.O 상세 정보 동기 캐시 로드 (번들 없음)
  * SSR에서는 null 반환, 클라이언트에서 비동기 로드
  */
-export function loadEgoDetailCacheSync(_id: number): EgoDetail | null {
+export function loadEgoDetailCacheSync(): EgoDetail | null {
   // EGO는 번들이 없으므로 항상 null 반환
   return null;
 }
@@ -161,7 +161,7 @@ export async function loadPassiveCache(): Promise<PassiveData[] | null> {
 /**
  * Main 페이지 데이터 캐시 로드 (번들에 포함 - 네트워크 요청 없음)
  */
-export async function loadNewsCache(): Promise<{ id: number; title: string; content: string; date: string; }[] | null> {
+export async function loadNewsCache(): Promise<Array<{ id: number; title: string; content: string; date: string; }> | null> {
   try {
     // 1. localStorage 확인 - 클라이언트 전용
     if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
@@ -186,7 +186,7 @@ export async function loadNewsCache(): Promise<{ id: number; title: string; cont
 /**
  * News 데이터 동기 캐시 로드 (번들에 포함됨)
  */
-export function loadNewsCacheSync(): { id: number; title: string; content: string; date: string; }[] | null {
+export function loadNewsCacheSync(): Array<{ id: number; title: string; content: string; date: string; }> | null {
   try {
     return newsCache.data as any;
   } catch (error) {
@@ -195,7 +195,7 @@ export function loadNewsCacheSync(): { id: number; title: string; content: strin
   }
 }
 
-export async function loadNoticeCache(): Promise<{ id: number; title: string; content: string; date: string; }[] | null> {
+export async function loadNoticeCache(): Promise<Array<{ id: number; title: string; content: string; date: string; }> | null> {
   try {
     // 1. localStorage 확인 - 클라이언트 전용
     if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
@@ -220,7 +220,7 @@ export async function loadNoticeCache(): Promise<{ id: number; title: string; co
 /**
  * Notice 데이터 동기 캐시 로드 (번들에 포함됨)
  */
-export function loadNoticeCacheSync(): { id: number; title: string; content: string; date: string; }[] | null {
+export function loadNoticeCacheSync(): Array<{ id: number; title: string; content: string; date: string; }> | null {
   try {
     return noticeCache.data as any;
   } catch (error) {
