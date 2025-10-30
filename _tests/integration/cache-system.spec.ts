@@ -23,12 +23,12 @@ test.describe('Integration: 캐시 시스템 전체 플로우', () => {
     if (manifest) {
       expect(manifest).toHaveProperty('version');
       expect(manifest).toHaveProperty('buildTime');
-      expect(manifest).toHaveProperty('totalEndpoints');
+      expect(manifest).toHaveProperty('caches');
       
       // 주요 엔드포인트가 매니페스트에 등록되어 있는지 확인
-      expect(cacheKeyExistsInManifest(manifest, 'main', 'news')).toBe(true);
-      expect(cacheKeyExistsInManifest(manifest, 'main', 'notice')).toBe(true);
-      expect(cacheKeyExistsInManifest(manifest, 'tier', 'reroll')).toBe(true);
+      expect(await cacheKeyExistsInManifest('news')).toBe(true);
+      expect(await cacheKeyExistsInManifest('notice')).toBe(true);
+      expect(await cacheKeyExistsInManifest('rerollTier')).toBe(true);
     }
   });
 

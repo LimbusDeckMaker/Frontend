@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { Button, Input, Tooltip, Spinner } from "@material-tailwind/react";
 import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
 import { LuSearch } from "react-icons/lu";
-import { getPassivePaginated } from "@/api/dictionaryPaginated.api";
+import { useCacheFirstQuery } from "@/hooks/useCacheFirstQuery";
+import { fetchPassiveList } from "@/api/mainApi";
+import { loadPassiveCache } from "@/utils/cacheUtils";
 import useStore from "@/zustand/store";
 import ErrorMessage from "@/ui/ErrorMessage";
 import Filter from "./PassiveFilter";
@@ -52,40 +54,94 @@ const FilterModal: React.FC<FilterModalProps> = ({
 };
 
 const PassiveThumbnailList: React.FC = () => {
-  const [data, setData] = useState<PassiveData[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<ApiError | null>(null);
   const [isSync, setIsSync] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
-  const [filteredData, setFilteredData] = useState<PassiveData[]>([]);
   const [page, setPage] = useState(0);
-  const [isLastPage, setIsLastPage] = useState(false);
   const [openFilter, setOpenFilter] = useState(false);
   const observerElem = useRef<HTMLDivElement | null>(null);
 
   // zustand에서 패시브 필터 옵션 가져오기
   const options = useStore((state) => state.passiveOptionsState);
 
-  // 무한 스크롤 옵저버 콜백
+  // 캐시 기반 데이터 로딩
+  const { data: allData, isLoading, error } = useCacheFirstQuery({
+    queryKey: ['passive', 'all'],
+    apiFn: fetchPassiveList,
+    cacheLoader: loadPassiveCache,
+    cachePath: 'passive/all.json',
+  });
 
+  // 필터링된 데이터 (options 기반)
+  const filteredData = useMemo(() => {
+    if (!allData) return [];
+    
+    return allData.filter((item: PassiveData) => {
+      // grade 필터 (문자열 배열을 숫자로 변환하여 비교)
+      if (options.grade && options.grade.length > 0) {
+        const gradeNumbers = options.grade.map(g => parseInt(g));
+        if (!gradeNumbers.includes(item.grade)) return false;
+      }
+      
+      // season 필터 (문자열 배열을 숫자로 변환하여 비교)
+      if (options.season && options.season.length > 0) {
+        const seasonNumbers = options.season.map(s => parseInt(s));
+        if (!seasonNumbers.includes(item.season)) return false;
+      }
+      
+      // sinner 필터 (실제 데이터에서는 sinnerName 필드)
+      if (options.sinner && options.sinner.length > 0 && !options.sinner.includes(item.sinnerName)) return false;
+      
+      // keyword 필터
+      if (options.keyword && options.keyword.length > 0) {
+        const hasKeyword = options.keyword.some(kw => item.keyword.includes(kw));
+        if (!hasKeyword) return false;
+      }
+      
+      // etcKeyword 필터 (keyword 배열에서도 검색)
+      if (options.etcKeyword && options.etcKeyword.length > 0) {
+        const hasEtcKeyword = options.etcKeyword.some(kw => item.keyword.includes(kw));
+        if (!hasEtcKeyword) return false;
+      }
+      
+      return true;
+    });
+  }, [allData, options]);
+
+  // 검색어 필터링
+  const searchFilteredData = useMemo(() => {
+    if (!filteredData) return [];
+    if (!searchTerm) return filteredData;
+    
+    const term = searchTerm.trim().toLowerCase();
+    return filteredData.filter((item: PassiveData) => {
+      const matchSinner = item.sinnerName.toLowerCase().includes(term);
+      const matchIdentity = item.identityName.toLowerCase().includes(term);
+      const matchKeyword = item.keyword.some((k) =>
+        k.toLowerCase().includes(term)
+      );
+      return matchSinner || matchIdentity || matchKeyword;
+    });
+  }, [filteredData, searchTerm]);
+
+  // 페이지네이션된 데이터
+  const paginatedData = useMemo(() => {
+    return searchFilteredData.slice(0, (page + 1) * 8);
+  }, [searchFilteredData, page]);
+
+  // 무한 스크롤
   const handleObserver = useCallback(
     (entries: IntersectionObserverEntry[]) => {
       const target = entries[0];
-      if (
-        target.isIntersecting &&
-        !isLoading &&
-        !isLastPage &&
-        error === null
-      ) {
+      if (target.isIntersecting && !isLoading && paginatedData.length < searchFilteredData.length) {
         setPage((prev) => prev + 1);
       }
     },
-    [isLoading, isLastPage, error]
+    [isLoading, paginatedData.length, searchFilteredData.length]
   );
 
+  // options 변경 시 페이지 리셋
   useEffect(() => {
     setPage(0);
-    setData([]);
   }, [options]);
 
   useEffect(() => {
@@ -96,81 +152,11 @@ const PassiveThumbnailList: React.FC = () => {
     };
     const observer = new IntersectionObserver(handleObserver, option);
     const currentElem = observerElem.current;
-    if (currentElem) {observer.observe(currentElem);}
+    if (currentElem) observer.observe(currentElem);
     return () => {
-      if (currentElem) {observer.unobserve(currentElem);}
+      if (currentElem) observer.unobserve(currentElem);
     };
   }, [handleObserver]);
-
-  // API 호출
-  const lastFetchKeyRef = useRef<string>(""); // 중복 호출 방지용 키
-  useEffect(() => {
-    const fetchKey = JSON.stringify(options) + "|" + page;
-    if (lastFetchKeyRef.current === fetchKey) {
-      return; // 동일한 (options, page)이면 fetch 중복 금지
-    }
-    lastFetchKeyRef.current = fetchKey;
-    const fetchPage = async () => {
-      setIsLoading(true);
-      try {
-        // size=15, page는 0부터 시작
-        const result = await getPassivePaginated({
-          ...options,
-          size: 8,
-          page,
-        });
-        const list: PassiveData[] = Array.isArray(result)
-          ? result
-          : result.list ?? [];
-
-        if (result.last === false) {
-          setIsLastPage(true);
-        } else {
-          setIsLastPage(false);
-        }
-
-        if (page === 0) {
-          setData(list);
-        } else {
-          setData((prev) => [...prev, ...list]);
-        }
-        setError(null);
-      } catch (err) {
-        setError({
-          message: err instanceof Error ? err.message : "An error occurred",
-          status: 500,
-        });
-        if (page === 0) {
-          setData([]);
-        }
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchPage();
-  }, [options, page]);
-  // 검색 & 페이징 처리
-  useEffect(() => {
-    if (!data || data.length === 0) {
-      setFilteredData([]);
-      return;
-    }
-
-    const term = searchTerm.trim().toLowerCase();
-    const filtered = data.filter((item) => {
-      if (!term) {return true;}
-      const matchSinner = item.sinnerName.toLowerCase().includes(term);
-      const matchIdentity = item.identityName.toLowerCase().includes(term);
-      const matchKeyword = item.keyword.some((k) =>
-        k.toLowerCase().includes(term)
-      );
-      return matchSinner || matchIdentity || matchKeyword;
-    });
-
-    const paginated = filtered.slice(0, (page + 1) * 15);
-    setFilteredData(paginated);
-  }, [data, searchTerm, page]);
 
   return (
     <>
@@ -238,22 +224,18 @@ const PassiveThumbnailList: React.FC = () => {
       <FilterModal openFilter={openFilter} setOpenFilter={setOpenFilter} />
 
       {/* 로딩 / 에러 / 그리드 */}
-      {isLoading && data.length === 0 ? (
+      {isLoading ? (
         <div className="flex justify-center items-center h-64">
           <Spinner className="w-8 h-8 text-primary-200" />
         </div>
       ) : error ? (
         <div className="text-center my-8">
-          {error.message.includes("404") ? (
-            <p className="text-primary-200">해당하는 패시브이 없습니다.</p>
-          ) : (
-            <ErrorMessage />
-          )}
+          <ErrorMessage />
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4 my-8">
-          {filteredData.length > 0 ? (
-            filteredData.map((item: PassiveData, index: number) => (
+          {paginatedData.length > 0 ? (
+            paginatedData.map((item: PassiveData, index: number) => (
               <PassiveThumbnailCard
                 key={index}
                 sinnerName={item.sinnerName}

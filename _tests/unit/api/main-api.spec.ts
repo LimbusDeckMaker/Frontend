@@ -37,7 +37,7 @@ test.describe('Unit: Main API 함수', () => {
     const result = await fetchAPI(API_ENDPOINTS.YOUTUBE);
     
     expect(result).not.toBeNull();
-    expect(result).toHaveProperty('youtubeId');
-    expect(typeof result.youtubeId).toBe('string');
+    expect(result).toHaveProperty('videoId');
+    expect(typeof result.videoId).toBe('string');
   });
 });

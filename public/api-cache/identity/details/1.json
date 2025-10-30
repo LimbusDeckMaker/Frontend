@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "endpoint": "/dictionary/identity/1",
-  "timestamp": "2025-10-30T06:12:50.901Z",
-  "hash": "9ccc174bbfdde7e84fc5ffb9e76f4996497f27b4964950d54ca760e8f740c75d",
+  "timestamp": "2025-10-30T09:46:14.098Z",
+  "hash": "d406d7baee179301697ec57671f287400489e3a65fe0240453e222b5cb7e0810",
   "data": {
     "id": 1,
     "character": "돈키호테",
@@ -218,7 +218,7 @@
         "resource": "색욕",
         "resQuantity": 5,
         "activeCond": "보유",
-        "effect": "정신력이 가장 높은 아군 1명 관통 스���의 피해량 +10%",
+        "effect": "정신력이 가장 높은 아군 1명 관통 스킬의 피해량 +10%",
         "level": 3
       },
       {

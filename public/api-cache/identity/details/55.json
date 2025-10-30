@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "endpoint": "/dictionary/identity/55",
-  "timestamp": "2025-10-30T06:12:56.339Z",
-  "hash": "7e83dfb6f11070d5c354acb66c46d9adc13c6fe0f6291f6f43ffa307d9098756",
+  "timestamp": "2025-10-30T09:46:19.526Z",
+  "hash": "48afad73d48cfefeed9ed1b3591f0292574451a5d29ffd0488e0c400ca3c3243",
   "data": {
     "id": 55,
     "character": "로쟈",
@@ -216,7 +216,7 @@
         "resource": "분노",
         "resQuantity": 5,
         "activeCond": "보유",
-        "effect": "현재 체력이 가장 높은 아군 1명 ���면이 나온 코인의 피해량 +20%",
+        "effect": "현재 체력이 가장 높은 아군 1명 앞면이 나온 코인의 피해량 +20%",
         "level": 3
       },
       {

@@ -30,8 +30,8 @@ test.describe('Unit: Tier API 함수', () => {
     if (result.length > 0) {
       const item = result[0];
       expect(item).toHaveProperty('identityId');
-      expect(item).toHaveProperty('keyword');
-      expect(Array.isArray(item.keyword)).toBe(true);
+      expect(item).toHaveProperty('keywordType');
+      expect(Array.isArray(item.keywordType)).toBe(true);
     }
   });
 });

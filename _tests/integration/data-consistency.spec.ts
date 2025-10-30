@@ -43,7 +43,7 @@ test.describe('Integration: 데이터 일관성 검증', () => {
   test('Identity 상세 캐시와 API 데이터가 일치한다', async () => {
     const testId = 1;
     const cache = await loadCacheFile(`identity/details/${testId}.json`);
-    const apiData = await fetchAPI(`${API_ENDPOINTS.IDENTITY_DETAIL}/${testId}`);
+    const apiData = await fetchAPI(API_ENDPOINTS.IDENTITY_DETAIL(testId));
 
     expect(cache).not.toBeNull();
     
@@ -57,7 +57,7 @@ test.describe('Integration: 데이터 일관성 검증', () => {
   test('Ego 상세 캐시와 API 데이터가 일치한다', async () => {
     const testId = 1;
     const cache = await loadCacheFile(`ego/details/${testId}.json`);
-    const apiData = await fetchAPI(`${API_ENDPOINTS.EGO_DETAIL}/${testId}`);
+    const apiData = await fetchAPI(API_ENDPOINTS.EGO_DETAIL(testId));
 
     expect(cache).not.toBeNull();
     

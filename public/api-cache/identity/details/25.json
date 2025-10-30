@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "endpoint": "/dictionary/identity/25",
-  "timestamp": "2025-10-30T06:12:53.093Z",
-  "hash": "a1289e4466c06c88a0b05c759693d972ba8478a88e701bad61edbd78d1811002",
+  "timestamp": "2025-10-30T09:46:16.286Z",
+  "hash": "eb2641a88cb6a1cce1fb1e11750d004db1940f2790776bcbd6772525863dfbb7",
   "data": {
     "id": 25,
     "character": "히스클리프",
@@ -152,7 +152,7 @@
         "normalEffect": "[사용시] 침잠 6을 얻고, 자신의 침잠 횟수 3 증가",
         "coin1Effect": "[뒷면 적중시] 다음 턴에 마비 1 부여",
         "coin2Effect": "",
-        "coin3Effect": "[적중시] 파열 5 부여\n[뒷면 적중시] 다음 턴에 취약 1 부여",
+        "coin3Effect": "[적중시] 파열 5 부여\n[뒷면 적중시] 다음 ��에 취약 1 부여",
         "coin4Effect": "",
         "coin5Effect": ""
       }

@@ -36,7 +36,6 @@ export async function loadFromCache<T>(cachePath: string): Promise<T | null> {
       const localCache = localStorage.getItem(localStorageKey);
       if (localCache) {
         const parsed = JSON.parse(localCache);
-        console.log(`✅ LocalStorage cache hit: ${cachePath}`);
         return parsed.data as T;
       }
     }
@@ -45,16 +44,13 @@ export async function loadFromCache<T>(cachePath: string): Promise<T | null> {
     const response = await fetch(`/api-cache/${cachePath}`);
     
     if (!response.ok) {
-      console.warn(`⚠️ Cache miss: ${cachePath}`);
       return null;
     }
 
     const cacheFile: CacheFile<T> = await response.json();
-    console.log(`✅ Build cache hit: ${cachePath}`);
     
     return cacheFile.data;
   } catch (error) {
-    console.error(`❌ Cache load error for ${cachePath}:`, error);
     return null;
   }
 }
@@ -78,9 +74,8 @@ export function updateCache<T>(cachePath: string, data: T): void {
       version: "runtime",
     };
     localStorage.setItem(localStorageKey, JSON.stringify(cacheEntry));
-    console.log(`💾 Cache updated: ${cachePath}`);
   } catch (error) {
-    console.error(`❌ Cache update error for ${cachePath}:`, error);
+    // 에러 무시 (localStorage quota 초과 등)
   }
 }
 
@@ -106,12 +101,10 @@ export async function loadIdentityDetailCache(id: number): Promise<IdentityData 
   // 1. 번들에서 먼저 확인 (0ms, 네트워크 요청 없음!)
   if (hasIdentityInBundle(id)) {
     const bundleData = getIdentityFromBundle(id);
-    console.log(`⚡ Bundle hit: identity-${id} (0ms)`);
     return bundleData;
   }
 
   // 2. 없으면 기존 캐시 로직 사용
-  console.warn(`⚠️ Identity ${id} not in bundle, falling back to fetch`);
   return loadFromCache<IdentityData>(`identity/details/${id}.json`);
 }
 
@@ -122,7 +115,6 @@ export async function loadIdentityDetailCache(id: number): Promise<IdentityData 
 export function loadIdentityDetailCacheSync(id: number): IdentityData | null {
   if (hasIdentityInBundle(id)) {
     const bundleData = getIdentityFromBundle(id);
-    console.log(`⚡ Bundle hit (sync): identity-${id} (0ms)`);
     return bundleData;
   }
   return null;
@@ -133,6 +125,14 @@ export function loadIdentityDetailCacheSync(id: number): IdentityData | null {
  */
 export async function loadEgoListCache(): Promise<EgoData[] | null> {
   return loadFromCache<EgoData[]>('ego/all.json');
+}
+
+/**
+ * E.G.O 전체 리스트 동기 캐시 로드
+ */
+export function loadEgoListCacheSync(): EgoData[] | null {
+  // EGO는 번들이 없으므로 항상 null 반환
+  return null;
 }
 
 /**
@@ -159,6 +159,14 @@ export async function loadPassiveCache(): Promise<PassiveData[] | null> {
 }
 
 /**
+ * Passive 데이터 동기 캐시 로드
+ */
+export function loadPassiveCacheSync(): PassiveData[] | null {
+  // Passive는 번들이 없으므로 항상 null 반환
+  return null;
+}
+
+/**
  * Main 페이지 데이터 캐시 로드 (번들에 포함 - 네트워크 요청 없음)
  */
 export async function loadNewsCache(): Promise<Array<{ id: number; title: string; content: string; date: string; }> | null> {
@@ -169,16 +177,13 @@ export async function loadNewsCache(): Promise<Array<{ id: number; title: string
       const localCache = localStorage.getItem(localStorageKey);
       if (localCache) {
         const parsed = JSON.parse(localCache);
-        console.log(`✅ LocalStorage cache hit: main/news.json`);
         return parsed.data;
       }
     }
 
     // 2. 번들에 포함된 데이터 반환 (네트워크 요청 없음!)
-    console.log(`✅ Bundle cache hit (0ms): main/news.json`);
     return newsCache.data as any;
   } catch (error) {
-    console.error(`❌ Cache load error for main/news.json:`, error);
     return null;
   }
 }
@@ -190,7 +195,6 @@ export function loadNewsCacheSync(): Array<{ id: number; title: string; content:
   try {
     return newsCache.data as any;
   } catch (error) {
-    console.error(`❌ Sync cache load error for main/news.json:`, error);
     return null;
   }
 }
@@ -203,16 +207,13 @@ export async function loadNoticeCache(): Promise<Array<{ id: number; title: stri
       const localCache = localStorage.getItem(localStorageKey);
       if (localCache) {
         const parsed = JSON.parse(localCache);
-        console.log(`✅ LocalStorage cache hit: main/notice.json`);
         return parsed.data;
       }
     }
 
     // 2. 번들에 포함된 데이터 반환 (네트워크 요청 없음!)
-    console.log(`✅ Bundle cache hit (0ms): main/notice.json`);
     return noticeCache.data as any;
   } catch (error) {
-    console.error(`❌ Cache load error for main/notice.json:`, error);
     return null;
   }
 }
@@ -236,15 +237,12 @@ export async function loadYoutubeCache(): Promise<unknown | null> {
     const localCache = localStorage.getItem(localStorageKey);
     if (localCache) {
       const parsed = JSON.parse(localCache);
-      console.log(`✅ LocalStorage cache hit: main/youtube.json`);
       return parsed.data;
     }
 
     // 2. 번들에 포함된 데이터 반환 (네트워크 요청 없음!)
-    console.log(`✅ Bundle cache hit (0ms): main/youtube.json`);
     return youtubeCache.data;
   } catch (error) {
-    console.error(`❌ Cache load error for main/youtube.json:`, error);
     return null;
   }
 }

@@ -22,6 +22,90 @@ interface Youtube {
   videoId: string;
 }
 
+interface Identity {
+  id: number;
+  name: string;
+  character: string;
+  season: number;
+  grade: number;
+  affiliation: string;
+  beforeImage: string;
+  afterImage: string | null;
+  keyword: string[];
+  resources: string[];
+  types: string[];
+  minSpeed: number;
+  maxSpeed: number;
+  minWeight: number;
+  maxWeight: number;
+}
+
+export const fetchIdentityList = async (): Promise<Identity[]> => {
+  const url = `${process.env.NEXT_PUBLIC_API_URL}/dictionary/identity?minSpeed=1&maxSpeed=9&minWeight=1&maxWeight=9`;
+  const response = await fetch(url, {
+    cache: "force-cache",
+  });
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+
+  return await response.json();
+};
+
+interface Ego {
+  id: number;
+  name: string;
+  character: string;
+  season: number;
+  grade: number;
+  image: string;
+  zoomImage: string;
+  keyword: string[];
+  resources: string[];
+  types: string[];
+  minSpeed: number;
+  maxSpeed: number;
+  minWeight: number;
+  maxWeight: number;
+}
+
+export const fetchEgoList = async (): Promise<Ego[]> => {
+  const url = `${process.env.NEXT_PUBLIC_API_URL}/dictionary/ego?minSpeed=1&maxSpeed=9&minWeight=1&maxWeight=9`;
+  const response = await fetch(url, {
+    cache: "force-cache",
+  });
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+
+  return await response.json();
+};
+
+interface Passive {
+  sinnerName: string;
+  identityName: string;
+  season: number;
+  grade: number;
+  keyword: string[];
+  afterProfileImage: string;
+  identitySkillLevelInfos: any[];
+}
+
+export const fetchPassiveList = async (): Promise<Passive[]> => {
+  const url = `${process.env.NEXT_PUBLIC_API_URL}/dictionary/skill/6`;
+  const response = await fetch(url, {
+    cache: "force-cache",
+  });
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+
+  return await response.json();
+};
+
 export const fetchNews = async (): Promise<News[]> => {
   const newsURL = `${process.env.NEXT_PUBLIC_API_URL}/main/news`;
   const response = await fetch(newsURL, {

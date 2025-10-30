@@ -253,21 +253,27 @@ export default function DeckBuildingWrap() {
         let storedUuid = localStorage.getItem("deckUuid");
         // deckUuid가 없으면 한 번 생성
         if (!storedUuid) {
-          const payload = {
-            name: "초기 덱",
-            deckList: [
-              {
-                name: "초기 덱",
-                identityList: defaultUrl.map((c) => c.id),
-                egoList: defaultUrl.flatMap((c) => c.ego),
-              },
-            ],
-          };
-          const created = await postDeck(payload);
-          if (created?.uuid) {
-            localStorage.setItem("deckUuid", created.uuid);
-            storedUuid = created.uuid;
+          try {
+            const payload = {
+              name: "초기 덱",
+              deckList: [
+                {
+                  name: "초기 덱",
+                  identityList: defaultUrl.map((c) => c.id),
+                  egoList: defaultUrl.flatMap((c) => c.ego),
+                },
+              ],
+            };
+            const created = await postDeck(payload);
+            if (created?.uuid) {
+              localStorage.setItem("deckUuid", created.uuid);
+              storedUuid = created.uuid;
+            }
+          } catch (postErr: any) {
+            console.error("POST /deck 실패:", postErr);
+            return;
           }
+          
           if (!storedUuid) {
             return;
           }
@@ -325,8 +331,14 @@ export default function DeckBuildingWrap() {
         );
 
         setSelectionArray(selectionArray);
-      } catch (err) {
+      } catch (err: any) {
         console.error("GET /deck 실패:", err);
+        
+        // 404면 로컬스토리지 초기화
+        const errorMessage = err?.message || String(err);
+        if (errorMessage.includes("404") || errorMessage.includes("Not Found")) {
+          localStorage.removeItem("deckUuid");
+        }
       } finally {
         setIsLoadingDeck(false);
       }
@@ -356,7 +368,7 @@ export default function DeckBuildingWrap() {
       if (res.limbusDeckKeyList?.length) {
         setUuid(res.limbusDeckKeyList[0]);
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
     } finally {
       setIsPostingDeck(false);

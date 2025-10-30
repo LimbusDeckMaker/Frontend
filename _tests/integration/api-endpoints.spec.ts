@@ -35,13 +35,13 @@ test.describe('Integration: API 엔드포인트 전체 검증', () => {
 
   test('모든 API가 합리적인 응답 시간을 가진다', async () => {
     const endpoints = [
-      API_ENDPOINTS.NEWS,
-      API_ENDPOINTS.NOTICE,
-      API_ENDPOINTS.REROLL_TIER,
+      () => fetchAPI(API_ENDPOINTS.NEWS),
+      () => fetchAPI(API_ENDPOINTS.NOTICE),
+      () => fetchAPI(API_ENDPOINTS.REROLL_TIER),
     ];
 
-    for (const url of endpoints) {
-      const { duration } = await measureResponseTime(url);
+    for (const apiCall of endpoints) {
+      const { duration } = await measureResponseTime(apiCall);
       
       // 5초 이내 응답 (합리적인 임계값)
       expect(duration).toBeLessThan(5000);
@@ -52,8 +52,8 @@ test.describe('Integration: API 엔드포인트 전체 검증', () => {
     const testIds = [1, 2, 3];
 
     for (const id of testIds) {
-      const identity = await fetchAPI(`${API_ENDPOINTS.IDENTITY_DETAIL}/${id}`);
-      const ego = await fetchAPI(`${API_ENDPOINTS.EGO_DETAIL}/${id}`);
+      const identity = await fetchAPI(API_ENDPOINTS.IDENTITY_DETAIL(id));
+      const ego = await fetchAPI(API_ENDPOINTS.EGO_DETAIL(id));
 
       expect(identity).not.toBeNull();
       expect(identity.id).toBe(id);

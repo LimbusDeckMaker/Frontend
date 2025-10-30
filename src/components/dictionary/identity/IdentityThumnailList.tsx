@@ -1,10 +1,12 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { Button, Input, Tooltip, Spinner } from "@material-tailwind/react";
 import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
 import { LuSearch } from "react-icons/lu";
-import { getIdentityPaginated } from "@/api/dictionaryPaginated.api";
+import { useCacheFirstQuery } from "@/hooks/useCacheFirstQuery";
+import { fetchIdentityList } from "@/api/mainApi";
+import { loadIdentityListCache } from "@/utils/cacheUtils";
 import useStore from "@/zustand/store"; // zustand 스토어 import
 import IdentityThumbnailCard from "./IdentityThumbnailCard";
 import ErrorMessage from "@/ui/ErrorMessage";
@@ -57,38 +59,114 @@ const FilterModal: React.FC<FilterModalProps> = ({
 };
 
 const TopTitleAndThumnailList = () => {
-  const [data, setData] = useState<IdentityData[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<ApiError | null>(null);
   const [isSync, setIsSync] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [openFilter, setOpenFilter] = useState(false);
-  const options = useStore((state) => state.optionsState); // options 상태 가져오기
-
+  const options = useStore((state) => state.optionsState);
   const [nicknames, setNicknames] = useState<{ [key: string]: string[] }>({});
-  const [filteredData, setFilteredData] = useState<IdentityData[]>([]);
   const [page, setPage] = useState(0);
-  const [isLastPage, setIsLastPage] = useState(false);
   const observerElem = useRef<HTMLDivElement | null>(null);
 
+  // 캐시 기반 데이터 로딩
+  const { data: allData, isLoading, error } = useCacheFirstQuery({
+    queryKey: ['identity', 'all'],
+    apiFn: fetchIdentityList,
+    cacheLoader: loadIdentityListCache,
+    cachePath: 'identity/all.json',
+  });
+
+  // 필터링된 데이터 (options 기반)
+  const filteredData = useMemo(() => {
+    if (!allData) return [];
+    
+    return allData.filter((item: IdentityData) => {
+      // minSpeed, maxSpeed 필터
+      if (options.minSpeed !== undefined && item.minSpeed < options.minSpeed) return false;
+      if (options.maxSpeed !== undefined && item.maxSpeed > options.maxSpeed) return false;
+      
+      // minWeight, maxWeight 필터
+      if (options.minWeight !== undefined && item.minWeight < options.minWeight) return false;
+      if (options.maxWeight !== undefined && item.maxWeight > options.maxWeight) return false;
+      
+      // grade 필터 (문자열 배열을 숫자로 변환하여 비교)
+      if (options.grade && options.grade.length > 0) {
+        const gradeNumbers = options.grade.map(g => parseInt(g));
+        if (!gradeNumbers.includes(item.grade)) return false;
+      }
+      
+      // season 필터 (문자열 배열을 숫자로 변환하여 비교)
+      if (options.season && options.season.length > 0) {
+        const seasonNumbers = options.season.map(s => parseInt(s));
+        if (!seasonNumbers.includes(item.season)) return false;
+      }
+      
+      // sinner 필터 (실제 데이터에서는 character 필드)
+      if (options.sinner && options.sinner.length > 0 && !options.sinner.includes(item.character)) return false;
+      
+      // affiliation 필터
+      if (options.affiliation && options.affiliation.length > 0 && !options.affiliation.includes(item.affiliation)) return false;
+      
+      // keyword 필터
+      if (options.keyword && options.keyword.length > 0) {
+        const hasKeyword = options.keyword.some(kw => item.keyword.includes(kw));
+        if (!hasKeyword) return false;
+      }
+      
+      // etcKeyword 필터 (keyword 배열에서도 검색)
+      if (options.etcKeyword && options.etcKeyword.length > 0) {
+        const hasEtcKeyword = options.etcKeyword.some(kw => item.keyword.includes(kw));
+        if (!hasEtcKeyword) return false;
+      }
+      
+      // resources 필터
+      if (options.resources && options.resources.length > 0) {
+        const hasResource = options.resources.some(res => item.resources.includes(res));
+        if (!hasResource) return false;
+      }
+      
+      // types 필터
+      if (options.types && options.types.length > 0) {
+        const hasType = options.types.some(type => item.types.includes(type));
+        if (!hasType) return false;
+      }
+      
+      return true;
+    });
+  }, [allData, options]);
+
+  // 검색어 필터링
+  const searchFilteredData = useMemo(() => {
+    if (!filteredData) return [];
+    if (!searchTerm) return filteredData;
+    
+    return filteredData.filter((item: IdentityData) => {
+      const nameMatch = item.name.toLowerCase().includes(searchTerm.toLowerCase());
+      const nicknameMatch = nicknames[item.id]?.some((nickname) =>
+        nickname.toLowerCase().includes(searchTerm.toLowerCase())
+      ) || false;
+      return nameMatch || nicknameMatch;
+    });
+  }, [filteredData, searchTerm, nicknames]);
+
+  // 페이지네이션된 데이터
+  const paginatedData = useMemo(() => {
+    return searchFilteredData.slice(0, (page + 1) * 15);
+  }, [searchFilteredData, page]);
+
+  // 무한 스크롤
   const handleObserver = useCallback(
     (entries: IntersectionObserverEntry[]) => {
       const target = entries[0];
-      if (
-        target.isIntersecting &&
-        !isLoading &&
-        !isLastPage &&
-        error === null
-      ) {
+      if (target.isIntersecting && !isLoading && paginatedData.length < searchFilteredData.length) {
         setPage((prev) => prev + 1);
       }
     },
-    [isLoading, isLastPage, error] // ← now depends on isLoading
+    [isLoading, paginatedData.length, searchFilteredData.length]
   );
 
+  // options 변경 시 페이지 리셋
   useEffect(() => {
     setPage(0);
-    setData([]);
   }, [options]);
 
   useEffect(() => {
@@ -99,9 +177,9 @@ const TopTitleAndThumnailList = () => {
     };
     const observer = new IntersectionObserver(handleObserver, option);
     const currentElem = observerElem.current;
-    if (currentElem) {observer.observe(currentElem);}
+    if (currentElem) observer.observe(currentElem);
     return () => {
-      if (currentElem) {observer.unobserve(currentElem);}
+      if (currentElem) observer.unobserve(currentElem);
     };
   }, [handleObserver]);
 
@@ -112,77 +190,6 @@ const TopTitleAndThumnailList = () => {
     });
     setNicknames(nicknamesMap);
   }, []);
-
-  const lastFetchKeyRef = useRef<string>("");
-
-  useEffect(() => {
-    const fetchKey = JSON.stringify(options) + "|" + page;
-    if (lastFetchKeyRef.current === fetchKey) {
-      return; // 이미 동일한 options+page로 fetch한 적이 있으면 중복 호출 금지
-    }
-    lastFetchKeyRef.current = fetchKey;
-    const fetchPage = async () => {
-      setIsLoading(true);
-      try {
-        // size=15, page는 0부터 시작
-        const result = await getIdentityPaginated({
-          ...options,
-          size: 15,
-          page,
-        });
-
-        const list: IdentityData[] = Array.isArray(result)
-          ? result
-          : result.list ?? [];
-
-        if (result.last === false) {
-          setIsLastPage(true);
-        } else {
-          setIsLastPage(false);
-        }
-
-        if (page === 0) {
-          setData(list);
-        } else {
-          setData((prev) => [...prev, ...list]);
-        }
-        setError(null);
-      } catch (err) {
-        setError({
-          message: err instanceof Error ? err.message : "An error occurred",
-          status: 500,
-        });
-        if (page === 0) {
-          setData([]);
-        }
-      } finally {
-        setIsLoading(false);
-      }
-    };
-    fetchPage();
-  }, [options, page]);
-
-  useEffect(() => {
-    if (!data || data.length === 0) {
-      setFilteredData([]);
-      return;
-    }
-
-    const filtered = data.filter((item: IdentityData) => {
-      const nameMatch = item.name
-        .toLowerCase()
-        .includes(searchTerm.toLowerCase());
-      const nicknameMatch =
-        nicknames[item.id]?.some((nickname) =>
-          nickname.toLowerCase().includes(searchTerm.toLowerCase())
-        ) || false;
-
-      return nameMatch || nicknameMatch;
-    });
-
-    const paginated = filtered.slice(0, (page + 1) * 15);
-    setFilteredData(paginated);
-  }, [data, searchTerm, nicknames, page]);
 
   return (
     <>
@@ -245,25 +252,19 @@ const TopTitleAndThumnailList = () => {
         </div>
       </div>
       <FilterModal openFilter={openFilter} setOpenFilter={setOpenFilter} />
-      {isLoading && data.length === 0 ? (
+      {isLoading ? (
         <div className="flex justify-center items-center h-screen">
           <Spinner className="w-8 h-8 text-primary-200" />
         </div>
       ) : error ? (
-        error.status === 404 ? (
-          <div className="text-primary-200 text-center w-full my-8 h-screen">
-            해당하는 인격이 없습니다.
-          </div>
-        ) : (
-          <div className="text-primary-200 text-center w-full my-8">
-            <ErrorMessage />
-          </div>
-        )
+        <div className="text-primary-200 text-center w-full my-8">
+          <ErrorMessage />
+        </div>
       ) : (
         <>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 my-8">
-            {filteredData.length > 0 ? (
-              filteredData.map((item: IdentityData, index: number) => (
+            {paginatedData.length > 0 ? (
+              paginatedData.map((item: IdentityData, index: number) => (
                 <IdentityThumbnailCard
                   key={index}
                   id={item.id}
@@ -284,7 +285,7 @@ const TopTitleAndThumnailList = () => {
         </>
       )}
 
-      {/* ─── 반드시 항상 렌더되어야 하는 교차점 감지용 요소 ─── */}
+      {/* 무한 스크롤 감지용 요소 */}
       <div ref={observerElem} className="h-10" />
     </>
   );

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "endpoint": "/dictionary/identity/70",
-  "timestamp": "2025-10-30T06:12:57.967Z",
-  "hash": "17e7499338048504a7febc4a5935f9c5772c936f2d8749fc8069615587c8506d",
+  "timestamp": "2025-10-30T09:46:21.145Z",
+  "hash": "3e253ba0337e780041f38976a76033d19e49f0eb33f32070ecbff1a4628a3de8",
   "data": {
     "id": 70,
     "character": "싱클레어",
@@ -176,7 +176,7 @@
       {
         "name": "회피",
         "power": "60(+5)",
-        "type": "��피",
+        "type": "회피",
         "resource": "우울",
         "skillSeq": 4,
         "quantity": null,

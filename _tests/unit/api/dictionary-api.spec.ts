@@ -9,7 +9,7 @@ import { API_ENDPOINTS, fetchAPI } from '../../helpers/api-helpers';
 test.describe('Unit: Dictionary API 함수', () => {
   test('getIdentityDetail - 인격 상세 데이터 구조 검증', async () => {
     const testId = 1;
-    const result = await fetchAPI(`${API_ENDPOINTS.IDENTITY_DETAIL}/${testId}`);
+    const result = await fetchAPI(API_ENDPOINTS.IDENTITY_DETAIL(testId));
     
     expect(result).not.toBeNull();
     expect(result).toHaveProperty('id');
@@ -20,7 +20,7 @@ test.describe('Unit: Dictionary API 함수', () => {
 
   test('getEgoDetail - E.G.O 상세 데이터 구조 검증', async () => {
     const testId = 1;
-    const result = await fetchAPI(`${API_ENDPOINTS.EGO_DETAIL}/${testId}`);
+    const result = await fetchAPI(API_ENDPOINTS.EGO_DETAIL(testId));
     
     expect(result).not.toBeNull();
     expect(result).toHaveProperty('id');

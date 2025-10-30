@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "endpoint": "/dictionary/tier/identity/keyword",
-  "timestamp": "2025-10-30T06:12:49.448Z",
-  "hash": "c8377fd11ea397590fd7e79551b718d950da50f7fa823f574c44aef20bb0f6cd",
+  "timestamp": "2025-10-30T09:46:12.648Z",
+  "hash": "488c4a220066aaeaa364b5cf450450427c6ad9632873c822068fdfb3a8384224",
   "data": [
     {
       "sinnerName": "싱클레어",
@@ -1091,7 +1091,7 @@
       "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/LCCB 대리/10406_gacksung.webp",
       "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/LCCB 대리/10406_gacksung_info.webp",
       "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/LCCB 대리/10406_normal_info.webp",
-      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/LCCB 대��/10406_normal.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/료슈/Identity/LCCB 대리/10406_normal.webp",
       "grade": null,
       "type": "통상",
       "keywordType": [
@@ -1588,7 +1588,7 @@
       "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/로보토미 E.G.O::눈물로 벼려낸 검/10913_gacksung.webp",
       "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/로보토미 E.G.O::눈물로 벼려낸 검/10913_gacksung_info.webp",
       "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/로보토미 E.G.O::눈물로 벼려낸 검/10913_normal_info.webp",
-      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/로보토미 E.G.O::눈물로 벼려낸 ���/10913_normal.webp",
+      "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/로쟈/Identity/로보토미 E.G.O::눈물로 벼려낸 검/10913_normal.webp",
       "grade": null,
       "type": "발푸르기스의 밤",
       "keywordType": [
@@ -1991,7 +1991,7 @@
       "sinnerName": "이스마엘",
       "identityId": 36,
       "identityName": "남부 시 협회 5과",
-      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/이스마��/Identity/남부 시 협회 5과/10803_gacksung.webp",
+      "afterProfileImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/남부 시 협회 5과/10803_gacksung.webp",
       "afterZoomImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/남부 시 협회 5과/10803_gacksung_info.webp",
       "beforeZoomImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/남부 시 협회 5과/10803_normal_info.webp",
       "beforeProfileImage": "https://dvc5zchnvfexa.cloudfront.net/이스마엘/Identity/남부 시 협회 5과/10803_normal.webp",
