@@ -14,6 +14,8 @@ import nicknamesData from "@/constants/nicknames.json";
 import Filter from "./IdentityFilter";
 import { Identity } from "@/interfaces/identity";
 
+type IdentityList = Awaited<ReturnType<typeof fetchIdentityList>>;
+
 interface FilterModalProps {
   openFilter: boolean;
   setOpenFilter: React.Dispatch<React.SetStateAction<boolean>>;
@@ -71,7 +73,7 @@ const TopTitleAndThumnailList = () => {
     data: allData,
     isLoading,
     error,
-  } = useCacheFirstQuery<Identity[]>({
+  } = useCacheFirstQuery<IdentityList>({
     queryKey: ["identity", "all"],
     apiFn: fetchIdentityList,
     cacheLoader: loadIdentityListCache,
@@ -84,25 +86,38 @@ const TopTitleAndThumnailList = () => {
       return [];
     }
 
-    return allData.filter((item: Identity) => {
+    const getMinSpeed = (it: any) => (it?.minSpeed ?? it?.speed ?? 0) as number;
+    const getMaxSpeed = (it: any) => (it?.maxSpeed ?? it?.speed ?? 0) as number;
+    const getMinWeight = (it: any) =>
+      (it?.minWeight ?? it?.weight ?? 0) as number;
+    const getMaxWeight = (it: any) =>
+      (it?.maxWeight ?? it?.weight ?? 0) as number;
+
+    return allData.filter((item) => {
       // minSpeed, maxSpeed 필터 (아이템의 min/max 기준 비교)
-      if (options.minSpeed !== undefined && item.minSpeed < options.minSpeed) {
+      if (
+        options.minSpeed !== undefined &&
+        getMinSpeed(item) < options.minSpeed
+      ) {
         return false;
       }
-      if (options.maxSpeed !== undefined && item.maxSpeed > options.maxSpeed) {
+      if (
+        options.maxSpeed !== undefined &&
+        getMaxSpeed(item) > options.maxSpeed
+      ) {
         return false;
       }
 
       // minWeight, maxWeight 필터 (아이템의 min/max 기준 비교)
       if (
         options.minWeight !== undefined &&
-        item.minWeight < options.minWeight
+        getMinWeight(item) < options.minWeight
       ) {
         return false;
       }
       if (
         options.maxWeight !== undefined &&
-        item.maxWeight > options.maxWeight
+        getMaxWeight(item) > options.maxWeight
       ) {
         return false;
       }
@@ -110,7 +125,7 @@ const TopTitleAndThumnailList = () => {
       // grade 필터 (문자열 배열을 숫자로 변환하여 비교)
       if (options.grade && options.grade.length > 0) {
         const gradeNumbers = options.grade.map((g) => parseInt(g));
-        if (!gradeNumbers.includes(item.grade)) {
+        if (!gradeNumbers.includes((item as any).grade)) {
           return false;
         }
       }
@@ -118,7 +133,7 @@ const TopTitleAndThumnailList = () => {
       // season 필터 (문자열 배열을 숫자로 변환하여 비교)
       if (options.season && options.season.length > 0) {
         const seasonNumbers = options.season.map((s) => parseInt(s));
-        if (!seasonNumbers.includes(item.season)) {
+        if (!seasonNumbers.includes((item as any).season)) {
           return false;
         }
       }
@@ -127,7 +142,7 @@ const TopTitleAndThumnailList = () => {
       if (
         options.sinner &&
         options.sinner.length > 0 &&
-        !options.sinner.includes(item.character)
+        !options.sinner.includes((item as any).character)
       ) {
         return false;
       }
@@ -136,7 +151,7 @@ const TopTitleAndThumnailList = () => {
       if (
         options.affiliation &&
         options.affiliation.length > 0 &&
-        !options.affiliation.includes(item.affiliation)
+        !options.affiliation.includes((item as any).affiliation)
       ) {
         return false;
       }
@@ -144,7 +159,7 @@ const TopTitleAndThumnailList = () => {
       // keyword 필터
       if (options.keyword && options.keyword.length > 0) {
         const hasKeyword = options.keyword.some((kw) =>
-          item.keyword.includes(kw)
+          ((item as any).keyword as string[]).includes(kw)
         );
         if (!hasKeyword) {
           return false;
@@ -154,7 +169,7 @@ const TopTitleAndThumnailList = () => {
       // etcKeyword 필터 (keyword 배열에서도 검색)
       if (options.etcKeyword && options.etcKeyword.length > 0) {
         const hasEtcKeyword = options.etcKeyword.some((kw) =>
-          item.keyword.includes(kw)
+          ((item as any).keyword as string[]).includes(kw)
         );
         if (!hasEtcKeyword) {
           return false;
@@ -164,7 +179,7 @@ const TopTitleAndThumnailList = () => {
       // resources 필터
       if (options.resources && options.resources.length > 0) {
         const hasResource = options.resources.some((res) =>
-          item.resources.includes(res)
+          ((item as any).resources as string[]).includes(res)
         );
         if (!hasResource) {
           return false;
@@ -173,7 +188,9 @@ const TopTitleAndThumnailList = () => {
 
       // types 필터
       if (options.types && options.types.length > 0) {
-        const hasType = options.types.some((type) => item.types.includes(type));
+        const hasType = options.types.some((type) =>
+          ((item as any).types as string[]).includes(type)
+        );
         if (!hasType) {
           return false;
         }
