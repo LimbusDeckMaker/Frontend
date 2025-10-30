@@ -52,11 +52,15 @@ const IdentityInfoBox = ({
   const statusArray = [status.life, status.speed, status.defend];
 
   const [open, setOpen] = useState(false);
-  const [isLargeScreen, setIsLargeScreen] = useState(window.innerWidth >= 960);
+  // SSR 안전: 초기값은 false(모바일)로 설정하고 클라이언트에서 업데이트
+  const [isLargeScreen, setIsLargeScreen] = useState(false);
 
   const toggleOpen = () => setOpen((prevOpen) => !prevOpen);
 
   useEffect(() => {
+    // 클라이언트에서만 실행: 초기 화면 크기 설정
+    setIsLargeScreen(window.innerWidth >= 960);
+    
     const handleResize = () => {
       setIsLargeScreen(window.innerWidth >= 960);
     };
