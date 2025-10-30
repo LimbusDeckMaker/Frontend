@@ -1,7 +1,7 @@
 "use client";
 
 import { fetchNews } from "@/api/mainApi";
-import { useSmartQuery } from "@/hooks/useSmartQuery";
+import { useCacheFirstQuery } from "@/hooks/useCacheFirstQuery";
 import { loadNewsCache } from "@/utils/cacheUtils";
 
 interface News {
@@ -12,12 +12,12 @@ interface News {
 }
 
 const NewsCard = () => {
-  // useSmartQuery로 캐시 우선 로딩 및 SWR 패턴 적용
+  // useCacheFirstQuery로 캐시 우선 로딩 및 SWR 패턴 적용
   const {
     data: newsData,
     isLoading,
     error,
-  } = useSmartQuery<{ data: News[] }>({
+  } = useCacheFirstQuery<{ data: News[] }>({
     queryKey: ["news"],
     apiFn: fetchNews,
     cacheLoader: loadNewsCache,

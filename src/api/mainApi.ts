@@ -1,7 +1,7 @@
 /**
  * Main API 함수들
  * 캐시 로직 없이 순수하게 API만 호출
- * useSmartQuery 훅과 함께 사용
+ * useCacheFirstQuery 훅과 함께 사용
  */
 
 interface News {

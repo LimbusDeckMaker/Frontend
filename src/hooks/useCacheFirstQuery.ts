@@ -2,7 +2,7 @@ import { useQuery, QueryKey, UseQueryOptions } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { isCacheEqual, updateCache } from '@/utils/cacheUtils';
 
-interface SmartQueryOptions<T> {
+interface CacheFirstQueryOptions<T> {
   queryKey: QueryKey;
   apiFn: () => Promise<T>;
   cacheLoader: () => Promise<T | null>;
@@ -11,18 +11,18 @@ interface SmartQueryOptions<T> {
 }
 
 /**
- * 스마트 쿼리 훅
+ * 캐시 우선 쿼리 훅
  * 1. 캐시 데이터로 즉시 렌더링
  * 2. 백그라운드에서 API 호출
  * 3. 데이터 비교 후 변경된 경우에만 갱신 및 리렌더링
  */
-export function useSmartQuery<T>({
+export function useCacheFirstQuery<T>({
   queryKey,
   apiFn,
   cacheLoader,
   cachePath,
   queryOptions = {},
-}: SmartQueryOptions<T>) {
+}: CacheFirstQueryOptions<T>) {
   const [cachedData, setCachedData] = useState<T | null>(null);
 
   // 초기 캐시 로드

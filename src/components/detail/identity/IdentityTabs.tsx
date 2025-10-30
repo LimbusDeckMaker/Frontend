@@ -12,7 +12,7 @@ import {
 import { useParams } from "next/navigation";
 import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
 import { getIdentityDetail } from "@/api/detailAPI";
-import { useSmartQuery } from "@/hooks/useSmartQuery";
+import { useCacheFirstQuery } from "@/hooks/useCacheFirstQuery";
 import { loadIdentityDetailCache } from "@/utils/cacheUtils";
 import IdentityInfoBox from "@/components/detail/identity/IdentityInfoBox";
 import IdentitySkills from "@/components/detail/identity/IdentitySkills";
@@ -29,12 +29,12 @@ const IdentityTabs = () => {
   const setSynchronization = useStore((state) => state.setSynchronizationState);
   const synchronization = useStore((state) => state.synchronizationState);
   
-  // useSmartQuery로 캐시 우선 로딩 및 SWR 패턴 적용
+  // useCacheFirstQuery로 캐시 우선 로딩 및 SWR 패턴 적용
   const {
     data: identityData,
     isLoading: loading,
     error,
-  } = useSmartQuery<IdentityData>({
+  } = useCacheFirstQuery<IdentityData>({
     queryKey: ["identity-detail", Number(id)],
     apiFn: () => getIdentityDetail(Number(id)),
     cacheLoader: () => loadIdentityDetailCache(Number(id)),

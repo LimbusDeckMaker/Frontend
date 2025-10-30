@@ -12,7 +12,7 @@ import {
 import { useParams } from "next/navigation";
 import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
 import { getEgoDetail } from "@/api/detailAPI";
-import { useSmartQuery } from "@/hooks/useSmartQuery";
+import { useCacheFirstQuery } from "@/hooks/useCacheFirstQuery";
 import { loadEgoDetailCache } from "@/utils/cacheUtils";
 import EgoInfoBox from "@/components/detail/ego/EgoInfoBox";
 import EgoSkills from "@/components/detail/ego/EgoSkills";
@@ -29,12 +29,12 @@ const EgoTabs = () => {
   const setSynchronization = useStore((state) => state.setSynchronizationState);
   const synchronization = useStore((state) => state.synchronizationState);
   
-  // useSmartQuery로 캐시 우선 로딩 및 SWR 패턴 적용
+  // useCacheFirstQuery로 캐시 우선 로딩 및 SWR 패턴 적용
   const {
     data: egoData,
     isLoading: loading,
     error,
-  } = useSmartQuery<{ data: EgoDetail }>({
+  } = useCacheFirstQuery<{ data: EgoDetail }>({
     queryKey: ["ego-detail", Number(id)],
     apiFn: () => getEgoDetail(Number(id)),
     cacheLoader: () => loadEgoDetailCache(Number(id)),

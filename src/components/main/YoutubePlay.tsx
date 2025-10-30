@@ -2,7 +2,7 @@
 
 import { Suspense } from "react";
 import { fetchYoutube } from "@/api/mainApi";
-import { useSmartQuery } from "@/hooks/useSmartQuery";
+import { useCacheFirstQuery } from "@/hooks/useCacheFirstQuery";
 import { loadYoutubeCache } from "@/utils/cacheUtils";
 import YouTube from "react-youtube";
 import { ErrorBoundary } from "react-error-boundary";
@@ -13,12 +13,12 @@ type YoutubeVideo = {
 };
 
 const YoutubePlayerContent = () => {
-  // useSmartQuery로 캐시 우선 로딩 및 SWR 패턴 적용
+  // useCacheFirstQuery로 캐시 우선 로딩 및 SWR 패턴 적용
   const {
     data: response,
     isLoading,
     error,
-  } = useSmartQuery<{ data: YoutubeVideo | YoutubeVideo[] } | YoutubeVideo | YoutubeVideo[]>({
+  } = useCacheFirstQuery<{ data: YoutubeVideo | YoutubeVideo[] } | YoutubeVideo | YoutubeVideo[]>({
     queryKey: ["youtube"],
     apiFn: fetchYoutube,
     cacheLoader: loadYoutubeCache as () => Promise<{ data: YoutubeVideo | YoutubeVideo[] } | YoutubeVideo | YoutubeVideo[] | null>,

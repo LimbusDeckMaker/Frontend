@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import { useSmartQuery } from "@/hooks/useSmartQuery";
+import { useCacheFirstQuery } from "@/hooks/useCacheFirstQuery";
 import { fetchNotice } from "@/api/mainApi";
 import { loadNoticeCache } from "@/utils/cacheUtils";
 import ModalLayout from "@/ui/ModalLayout";
@@ -20,7 +20,7 @@ const Notice = () => {
     data: noticeData,
     isLoading,
     error,
-  } = useSmartQuery<{ data: NoticeItem[] }>({
+  } = useCacheFirstQuery<{ data: NoticeItem[] }>({
     queryKey: ["notice"],
     apiFn: fetchNotice,
     cacheLoader: loadNoticeCache,
