@@ -195,7 +195,11 @@ export default function CardModal({
     `${baseTabBtn} ${selected ? selectedTabBtn : unselectedTabBtn}`;
 
   return (
-    <ModalLayout isOpen={true} onClose={confirm}>
+    <ModalLayout
+      isOpen={true}
+      onClose={confirm}
+      className="!max-w-[980px] md:!max-w-[980px]"
+    >
       <ToastContainer />
       <div className="rounded-lg overflow-y-auto">
         {searchData ? (

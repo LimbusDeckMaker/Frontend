@@ -51,8 +51,10 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
       <p className="font-sansLight text-white text-xs md:text-sm mb-4">
         이미지를 캡처로 저장해 사용해보세요. 보유 인격이 하나도 없는 키워드는
         표시되지 않습니다.
-        <br />* 기타 키워드에는 특정 키워드를 가지고 있지 않거나, 키워드를
-        가지고 있더라도 거의 사용되지 않는 인격을 표시합니다.
+        <br />* <span className="font-sansBold">기타 키워드</span>에는 특정
+        키워드를 가지고 있지 않거나, 키워드를 가지고 있더라도{" "}
+        <span className="font-sansBold">거의 사용되지 않는 인격</span>을
+        표시합니다.
       </p>
       <div className="flex gap-1">
         <Button

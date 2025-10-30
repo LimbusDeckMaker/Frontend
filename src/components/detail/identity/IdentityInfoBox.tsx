@@ -156,7 +156,9 @@ const IdentityInfoBox = ({
           loading="lazy"
         />
 
-        <p className="text-xl font-bold font-sans text-primary-100">{name}</p>
+        <p className="w-full text-center break-words text-xl font-bold font-sans text-primary-100">
+          {name}
+        </p>
         <p className="text-xl font-bold font-sans text-primary-100 -mt-2">
           {character}
         </p>
