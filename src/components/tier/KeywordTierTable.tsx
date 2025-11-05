@@ -22,7 +22,7 @@ type KeywordTierItem = {
 };
 
 // 발푸르기스 노출 토글
-const WALPURGIS_ON = false;
+const WALPURGIS_ON = true;
 
 const KeywordTierTable = () => {
   const [sortedDataS, setSortedDataS] = useState<TierData[]>([]); // 출혈
