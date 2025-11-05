@@ -19,7 +19,7 @@
 | ---------- | ----------------- | ------------------- | -------------- | --------------------------------------------- |
 | **박지호** | 팀장 · 프론트엔드 | jihodayo@gmail.com  | 2023.12 ~ 현재 | [Jiho-Park-0](https://github.com/Jiho-Park-0) |
 | **표정문** | 백엔드            | ijhghji@gmail.com   | 2025.04 ~ 현재 | [jeongmooon](https://github.com/jeongmooon)   |
-| **김정규** | 프론트엔드        | jihodayo@gmail.com  | 2025.06 ~ 현재 | [wn01011](https://github.com/wn01011)         |
+| **김정규** | 프론트엔드        | wn010111@gmail.com  | 2025.06 ~ 현재 | [wn01011](https://github.com/wn01011)         |
 | **명자**   | 디자인            | hannsal59@naver.com | 2025.07 ~ 현재 | —                                             |
 | **딩고동** | 디자인            | bluegridp@gmail.com | 2025.10 ~ 현재 | —                                             |
 

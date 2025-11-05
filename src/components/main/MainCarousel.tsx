@@ -15,7 +15,7 @@ const MainCarousel = () => {
   const banners = [
     {
       imageUrl:
-        "https://dvc5zchnvfexa.cloudfront.net/뫼르소/Identity/라만차랜드 왕자/10513_gacksung.webp",
+        "https://d33wpd0jv6m86d.cloudfront.net/뫼르소/Identity/라만차랜드 왕자/10513_gacksung.webp",
       spanText: "",
       headingText: "너는… [가족]이(가) 되기엔 약하군.",
       realeasedText: "라만차랜드 왕자 뫼르소 추가",
@@ -24,7 +24,7 @@ const MainCarousel = () => {
     },
     {
       imageUrl:
-        "https://dvc5zchnvfexa.cloudfront.net/히스클리프/Identity/W사 4등급 정리 요원 - CCA/10713_gacksung.webp",
+        "https://d33wpd0jv6m86d.cloudfront.net/히스클리프/Identity/W사 4등급 정리 요원 - CCA/10713_gacksung.webp",
       spanText: "",
       headingText: "까놓고 말해서 [일등석](이)가 돈값 못하는 걸 누가 몰라?",
       realeasedText: "W사 4등급 정리 요원 - CCA 히스클리프 추가",

@@ -22,7 +22,7 @@ type RerollTierItem = {
   season: number;
 };
 
-const WALPURGIS_ON = false; // 발푸밤 여부
+const WALPURGIS_ON = true; // 발푸밤 여부
 
 const TierTable = () => {
   const [sortedDataS, setSortedDataS] = useState<TierData[]>([]);
