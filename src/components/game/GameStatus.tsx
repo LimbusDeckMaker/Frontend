@@ -65,7 +65,11 @@ export default function GameStatus({ hp, hpMax, mind, mindMax }: Props) {
           정신력
         </span>
         <div className="flex items-stretch gap-2 rounded-lg bg-primary-100 p-1">
-          <span className="shrink-0 w-12 h-6 px-2 rounded-md text-[19px] font-sansBold text-cyan-600 text-center flex items-center justify-center">
+          <span
+            className={`shrink-0 w-12 h-6 px-2 rounded-md text-[19px] font-sansBold text-center flex items-center justify-center ${
+              mind < 0 ? "text-red-800" : "text-cyan-600"
+            }`}
+          >
             {mind}
           </span>
 
