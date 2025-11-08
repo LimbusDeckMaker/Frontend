@@ -38,7 +38,6 @@ export default function GameStatus({ hp, hpMax, mind, mindMax }: Props) {
 
   const mindRightWGap = Math.max(mindRightW - CENTER_GAP, 0);
   const mindLeftWGap = Math.max(mindLeftW - CENTER_GAP, 0);
-  console.log(mindLeftWGap);
   return (
     <div className="w-fit rounded-md py-2 px-3 bg-primary-400">
       <div className="flex items-center gap-3 mb-2">
@@ -46,7 +45,7 @@ export default function GameStatus({ hp, hpMax, mind, mindMax }: Props) {
           체력
         </span>
         <div className="flex items-stretch gap-2 rounded-lg bg-primary-100 p-1">
-          <span className="shrink-0 w-12 h-6 px-2 rounded-md text-[19px] font-sansBold text-red-800 text-center flex items-center justify-center">
+          <span className="shrink-0 w-10 ml-1 h-6 rounded-md text-[19px] font-sansBold text-red-800 grid place-items-start">
             {hp}
           </span>
           <div className="shrink-0 w-[300px] h-6 rounded-lg bg-primary-100 relative overflow-hidden">
@@ -66,7 +65,7 @@ export default function GameStatus({ hp, hpMax, mind, mindMax }: Props) {
         </span>
         <div className="flex items-stretch gap-2 rounded-lg bg-primary-100 p-1">
           <span
-            className={`shrink-0 w-12 h-6 px-2 rounded-md text-[19px] font-sansBold text-center flex items-center justify-center ${
+            className={`shrink-0 w-10 ml-1 h-6 rounded-md text-[19px] font-sansBold grid place-items-start ${
               mind < 0 ? "text-red-800" : "text-cyan-600"
             }`}
           >
