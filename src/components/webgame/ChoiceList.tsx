@@ -19,7 +19,7 @@ export default function ChoiceList({ open, onToggle }: { open: boolean; onToggle
           {choices.map((choice, idx) => (
             <button
               key={idx}
-              className="w-full text-left bg-[#f8e4b1] text-[#3b2b20] px-4 py-2 rounded font-bold hover:bg-[#f0d89f] transition-colors"
+              className="w-full text-left bg-[#f8e4b1] text-[#996633] px-4 py-2 rounded font-bold hover:bg-[#f0d89f] transition-colors"
             >
               {choice}
             </button>
