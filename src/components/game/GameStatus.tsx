@@ -45,12 +45,12 @@ export default function GameStatus({ hp, hpMax, mind, mindMax }: Props) {
           체력
         </span>
         <div className="flex items-stretch gap-2 rounded-lg bg-primary-100 p-1">
-          <span className="shrink-0 w-10 ml-1 h-6 rounded-md text-[19px] font-sansBold text-red-800 grid place-items-start">
+          <span className="shrink-0 w-10 ml-1 h-6 rounded-md text-[19px] font-sansBold text-red-700 grid place-items-start">
             {hp}
           </span>
           <div className="shrink-0 w-[300px] h-6 rounded-lg bg-primary-100 relative overflow-hidden">
             <div
-              className="h-full bg-red-800 rounded-lg transition-[width] duration-300 ease-out"
+              className="h-full bg-red-700 rounded-lg transition-[width] duration-300 ease-out"
               style={{ width: `${hpPct}%` }}
               aria-label="체력 진행도"
             />
@@ -66,7 +66,7 @@ export default function GameStatus({ hp, hpMax, mind, mindMax }: Props) {
         <div className="flex items-stretch gap-2 rounded-lg bg-primary-100 p-1">
           <span
             className={`shrink-0 w-10 ml-1 h-6 rounded-md text-[19px] font-sansBold grid place-items-start ${
-              mind < 0 ? "text-red-800" : "text-cyan-600"
+              mind < 0 ? "text-red-700" : "text-cyan-600"
             }`}
           >
             {mind}
@@ -75,7 +75,7 @@ export default function GameStatus({ hp, hpMax, mind, mindMax }: Props) {
           <div className="shrink-0 w-[300px] h-6 rounded-lg bg-primary-100 relative overflow-hidden flex">
             <div className="relative w-[150px] h-full">
               <div
-                className="absolute top-0 bottom-0 right-[3px] bg-red-800 rounded-lg transition-[width] duration-300 ease-out"
+                className="absolute top-0 bottom-0 right-[3px] bg-red-700 rounded-lg transition-[width] duration-300 ease-out"
                 style={{ width: `${mindLeftWGap}px` }}
                 aria-label="정신력(음수) 진행도"
               />
@@ -88,7 +88,7 @@ export default function GameStatus({ hp, hpMax, mind, mindMax }: Props) {
               />
             </div>
 
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[3px] h-[13px] bg-cyan-600 z-10 rounded-sm" />
+            <div className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[3px] h-[13px] z-10 rounded-sm ${mind < 0 ? "bg-red-700" : "bg-cyan-600"}`} />
             <div className="pointer-events-none absolute inset-0 rounded-lg ring-1 ring-black/10" />
           </div>
         </div>
