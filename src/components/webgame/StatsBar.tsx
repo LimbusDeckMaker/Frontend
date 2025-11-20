@@ -8,7 +8,7 @@ export default function StatsBar({ hp, mp }: { hp: number; mp: number }) {
   const mentality = (Math.abs(mpValue) / 45) * 50;
 
   return (
-    <div className="flex flex-col items-center bg-[#3a2716] gap-4">
+    <div className="flex flex-col items-center gap-4">
       <div className="  px-4">
         <div className="text-xs text-gray-300">체력 {hp}/100</div>
         <div className="w-96 bg-gray-700 rounded-full h-3">
