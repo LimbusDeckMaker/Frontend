@@ -15,20 +15,21 @@ const MainCarousel = () => {
   const banners = [
     {
       imageUrl:
-        "https://d33wpd0jv6m86d.cloudfront.net/그레고르/Identity/밤의 송곳 카피타노/11213_gacksung.webp",
+        "https://d33wpd0jv6m86d.cloudfront.net/히스클리프/Identity/흑수 - 유 필두/10714_gacksung.webp",
       spanText: "",
-      headingText: "도망친다고… 달라질 [운명]은(는) 아니었나…",
-      realeasedText: "밤의 송곳 카피타노 그레고르 추가",
-      linkPath: "/identity/163",
+      headingText: "[모래판]에 모이가 남지 않을 때까지…!",
+      realeasedText: "흑수 - 유 필두 히스클리프 추가",
+      linkPath: "/identity/165",
       linkText: "인격 정보 바로가기",
     },
     {
       imageUrl:
-        "https://d33wpd0jv6m86d.cloudfront.net/이스마엘/Identity/정사무소 대표/10813_gacksung.webp",
+        "https://d33wpd0jv6m86d.cloudfront.net/돈키호테/Identity/흑수 - 미/10313_gacksung.webp",
       spanText: "",
-      headingText: "당신, [짝패](이)군요!",
-      realeasedText: "정사무소 대표 이스마엘 추가",
-      linkPath: "/identity/162",
+      headingText:
+        "[양 떼](이)가 그대들을 가로막는 모든 것들을 박살 내줄 테니!",
+      realeasedText: "흑수 - 미 돈키호테 추가",
+      linkPath: "/identity/164",
       linkText: "인격 정보 바로가기",
     },
   ] as const;
