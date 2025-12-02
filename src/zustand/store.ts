@@ -50,17 +50,27 @@ interface IdentityState {
   error: string | null;
 }
 
+interface GameStatusState {
+  hp: number;
+  hpMax: number;
+  mind: number;
+  mindMax: number;
+}
+
 interface StoreState {
   optionsState: IdentityOptions;
   egoOptionsState: EgoOptions;
   passiveOptionsState: PasiveOptions;
   synchronizationState: Synchronization;
   identityState: IdentityState;
+  gameStatusState: GameStatusState;
   setOptionsState: (options: IdentityOptions) => void;
   setEgoOptionsState: (options: EgoOptions) => void;
   setPassiveOptionState: (options: PasiveOptions) => void;
   setSynchronizationState: (sync: Synchronization) => void;
   setIdentityState: (state: IdentityState) => void;
+  setHp: (hp: number) => void;
+  setMind: (mind: number) => void;
 }
 
 const useStore = create<StoreState>((set) => ({
@@ -106,11 +116,25 @@ const useStore = create<StoreState>((set) => ({
     isError: false,
     error: null,
   },
+  gameStatusState: {
+    hp: 100,
+    hpMax: 100,
+    mind: 45,
+    mindMax: 45,
+  },
   setOptionsState: (options) => set({ optionsState: options }),
   setEgoOptionsState: (options) => set({ egoOptionsState: options }),
   setPassiveOptionState: (options) => set({ passiveOptionsState: options }),
   setSynchronizationState: (sync) => set({ synchronizationState: sync }),
   setIdentityState: (state) => set({ identityState: state }),
+  setHp: (hp) =>
+    set((state) => ({
+      gameStatusState: { ...state.gameStatusState, hp },
+    })),
+  setMind: (mind) =>
+    set((state) => ({
+      gameStatusState: { ...state.gameStatusState, mind },
+    })),
 }));
 
 export default useStore;
