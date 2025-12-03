@@ -8,7 +8,7 @@ import InventoryModal from "./InventoryModal";
 import SettingsModal from "./SettingsModal";
 import SlidingPanel from "./SlidingPanel";
 import HeaderButton from "./HeaderButton";
-import StatsBar from "./StatsBar";
+import GameStatus from "../game/GameStatus";
 import EncounterImage from "./EncounterImage";
 
 export default function GameplayLayout() {
@@ -21,14 +21,13 @@ export default function GameplayLayout() {
   return (
     <div className="w-[1100px] h-[700px] bg-[#3A2716] text-white p-4 relative">
       <div className="grid grid-cols-[4fr_5fr] grid-rows-[1fr_10fr] h-full gap-4">
-        
         {/* 왼쪽 상단 */}
         <MapInfo />
 
         {/* 스탯바 + 버튼 */}
-        <div className="flex w-full bg-[#996633] items-center gap-4 px-4">
+        <div className="flex w-full items-stretch gap-4 ">
           <div className="flex-1">
-            <StatsBar hp={stats.hp} mp={stats.mp} />
+            <GameStatus hp={100} hpMax={100} mind={45} mindMax={45} />
           </div>
 
           <HeaderButton
