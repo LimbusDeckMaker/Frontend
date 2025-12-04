@@ -15,21 +15,11 @@ const MainCarousel = () => {
   const banners = [
     {
       imageUrl:
-        "https://d33wpd0jv6m86d.cloudfront.net/히스클리프/Identity/흑수 - 유 필두/10714_gacksung.webp",
+        "https://d33wpd0jv6m86d.cloudfront.net/료슈/Identity/홍원 방랑무사/10413_gacksung.webp",
       spanText: "",
-      headingText: "[모래판]에 모이가 남지 않을 때까지…!",
-      realeasedText: "흑수 - 유 필두 히스클리프 추가",
-      linkPath: "/identity/165",
-      linkText: "인격 정보 바로가기",
-    },
-    {
-      imageUrl:
-        "https://d33wpd0jv6m86d.cloudfront.net/돈키호테/Identity/흑수 - 미/10313_gacksung.webp",
-      spanText: "",
-      headingText:
-        "[양 떼](이)가 그대들을 가로막는 모든 것들을 박살 내줄 테니!",
-      realeasedText: "흑수 - 미 돈키호테 추가",
-      linkPath: "/identity/164",
+      headingText: "[길](이)가 같으니, 거들어주지.",
+      realeasedText: "홍원 방랑무사 료슈 추가",
+      linkPath: "/identity/166",
       linkText: "인격 정보 바로가기",
     },
   ] as const;
