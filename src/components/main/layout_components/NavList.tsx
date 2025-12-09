@@ -73,27 +73,24 @@ const NavList: React.FC<NavListProps> = ({ setIsNavOpen }) => {
 
           {openCategory === category && (
             <ul className="absolute top-full left-1/2 transform -translate-x-1/2 w-max bg-primary-400 shadow-lg rounded-lg z-50">
-              {links.map(({ title, link }) => {
-                return (
-                  <li key={title} onClick={handleLinkClick}>
-                    <Link href={link} legacyBehavior>
-                      <a>
-                        <div className="px-4 py-2 w-full">
-                          <div className="px-2 py-1 w-full group hover:bg-primary-100 rounded-full flex justify-center">
-                            <Typography
-                              as="span"
-                              className={`
-                                block text-base md:text-sm font-sansBold text-primary-100 group-hover:text-primary-400`}
-                            >
-                              {title}
-                            </Typography>
-                          </div>
-                        </div>
-                      </a>
-                    </Link>
-                  </li>
-                );
-              })}
+              {links.map(({ title, link }) => (
+                <li key={title}>
+                  <Link
+                    href={link}
+                    onClick={handleLinkClick}
+                    className="block px-4 py-2 w-full"
+                  >
+                    <div className="px-2 py-1 w-full group hover:bg-primary-100 rounded-full flex justify-center">
+                      <Typography
+                        as="span"
+                        className="block text-base md:text-sm font-sansBold text-primary-100 group-hover:text-primary-400"
+                      >
+                        {title}
+                      </Typography>
+                    </div>
+                  </Link>
+                </li>
+              ))}
             </ul>
           )}
         </li>
