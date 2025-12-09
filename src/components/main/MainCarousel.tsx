@@ -15,20 +15,11 @@ const MainCarousel = () => {
   const banners = [
     {
       imageUrl:
-        "https://d33wpd0jv6m86d.cloudfront.net/뫼르소/Identity/라만차랜드 왕자/10513_gacksung.webp",
+        "https://d33wpd0jv6m86d.cloudfront.net/료슈/Identity/홍원 방랑무사/10413_gacksung.webp",
       spanText: "",
-      headingText: "너는… [가족]이(가) 되기엔 약하군.",
-      realeasedText: "라만차랜드 왕자 뫼르소 추가",
-      linkPath: "/identity/161",
-      linkText: "인격 정보 바로가기",
-    },
-    {
-      imageUrl:
-        "https://d33wpd0jv6m86d.cloudfront.net/히스클리프/Identity/W사 4등급 정리 요원 - CCA/10713_gacksung.webp",
-      spanText: "",
-      headingText: "까놓고 말해서 [일등석](이)가 돈값 못하는 걸 누가 몰라?",
-      realeasedText: "W사 4등급 정리 요원 - CCA 히스클리프 추가",
-      linkPath: "/identity/160",
+      headingText: "[길](이)가 같으니, 거들어주지.",
+      realeasedText: "홍원 방랑무사 료슈 추가",
+      linkPath: "/identity/166",
       linkText: "인격 정보 바로가기",
     },
   ] as const;

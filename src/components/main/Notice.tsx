@@ -33,7 +33,7 @@ const Notice = () => {
     setIsModalOpen(false);
     setSelectedNotice(null);
   };
-
+  console.log(notices);
   return (
     <div className="bg-transparent rounded-lg text-white mb-4">
       {/* 헤더 */}
@@ -61,7 +61,7 @@ const Notice = () => {
             <div className="text-gray-400 text-sm">공지가 없습니다.</div>
           </div>
         ) : (
-          notices.map((notice: NoticeItem) => (
+          notices.slice(0, 3).map((notice: NoticeItem) => (
             <div
               key={notice.id}
               onClick={() => handleNoticeClick(notice)}
