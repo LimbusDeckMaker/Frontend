@@ -108,20 +108,25 @@ const SelectIdentity = ({
         <span>※취소는 개별 취소만 가능합니다.</span>
       </p>
 
-      <div className="flex justify-end mt-4 gap-3">
+      <div className="flex justify-end mt-4 mb-6 gap-3">
         <Button
           onClick={handleSave}
           placeholder={undefined}
-          className=" flex items-center justify-center bg-primary-300 px-2 md:px-4 py-0 md:py-1 font-sansLight text-sm md:text-base text-primary-100 hover:bg-primary-200 rounded"
+          className=" flex items-center justify-center bg-primary-300 px-1 md:px-2 py-1 font-sansLight text-sm md:text-base  hover:bg-primary-200 rounded"
         >
-          <span>저장</span>
+          <p className="font-sansLight text-primary-100 text-sm text-center">
+            <span>저장</span>
+          </p>
         </Button>
         <Button
-          className="min-w-[80px] flex gap-2 items-center justify-center bg-primary-300 px-2 md:px-4 py-0 md:py-1 font-sansLight text-sm md:text-base text-primary-100 hover:bg-primary-200 rounded"
+          className="min-w-[80px] flex gap-2 items-center justify-center bg-primary-300 px-1 md:px-2 py-1 font-sansLight text-sm md:text-base text-primary-100 hover:bg-primary-200 rounded"
           placeholder={undefined}
           onClick={handleSelectAll}
         >
-          <span className="whitespace-nowrap">모든인격 선택</span>
+          <p className="font-sansLight text-primary-100 text-sm text-center">
+            <span>모든인격 선택</span>
+          </p>
+
           {isSelect ? (
             <FaCheckCircle className="text-primary-200" />
           ) : (
