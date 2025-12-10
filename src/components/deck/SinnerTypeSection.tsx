@@ -90,7 +90,7 @@ const SinnerTypeSection = ({
 
       {!isFolded && (
         <>
-          <ul className="flex gap-2 flex-wrap bg-primary-500">
+          <ul className="flex gap-2 flex-wrap items-end bg-primary-500 p-3">
             {identities
               .filter((identity) => identity.character === sinnerType)
               .map((identity) => (
