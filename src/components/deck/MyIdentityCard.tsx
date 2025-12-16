@@ -1,6 +1,6 @@
 import Image from "next/image";
-
 import { Identity } from "@/interfaces/identity";
+import IdentityCard from "./IdentityCard";
 
 interface MyIdentityCardProps {
   identities: Identity[];
@@ -10,44 +10,27 @@ interface MyIdentityCardProps {
 
 const MyIdentityCard = ({ identities, title }: MyIdentityCardProps) => {
   return (
-    <div className="text-primary-100 my-4">
-      <div className="flex items-center">
-        <h2 className="text-sm md:text-lg">{title}</h2>
-        {title !== "기타" && (
-          <Image
-            src={`/assets/keyword/${title}.webp`}
-            alt="dd"
-            className="w-6 h-6"
-            width={24}
-            height={24}
-            quality={1}
-            loading="lazy"
-          />
-        )}
-      </div>
-
-      <hr className={`mt-1 mb-2 border-primary-100`} />
-      <ul className="flex gap-2 flex-wrap text-center">
+    <div className="my-2 rounded-md overflow-hidden bg-primary-500">
+      <span className="flex px-2 items-center justify-between  p-2">
+        <div className="flex gap-2">
+          {title !== "기타" && (
+            <Image
+              src={`/assets/keyword/${title}.webp`}
+              alt={title}
+              className="block w-6 h-6"
+              width={24}
+              height={24}
+              quality={1}
+              loading="lazy"
+            />
+          )}
+          <h3 className="text-primary-100">{title}</h3>
+        </div>
+      </span>
+      <div className="h-[2px] mx-3 bg-primary-450"></div>
+      <ul className="flex gap-2 flex-wrap  p-3">
         {identities.map((identity) => (
-          <li key={identity.id} className="mb-2 w-20 md:w-28 leading-4">
-            <div className="w-20 h-16 md:w-28 md:h-20 rounded-full overflow-hidden md:mb-1">
-              <Image
-                src={identity.beforeImage.trimEnd()}
-                alt={identity.name}
-                className="object-contain w-full h-full scale-150"
-                width={1024}
-                height={1024}
-                quality={1}
-                loading="lazy"
-                placeholder="blur"
-                blurDataURL="/images/placeholder.jpg"
-                sizes="(max-width: 768px) 100vw, 512px"
-              />
-            </div>
-            <span className="text-xs md:text-sm tracking-tight break-keep">
-              {identity.name}
-            </span>
-          </li>
+          <IdentityCard key={identity.id} identity={identity} />
         ))}
       </ul>
     </div>

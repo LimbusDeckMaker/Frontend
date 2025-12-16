@@ -9,9 +9,7 @@ import {
   yellow,
 } from "@/constants/identityKeyword";
 import MyIdentityCard from "./MyIdentityCard";
-import { Button, Collapse } from "@material-tailwind/react";
-import { useState } from "react";
-import Link from "next/link";
+import { Button, Tooltip } from "@material-tailwind/react";
 import { Identity } from "@/interfaces/identity";
 
 interface ShowIdentityProps {
@@ -40,10 +38,6 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
     );
   };
 
-  const [openTip, setOpenTip] = useState(false);
-
-  const toggleOpen = () => setOpenTip((cur) => !cur);
-
   return (
     <div>
       <p className="font-sans text-primary-200 text-xs md:text-sm mb-10 ">
@@ -59,31 +53,42 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
         <span className="font-bold">전체 페이지 선택</span>
         <br />
       </p>
-      <div className="flex gap-1">
-        <Button
-          onClick={toggleOpen}
-          placeholder={undefined}
-          className="bg-primary-300 rounded-sm font-light text-xs md:text-sm mb-1"
+      <div className="flex justify-end items-center">
+        <Tooltip
+          content={
+            <div className="w-96">
+              <p className="font-body text-white text-xs md:text-sm p-4">
+                - 순서가 앞일수록 내 덱에서 상대적으로 추천하는 인격이에요.
+                <br /> -{" "}
+                <a href="/keyword" className="italic text-blue-400">
+                  키워드별 인격 메뉴
+                </a>
+                와 함께 이용해보세요. 해당 메뉴에 없으면서 아래에 표시되는
+                인격은 <span className="underline">추천 멤버는 아니지만</span>{" "}
+                인격이 모자란 경우 임시로 쓸 만하다는 뜻이에요.
+                <br /> - 인격이 많아서 고민되는 경우는 이미지 캡처 후 커뮤니티에
+                물어보세요. 전체 사진을 첨부하여 진로상담을 요청해도 좋아요.
+                요청 시에는 현재 어디까지 진행했는지, 하고싶은게 뭔지
+                알려주세요.
+              </p>
+            </div>
+          }
+          className="bg-primary-500"
         >
-          사용 팁 보기
+          <span className="text-primary-100 underline cursor-pointer">TIP</span>
+        </Tooltip>
+      </div>
+      <div className="flex justify-end items-center mt-3 mb-6 gap-3">
+        <Button
+          onClick={() => setIsResult(false)}
+          placeholder={undefined}
+          className=" flex items-center justify-center bg-primary-300 px-1 md:px-2 py-1 font-sansLight text-sm md:text-base  hover:bg-primary-200 rounded"
+        >
+          <p className="font-sansLight text-primary-100 text-sm text-center">
+            <span>다시하기</span>
+          </p>
         </Button>
       </div>
-
-      <Collapse open={openTip} className="bg-primary-200">
-        <p className=" font-body text-primary-500 text-xs md:text-sm p-8">
-          - 순서가 앞일수록 내 덱에서 상대적으로 추천하는 인격이에요.
-          <br /> -{" "}
-          <Link href="/keyword" className="italic">
-            키워드별 인격 메뉴
-          </Link>
-          와 함께 이용해보세요. 해당 메뉴에 없으면서 아래에 표시되는 인격은{" "}
-          <span className="underline">추천 멤버는 아니지만</span> 인격이 모자란
-          경우 임시로 쓸 만하다는 뜻이에요.
-          <br /> - 인격이 많아서 고민되는 경우는 이미지 캡처 후 커뮤니티에
-          물어보세요. 전체 사진을 첨부하여 진로상담을 요청해도 좋아요. 요청
-          시에는 현재 어디까지 진행했는지, 하고싶은게 뭔지 알려주세요.
-        </p>
-      </Collapse>
       {myRed.length !== 0 && (
         <MyIdentityCard
           identities={getFilteredIdentities(myRed, red)}
@@ -140,15 +145,6 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
           color="border-black"
         />
       )}
-      <div className="flex justify-end">
-        <Button
-          onClick={() => setIsResult(false)}
-          placeholder={undefined}
-          className="bg-primary-300"
-        >
-          다시하기
-        </Button>
-      </div>
     </div>
   );
 };
