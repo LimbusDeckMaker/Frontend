@@ -11,6 +11,8 @@ import {
 import MyIdentityCard from "./MyIdentityCard";
 import { Button, Tooltip } from "@material-tailwind/react";
 import { Identity } from "@/interfaces/identity";
+import { useState } from "react";
+import { FaExpand, FaCompress } from "react-icons/fa";
 
 interface ShowIdentityProps {
   identities: Identity[];
@@ -19,6 +21,7 @@ interface ShowIdentityProps {
 }
 
 const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
+  const [isLargeView, setIsLargeView] = useState(false);
   const myRed = red.filter((item) => mine.includes(item));
   const myOrange = orange.filter((item) => mine.includes(item));
   const myYellow = yellow.filter((item) => mine.includes(item));
@@ -80,6 +83,21 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
       </div>
       <div className="flex justify-end items-center mt-3 mb-6 gap-3">
         <Button
+          className="min-w-[80px] flex gap-2 items-center justify-center bg-primary-300 px-1 md:px-2 py-1 font-sansLight text-sm md:text-base text-primary-100 hover:bg-primary-200 rounded"
+          placeholder={undefined}
+          onClick={() => setIsLargeView((cur) => !cur)}
+        >
+          <p className="font-sansLight text-primary-100 text-sm text-center">
+            <span>크게 보기</span>
+          </p>
+
+          {isLargeView ? (
+            <FaCompress className="text-primary-200" />
+          ) : (
+            <FaExpand className="text-primary-200" />
+          )}
+        </Button>
+        <Button
           onClick={() => setIsResult(false)}
           placeholder={undefined}
           className=" flex items-center justify-center bg-primary-300 px-1 md:px-2 py-1 font-sansLight text-sm md:text-base  hover:bg-primary-200 rounded"
@@ -94,6 +112,7 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
           identities={getFilteredIdentities(myRed, red)}
           title="화상"
           color="border-res-red"
+          isLargeView={isLargeView}
         />
       )}
       {myOrange.length !== 0 && (
@@ -101,6 +120,7 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
           identities={getFilteredIdentities(myOrange, orange)}
           title="출혈"
           color="border-res-orange"
+          isLargeView={isLargeView}
         />
       )}
       {myYellow.length !== 0 && (
@@ -108,6 +128,7 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
           identities={getFilteredIdentities(myYellow, yellow)}
           title="진동"
           color="border-res-yellow"
+          isLargeView={isLargeView}
         />
       )}
       {myGreen.length !== 0 && (
@@ -115,6 +136,7 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
           identities={getFilteredIdentities(myGreen, green)}
           title="파열"
           color="border-res-green"
+          isLargeView={isLargeView}
         />
       )}
       {myBlue.length !== 0 && (
@@ -122,6 +144,7 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
           identities={getFilteredIdentities(myBlue, blue)}
           title="침잠"
           color="border-res-blue"
+          isLargeView={isLargeView}
         />
       )}
       {myNavy.length !== 0 && (
@@ -129,6 +152,7 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
           identities={getFilteredIdentities(myNavy, navy)}
           title="호흡"
           color="border-res-navy"
+          isLargeView={isLargeView}
         />
       )}
       {myPurple.length !== 0 && (
@@ -136,6 +160,7 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
           identities={getFilteredIdentities(myPurple, purple)}
           title="충전"
           color="border-res-purple"
+          isLargeView={isLargeView}
         />
       )}
       {myEtc.length !== 0 && (
@@ -143,6 +168,7 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
           identities={getFilteredIdentities(myEtc, etc)}
           title="기타"
           color="border-black"
+          isLargeView={isLargeView}
         />
       )}
     </div>
