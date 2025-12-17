@@ -145,6 +145,14 @@ const SelectIdentity = ({
           handleSinnerAll={handleSinnerAll}
         />
       ))}
+      <div className="text-right mt-4 mb-2 mr-2">
+        <span
+          className="text-primary-300 underline cursor-pointer"
+          onClick={() => window.scrollTo(0, 0)}
+        >
+          맨 위로
+        </span>
+      </div>
     </div>
   );
 };

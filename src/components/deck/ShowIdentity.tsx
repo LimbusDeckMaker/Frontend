@@ -12,7 +12,13 @@ import MyIdentityCard from "./MyIdentityCard";
 import { Button, Tooltip } from "@material-tailwind/react";
 import { Identity } from "@/interfaces/identity";
 import { useState } from "react";
-import { FaExpand, FaCompress } from "react-icons/fa";
+import {
+  FaExpand,
+  FaCompress,
+  FaCheckCircle,
+  FaRegCircle,
+} from "react-icons/fa";
+import sinnersData from "@/constants/sinners.json";
 
 interface ShowIdentityProps {
   identities: Identity[];
@@ -22,6 +28,8 @@ interface ShowIdentityProps {
 
 const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
   const [isLargeView, setIsLargeView] = useState(false);
+  const [groupBySinner, setGroupBySinner] = useState(false);
+
   const myRed = red.filter((item) => mine.includes(item));
   const myOrange = orange.filter((item) => mine.includes(item));
   const myYellow = yellow.filter((item) => mine.includes(item));
@@ -38,6 +46,13 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
 
     return filteredIdentities.sort(
       (a, b) => colorArray.indexOf(a.id) - colorArray.indexOf(b.id)
+    );
+  };
+
+  const getSinnerIdentities = (sinnerName: string) => {
+    return identities.filter(
+      (identity) =>
+        mine.includes(identity.id) && identity.character === sinnerName
     );
   };
 
@@ -60,28 +75,40 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
         <Tooltip
           content={
             <div className="w-96">
-              <p className="font-body text-white text-xs md:text-sm p-4">
-                - 순서가 앞일수록 내 덱에서 상대적으로 추천하는 인격이에요.
-                <br /> -{" "}
-                <a href="/keyword" className="italic text-blue-400">
-                  키워드별 인격 메뉴
-                </a>
-                와 함께 이용해보세요. 해당 메뉴에 없으면서 아래에 표시되는
-                인격은 <span className="underline">추천 멤버는 아니지만</span>{" "}
-                인격이 모자란 경우 임시로 쓸 만하다는 뜻이에요.
-                <br /> - 인격이 많아서 고민되는 경우는 이미지 캡처 후 커뮤니티에
-                물어보세요. 전체 사진을 첨부하여 진로상담을 요청해도 좋아요.
-                요청 시에는 현재 어디까지 진행했는지, 하고싶은게 뭔지
-                알려주세요.
+              <div className="px-4 pt-4">
+                <p className="font-sansbold text-[18px] text-primary-100">
+                  TIP
+                </p>
+              </div>
+
+              <p className="font-body text-primary-100 text-xs md:text-sm p-4 pt-2 whitespace-pre-line">
+                {`※메인이 아닌 키워드는 별도로 표기 됩니다.
+※특정 키워드가 없거나, 잘 사용되지않는 인격은 기타 키워드로 분류됩니다.
+※분류상 앞에 있는 인격 사용을 권장하며, 키워드별 인격 분류표에 존재하지않는 경우 추천도가 낮은 인격입니다.
+※해당 이미지를 저장하여 커뮤니티에 관련한 질문을 하는 것도 도움이 됩니다.`}
               </p>
             </div>
           }
-          className="bg-primary-500"
+          className="bg-primary-400"
         >
           <span className="text-primary-100 underline cursor-pointer">TIP</span>
         </Tooltip>
       </div>
       <div className="flex justify-end items-center mt-3 mb-6 gap-3">
+        <Button
+          className="min-w-[80px] flex gap-2 items-center justify-center bg-primary-300 px-1 md:px-2 py-1 font-sansLight text-sm md:text-base text-primary-100 hover:bg-primary-200 rounded"
+          placeholder={undefined}
+          onClick={() => setGroupBySinner((cur) => !cur)}
+        >
+          <p className="font-sansLight text-primary-100 text-sm text-center">
+            <span>수감자로 분류</span>
+          </p>
+          {groupBySinner ? (
+            <FaCheckCircle className="text-primary-200" />
+          ) : (
+            <FaRegCircle className="text-primary-200" />
+          )}
+        </Button>
         <Button
           className="min-w-[80px] flex gap-2 items-center justify-center bg-primary-300 px-1 md:px-2 py-1 font-sansLight text-sm md:text-base text-primary-100 hover:bg-primary-200 rounded"
           placeholder={undefined}
@@ -107,69 +134,99 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
           </p>
         </Button>
       </div>
-      {myRed.length !== 0 && (
-        <MyIdentityCard
-          identities={getFilteredIdentities(myRed, red)}
-          title="화상"
-          color="border-res-red"
-          isLargeView={isLargeView}
-        />
-      )}
-      {myOrange.length !== 0 && (
-        <MyIdentityCard
-          identities={getFilteredIdentities(myOrange, orange)}
-          title="출혈"
-          color="border-res-orange"
-          isLargeView={isLargeView}
-        />
-      )}
-      {myYellow.length !== 0 && (
-        <MyIdentityCard
-          identities={getFilteredIdentities(myYellow, yellow)}
-          title="진동"
-          color="border-res-yellow"
-          isLargeView={isLargeView}
-        />
-      )}
-      {myGreen.length !== 0 && (
-        <MyIdentityCard
-          identities={getFilteredIdentities(myGreen, green)}
-          title="파열"
-          color="border-res-green"
-          isLargeView={isLargeView}
-        />
-      )}
-      {myBlue.length !== 0 && (
-        <MyIdentityCard
-          identities={getFilteredIdentities(myBlue, blue)}
-          title="침잠"
-          color="border-res-blue"
-          isLargeView={isLargeView}
-        />
-      )}
-      {myNavy.length !== 0 && (
-        <MyIdentityCard
-          identities={getFilteredIdentities(myNavy, navy)}
-          title="호흡"
-          color="border-res-navy"
-          isLargeView={isLargeView}
-        />
-      )}
-      {myPurple.length !== 0 && (
-        <MyIdentityCard
-          identities={getFilteredIdentities(myPurple, purple)}
-          title="충전"
-          color="border-res-purple"
-          isLargeView={isLargeView}
-        />
-      )}
-      {myEtc.length !== 0 && (
-        <MyIdentityCard
-          identities={getFilteredIdentities(myEtc, etc)}
-          title="기타"
-          color="border-black"
-          isLargeView={isLargeView}
-        />
+
+      {!groupBySinner ? (
+        <>
+          {myRed.length !== 0 && (
+            <MyIdentityCard
+              identities={getFilteredIdentities(myRed, red)}
+              title="화상"
+              color="border-res-red"
+              isLargeView={isLargeView}
+              groupingType="keyword"
+            />
+          )}
+          {myOrange.length !== 0 && (
+            <MyIdentityCard
+              identities={getFilteredIdentities(myOrange, orange)}
+              title="출혈"
+              color="border-res-orange"
+              isLargeView={isLargeView}
+              groupingType="keyword"
+            />
+          )}
+          {myYellow.length !== 0 && (
+            <MyIdentityCard
+              identities={getFilteredIdentities(myYellow, yellow)}
+              title="진동"
+              color="border-res-yellow"
+              isLargeView={isLargeView}
+              groupingType="keyword"
+            />
+          )}
+          {myGreen.length !== 0 && (
+            <MyIdentityCard
+              identities={getFilteredIdentities(myGreen, green)}
+              title="파열"
+              color="border-res-green"
+              isLargeView={isLargeView}
+              groupingType="keyword"
+            />
+          )}
+          {myBlue.length !== 0 && (
+            <MyIdentityCard
+              identities={getFilteredIdentities(myBlue, blue)}
+              title="침잠"
+              color="border-res-blue"
+              isLargeView={isLargeView}
+              groupingType="keyword"
+            />
+          )}
+          {myNavy.length !== 0 && (
+            <MyIdentityCard
+              identities={getFilteredIdentities(myNavy, navy)}
+              title="호흡"
+              color="border-res-navy"
+              isLargeView={isLargeView}
+              groupingType="keyword"
+            />
+          )}
+          {myPurple.length !== 0 && (
+            <MyIdentityCard
+              identities={getFilteredIdentities(myPurple, purple)}
+              title="충전"
+              color="border-res-purple"
+              isLargeView={isLargeView}
+              groupingType="keyword"
+            />
+          )}
+          {myEtc.length !== 0 && (
+            <MyIdentityCard
+              identities={getFilteredIdentities(myEtc, etc)}
+              title="기타"
+              color="border-black"
+              isLargeView={isLargeView}
+              groupingType="keyword"
+            />
+          )}
+        </>
+      ) : (
+        <>
+          {sinnersData.map((sinner) => {
+            const sinnerIdentities = getSinnerIdentities(sinner.name);
+            if (sinnerIdentities.length === 0) return null;
+            return (
+              <MyIdentityCard
+                key={sinner.name}
+                identities={sinnerIdentities}
+                title={sinner.name}
+                color=""
+                isLargeView={isLargeView}
+                groupingType="sinner"
+              />
+            );
+          })}
+        </>
       )}
     </div>
   );

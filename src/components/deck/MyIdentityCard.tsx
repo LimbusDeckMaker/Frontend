@@ -1,27 +1,40 @@
 import Image from "next/image";
 import { Identity } from "@/interfaces/identity";
 import IdentityCard from "./IdentityCard";
-import LargeIdentityCard from "./LargeIdentityCard"; // Import new component
+import SortIdentityCard from "@/components/deck/SortIdentityCard";
+import sinnersData from "@/constants/sinners.json"; // Import sinners data
 
 interface MyIdentityCardProps {
   identities: Identity[];
   title: string;
   color: string;
-  isLargeView?: boolean; // Add new prop
+  isLargeView?: boolean;
+  groupingType: "keyword" | "sinner"; // Add new prop
 }
 
 const MyIdentityCard = ({
   identities,
   title,
   isLargeView,
+  groupingType,
 }: MyIdentityCardProps) => {
+  let imageSrc = "";
+  if (groupingType === "keyword" && title !== "기타") {
+    imageSrc = `/assets/keyword/${title}.webp`;
+  } else if (groupingType === "sinner") {
+    const sinnerIdx = sinnersData.findIndex((s) => s.name === title) + 1;
+    if (sinnerIdx > 0) {
+      imageSrc = `/assets/profile/logo/${sinnerIdx}.webp`;
+    }
+  }
+
   return (
     <div className="my-2 rounded-md overflow-hidden bg-primary-500">
       <span className="flex px-2 items-center justify-between p-2">
         <div className="flex gap-2">
-          {title !== "기타" && (
+          {imageSrc && (
             <Image
-              src={`/assets/keyword/${title}.webp`}
+              src={imageSrc}
               alt={title}
               className="block w-6 h-6"
               width={24}
@@ -34,10 +47,10 @@ const MyIdentityCard = ({
         </div>
       </span>
       <div className="h-[2px] mx-3 bg-primary-450"></div>
-      <ul className="p-3 flex gap-2 flex-wrap">
+      <ul className="p-3 flex gap-4 flex-wrap">
         {identities.map((identity) =>
           isLargeView ? (
-            <LargeIdentityCard key={identity.id} identity={identity} />
+            <SortIdentityCard key={identity.id} identity={identity} />
           ) : (
             <IdentityCard key={identity.id} identity={identity} />
           )
