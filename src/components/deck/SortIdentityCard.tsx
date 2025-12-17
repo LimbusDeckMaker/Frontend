@@ -12,17 +12,15 @@ const SortIdentityCard = ({ identity }: SortIdentityCardProps) => {
 
   return (
     <li className="h-[36px] inline-flex max-w-[200px] bg-primary-400 rounded-xl items-center relative overflow-visible">
-      <div className="absolute left-0 top-0 bottom-0 w-[40px] rounded-l-xl overflow-hidden">
-        <div className="relative w-full h-full">
-          <Image
-            src={identity.beforeImage.trimEnd()}
-            alt={identity.name}
-            className="object-cover"
-            fill
-            sizes="40px"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent to-primary-500" />
-        </div>
+      <div className="absolute left-0 top-0 bottom-0 rounded-l-xl overflow-hidden">
+        <Image
+          src={identity.afterProfileImage.trimEnd()}
+          alt={identity.name}
+          width={40}
+          height={40}
+          className="h-full w-full object-cover"
+          loading="lazy"
+        />
       </div>
 
       <div className="flex-1 flex justify-center items-center pl-[50px] pr-[22px] py-[2px] min-w-0">

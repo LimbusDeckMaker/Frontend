@@ -45,6 +45,7 @@ export interface Identity {
   character: string;
   season: number;
   beforeImage: string;
+  afterProfileImage: string;
   afterImage: string;
   speed: number;
   weight: number;
