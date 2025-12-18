@@ -15,11 +15,12 @@ const MainCarousel = () => {
   const banners = [
     {
       imageUrl:
-        "https://d33wpd0jv6m86d.cloudfront.net/료슈/Identity/홍원 방랑무사/10413_gacksung.webp",
+        "https://d33wpd0jv6m86d.cloudfront.net/로쟈/Identity/R사 제 4무리 순록팀/10914_gacksung.webp",
       spanText: "",
-      headingText: "[길](이)가 같으니, 거들어주지.",
-      realeasedText: "홍원 방랑무사 료슈 추가",
-      linkPath: "/identity/166",
+      headingText:
+        "이 은혜로운 밤에 나와서 일하고 있는 너희나, 우리들에게… [축복] 같은 게 있기를",
+      realeasedText: "R사 제 4무리 순록팀 로쟈 추가",
+      linkPath: "/identity/167",
       linkText: "인격 정보 바로가기",
     },
   ] as const;
