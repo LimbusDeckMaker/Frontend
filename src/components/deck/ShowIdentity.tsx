@@ -27,7 +27,7 @@ interface ShowIdentityProps {
 }
 
 const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
-  const [isLargeView, setIsLargeView] = useState(false);
+  const [isLargeView, setIsLargeView] = useState(true);
   const [groupBySinner, setGroupBySinner] = useState(false);
 
   const myRed = red.filter((item) => mine.includes(item));
@@ -71,7 +71,8 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
         <span className="font-bold">전체 페이지 선택</span>
         <br />
       </p>
-      <div className="flex justify-end items-center">
+
+      <div className="flex justify-end items-center md:hidden">
         <Tooltip
           content={
             <div className="w-96">
@@ -85,7 +86,8 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
                 {`※메인이 아닌 키워드는 별도로 표기 됩니다.
 ※특정 키워드가 없거나, 잘 사용되지않는 인격은 기타 키워드로 분류됩니다.
 ※분류상 앞에 있는 인격 사용을 권장하며, 키워드별 인격 분류표에 존재하지않는 경우 추천도가 낮은 인격입니다.
-※해당 이미지를 저장하여 커뮤니티에 관련한 질문을 하는 것도 도움이 됩니다.`}
+※해당 이미지를 저장하여 커뮤니티에 관련한 질문을 하는 것도 도움이 됩니다.
+※키워드로 볼 경우 마우스를 올리면 인격 명칭을 확인할 수 있습니다.`}
               </p>
             </div>
           }
@@ -104,9 +106,9 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
             <span>수감자로 분류</span>
           </p>
           {groupBySinner ? (
-            <FaCheckCircle className="text-primary-200" />
+            <FaCheckCircle className="text-primary-100" />
           ) : (
-            <FaRegCircle className="text-primary-200" />
+            <FaRegCircle className="text-primary-100" />
           )}
         </Button>
         <Button
@@ -119,9 +121,9 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
           </p>
 
           {isLargeView ? (
-            <FaCompress className="text-primary-200" />
+            <FaCompress className="text-primary-100" />
           ) : (
-            <FaExpand className="text-primary-200" />
+            <FaExpand className="text-primary-100" />
           )}
         </Button>
         <Button
@@ -133,6 +135,32 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
             <span>다시하기</span>
           </p>
         </Button>
+        <div className="hidden md:block">
+          <Tooltip
+            content={
+              <div className="w-96">
+                <div className="px-4 pt-4">
+                  <p className="font-sansbold text-[18px] text-primary-100">
+                    TIP
+                  </p>
+                </div>
+
+                <p className="font-body text-primary-100 text-xs md:text-sm p-4 pt-2 whitespace-pre-line">
+                  {`※메인이 아닌 키워드는 별도로 표기 됩니다.
+※특정 키워드가 없거나, 잘 사용되지않는 인격은 기타 키워드로 분류됩니다.
+※분류상 앞에 있는 인격 사용을 권장하며, 키워드별 인격 분류표에 존재하지않는 경우 추천도가 낮은 인격입니다.
+※해당 이미지를 저장하여 커뮤니티에 관련한 질문을 하는 것도 도움이 됩니다.
+※키워드로 볼 경우 마우스를 올리면 인격 명칭을 확인할 수 있습니다.`}
+                </p>
+              </div>
+            }
+            className="bg-primary-400"
+          >
+            <span className="text-primary-100 underline cursor-pointer">
+              TIP
+            </span>
+          </Tooltip>
+        </div>
       </div>
 
       {!groupBySinner ? (
@@ -228,6 +256,14 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
           })}
         </>
       )}
+      <div className="text-right mt-4 mb-2 mr-2">
+        <span
+          className="text-primary-300 underline cursor-pointer"
+          onClick={() => window.scrollTo(0, 0)}
+        >
+          맨 위로
+        </span>
+      </div>
     </div>
   );
 };
