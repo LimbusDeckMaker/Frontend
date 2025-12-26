@@ -128,9 +128,9 @@ const SelectIdentity = ({
           </p>
 
           {isSelect ? (
-            <FaCheckCircle className="text-primary-200" />
+            <FaCheckCircle className="text-primary-100" />
           ) : (
-            <FaRegCircle className="text-primary-200" />
+            <FaRegCircle className="text-primary-100" />
           )}
         </Button>
       </div>

@@ -27,8 +27,9 @@ interface ShowIdentityProps {
 }
 
 const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
-  const [isLargeView, setIsLargeView] = useState(false);
+  const [isLargeView, setIsLargeView] = useState(true);
   const [groupBySinner, setGroupBySinner] = useState(false);
+  const [showOnlyThreeStar, setShowOnlyThreeStar] = useState(false);
 
   const myRed = red.filter((item) => mine.includes(item));
   const myOrange = orange.filter((item) => mine.includes(item));
@@ -40,21 +41,57 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
   const myEtc = etc.filter((item) => mine.includes(item));
 
   const getFilteredIdentities = (ids: number[], colorArray: number[]) => {
-    const filteredIdentities = identities.filter((identity) =>
+    let filteredIdentities = identities.filter((identity) =>
       ids.includes(identity.id)
     );
 
-    return filteredIdentities.sort(
-      (a, b) => colorArray.indexOf(a.id) - colorArray.indexOf(b.id)
-    );
+    if (showOnlyThreeStar) {
+      filteredIdentities = filteredIdentities.filter(
+        (identity) => identity.grade == "3"
+      );
+    }
+
+    return filteredIdentities.sort((a, b) => {
+      const gradeOrder: { [key: string]: number } = { "3": 1, "2": 2, "1": 3 };
+      const gradeA = gradeOrder[String(a.grade)] || 4;
+      const gradeB = gradeOrder[String(b.grade)] || 4;
+
+      if (gradeA !== gradeB) {
+        return gradeA - gradeB;
+      }
+      // Secondary sort: original order within the color array
+      return colorArray.indexOf(a.id) - colorArray.indexOf(b.id);
+    });
   };
 
   const getSinnerIdentities = (sinnerName: string) => {
-    return identities.filter(
+    let sinnerIdentities = identities.filter(
       (identity) =>
         mine.includes(identity.id) && identity.character === sinnerName
     );
+
+    if (showOnlyThreeStar) {
+      sinnerIdentities = sinnerIdentities.filter(
+        (identity) => identity.grade == "3"
+      );
+    }
+
+    return sinnerIdentities.sort((a, b) => {
+      const gradeOrder: { [key: string]: number } = { "3": 1, "2": 2, "1": 3 };
+      const gradeA = gradeOrder[String(a.grade)] || 4;
+      const gradeB = gradeOrder[String(b.grade)] || 4;
+      return gradeA - gradeB;
+    });
   };
+
+  const filteredRed = getFilteredIdentities(myRed, red);
+  const filteredOrange = getFilteredIdentities(myOrange, orange);
+  const filteredYellow = getFilteredIdentities(myYellow, yellow);
+  const filteredGreen = getFilteredIdentities(myGreen, green);
+  const filteredBlue = getFilteredIdentities(myBlue, blue);
+  const filteredNavy = getFilteredIdentities(myNavy, navy);
+  const filteredPurple = getFilteredIdentities(myPurple, purple);
+  const filteredEtc = getFilteredIdentities(myEtc, etc);
 
   return (
     <div>
@@ -71,7 +108,8 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
         <span className="font-bold">전체 페이지 선택</span>
         <br />
       </p>
-      <div className="flex justify-end items-center">
+
+      <div className="flex justify-end items-center md:hidden">
         <Tooltip
           content={
             <div className="w-96">
@@ -85,7 +123,8 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
                 {`※메인이 아닌 키워드는 별도로 표기 됩니다.
 ※특정 키워드가 없거나, 잘 사용되지않는 인격은 기타 키워드로 분류됩니다.
 ※분류상 앞에 있는 인격 사용을 권장하며, 키워드별 인격 분류표에 존재하지않는 경우 추천도가 낮은 인격입니다.
-※해당 이미지를 저장하여 커뮤니티에 관련한 질문을 하는 것도 도움이 됩니다.`}
+※해당 이미지를 저장하여 커뮤니티에 관련한 질문을 하는 것도 도움이 됩니다.
+※키워드로 볼 경우 마우스를 올리면 인격 명칭을 확인할 수 있습니다.`}
               </p>
             </div>
           }
@@ -98,15 +137,29 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
         <Button
           className="min-w-[80px] flex gap-2 items-center justify-center bg-primary-300 px-1 md:px-2 py-1 font-sansLight text-sm md:text-base text-primary-100 hover:bg-primary-200 rounded"
           placeholder={undefined}
+          onClick={() => setShowOnlyThreeStar((cur) => !cur)}
+        >
+          <p className="font-sansLight text-primary-100 text-sm text-center">
+            <span>3성만 보기</span>
+          </p>
+          {showOnlyThreeStar ? (
+            <FaCheckCircle className="text-primary-100" />
+          ) : (
+            <FaRegCircle className="text-primary-100" />
+          )}
+        </Button>
+        <Button
+          className="min-w-[80px] flex gap-2 items-center justify-center bg-primary-300 px-1 md:px-2 py-1 font-sansLight text-sm md:text-base text-primary-100 hover:bg-primary-200 rounded"
+          placeholder={undefined}
           onClick={() => setGroupBySinner((cur) => !cur)}
         >
           <p className="font-sansLight text-primary-100 text-sm text-center">
             <span>수감자로 분류</span>
           </p>
           {groupBySinner ? (
-            <FaCheckCircle className="text-primary-200" />
+            <FaCheckCircle className="text-primary-100" />
           ) : (
-            <FaRegCircle className="text-primary-200" />
+            <FaRegCircle className="text-primary-100" />
           )}
         </Button>
         <Button
@@ -119,9 +172,9 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
           </p>
 
           {isLargeView ? (
-            <FaCompress className="text-primary-200" />
+            <FaCompress className="text-primary-100" />
           ) : (
-            <FaExpand className="text-primary-200" />
+            <FaExpand className="text-primary-100" />
           )}
         </Button>
         <Button
@@ -133,76 +186,102 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
             <span>다시하기</span>
           </p>
         </Button>
+        <div className="hidden md:block">
+          <Tooltip
+            content={
+              <div className="w-96">
+                <div className="px-4 pt-4">
+                  <p className="font-sansbold text-[18px] text-primary-100">
+                    TIP
+                  </p>
+                </div>
+
+                <p className="font-body text-primary-100 text-xs md:text-sm p-4 pt-2 whitespace-pre-line">
+                  {`※메인이 아닌 키워드는 별도로 표기 됩니다.
+※특정 키워드가 없거나, 잘 사용되지않는 인격은 기타 키워드로 분류됩니다.
+※분류상 앞에 있는 인격 사용을 권장하며, 키워드별 인격 분류표에 존재하지않는 경우 추천도가 낮은 인격입니다.
+※해당 이미지를 저장하여 커뮤니티에 관련한 질문을 하는 것도 도움이 됩니다.
+※키워드로 볼 경우 마우스를 올리면 인격 명칭을 확인할 수 있습니다.`}
+                </p>
+              </div>
+            }
+            className="bg-primary-400"
+          >
+            <span className="text-primary-100 underline cursor-pointer">
+              TIP
+            </span>
+          </Tooltip>
+        </div>
       </div>
 
       {!groupBySinner ? (
         <>
-          {myRed.length !== 0 && (
+          {filteredRed.length > 0 && (
             <MyIdentityCard
-              identities={getFilteredIdentities(myRed, red)}
+              identities={filteredRed}
               title="화상"
               color="border-res-red"
               isLargeView={isLargeView}
               groupingType="keyword"
             />
           )}
-          {myOrange.length !== 0 && (
+          {filteredOrange.length > 0 && (
             <MyIdentityCard
-              identities={getFilteredIdentities(myOrange, orange)}
+              identities={filteredOrange}
               title="출혈"
               color="border-res-orange"
               isLargeView={isLargeView}
               groupingType="keyword"
             />
           )}
-          {myYellow.length !== 0 && (
+          {filteredYellow.length > 0 && (
             <MyIdentityCard
-              identities={getFilteredIdentities(myYellow, yellow)}
+              identities={filteredYellow}
               title="진동"
               color="border-res-yellow"
               isLargeView={isLargeView}
               groupingType="keyword"
             />
           )}
-          {myGreen.length !== 0 && (
+          {filteredGreen.length > 0 && (
             <MyIdentityCard
-              identities={getFilteredIdentities(myGreen, green)}
+              identities={filteredGreen}
               title="파열"
               color="border-res-green"
               isLargeView={isLargeView}
               groupingType="keyword"
             />
           )}
-          {myBlue.length !== 0 && (
+          {filteredBlue.length > 0 && (
             <MyIdentityCard
-              identities={getFilteredIdentities(myBlue, blue)}
+              identities={filteredBlue}
               title="침잠"
               color="border-res-blue"
               isLargeView={isLargeView}
               groupingType="keyword"
             />
           )}
-          {myNavy.length !== 0 && (
+          {filteredNavy.length > 0 && (
             <MyIdentityCard
-              identities={getFilteredIdentities(myNavy, navy)}
+              identities={filteredNavy}
               title="호흡"
               color="border-res-navy"
               isLargeView={isLargeView}
               groupingType="keyword"
             />
           )}
-          {myPurple.length !== 0 && (
+          {filteredPurple.length > 0 && (
             <MyIdentityCard
-              identities={getFilteredIdentities(myPurple, purple)}
+              identities={filteredPurple}
               title="충전"
               color="border-res-purple"
               isLargeView={isLargeView}
               groupingType="keyword"
             />
           )}
-          {myEtc.length !== 0 && (
+          {filteredEtc.length > 0 && (
             <MyIdentityCard
-              identities={getFilteredIdentities(myEtc, etc)}
+              identities={filteredEtc}
               title="기타"
               color="border-black"
               isLargeView={isLargeView}
@@ -228,6 +307,14 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
           })}
         </>
       )}
+      <div className="text-right mt-4 mb-2 mr-2">
+        <span
+          className="text-primary-300 underline cursor-pointer"
+          onClick={() => window.scrollTo(0, 0)}
+        >
+          맨 위로
+        </span>
+      </div>
     </div>
   );
 };

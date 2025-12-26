@@ -52,7 +52,11 @@ const MyIdentityCard = ({
           isLargeView ? (
             <SortIdentityCard key={identity.id} identity={identity} />
           ) : (
-            <IdentityCard key={identity.id} identity={identity} />
+            <IdentityCard
+              key={identity.id}
+              identity={identity}
+              groupingType={groupingType}
+            />
           )
         )}
       </ul>
