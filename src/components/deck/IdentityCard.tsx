@@ -71,7 +71,6 @@ const IdentityCard = ({
               priority={false}
             />
 
-            {/* Keyword Images */}
             <div className="absolute top-0 left-0 z-20 flex flex-col p-1 gap-1">
               {belongingKeywords.map((kw) => (
                 <Image
@@ -96,7 +95,6 @@ const IdentityCard = ({
                 priority={false}
               />
             )}
-            {/* Sinner logo */}
             {(() => {
               const sinnerIdx =
                 sinnersData.findIndex((s) => s.name === identity.character) + 1;
@@ -115,7 +113,7 @@ const IdentityCard = ({
             })()}
             <div className="absolute inset-0 bg-black/10" />
 
-            <div className="absolute inset-0 flex items-center justify-center bg-primary-450 bg-opacity-90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none group-hover:pointer-events-auto">
+            <div className="absolute inset-0 z-30 flex items-center justify-center bg-primary-450 bg-opacity-90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none group-hover:pointer-events-auto">
               <span className="text-primary-100 text-sm text-center break-keep">
                 {identity.name}
               </span>
@@ -129,7 +127,6 @@ const IdentityCard = ({
           isSelected ? "" : "opacity-50"
         }`}
       >
-        {/* 🔹 이미지: 카드 전체 배경 */}
         <Image
           src={identity.beforeImage.trimEnd()}
           alt={identity.name}
@@ -141,10 +138,8 @@ const IdentityCard = ({
           priority={false}
         />
 
-        {/* 🔹 (선택) 텍스트 가독성용 오버레이 */}
         <div className="absolute inset-0 bg-black/10" />
 
-        {/* 🔹 이름 영역 */}
         <div className="absolute bottom-0 left-0 right-0 z-10 bg-primary-400 px-[1px] py-[2px]">
           <span
             className={`block text-sm leading-tight tracking-tight break-keep text-center font-sans ${

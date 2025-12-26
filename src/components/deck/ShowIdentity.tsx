@@ -29,6 +29,7 @@ interface ShowIdentityProps {
 const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
   const [isLargeView, setIsLargeView] = useState(true);
   const [groupBySinner, setGroupBySinner] = useState(false);
+  const [showOnlyThreeStar, setShowOnlyThreeStar] = useState(false);
 
   const myRed = red.filter((item) => mine.includes(item));
   const myOrange = orange.filter((item) => mine.includes(item));
@@ -40,21 +41,57 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
   const myEtc = etc.filter((item) => mine.includes(item));
 
   const getFilteredIdentities = (ids: number[], colorArray: number[]) => {
-    const filteredIdentities = identities.filter((identity) =>
+    let filteredIdentities = identities.filter((identity) =>
       ids.includes(identity.id)
     );
 
-    return filteredIdentities.sort(
-      (a, b) => colorArray.indexOf(a.id) - colorArray.indexOf(b.id)
-    );
+    if (showOnlyThreeStar) {
+      filteredIdentities = filteredIdentities.filter(
+        (identity) => identity.grade == "3"
+      );
+    }
+
+    return filteredIdentities.sort((a, b) => {
+      const gradeOrder: { [key: string]: number } = { "3": 1, "2": 2, "1": 3 };
+      const gradeA = gradeOrder[String(a.grade)] || 4;
+      const gradeB = gradeOrder[String(b.grade)] || 4;
+
+      if (gradeA !== gradeB) {
+        return gradeA - gradeB;
+      }
+      // Secondary sort: original order within the color array
+      return colorArray.indexOf(a.id) - colorArray.indexOf(b.id);
+    });
   };
 
   const getSinnerIdentities = (sinnerName: string) => {
-    return identities.filter(
+    let sinnerIdentities = identities.filter(
       (identity) =>
         mine.includes(identity.id) && identity.character === sinnerName
     );
+
+    if (showOnlyThreeStar) {
+      sinnerIdentities = sinnerIdentities.filter(
+        (identity) => identity.grade == "3"
+      );
+    }
+
+    return sinnerIdentities.sort((a, b) => {
+      const gradeOrder: { [key: string]: number } = { "3": 1, "2": 2, "1": 3 };
+      const gradeA = gradeOrder[String(a.grade)] || 4;
+      const gradeB = gradeOrder[String(b.grade)] || 4;
+      return gradeA - gradeB;
+    });
   };
+
+  const filteredRed = getFilteredIdentities(myRed, red);
+  const filteredOrange = getFilteredIdentities(myOrange, orange);
+  const filteredYellow = getFilteredIdentities(myYellow, yellow);
+  const filteredGreen = getFilteredIdentities(myGreen, green);
+  const filteredBlue = getFilteredIdentities(myBlue, blue);
+  const filteredNavy = getFilteredIdentities(myNavy, navy);
+  const filteredPurple = getFilteredIdentities(myPurple, purple);
+  const filteredEtc = getFilteredIdentities(myEtc, etc);
 
   return (
     <div>
@@ -97,6 +134,20 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
         </Tooltip>
       </div>
       <div className="flex justify-end items-center mt-3 mb-6 gap-3">
+        <Button
+          className="min-w-[80px] flex gap-2 items-center justify-center bg-primary-300 px-1 md:px-2 py-1 font-sansLight text-sm md:text-base text-primary-100 hover:bg-primary-200 rounded"
+          placeholder={undefined}
+          onClick={() => setShowOnlyThreeStar((cur) => !cur)}
+        >
+          <p className="font-sansLight text-primary-100 text-sm text-center">
+            <span>3성만 보기</span>
+          </p>
+          {showOnlyThreeStar ? (
+            <FaCheckCircle className="text-primary-100" />
+          ) : (
+            <FaRegCircle className="text-primary-100" />
+          )}
+        </Button>
         <Button
           className="min-w-[80px] flex gap-2 items-center justify-center bg-primary-300 px-1 md:px-2 py-1 font-sansLight text-sm md:text-base text-primary-100 hover:bg-primary-200 rounded"
           placeholder={undefined}
@@ -165,72 +216,72 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
 
       {!groupBySinner ? (
         <>
-          {myRed.length !== 0 && (
+          {filteredRed.length > 0 && (
             <MyIdentityCard
-              identities={getFilteredIdentities(myRed, red)}
+              identities={filteredRed}
               title="화상"
               color="border-res-red"
               isLargeView={isLargeView}
               groupingType="keyword"
             />
           )}
-          {myOrange.length !== 0 && (
+          {filteredOrange.length > 0 && (
             <MyIdentityCard
-              identities={getFilteredIdentities(myOrange, orange)}
+              identities={filteredOrange}
               title="출혈"
               color="border-res-orange"
               isLargeView={isLargeView}
               groupingType="keyword"
             />
           )}
-          {myYellow.length !== 0 && (
+          {filteredYellow.length > 0 && (
             <MyIdentityCard
-              identities={getFilteredIdentities(myYellow, yellow)}
+              identities={filteredYellow}
               title="진동"
               color="border-res-yellow"
               isLargeView={isLargeView}
               groupingType="keyword"
             />
           )}
-          {myGreen.length !== 0 && (
+          {filteredGreen.length > 0 && (
             <MyIdentityCard
-              identities={getFilteredIdentities(myGreen, green)}
+              identities={filteredGreen}
               title="파열"
               color="border-res-green"
               isLargeView={isLargeView}
               groupingType="keyword"
             />
           )}
-          {myBlue.length !== 0 && (
+          {filteredBlue.length > 0 && (
             <MyIdentityCard
-              identities={getFilteredIdentities(myBlue, blue)}
+              identities={filteredBlue}
               title="침잠"
               color="border-res-blue"
               isLargeView={isLargeView}
               groupingType="keyword"
             />
           )}
-          {myNavy.length !== 0 && (
+          {filteredNavy.length > 0 && (
             <MyIdentityCard
-              identities={getFilteredIdentities(myNavy, navy)}
+              identities={filteredNavy}
               title="호흡"
               color="border-res-navy"
               isLargeView={isLargeView}
               groupingType="keyword"
             />
           )}
-          {myPurple.length !== 0 && (
+          {filteredPurple.length > 0 && (
             <MyIdentityCard
-              identities={getFilteredIdentities(myPurple, purple)}
+              identities={filteredPurple}
               title="충전"
               color="border-res-purple"
               isLargeView={isLargeView}
               groupingType="keyword"
             />
           )}
-          {myEtc.length !== 0 && (
+          {filteredEtc.length > 0 && (
             <MyIdentityCard
-              identities={getFilteredIdentities(myEtc, etc)}
+              identities={filteredEtc}
               title="기타"
               color="border-black"
               isLargeView={isLargeView}
