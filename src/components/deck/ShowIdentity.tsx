@@ -133,7 +133,7 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
           <span className="text-primary-100 underline cursor-pointer">TIP</span>
         </Tooltip>
       </div>
-      <div className="flex justify-end items-center mt-3 mb-6 gap-3">
+      <div className="flex flex-wrap justify-end items-center mt-3 mb-6 gap-3">
         <Button
           className="min-w-[80px] flex gap-2 items-center justify-center bg-primary-300 px-1 md:px-2 py-1 font-sansLight text-sm md:text-base text-primary-100 hover:bg-primary-200 rounded"
           placeholder={undefined}
