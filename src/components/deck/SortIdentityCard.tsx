@@ -30,14 +30,14 @@ const SortIdentityCard = ({ identity }: SortIdentityCardProps) => {
       </div>
 
       {sinnerIdx > 0 && (
-        <div className="absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 h-5 w-5 rounded-full bg-primary-400 border border-primary-300 overflow-hidden">
+        <div className="absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 h-[22px] w-[22px] rounded-full bg-primary-400 border border-primary-300 overflow-hidden">
           <div className="relative h-full w-full">
             <Image
               src={`/assets/profile/logo/${sinnerIdx}.webp`}
               alt={identity.character}
               className="object-contain"
               fill
-              sizes="20px"
+              sizes="22px"
             />
           </div>
         </div>
