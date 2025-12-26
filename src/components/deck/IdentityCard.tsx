@@ -51,8 +51,8 @@ const IdentityCard = ({
     groupingType === "sinner" ? (
       (() => {
         const belongingKeywords = Object.entries(keywordCategories)
-          .filter(([_, ids]) => ids.includes(identity.id))
-          .map(([keywordName, _]) => keywordName);
+          .filter(([, ids]) => ids.includes(identity.id))
+          .map(([keywordName]) => keywordName);
 
         return (
           <div
