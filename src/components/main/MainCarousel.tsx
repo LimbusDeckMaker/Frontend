@@ -17,7 +17,7 @@ const MainCarousel = () => {
       imageUrl: "/assets/PV.webp",
       spanText: "",
       headingText: "내 인격 분류 리뉴얼",
-      realeasedText: "새 시즌을 위한 내 인격 분류가 리뉴얼되었습니다!",
+      realeasedText: "새 시즌과 함께 새로워진 내 인격 분류를 만나보세요!",
       linkPath: "/deck",
       linkText: "내 인격 분류 바로가기",
     },
