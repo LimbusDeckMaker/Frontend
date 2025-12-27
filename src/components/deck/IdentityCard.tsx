@@ -52,18 +52,24 @@ const IdentityCard = ({
   }
 
   const sinnerImageElement = (() => {
-    const position =
-      sinnerImagePosition ??
-      (groupingType === "sinner" ? "bottom-right" : "none");
+    type Pos = "top-right" | "bottom-right" | "none";
+
+    const position: Pos = (sinnerImagePosition ??
+      (groupingType === "sinner" ? "bottom-right" : "none")) as Pos;
+
     if (position === "none") return null;
 
     const sinnerIdx =
       sinnersData.findIndex((s) => s.name === identity.character) + 1;
     if (sinnerIdx <= 0) return null;
 
+    const anchorClass =
+      position === "top-right" ? "top-0 right-0" : "bottom-0 right-0";
+
+    // top-right일 때만 '그림자(그라데이션) + padding' 버전
     if (position === "top-right") {
       return (
-        <div className="absolute top-0 right-0 z-20 p-1">
+        <div className={`absolute ${anchorClass} z-20 p-1`}>
           <div className="relative inline-block h-5 w-5">
             <div
               className="absolute inset-[-6px] -z-10 rounded-full overflow-hidden"
@@ -86,15 +92,14 @@ const IdentityCard = ({
       );
     }
 
+    // bottom-right는 단순 배치
     return (
       <Image
         src={`/assets/profile/logo/${sinnerIdx}.webp`}
         alt={identity.character}
         width={20}
         height={20}
-        className={`absolute z-20 ${
-          position === "top-right" ? "top-0 right-0" : "bottom-0 right-0"
-        }`}
+        className={`absolute ${anchorClass} z-20`}
         priority={false}
       />
     );

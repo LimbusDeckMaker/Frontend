@@ -122,7 +122,7 @@ const SelectIdentity = ({
           onClick={handleSelectAll}
         >
           <p className="font-sansLight text-primary-100 text-sm text-center">
-            <span>모든인격 선택</span>
+            <span>모든 인격 선택</span>
           </p>
 
           {isSelect ? (

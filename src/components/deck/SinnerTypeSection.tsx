@@ -77,7 +77,7 @@ const SinnerTypeSection = ({
             onClick={() => handleSinnerAll(sinnerType)}
           >
             <span className="pt-1 whitespace-nowrap text-primary-100">
-              일괄선택
+              일괄 선택
             </span>
             {isAllSelected ? (
               <FaCheckCircle className="text-primary-100" />
