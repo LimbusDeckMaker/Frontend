@@ -14,14 +14,12 @@ const MainCarousel = () => {
 
   const banners = [
     {
-      imageUrl:
-        "https://d33wpd0jv6m86d.cloudfront.net/로쟈/Identity/R사 제 4무리 순록팀/10914_gacksung.webp",
+      imageUrl: "/assets/9PV.webp",
       spanText: "",
-      headingText:
-        "이 은혜로운 밤에 나와서 일하고 있는 너희나, 우리들에게… [축복] 같은 게 있기를",
-      realeasedText: "R사 제 4무리 순록팀 로쟈 추가",
-      linkPath: "/identity/167",
-      linkText: "인격 정보 바로가기",
+      headingText: "내 인격 분류 리뉴얼",
+      realeasedText: "새 시즌과 함께 새로워진 내 인격 분류를 만나보세요!",
+      linkPath: "/deck",
+      linkText: "내 인격 분류 바로가기",
     },
   ] as const;
 
