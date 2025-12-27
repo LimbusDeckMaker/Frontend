@@ -218,6 +218,7 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
               color="border-res-red"
               isLargeView={isLargeView}
               groupingType="keyword"
+              sinnerImagePosition="top-right"
             />
           )}
           {filteredOrange.length > 0 && (
@@ -227,6 +228,7 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
               color="border-res-orange"
               isLargeView={isLargeView}
               groupingType="keyword"
+              sinnerImagePosition="top-right"
             />
           )}
           {filteredYellow.length > 0 && (
@@ -236,6 +238,7 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
               color="border-res-yellow"
               isLargeView={isLargeView}
               groupingType="keyword"
+              sinnerImagePosition="top-right"
             />
           )}
           {filteredGreen.length > 0 && (
@@ -245,6 +248,7 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
               color="border-res-green"
               isLargeView={isLargeView}
               groupingType="keyword"
+              sinnerImagePosition="top-right"
             />
           )}
           {filteredBlue.length > 0 && (
@@ -254,6 +258,7 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
               color="border-res-blue"
               isLargeView={isLargeView}
               groupingType="keyword"
+              sinnerImagePosition="top-right"
             />
           )}
           {filteredNavy.length > 0 && (
@@ -263,6 +268,7 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
               color="border-res-navy"
               isLargeView={isLargeView}
               groupingType="keyword"
+              sinnerImagePosition="top-right"
             />
           )}
           {filteredPurple.length > 0 && (
@@ -272,6 +278,7 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
               color="border-res-purple"
               isLargeView={isLargeView}
               groupingType="keyword"
+              sinnerImagePosition="top-right"
             />
           )}
           {filteredEtc.length > 0 && (
@@ -281,6 +288,7 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
               color="border-black"
               isLargeView={isLargeView}
               groupingType="keyword"
+              sinnerImagePosition="top-right"
             />
           )}
         </>
@@ -297,6 +305,7 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
                 color=""
                 isLargeView={isLargeView}
                 groupingType="sinner"
+                sinnerImagePosition="none"
               />
             );
           })}

@@ -10,6 +10,7 @@ interface MyIdentityCardProps {
   color: string;
   isLargeView?: boolean;
   groupingType: "keyword" | "sinner"; // Add new prop
+  sinnerImagePosition?: "top-right" | "bottom-right" | "none";
 }
 
 const MyIdentityCard = ({
@@ -17,6 +18,7 @@ const MyIdentityCard = ({
   title,
   isLargeView,
   groupingType,
+  sinnerImagePosition,
 }: MyIdentityCardProps) => {
   let imageSrc = "";
   if (groupingType === "keyword" && title !== "기타") {
@@ -53,9 +55,11 @@ const MyIdentityCard = ({
             <SortIdentityCard key={identity.id} identity={identity} />
           ) : (
             <IdentityCard
+              forceBorder={true}
               key={identity.id}
               identity={identity}
               groupingType={groupingType}
+              sinnerImagePosition={sinnerImagePosition}
             />
           )
         )}

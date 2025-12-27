@@ -14,7 +14,7 @@ const MainCarousel = () => {
 
   const banners = [
     {
-      imageUrl: "/assets/PV.webp",
+      imageUrl: "/assets/9PV.webp",
       spanText: "",
       headingText: "내 인격 분류 리뉴얼",
       realeasedText: "새 시즌과 함께 새로워진 내 인격 분류를 만나보세요!",
