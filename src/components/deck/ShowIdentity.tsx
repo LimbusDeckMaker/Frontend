@@ -12,12 +12,7 @@ import MyIdentityCard from "./MyIdentityCard";
 import { Button, Tooltip } from "@material-tailwind/react";
 import { Identity } from "@/interfaces/identity";
 import { useState } from "react";
-import {
-  FaExpand,
-  FaCompress,
-  FaCheckCircle,
-  FaRegCircle,
-} from "react-icons/fa";
+import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
 import sinnersData from "@/constants/sinners.json";
 
 interface ShowIdentityProps {
@@ -124,7 +119,7 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
 ※특정 키워드가 없거나, 잘 사용되지않는 인격은 기타 키워드로 분류됩니다.
 ※분류상 앞에 있는 인격 사용을 권장하며, 키워드별 인격 분류표에 존재하지않는 경우 추천도가 낮은 인격입니다.
 ※해당 이미지를 저장하여 커뮤니티에 관련한 질문을 하는 것도 도움이 됩니다.
-※키워드로 볼 경우 마우스를 올리면 인격 명칭을 확인할 수 있습니다.`}
+※수감자로 볼 경우 마우스를 올리면 인격 명칭을 확인할 수 있습니다.`}
               </p>
             </div>
           }
@@ -172,9 +167,9 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
           </p>
 
           {isLargeView ? (
-            <FaCompress className="text-primary-100" />
+            <FaRegCircle className="text-primary-100" />
           ) : (
-            <FaExpand className="text-primary-100" />
+            <FaCheckCircle className="text-primary-100" />
           )}
         </Button>
         <Button
@@ -201,7 +196,7 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
 ※특정 키워드가 없거나, 잘 사용되지않는 인격은 기타 키워드로 분류됩니다.
 ※분류상 앞에 있는 인격 사용을 권장하며, 키워드별 인격 분류표에 존재하지않는 경우 추천도가 낮은 인격입니다.
 ※해당 이미지를 저장하여 커뮤니티에 관련한 질문을 하는 것도 도움이 됩니다.
-※키워드로 볼 경우 마우스를 올리면 인격 명칭을 확인할 수 있습니다.`}
+※수감자로 볼 경우 마우스를 올리면 인격 명칭을 확인할 수 있습니다.`}
                 </p>
               </div>
             }

@@ -73,28 +73,26 @@ const IdentityCard = ({
 
             <div className="absolute top-0 left-0 z-20 flex flex-col p-1 gap-1">
               {belongingKeywords.map((kw) => (
-                <Image
-                  key={kw}
-                  src={`/assets/keyword/${kw}.webp`}
-                  alt={kw}
-                  width={20}
-                  height={20}
-                  className="h-5 w-5"
-                  priority={false}
-                />
+                <div key={kw} className="relative inline-block h-5 w-5">
+                  <div
+                    className="absolute inset-[-6px] -z-10 rounded-full overflow-hidden"
+                    style={{
+                      background:
+                        "radial-gradient(circle at 65% 40%, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.7) 60%, transparent 85%)",
+                      filter: "blur(4px)",
+                    }}
+                  />
+                  <Image
+                    src={`/assets/keyword/${kw}.webp`}
+                    alt={kw}
+                    width={20}
+                    height={20}
+                    className="h-5 w-5"
+                    priority={false}
+                  />
+                </div>
               ))}
             </div>
-
-            {identity.grade && (
-              <Image
-                src={`/assets/common/${identity.grade}.webp`}
-                alt={`Grade ${identity.grade}`}
-                width={30}
-                height={30}
-                className="absolute top-0 right-0 z-20 h-[25px] w-auto"
-                priority={false}
-              />
-            )}
             {(() => {
               const sinnerIdx =
                 sinnersData.findIndex((s) => s.name === identity.character) + 1;
