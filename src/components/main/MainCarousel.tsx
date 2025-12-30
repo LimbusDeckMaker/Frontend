@@ -14,13 +14,12 @@ const MainCarousel = () => {
 
   const banners = [
     {
-      imageUrl:
-        "https://d33wpd0jv6m86d.cloudfront.net/료슈/Identity/홍원 방랑무사/10413_gacksung.webp",
+      imageUrl: "/assets/9PV.webp",
       spanText: "",
-      headingText: "[길](이)가 같으니, 거들어주지.",
-      realeasedText: "홍원 방랑무사 료슈 추가",
-      linkPath: "/identity/166",
-      linkText: "인격 정보 바로가기",
+      headingText: "내 인격 분류 리뉴얼",
+      realeasedText: "새 시즌과 함께 새로워진 내 인격 분류를 만나보세요!",
+      linkPath: "/deck",
+      linkText: "내 인격 분류 바로가기",
     },
   ] as const;
 
