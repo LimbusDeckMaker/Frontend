@@ -10,6 +10,7 @@ import SlidingPanel from "./SlidingPanel";
 import HeaderButton from "./HeaderButton";
 import GameStatus from "../game/GameStatus";
 import EncounterImage from "./EncounterImage";
+import ClashInfo from "./ClashInfo";
 
 export default function GameplayLayout() {
   const [stats, setStats] = useState({ hp: 80, mp: 50, str: 20 });
@@ -43,12 +44,15 @@ export default function GameplayLayout() {
         <EncounterImage />
 
         {/* 오른쪽 하단 */}
-        <div className="flex flex-col min-h-0 p-4 rounded-[4px] relative bg-[#281910]">
-          <DialogBox choicesOpen={choicesOpen} />
-          <ChoiceList
-            open={choicesOpen}
-            onToggle={() => setChoicesOpen(!choicesOpen)}
-          />
+        <div className="flex flex-col min-h-0 ">
+          <ClashInfo />
+          <div className="rounded-[4px] relative bg-[#281910] overflow-hidden">
+            <DialogBox choicesOpen={choicesOpen} />
+            <ChoiceList
+              open={choicesOpen}
+              onToggle={() => setChoicesOpen(!choicesOpen)}
+            />
+          </div>
         </div>
       </div>
 

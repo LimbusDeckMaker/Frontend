@@ -1,7 +1,7 @@
 "use client";
 
 export default function DialogBox({ choicesOpen }: { choicesOpen: boolean }) {
-  const longText =`"
+  const longText = `"
 동해물과 백두산이 마르고 닳도록
 하느님이 보우하사 우리나라 만세
 무궁화 삼천리 화려 강산
@@ -25,13 +25,13 @@ export default function DialogBox({ choicesOpen }: { choicesOpen: boolean }) {
 
   return (
     <div
-      className="transition-all duration-500 h-full text-lg  text-[#ffd7ac] p-4 rounded-lg overflow-y-auto"
+      className="transition-all duration-500 w-full text-lg  text-[#ffd7ac] p-4 rounded-lg overflow-y-auto"
       style={{
         flexGrow: 1,
         flexShrink: 1,
         minHeight: 0,
-        scrollbarWidth: 'thin',
-        scrollbarColor: '#c89b6d #2e1e13'
+        scrollbarWidth: "thin",
+        scrollbarColor: "#c89b6d #2e1e13",
       }}
     >
       <p className="leading-relaxed whitespace-pre-line">{longText}</p>

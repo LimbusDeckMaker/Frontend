@@ -32,12 +32,12 @@
   src: url("../../public/fonts/SEBANG Gothic.ttf") format("truetype");
 }
 
-/* @font-face {
+@font-face {
   font-family: "ExcelsiorSans";
   src: url("/fonts/ExcelsiorSans.ttf") format("truetype");
 }
 
-@font-face {
+/* @font-face {
   font-family: "BebasKai";
   src: url("./assets/fonts/BebasKai.ttf") format("truetype");
 } */
@@ -67,6 +67,12 @@
 
 input[type="search"]::-webkit-search-cancel-button {
   display: none;
+}
+
+@layer components {
+  .font-excelsior {
+    font-family: "ExcelsiorSans", sans-serif;
+  }
 }
 
 @layer utilities {
