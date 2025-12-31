@@ -14,6 +14,25 @@ const MainCarousel = () => {
 
   const banners = [
     {
+      imageUrl:
+        "https://d33wpd0jv6m86d.cloudfront.net/파우스트/Identity/검지 수행자: [쪽지]/10214_gacksung.webp",
+      spanText: "",
+      headingText:
+        "지령의 뜻에 호기심을 가질 순 있습니다. 절대적이니, 수행할 뿐.",
+      realeasedText: "검지 수행자: [쪽지] 파우스트 추가",
+      linkPath: "/identity/169",
+      linkText: "인격 정보 바로가기",
+    },
+    {
+      imageUrl:
+        "https://d33wpd0jv6m86d.cloudfront.net/오티스/Identity/LCA 우제트 선봉 3팀 팀장/11114_gacksung.webp",
+      spanText: "",
+      headingText: "전술 시야 전개. [우제트]의 눈으로.",
+      realeasedText: "LCA 우제트 선봉 3팀 팀장 오티스 추가",
+      linkPath: "/identity/168",
+      linkText: "인격 정보 바로가기",
+    },
+    {
       imageUrl: "/assets/9PV.webp",
       spanText: "",
       headingText: "내 인격 분류 리뉴얼",
