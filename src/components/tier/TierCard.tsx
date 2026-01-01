@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 const TierCard = ({ data, isSync }: { data: TierData; isSync: boolean }) => {
-  const SEASON = 6;
+  const SEASON = 7;
 
   const item = data;
 
