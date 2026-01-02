@@ -57,6 +57,11 @@ interface GameStatusState {
   mindMax: number;
 }
 
+interface ClashState {
+  isClashing: boolean;
+  triggerClash: boolean;
+}
+
 interface StoreState {
   optionsState: IdentityOptions;
   egoOptionsState: EgoOptions;
@@ -64,6 +69,7 @@ interface StoreState {
   synchronizationState: Synchronization;
   identityState: IdentityState;
   gameStatusState: GameStatusState;
+  clashState: ClashState;
   setOptionsState: (options: IdentityOptions) => void;
   setEgoOptionsState: (options: EgoOptions) => void;
   setPassiveOptionState: (options: PasiveOptions) => void;
@@ -71,6 +77,7 @@ interface StoreState {
   setIdentityState: (state: IdentityState) => void;
   setHp: (hp: number) => void;
   setMind: (mind: number) => void;
+  setClashState: (state: Partial<ClashState>) => void;
 }
 
 const useStore = create<StoreState>((set) => ({
@@ -122,6 +129,10 @@ const useStore = create<StoreState>((set) => ({
     mind: 45,
     mindMax: 45,
   },
+  clashState: {
+    isClashing: false,
+    triggerClash: false,
+  },
   setOptionsState: (options) => set({ optionsState: options }),
   setEgoOptionsState: (options) => set({ egoOptionsState: options }),
   setPassiveOptionState: (options) => set({ passiveOptionsState: options }),
@@ -135,6 +146,8 @@ const useStore = create<StoreState>((set) => ({
     set((state) => ({
       gameStatusState: { ...state.gameStatusState, mind },
     })),
+  setClashState: (clashState) =>
+    set((state) => ({ clashState: { ...state.clashState, ...clashState } })),
 }));
 
 export default useStore;

@@ -1,8 +1,130 @@
-// c:\Users\Jiho Park\Github\Frontend\src\components\webgame\ClashInfo.tsx
+"use client";
 
-import React from "react";
+import { useEffect, useRef, useCallback } from "react";
+import useStore from "@/zustand/store";
 
-export default function ClashInfo() {
+export default function ClashInfo({ char1Count = 3 }: { char1Count?: number }) {
+  const {
+    gameStatusState: { mind: char1Sanity },
+    clashState: { triggerClash },
+    setClashState,
+  } = useStore();
+
+  const char1HeadsProbability = (2 / 225) * char1Sanity + 0.5;
+
+  const char1CoinsRef = useRef<HTMLDivElement>(null);
+  const flipAudioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    flipAudioRef.current = new Audio("/assets/sound/cointoss/coin_flip.wav");
+    return () => {
+      flipAudioRef.current?.pause();
+    };
+  }, []);
+
+  const createCoin = useCallback(() => {
+    const wrapper = document.createElement("div");
+    wrapper.style.perspective = "1000px";
+    wrapper.style.flexShrink = "0";
+
+    const coin = document.createElement("div");
+    coin.className = "coin";
+    coin.style.width = "60px";
+    coin.style.height = "60px";
+    coin.style.position = "relative";
+    coin.style.transformStyle = "preserve-3d";
+    coin.style.transition = "transform 0.1s";
+
+    const front = document.createElement("div");
+    front.style.position = "absolute";
+    front.style.width = "100%";
+    front.style.height = "100%";
+    front.style.backfaceVisibility = "hidden";
+    front.style.borderRadius = "50%";
+    front.style.backgroundImage = "url(/assets/coin/BattleUI_NewCoin.png)";
+    front.style.backgroundSize = "400%";
+    front.style.backgroundPosition = "0% 0%";
+
+    const back = document.createElement("div");
+    back.style.position = "absolute";
+    back.style.width = "100%";
+    back.style.height = "100%";
+    back.style.backfaceVisibility = "hidden";
+    back.style.borderRadius = "50%";
+    back.style.transform = "rotateY(180deg)";
+    back.style.backgroundImage = "url(/assets/coin/BattleUI_NewCoin.png)";
+    back.style.backgroundSize = "400%";
+    back.style.backgroundPosition = "33.33% 0%";
+
+    coin.appendChild(front);
+    coin.appendChild(back);
+    wrapper.appendChild(coin);
+    return wrapper;
+  }, []);
+
+  const setupCoins = useCallback(() => {
+    if (!char1CoinsRef.current) return;
+    char1CoinsRef.current.innerHTML = "";
+    for (let i = 0; i < char1Count; i++) {
+      char1CoinsRef.current.appendChild(createCoin());
+    }
+  }, [char1Count, createCoin]);
+
+  useEffect(() => {
+    setupCoins();
+  }, [setupCoins]);
+
+  const flipCoin = useCallback(
+    (coin: HTMLElement, isHeads: boolean): Promise<boolean> => {
+      return new Promise((resolve) => {
+        const totalRotation = isHeads ? 1800 : 1980;
+        const keyframeName = `flip${Date.now()}${Math.random()
+          .toString()
+          .replace(".", "")}`;
+        const style = document.createElement("style");
+        style.textContent = `@keyframes ${keyframeName} { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(${totalRotation}deg); } }`;
+        document.head.appendChild(style);
+        coin.style.animation = `${keyframeName} 800ms ease-in-out`;
+        setTimeout(() => {
+          coin.style.animation = "";
+          const finalRotation = isHeads ? 0 : 180;
+          coin.style.transform = `rotateY(${finalRotation}deg)`;
+          document.head.removeChild(style);
+          new Audio(
+            isHeads
+              ? "/assets/sound/cointoss/coin_success.wav"
+              : "/assets/sound/cointoss/coin_fail.wav"
+          ).play();
+          resolve(isHeads);
+        }, 800);
+      });
+    },
+    []
+  );
+
+  const startClash = useCallback(async () => {
+    flipAudioRef.current?.play();
+    const char1Coins = Array.from(
+      char1CoinsRef.current?.querySelectorAll(".coin") || []
+    ) as HTMLElement[];
+    char1Coins.forEach((coin) => (coin.style.transform = "rotateY(0deg)"));
+    const overlapDelay = 250;
+    for (let i = 0; i < char1Coins.length; i++) {
+      const isHeads = Math.random() < char1HeadsProbability;
+      flipCoin(char1Coins[i], isHeads);
+      if (i < char1Coins.length - 1)
+        await new Promise((r) => setTimeout(r, overlapDelay));
+    }
+    setTimeout(() => setClashState({ isClashing: false }), 800);
+  }, [char1HeadsProbability, flipCoin, setClashState]);
+
+  useEffect(() => {
+    if (triggerClash) {
+      setClashState({ triggerClash: false });
+      startClash();
+    }
+  }, [triggerClash, startClash, setClashState]);
+
   return (
     <div className="w-full bg-primary-200 rounded-md p-3 mb-3 ">
       {/* 상단: 판정 성공 요구치 */}
@@ -21,7 +143,7 @@ export default function ClashInfo() {
       {/* 하단: 플레이어 스탯 및 코인 */}
       <div className="flex justify-between items-end bg-primary-400 p-3 rounded-md">
         <div className="flex flex-col">
-          <div className="text-primary-100 font-bold text-lg ">
+          <div className="text-primary-100 font-bold text-xl ">
             플레이어 합 능력치
           </div>
           <div className="flex items-center gap-2">
@@ -41,23 +163,12 @@ export default function ClashInfo() {
           </div>
         </div>
 
-        {/* 코인 아이콘 (팔각형) */}
-        <div className="flex gap-1.5">
-          {[1, 2, 3].map((_, i) => (
-            <div key={i} className="relative w-10 h-10">
-              <svg
-                viewBox="0 0 100 100"
-                className="w-full h-full drop-shadow-sm"
-              >
-                <polygon
-                  points="30,0 70,0 100,30 100,70 70,100 30,100 0,70 0,30"
-                  fill="#ffd7ac"
-                  stroke="#6b4e31"
-                  strokeWidth="5"
-                />
-              </svg>
-            </div>
-          ))}
+        {/* 코인 애니메이션 영역 */}
+        <div className="flex flex-col items-end gap-2">
+          <div
+            ref={char1CoinsRef}
+            className="flex gap-1.5 h-[60px] items-center"
+          ></div>
         </div>
       </div>
     </div>
