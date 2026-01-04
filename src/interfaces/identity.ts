@@ -22,7 +22,7 @@ export interface TierData {
   beforeZoomImage?: string;
   afterZoomImage?: string;
   grade: "S" | "A" | "B";
-  type: "통상" | "이벤트" | "발푸르기스의 밤";
+  type: "통상" | "이벤트" | "발푸르기스의 밤" | "상시";
   keywordType: string[];
   beforeSeason: boolean;
   sinnerName: string;
