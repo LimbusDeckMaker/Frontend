@@ -56,6 +56,19 @@ export default function ClashInfo({ char1Count = 3 }: { char1Count?: number }) {
     back.style.backgroundSize = "400%";
     back.style.backgroundPosition = "33.33% 0%";
 
+    const crack = document.createElement("div");
+    crack.className = "coin-crack";
+    crack.style.position = "absolute";
+    crack.style.width = "100%";
+    crack.style.height = "100%";
+    crack.style.backgroundImage = "url(/assets/coin/class_image.png)";
+    crack.style.backgroundSize = "cover";
+    crack.style.opacity = "0";
+    crack.style.transition = "opacity 0.2s ease-in";
+    crack.style.pointerEvents = "none";
+    crack.style.borderRadius = "50%";
+    back.appendChild(crack);
+
     coin.appendChild(front);
     coin.appendChild(back);
     wrapper.appendChild(coin);
@@ -89,6 +102,12 @@ export default function ClashInfo({ char1Count = 3 }: { char1Count?: number }) {
           coin.style.animation = "";
           const finalRotation = isHeads ? 0 : 180;
           coin.style.transform = `rotateY(${finalRotation}deg)`;
+
+          const crack = coin.querySelector(".coin-crack") as HTMLElement;
+          if (crack && !isHeads) {
+            crack.style.opacity = "1";
+          }
+
           document.head.removeChild(style);
           new Audio(
             isHeads
@@ -107,7 +126,13 @@ export default function ClashInfo({ char1Count = 3 }: { char1Count?: number }) {
     const char1Coins = Array.from(
       char1CoinsRef.current?.querySelectorAll(".coin") || []
     ) as HTMLElement[];
-    char1Coins.forEach((coin) => (coin.style.transform = "rotateY(0deg)"));
+    char1Coins.forEach((coin) => {
+      coin.style.transform = "rotateY(0deg)";
+      const crack = coin.querySelector(".coin-crack") as HTMLElement;
+      if (crack) {
+        crack.style.opacity = "0";
+      }
+    });
     const overlapDelay = 250;
     for (let i = 0; i < char1Coins.length; i++) {
       const isHeads = Math.random() < char1HeadsProbability;
