@@ -1,7 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useCallback } from "react";
+import { useEffect, useRef, useCallback, useState } from "react";
 import useStore from "@/zustand/store";
+
+const normalValue = 8;
+const coinValue = 4;
+const coinNum = 3;
+const opponentValue = 16;
 
 export default function ClashInfo({ char1Count = 3 }: { char1Count?: number }) {
   const {
@@ -11,6 +16,48 @@ export default function ClashInfo({ char1Count = 3 }: { char1Count?: number }) {
   } = useStore();
 
   const char1HeadsProbability = (2 / 225) * char1Sanity + 0.5;
+
+  const [resultOverride, setResultOverride] = useState<{
+    text: string;
+    color: string;
+  } | null>(null);
+  const [displayValue, setDisplayValue] = useState(opponentValue);
+
+  const getClashResult = useCallback(() => {
+    const p = char1HeadsProbability; // mind 기반
+    const q = 1 - p;
+
+    let adv = 0; // 우세(이득)
+    let bal = 0; // 균형
+    let dis = 0; // 불리
+
+    // n=3 이항계수: C(3,0)=1, C(3,1)=3, C(3,2)=3, C(3,3)=1
+    const coeffs = [1, 3, 3, 1];
+
+    for (let k = 0; k <= coinNum; k++) {
+      // k = 앞면(성공) 개수
+      const prob = coeffs[k] * Math.pow(p, k) * Math.pow(q, coinNum - k);
+
+      // 우리의 합계값 = 기본(4) + k*(코인값 2)
+      const val = normalValue + k * coinValue;
+
+      if (val > opponentValue) adv += prob;
+      else if (val === opponentValue) bal += prob;
+      else dis += prob;
+    }
+
+    // ✅ 추가된 2가지 상태
+    if (adv >= 0.7) return { text: "매우 우세", color: "text-cyan-600" };
+    if (dis >= 0.7) return { text: "매우 불리", color: "text-red-900" };
+
+    // 기존 3가지 상태(가장 큰 확률)
+    const maxProb = Math.max(adv, bal, dis);
+    if (maxProb === adv) return { text: "우세", color: "text-blue-500" };
+    if (maxProb === bal) return { text: "균형", color: "text-yellow-500" };
+    return { text: "불리", color: "text-orange-600" };
+  }, [char1HeadsProbability]);
+
+  const clashResult = resultOverride || getClashResult();
 
   const char1CoinsRef = useRef<HTMLDivElement>(null);
   const flipAudioRef = useRef<HTMLAudioElement | null>(null);
@@ -59,10 +106,12 @@ export default function ClashInfo({ char1Count = 3 }: { char1Count?: number }) {
     const crack = document.createElement("div");
     crack.className = "coin-crack";
     crack.style.position = "absolute";
-    crack.style.width = "100%";
-    crack.style.height = "100%";
+    crack.style.width = "80%";
+    crack.style.height = "80%";
+    crack.style.top = "10%";
+    crack.style.left = "10%";
     crack.style.backgroundImage = "url(/assets/coin/class_image.png)";
-    crack.style.backgroundSize = "cover";
+    crack.style.backgroundSize = "100% 100%";
     crack.style.opacity = "0";
     crack.style.transition = "opacity 0.2s ease-in";
     crack.style.pointerEvents = "none";
@@ -133,18 +182,39 @@ export default function ClashInfo({ char1Count = 3 }: { char1Count?: number }) {
         crack.style.opacity = "0";
       }
     });
+
+    setDisplayValue(normalValue);
+
     const overlapDelay = 250;
+    let currentHeads = 0;
+    const promises: Promise<void>[] = [];
+
     for (let i = 0; i < char1Coins.length; i++) {
       const isHeads = Math.random() < char1HeadsProbability;
-      flipCoin(char1Coins[i], isHeads);
+
+      const p = flipCoin(char1Coins[i], isHeads).then(() => {
+        if (isHeads) {
+          currentHeads++;
+          setDisplayValue(normalValue + currentHeads * coinValue);
+        }
+      });
+      promises.push(p);
+
       if (i < char1Coins.length - 1)
         await new Promise((r) => setTimeout(r, overlapDelay));
     }
+
+    await Promise.all(promises);
+
+    const { text: resultText, color: resultColor } = getClashResult();
+    setResultOverride({ text: resultText, color: resultColor });
+
     setTimeout(() => setClashState({ isClashing: false }), 800);
-  }, [char1HeadsProbability, flipCoin, setClashState]);
+  }, [char1HeadsProbability, flipCoin, setClashState, getClashResult]);
 
   useEffect(() => {
     if (triggerClash) {
+      setResultOverride(null);
       setClashState({ triggerClash: false });
       startClash();
     }
@@ -158,9 +228,13 @@ export default function ClashInfo({ char1Count = 3 }: { char1Count?: number }) {
           판정 성공 요구치
         </h3>
         <div className="flex items-center gap-2">
-          <span className="text-red-900 font-bold text-base">매우 불리</span>
-          <span className="text-red-900 text-3xl font-black leading-none font-excelsior">
-            25
+          <span className={`${clashResult.color} font-bold text-base`}>
+            {clashResult.text}
+          </span>
+          <span
+            className={`${clashResult.color} text-3xl font-black leading-none font-excelsior`}
+          >
+            {displayValue}
           </span>
         </div>
       </div>
@@ -174,11 +248,15 @@ export default function ClashInfo({ char1Count = 3 }: { char1Count?: number }) {
           <div className="flex items-center gap-2">
             <span className="text-xl font-bold">
               <span className="text-primary-200">기본</span>{" "}
-              <span className="text-primary-100 font-excelsior">10</span>
+              <span className="text-primary-100 font-excelsior">
+                {normalValue}
+              </span>
             </span>
             <span className="text-xl font-bold">
               <span className="text-primary-200">코인</span>{" "}
-              <span className="text-primary-100 font-excelsior">+5</span>
+              <span className="text-primary-100 font-excelsior">
+                +{coinValue}
+              </span>
             </span>
             {/* 코인 위력 표시 (네모) */}
             <div className="flex gap-1 ml-1">

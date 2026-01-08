@@ -12,7 +12,7 @@ export default function WebGame() {
         <GameplayLayout />;
         <WebGameClient />
       </div>
-      <CoinTossAnimation char1Count={3} />
+      <CoinTossAnimation  />
     </>
   );
 }
