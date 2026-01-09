@@ -17,8 +17,8 @@ const MainCarousel = () => {
       imageUrl:
         "https://d33wpd0jv6m86d.cloudfront.net/돈키호테/Identity/검지 개화 E.G.O::대행/10314_normal.webp",
       spanText: "",
-      headingText: "이것 또한 @#$#: 가 속삭여준 지령의 뜻",
-      realeasedText: "검지 @#$#: [단말기] 돈키호테 추가",
+      headingText: "이것 또한 마법의 [삐삐님](이)가 속삭여준 지령의 뜻",
+      realeasedText: "검지 대행자 - 개화 E.G.O::대행돈키호테 추가",
       linkPath: "/identity/170",
       linkText: "인격 정보 바로가기",
     },
