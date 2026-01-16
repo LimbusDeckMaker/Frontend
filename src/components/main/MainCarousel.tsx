@@ -15,20 +15,21 @@ const MainCarousel = () => {
   const banners = [
     {
       imageUrl:
-        "https://d33wpd0jv6m86d.cloudfront.net/돈키호테/Identity/검지 개화 E.G.O::대행/10314_normal.webp",
+        "https://d33wpd0jv6m86d.cloudfront.net/료슈/EGO/삼천대세계 [三千大世界]/20409_cg.webp",
       spanText: "",
-      headingText: "이것 또한 마법의 [삐삐님](이)가 속삭여준 지령의 뜻",
-      realeasedText: "검지 대행자 - 개화 E.G.O::대행돈키호테 추가",
-      linkPath: "/identity/170",
-      linkText: "인격 정보 바로가기",
+      headingText: "꼬일 대로 꼬이고 꼬여, 엮여 만들어진 번데기. 실.삶 세상.",
+      realeasedText: "삼천대세계 [三千大世界] 료슈 추가",
+      linkPath: "/ego/121",
+      linkText: "에고 정보 바로가기",
     },
     {
-      imageUrl: "/assets/9PV.webp",
+      imageUrl:
+        "https://d33wpd0jv6m86d.cloudfront.net/이상/EGO/삼천대세계 [三千大世界]/20108_cg.webp",
       spanText: "",
-      headingText: "내 인격 분류 리뉴얼",
-      realeasedText: "새 시즌과 함께 새로워진 내 인격 분류를 만나보세요!",
-      linkPath: "/deck",
-      linkText: "내 인격 분류 바로가기",
+      headingText: "가루된 나의 [역사](은)는 기어이! 흩어져 소멸… 하리라.",
+      realeasedText: "삼천대세계 [三千大世界] 이상 추가",
+      linkPath: "/ego/120",
+      linkText: "에고 정보 바로가기",
     },
   ] as const;
 
