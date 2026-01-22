@@ -15,21 +15,12 @@ const MainCarousel = () => {
   const banners = [
     {
       imageUrl:
-        "https://d33wpd0jv6m86d.cloudfront.net/료슈/EGO/삼천대세계 [三千大世界]/20409_cg.webp",
+        "https://d33wpd0jv6m86d.cloudfront.net/이스마엘/Identity/거미집 중지 제자/10814_gacksung.webp",
       spanText: "",
-      headingText: "꼬일 대로 꼬이고 꼬여, 엮여 만들어진 번데기. 실.삶 세상.",
-      realeasedText: "삼천대세계 [三千大世界] 료슈 추가",
-      linkPath: "/ego/121",
-      linkText: "에고 정보 바로가기",
-    },
-    {
-      imageUrl:
-        "https://d33wpd0jv6m86d.cloudfront.net/이상/EGO/삼천대세계 [三千大世界]/20108_cg.webp",
-      spanText: "",
-      headingText: "가루된 나의 [역사](은)는 기어이! 흩어져 소멸… 하리라.",
-      realeasedText: "삼천대세계 [三千大世界] 이상 추가",
-      linkPath: "/ego/120",
-      linkText: "에고 정보 바로가기",
+      headingText: "아, 죽이기 전에 [사인]도 받아뒀어야 했는데…",
+      realeasedText: "거미집 중지 제자 이스마엘 추가",
+      linkPath: "/identity/171",
+      linkText: "인격 정보 바로가기",
     },
   ] as const;
 
