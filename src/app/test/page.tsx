@@ -1,139 +1,45 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { getIdentityDetail } from "@/api/detailAPI";
-import { useQuery } from "@tanstack/react-query";
-import { Main_Keys } from "@/constants/queryKeys";
-import { getYoutube } from "@/api/mainApi";
+import React from "react";
+import { Button } from "@/ui/Button/Button";
 
-const TestPage = () => {
-  interface IdentityData {
-    id: number;
-    character: string;
-    name: string;
-    beforeImage: string;
-    beforeZoomImage: string;
-    afterImage: string;
-    afterZoomImage: string;
-    afterProfileImage: string;
-    affiliation: string;
-    grade: number;
-    season: number;
-    releaseDate: string;
-    obtainingMethod: string;
-    resistance: string[];
-    keyword: string[];
-    status: {
-      life: string;
-      speed: string;
-      defend: string;
-    };
-    identitySkill1s: Skill[];
-    identitySkill2s: Skill[];
-    identitySkill3s: Skill[];
-    identityDefSkills: Skill[];
-    identityPassives: Passive[];
-  }
-
-  interface Skill {
-    name: string;
-    power: string;
-    type: string;
-    resource: string;
-    skillSeq: number;
-    quantity: number | null;
-    skillPower: number;
-    coinPower: number;
-    coinNum: number;
-    atkWeight: number;
-    level: number;
-    normalEffect: string;
-    coin1Effect: string;
-    coin2Effect: string;
-    coin3Effect: string;
-    coin4Effect: string;
-    coin5Effect: string;
-  }
-
-  interface Passive {
-    name: string;
-    isMain: boolean;
-    resource: string;
-    resQuantity: number;
-    activeCond: string;
-    effect: string;
-    level: number;
-  }
-
-  interface ApiError {
-    message: string;
-    status?: number;
-  }
-
-  const [identityData, setIdentityData] = useState<IdentityData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<ApiError | null>(null);
-  const [videoId, setVideoId] = useState<string>("");
-
-  const { data } = useQuery({
-    queryKey: Main_Keys.youtube,
-    queryFn: getYoutube,
-    staleTime: 1000 * 60 * 30,
-    refetchOnWindowFocus: false,
-    placeholderData: {
-      videoId: "HTRQgFYCXHY", // 기본값 설정
-    },
-  });
-
-  useEffect(() => {
-    const fetchYoutube = async () => {
-      try {
-        const data = await getYoutube();
-        setVideoId(data.videoId);
-      } catch (err) {
-        if (err instanceof Error) {
-          setError({ message: err.message });
-        } else {
-          setError({ message: "An unknown error occurred" });
-        }
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchYoutube();
-  }, []);
-  console.log(typeof videoId);
-  console.log(typeof data?.videoId);
-
-  useEffect(() => {
-    const fetchIdentityDetail = async () => {
-      try {
-        const data = await getIdentityDetail(133);
-        setIdentityData(data);
-      } catch (err) {
-        if (err instanceof Error) {
-          setError({ message: err.message });
-        } else {
-          setError({ message: "An unknown error occurred" });
-        }
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchIdentityDetail();
-  }, []);
-
-  if (loading) return <div>Loading...</div>;
-  if (error) return <div>Error: {error.message}</div>;
+export default function ButtonDemoPage() {
+  const handleClick = () => {
+    alert("버튼이 클릭되었습니다!");
+  };
 
   return (
-    <div>
-      <h1>Identity Detail</h1>
-      <pre>{JSON.stringify(identityData, null, 2)}</pre>
-    </div>
-  );
-};
+    <main className="flex min-h-screen flex-col items-center justify-center gap-8 p-24 bg-white">
+      <h1 className="text-3xl font-bold text-gray-900">Button 컴포넌트 예시</h1>
 
-export default TestPage;
+      <div className="flex flex-col gap-4 items-center">
+        <h2 className="text-xl font-semibold text-gray-700">Primary 버튼</h2>
+        <Button primary label="Primary Button" onClick={handleClick} />
+      </div>
+
+      <div className="flex flex-col gap-4 items-center">
+        <h2 className="text-xl font-semibold text-gray-700">
+          Secondary 버튼 (기본)
+        </h2>
+        <Button label="Secondary Button" onClick={handleClick} />
+      </div>
+
+      <div className="flex flex-col gap-4 items-center">
+        <h2 className="text-xl font-semibold text-gray-700">사이즈별 버튼</h2>
+        <div className="flex gap-4 items-center">
+          <Button size="small" label="Small" />
+          <Button size="medium" label="Medium" />
+          <Button size="large" label="Large" />
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-4 items-center">
+        <h2 className="text-xl font-semibold text-gray-700">커스텀 배경색</h2>
+        <div className="flex gap-4">
+          <Button label="Green" backgroundColor="#4caf50" />
+          <Button label="Red" backgroundColor="#f44336" />
+        </div>
+      </div>
+    </main>
+  );
+}
