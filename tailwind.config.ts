@@ -50,14 +50,16 @@ module.exports = withMT({
       },
 
       /**
-       * Font Family
-       * - 패밀리는 최소화
-       * - 굵기는 Tailwind font-weight로 제어
+       * Font Family (이전 설정 그대로 유지)
        */
       fontFamily: {
-        sans: ["GmarketSans", "Roboto", "sans-serif"], // 기본 UI / 본문
-        title: ["KOTRA_BOLD", "GmarketSans", "sans-serif"], // 타이틀
-        number: ["HSSaemaul-Regular", "sans-serif"], // 숫자 전용
+        sans: ["GmarketSansMedium", "Roboto", "sans-serif"],
+        title: ["KOTRA_BOLD", "sans-serif"],
+        sansBold: ["GmarketSansBold", "sans-serif"],
+        sansLight: ["GmarketSansLight", "sans-serif"],
+        number: ["HSSaemaul-Regular", "sans-serif"],
+        eng: ["SEBANG Gothic", "sans-serif"],
+        content: ["SCDream5", "sans-serif"],
       },
 
       /**
