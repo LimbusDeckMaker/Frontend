@@ -2,24 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { fn } from "storybook/test";
 
 import { Input } from "./Input";
-
-// 아이콘 예시를 위한 SVG 컴포넌트
-const SearchIcon = (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <circle cx="11" cy="11" r="8" />
-    <path d="m21 21-4.3-4.3" />
-  </svg>
-);
+import { LuSearch } from "react-icons/lu"; // 아이콘 예시를 위해 임포트
 
 const meta = {
   title: "UI/Input",
@@ -100,14 +83,14 @@ export const Round: Story = {
 
 export const WithLeftIcon: Story = {
   args: {
-    leftIcon: SearchIcon,
+    leftIcon: <LuSearch />,
     placeholder: "왼쪽 아이콘 포함",
   },
 };
 
 export const WithRightIcon: Story = {
   args: {
-    rightIcon: SearchIcon,
+    rightIcon: <LuSearch />,
     placeholder: "오른쪽 아이콘 포함",
   },
 };
