@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { Button, Input, Tooltip, Spinner } from "@material-tailwind/react";
+import { Button, Tooltip, Spinner } from "@material-tailwind/react";
 import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
 import { LuSearch } from "react-icons/lu";
 import { getPassivePaginated } from "@/api/dictionaryPaginated.api";
@@ -11,6 +11,7 @@ import Filter from "./PassiveFilter";
 import { PassiveData } from "@/interfaces/passive";
 import { ApiError } from "@/interfaces/apiError";
 import PassiveThumbnailCard from "./PassiveThumnailCard";
+import { Input } from "@/ui/inputs/Input";
 
 interface FilterModalProps {
   openFilter: boolean;
@@ -210,25 +211,17 @@ const PassiveThumbnailList: React.FC = () => {
                 )}
               </Button>
             </Tooltip>
-            <div className="relative flex w-full gap-2 md:w-max">
+            <div className="w-full md:w-auto">
               <Input
                 type="search"
                 placeholder="이름으로 검색"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                containerProps={{
-                  className:
-                    "min-w-[100px] md:min-w-[200px] !bg-primary-400 !rounded-full !pt-1 !h-8 md:!h-10",
-                }}
-                className="!border-none pl-9 placeholder:text-primary-100 text-white focus:!border-primary-300 !focus:ring-0 !focus:outline-none !focus:ring-0 !focus:ring-offset-0 !focus:ring-offset-transparent !focus:border-transparent !focus:ring-transparent"
-                labelProps={{
-                  className: "before:content-none after:content-none",
-                }}
-                crossOrigin={undefined}
+                radius="round"
+                leftIcon={<LuSearch />}
+                bgColor="light"
+                className="!h-8 md:!h-10 w-full min-w-[100px] md:min-w-[200px] text-base"
               />
-              <div className="!absolute left-3 top-[8px]">
-                <LuSearch className="md:w-6 md:h-6" />
-              </div>
             </div>
           </div>
         </div>

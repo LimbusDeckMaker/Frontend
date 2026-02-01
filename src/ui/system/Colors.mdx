@@ -1,0 +1,106 @@
+import { Meta, ColorPalette, ColorItem } from "@storybook/addon-docs/blocks";
+
+<Meta title="System/Colors" />
+
+# Color Palette
+
+**단테의 빵과 수프** 프로젝트의 공식 색상 토큰 목록입니다.
+이 색상들은 테마 구성 및 UI 요소의 일관성을 유지하기 위해 사용됩니다.
+
+## 1. Primary Colors
+
+브랜드의 주요 아이덴티티를 형성하는 브라운 계열의 메인 컬러입니다.
+
+<ColorPalette>
+  <ColorItem
+    title="Primary"
+    subtitle="primary-*"
+    colors={{
+      "100": "#FFD7AC",
+      "200": "#996633",
+      "300": "#6D421A",
+      "400": "#3A2716",
+      "450": "#281910",
+      "500": "#170C0A",
+    }}
+  />
+</ColorPalette>
+
+## 2. Sinner Colors (수감자 고유 색상)
+
+각 수감자를 상징하는 고유한 색상 팔레트입니다.
+
+<ColorPalette>
+  <ColorItem
+    title="Sinners (1-6)"
+    subtitle="yi ~ hong"
+    colors={{
+      "이상 (yi)": "#D4E1E8",
+      "파우스트 (fau)": "#FFB1B4",
+      "돈키호테 (don)": "#FFEF23",
+      "료슈 (ryo)": "#CF0000",
+      "뫼르소 (meu)": "#293B95",
+      "홍루 (hong)": "#5BFFDE",
+    }}
+  />
+  <ColorItem
+    title="Sinners (7-12)"
+    subtitle="heath ~ greg"
+    colors={{
+      "히스클리프 (heath)": "#4E3076",
+      "이스마엘 (ish)": "#FF9500",
+      "로디온 (rodi)": "#820000",
+      "싱클레어 (sinc)": "#8B9C15",
+      "오티스 (outis)": "#325339",
+      "그레고르 (greg)": "#69350B",
+    }}
+  />
+</ColorPalette>
+
+## 3. Sin / Resistance Colors (죄악 및 저항)
+
+게임 내 죄악 속성 및 저항 수치를 나타내는 색상입니다.
+
+<ColorPalette>
+  <ColorItem
+    title="Sin Attributes"
+    subtitle="res-*"
+    colors={{
+      "분노 (red)": "#8A3126",
+      "색욕 (orange)": "#B3622E",
+      "나태 (yellow)": "#E48800",
+      "탐식 (green)": "#618129",
+      "우울 (blue)": "#316672",
+      "오만 (navy)": "#175184",
+      "질투 (purple)": "#653E76",
+    }}
+  />
+</ColorPalette>
+
+## 4. Grade Colors (등급)
+
+인격 및 에고의 등급을 구분하는 색상입니다.
+
+<ColorPalette>
+  <ColorItem
+    title="Grades"
+    subtitle="grade-*"
+    colors={{
+      "Grade 1": "#9ca3af",
+      "Grade 2": "#FF0000",
+      "Grade 3": "#FFEF23",
+    }}
+  />
+</ColorPalette>
+
+## 5. Special Effects
+
+특수 효과 및 기타 색상입니다.
+
+<ColorPalette>
+  <ColorItem
+    title="Shadows"
+    subtitle="boxShadow"
+    colors={{ "inner-black": "rgb(188, 28, 28)" }}
+  />
+</ColorPalette>
