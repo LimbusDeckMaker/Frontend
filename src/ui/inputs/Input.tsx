@@ -4,9 +4,13 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const inputVariants = cva(
-  "bg-primary-450 flex w-full border border-input px-3 py-1 font-sans shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium text-primary-100 placeholder:text-primary-200 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
+  "flex w-full px-3 py-1 font-sans shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium text-primary-100 placeholder:text-primary-200 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
   {
     variants: {
+      bgColor: {
+        default: "bg-primary-450",
+        light: "bg-primary-400",
+      },
       size: {
         pc: "w-[609px] h-[45px] text-[24px]",
         mb: "w-[320px] h-[45px] text-[21px]",
@@ -25,6 +29,7 @@ const inputVariants = cva(
       },
     },
     defaultVariants: {
+      bgColor: "default",
       size: "pc",
       radius: "square",
       leftIcon: false,
@@ -42,7 +47,7 @@ export interface InputProps
 }
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, type, size, radius, leftIcon, rightIcon, ...props }, ref) => {
+  ({ className, type, size, radius, leftIcon, rightIcon, bgColor, ...props }, ref) => {
     return (
       <div className="relative w-fit">
         {leftIcon && (
@@ -58,6 +63,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               radius,
               leftIcon: !!leftIcon,
               rightIcon: !!rightIcon,
+              bgColor,
               className,
             })
           )}

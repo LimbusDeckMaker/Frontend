@@ -18,6 +18,14 @@ const meta = {
   },
   tags: ["autodocs"],
   argTypes: {
+    bgColor: {
+      control: "radio",
+      options: ["default", "light"],
+      description: "Input의 배경색을 설정합니다.",
+      table: {
+        defaultValue: { summary: "default" },
+      },
+    },
     size: {
       control: "radio",
       options: ["pc", "mb"],
@@ -64,6 +72,13 @@ export const Default: Story = {
     size: "pc",
     radius: "square",
     placeholder: "기본 입력 필드 (PC)",
+  },
+};
+
+export const LightBackground: Story = {
+  args: {
+    bgColor: "light",
+    placeholder: "밝은 배경색",
   },
 };
 
