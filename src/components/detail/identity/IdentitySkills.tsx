@@ -9,21 +9,14 @@ interface Props {
 const IdentitySkills = ({ identitySkills }: Props) => {
   const synchronization = useStore((state) => state.synchronizationState);
 
-  // 배열을 크기가 2인 배열로 변환하는 함수
-  const splitIntoPairs = (skillsArray: Skill[][]): Skill[][] => {
-    const result: Skill[][] = [];
-    for (const skills of skillsArray) {
-      for (let i = 0; i < skills.length; i += 2) {
-        result.push(skills.slice(i, i + 2));
-      }
+  /** 각 스킬 슬롯(1~4)에서 동기화 단계별 스킬 배열을 추출 */
+  const processedSkills: Skill[][] = [];
+  for (const skills of identitySkills) {
+    if (skills.length > 0) {
+      processedSkills.push(skills);
     }
-    return result;
-  };
+  }
 
-  // 변환된 배열을 저장
-  const processedIdentitySkills = splitIntoPairs(identitySkills);
-
-  // skillSeq에 따라 type을 설정하는 함수
   const getTypeBySkillSeq = (skillSeq: number) => {
     switch (skillSeq) {
       case 1:
@@ -40,8 +33,8 @@ const IdentitySkills = ({ identitySkills }: Props) => {
   };
 
   return (
-    <div>
-      {processedIdentitySkills.map((skills, index) => (
+    <div className="flex flex-col gap-0">
+      {processedSkills.map((skills, index) => (
         <IdentitySkillCard
           key={index}
           type={getTypeBySkillSeq(skills[0]?.skillSeq || 0)}

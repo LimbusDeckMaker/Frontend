@@ -1,85 +1,103 @@
+"use client";
+
 import React from "react";
 import KeywordHighlighted from "../KeywordHighlighted";
 import Image from "next/image";
 import useGetEngName from "@/hooks/useGetEngName";
+import { Passives } from "@/interfaces/identityDetail";
 
 interface PassiveCardProps {
-  type: string; // 패시브, 서포트 패시브
-  passive: Passive;
+  type: string;
+  passive: Passives;
 }
 
-interface Passive {
-  name: string;
-  isMain: boolean;
-  resource: string;
-  resQuantity: number;
-  activeCond: string;
-  effect: string;
-}
+const resourceHexMap: Record<string, string> = {
+  분노: "#8A3126",
+  색욕: "#B3622E",
+  나태: "#E48800",
+  탐식: "#618129",
+  우울: "#316672",
+  오만: "#175184",
+  질투: "#653E76",
+};
+
+const resourceBorderMap: Record<string, string> = {
+  분노: "border-l-res-red",
+  색욕: "border-l-res-orange",
+  나태: "border-l-res-yellow",
+  탐식: "border-l-res-green",
+  우울: "border-l-res-blue",
+  오만: "border-l-res-navy",
+  질투: "border-l-res-purple",
+};
 
 const PassiveCard = ({ type, passive }: PassiveCardProps) => {
   const getEngName = useGetEngName();
-  // resource 문자열을 ',' 기준으로 분리
+
   const resources = (passive.resource ?? "")
     .split(",")
     .map((res) => res.trim())
-    .filter((res) => res.length > 0); 
+    .filter((res) => res.length > 0);
 
-  // resQuantity를 십의 자리와 일의 자리로 분리하여 resource 개수에 맞게 배열 생성
   const quantities =
     passive.resQuantity >= 30
       ? [Math.floor(passive.resQuantity / 10), passive.resQuantity % 10]
       : [passive.resQuantity];
 
+  const primaryResource = resources[0] || "";
+  const hexColor = resourceHexMap[primaryResource] || "#3A2716";
+  const borderClass = resourceBorderMap[primaryResource] || "border-l-primary-400";
+
   return (
-    <div className="p-3 bg-primary-500 mb-2 rounded-md">
-      <div className="xl:flex xl:gap-3 items-center pb-2 lg:pb-4">
-        <div
-          className={`text-sm sm:text-lg xl:text-xl font-bold pr-4 lg:p-0 pb-2 mb-2 xl:mb-0 border-b-4 ${
-            resourceColorMap[resources[0]]
-          }`}
-        >
-          <span className="pr-4">{type}</span>
-          <span>{passive.name}</span>
+    <div
+      className={`relative overflow-hidden rounded-[5px] bg-[#170C0A] mb-3 border-l-4 ${borderClass}`}
+    >
+      {/* Gradient Overlay */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: `linear-gradient(180deg, ${hexColor}99 0%, ${hexColor}00 86%)`,
+        }}
+      />
+
+      <div className="relative z-10 p-4">
+        {/* Header */}
+        <div className="flex items-center gap-3 mb-2 flex-wrap">
+          <span className="text-primary-200 text-pc-caption font-sans">{type}</span>
+          <span className="text-primary-100 text-pc-body font-sansBold">
+            {passive.name}
+          </span>
         </div>
-        <div className="flex flex-col sm:flex-row gap-2 text-sm lg:text-base">
+
+        {/* Resource Info */}
+        <div className="flex flex-wrap gap-3 text-pc-caption text-primary-100 font-sans mb-3">
           {resources.map((res, index) => (
-            <div key={index} className="flex items-center gap-2">
+            <div key={index} className="flex items-center gap-1">
               {res !== "없음" && (
                 <>
                   <Image
                     src={`/assets/resource/${getEngName(res)}.webp`}
-                    alt="resourceImg"
-                    className="w-auto h-[1.3em] mb-0.5 inline-block"
-                    width={1024}
-                    height={1024}
-                    quality={10}
+                    alt={res}
+                    className="w-5 h-5"
+                    width={20}
+                    height={20}
                     loading="lazy"
                   />
-                  <span>X</span>
-                  <span>{quantities[index] ?? quantities[0]}</span>
-                  <span>{passive.activeCond}</span>
+                  <span>×{quantities[index] ?? quantities[0]}</span>
+                  <span className="text-primary-200">{passive.activeCond}</span>
                 </>
               )}
             </div>
           ))}
         </div>
-      </div>
-      <div className="text-sm sm:text-base">
-        <KeywordHighlighted text={passive.effect} />
+
+        {/* Effect */}
+        <div className="text-pc-caption sm:text-pc-body text-primary-100 font-sans">
+          <KeywordHighlighted text={passive.effect} />
+        </div>
       </div>
     </div>
   );
-};
-
-const resourceColorMap: { [key: string]: string } = {
-  분노: "border-b-res-red",
-  색욕: "border-b-res-orange",
-  나태: "border-b-res-yellow",
-  탐식: "border-b-res-green",
-  우울: "border-b-res-blue",
-  오만: "border-b-res-navy",
-  질투: "border-b-res-purple",
 };
 
 export default PassiveCard;

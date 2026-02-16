@@ -1,10 +1,19 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-
 import { cn } from "@/lib/utils";
 
+/**
+ * Input Design System
+ *
+ * Size: pc (609×45) | mb (320×45)
+ * Radius: square (R5) | round (R20)
+ * BgColor: default (dark) | light
+ * Icon: No Icon | Left Icon | Right Icon
+ * State: Basics (placeholder) | Typing (focused)
+ */
+
 const inputVariants = cva(
-  "flex w-full px-3 py-1 font-sans shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium text-primary-100 placeholder:text-primary-200 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
+  "flex w-full px-3 py-1 font-sans shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium text-primary-100 placeholder:text-primary-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-200 disabled:cursor-not-allowed disabled:opacity-50",
   {
     variants: {
       bgColor: {
@@ -39,15 +48,17 @@ const inputVariants = cva(
 );
 
 export interface InputProps
-  extends
-    Omit<React.ComponentProps<"input">, "size">,
+  extends Omit<React.ComponentProps<"input">, "size">,
     Omit<VariantProps<typeof inputVariants>, "leftIcon" | "rightIcon"> {
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
 }
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, type, size, radius, leftIcon, rightIcon, bgColor, ...props }, ref) => {
+  (
+    { className, type, size, radius, leftIcon, rightIcon, bgColor, ...props },
+    ref
+  ) => {
     return (
       <div className="relative w-fit">
         {leftIcon && (
@@ -81,4 +92,4 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
 );
 Input.displayName = "Input";
 
-export { Input };
+export { Input, inputVariants };

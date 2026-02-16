@@ -1,7 +1,8 @@
-import { Button, Collapse } from "@material-tailwind/react";
-import React, { useState, useEffect } from "react";
-import { FaArrowUp, FaArrowDown } from "react-icons/fa";
+"use client";
+
+import React, { useState } from "react";
 import Image from "next/image";
+import { cn } from "@/lib/utils";
 
 interface IdentityInfoBoxProps {
   character: string;
@@ -12,29 +13,12 @@ interface IdentityInfoBoxProps {
   season: number;
   releaseDate: string;
   obtainingMethod: string;
-  resistance: string[];
-  status: {
-    life: string;
-    speed: string;
-    defend: string;
-  };
 }
 
-// TODO: 이미지 경로 변경된 점 있어서 머지 후 수정 필요
 const gradeImg = [
   "/assets/common/1.webp",
   "/assets/common/2.webp",
   "/assets/common/3.webp",
-];
-const statusImg = [
-  "/assets/status/health.webp",
-  "/assets/status/speed.webp",
-  "/assets/status/deffense.webp",
-];
-const resistanceImg = [
-  "/assets/attackType/infoAttackType/slash_small.webp",
-  "/assets/attackType/infoAttackType/pierce_small.webp",
-  "/assets/attackType/infoAttackType/blunt_small.webp",
 ];
 
 const IdentityInfoBox = ({
@@ -46,144 +30,79 @@ const IdentityInfoBox = ({
   season,
   releaseDate,
   obtainingMethod,
-  resistance,
-  status,
 }: IdentityInfoBoxProps) => {
-  const statusArray = [status.life, status.speed, status.defend];
-
-  const [open, setOpen] = useState(false);
-  const [isLargeScreen, setIsLargeScreen] = useState(window.innerWidth >= 960);
-
-  const toggleOpen = () => setOpen((prevOpen) => !prevOpen);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsLargeScreen(window.innerWidth >= 960);
-    };
-    window.addEventListener("resize", handleResize);
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
-
-  const renderCollapseContent = () => {
-    return (
-      <div className="flex flex-col items-center pb-4">
-        {/* 체력 속도 방어력 */}
-        <p className="p-1 text-xs md:text-xs flex">
-          {statusArray.map((item, index) => (
-            <span key={index} className="flex mr-2 items-center">
-              <Image
-                src={statusImg[index]}
-                alt="beforeImage"
-                className="w-[14px] h-[14px] mr-[0.1rem]"
-                width={1024}
-                height={1024}
-                quality={10}
-                loading="lazy"
-              />
-              {item}
-            </span>
-          ))}
-        </p>
-        {/* 내성 */}
-        <p className="p-1 text-xs md:text-xs flex">
-          {resistance.map((type, index) => (
-            <span
-              key={index}
-              className={`flex mr-2 items-center ${
-                type === "내성"
-                  ? "text-gray-400"
-                  : type === "취약"
-                  ? "text-red-500"
-                  : ""
-              }`}
-            >
-              <Image
-                src={resistanceImg[index]}
-                alt="beforeImage"
-                className="w-[14px] h-[14px] mr-[0.1rem]"
-                width={1024}
-                height={1024}
-                quality={1}
-                loading="lazy"
-              />
-              {type}{" "}
-            </span>
-          ))}
-        </p>
-        {/* 시즌 */}
-        <p className="p-1 text-xs md:text-xs">
-          <span className="text-primary-100">시즌</span>: {season}
-        </p>
-        {/* 소속 */}
-        <p className="p-1 text-xs md:text-xs">
-          <span className="text-primary-100">소속</span>: {affiliation}
-        </p>
-        {/* 출시시기 */}
-        <p className="p-1 text-xs md:text-xs">
-          <span className="text-primary-100">출시시기</span>: {releaseDate}
-        </p>
-        {/* 획득방법 */}
-        <p className="p-1 text-xs md:text-xs text-center">{obtainingMethod}</p>
-      </div>
-    );
-  };
+  const [detailOpen, setDetailOpen] = useState(false);
 
   return (
-    <div className="bg-primary-500 text-white w-64 rounded-md">
-      <div className="w-64 h-auto py-4 gap-2 flex flex-col items-center relative">
-        {/* tailwind에 퍼센티지는 없어서 일단 유지 */}
+    <div className="bg-primary-450 text-primary-100 w-full max-w-[274px] rounded-[5px] overflow-hidden">
+      {/* 프로필 이미지 */}
+      <div className="relative w-full aspect-square bg-primary-500">
         <Image
           src={afterProfileImage}
-          alt="profile"
-          className="w-2/5 h-auto"
-          width={1024}
-          height={1024}
-          quality={1}
+          alt={name}
+          fill
+          className="object-contain"
+          sizes="274px"
+          quality={50}
           loading="lazy"
           placeholder="blur"
           blurDataURL="/images/placeholder.jpg"
-          sizes="(max-width: 768px) 100vw, 512px"
         />
-        <Image
-          src={gradeImg[grade - 1]}
-          alt="grade"
-          className="w-auto h-[35px]"
-          width={1024}
-          height={1024}
-          quality={10}
-          loading="lazy"
-        />
+      </div>
 
-        <p className="w-full text-center break-words text-xl font-bold font-sans text-primary-100">
+      {/* 이름 뱃지 */}
+      <div className="px-3 py-3 flex flex-col items-center gap-2">
+        <span className="inline-block bg-primary-400 px-3 py-1 rounded-[5px] text-pc-caption font-sansBold">
+          {character}
+        </span>
+        <p className="text-center text-pc-body font-sansBold break-words leading-tight">
           {name}
         </p>
-        <p className="text-xl font-bold font-sans text-primary-100 -mt-2">
-          {character}
-        </p>
-
-        {/* Button to trigger collapse on smaller screens */}
-        <div className="lg:hidden">
-          <Button
-            onClick={toggleOpen}
-            className="text-white flex items-center bg-transparent border-none shadow-none focus:outline-none"
-            placeholder={"button"}
-          >
-            상세정보
-            {open ? <FaArrowUp /> : <FaArrowDown />}
-          </Button>
+        {/* 등급 */}
+        <div className="flex gap-0.5">
+          {Array.from({ length: grade }).map((_, i) => (
+            <Image
+              key={i}
+              src={gradeImg[i]}
+              alt={`grade ${i + 1}`}
+              width={20}
+              height={20}
+              className="w-5 h-5"
+              loading="lazy"
+            />
+          ))}
         </div>
       </div>
 
-      {/* Collapse content */}
-      {!isLargeScreen ? (
-        <Collapse open={open}>{renderCollapseContent()}</Collapse>
-      ) : (
-        renderCollapseContent()
-      )}
+      {/* 상세 정보 (토글) */}
+      <button
+        className="w-full text-center text-pc-caption text-primary-200 py-2 lg:hidden hover:bg-primary-400 transition-colors"
+        onClick={() => setDetailOpen(!detailOpen)}
+      >
+        {detailOpen ? "접기 ▲" : "상세정보 ▼"}
+      </button>
+
+      <div
+        className={cn(
+          "px-3 pb-3 text-pc-caption font-sans flex flex-col gap-1",
+          "lg:flex",
+          !detailOpen && "hidden lg:flex"
+        )}
+      >
+        <InfoRow label="소속" value={affiliation} />
+        <InfoRow label="시즌" value={String(season)} />
+        <InfoRow label="출시시기" value={releaseDate} />
+        <p className="text-primary-200 text-center mt-1">{obtainingMethod}</p>
+      </div>
     </div>
   );
 };
+
+const InfoRow = ({ label, value }: { label: string; value: string }) => (
+  <p className="flex justify-between text-primary-200">
+    <span className="text-primary-100">{label}</span>
+    <span>{value}</span>
+  </p>
+);
 
 export default IdentityInfoBox;
