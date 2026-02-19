@@ -26,6 +26,10 @@ interface Skill {
   coin3Effect: string;
   coin4Effect: string;
   coin5Effect: string;
+  coin6Effect?: string | null;
+  coin7Effect?: string | null;
+  coin8Effect?: string | null;
+  coin9Effect?: string | null;
 }
 
 const IdentitySkillCard = ({
@@ -84,7 +88,8 @@ const IdentitySkillCard = ({
               {/* 코인 이미지 */}
               {[...Array(currentSkill.coinNum)].map((_, index) => {
                 const effectKey = `coin${index + 1}Effect`;
-                const effect = currentSkill[effectKey as keyof Skill] as string;
+                const effect =
+                  (currentSkill[effectKey as keyof Skill] as string) || "";
                 const effectParts = effect.split("\n");
                 let coinString = "normal_coin";
                 // 첫 문장이 '파괴 불가 코인'인 경우
@@ -152,7 +157,8 @@ const IdentitySkillCard = ({
         <div>
           {[...Array(currentSkill.coinNum)].map((_, index) => {
             const effectKey = `coin${index + 1}Effect`;
-            const effect = currentSkill[effectKey as keyof Skill] as string;
+            const effect =
+              (currentSkill[effectKey as keyof Skill] as string) || "";
             if (effect.trim() !== "") {
               const effectParts = effect.split("\n");
 
@@ -175,7 +181,6 @@ const IdentitySkillCard = ({
                       </React.Fragment>
                     ))}
                   </div>
-                  {/* <Typography placeholder={"power"}>{effect}</Typography> */}
                 </div>
               );
             } else {
