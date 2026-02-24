@@ -15,11 +15,11 @@ const MainCarousel = () => {
   const banners = [
     {
       imageUrl:
-        "https://d33wpd0jv6m86d.cloudfront.net/이스마엘/Identity/거미집 중지 제자/10814_gacksung.webp",
+        "https://d33wpd0jv6m86d.cloudfront.net/이상/Identity/거미집 검지 아비/10115_gacksung.webp",
       spanText: "",
-      headingText: "아, 죽이기 전에 [사인]도 받아뒀어야 했는데…",
-      realeasedText: "거미집 중지 제자 이스마엘 추가",
-      linkPath: "/identity/171",
+      headingText: "이번에 읽어줄 [동화책](은)는 이것으로",
+      realeasedText: "거미집 검지 아비 이상 추가",
+      linkPath: "/identity/174",
       linkText: "인격 정보 바로가기",
     },
   ] as const;
