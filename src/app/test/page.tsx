@@ -1,7 +1,13 @@
+"use client";
+
 import { Button } from "@/ui/Button/Button";
+import { Toggle } from "@/ui/Toggle/Toggle";
 import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
+import { useState } from "react";
 
 export default function ButtonExample() {
+  const [toggled, setToggled] = useState(false);
+
   return (
     <div className="flex flex-col items-start gap-8 p-10 text-primary-100 bg-primary-500">
       <section className="flex flex-col gap-4">
@@ -41,6 +47,36 @@ export default function ButtonExample() {
       <section className="flex flex-col gap-4">
         <h2 className="text-xl font-bold">Active State</h2>
         <Button>Press Me</Button>
+      </section>
+      <section className="flex flex-col gap-4">
+        <h2 className="text-xl font-bold">Toggle Button</h2>
+        <div className="flex items-center gap-4">
+          <span className="w-20">Color 1</span>
+          <Toggle size="lg" color="color-1" isToggled={true} />
+          <Toggle size="lg" color="color-1" isToggled={false} />
+          <Toggle size="sm" color="color-1" isToggled={true} />
+        </div>
+        <div className="flex items-center gap-4">
+          <span className="w-20">Color 2</span>
+          <Toggle size="lg" color="color-2" isToggled={true} />
+          <Toggle size="lg" color="color-2" isToggled={false} />
+          <Toggle size="sm" color="color-2" isToggled={true} />
+        </div>
+        <div className="flex items-center gap-4">
+          <span className="w-20">Interactive</span>
+          <Toggle
+            size="lg"
+            color="color-1"
+            isToggled={toggled}
+            onClick={() => setToggled(!toggled)}
+          />
+          <Toggle
+            size="lg"
+            color="color-2"
+            isToggled={toggled}
+            onClick={() => setToggled(!toggled)}
+          />
+        </div>
       </section>
     </div>
   );
