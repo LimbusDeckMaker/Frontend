@@ -67,25 +67,31 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
+export const Playground: Story = {
   args: {
     size: "pc",
     radius: "square",
-    placeholder: "기본 입력 필드 (PC)",
+    placeholder: "Playground",
   },
 };
 
-export const LightBackground: Story = {
+export const Color: Story = {
   args: {
     bgColor: "light",
     placeholder: "밝은 배경색",
   },
+  parameters: {
+    controls: { include: ["bgColor", "placeholder"] },
+  },
 };
 
-export const Mobile: Story = {
+export const Size: Story = {
   args: {
     size: "mb",
     placeholder: "모바일 사이즈 입력 필드",
+  },
+  parameters: {
+    controls: { include: ["size", "placeholder"] },
   },
 };
 
@@ -94,19 +100,28 @@ export const Round: Story = {
     radius: "round",
     placeholder: "둥근 모서리 입력 필드",
   },
+  parameters: {
+    controls: { include: ["radius", "placeholder"] },
+  },
 };
 
-export const WithLeftIcon: Story = {
+export const LeftIcon: Story = {
   args: {
     leftIcon: <LuSearch />,
     placeholder: "왼쪽 아이콘 포함",
   },
+  parameters: {
+    controls: { include: ["placeholder"] },
+  },
 };
 
-export const WithRightIcon: Story = {
+export const RightIcon: Story = {
   args: {
     rightIcon: <LuSearch />,
     placeholder: "오른쪽 아이콘 포함",
+  },
+  parameters: {
+    controls: { include: ["placeholder"] },
   },
 };
 
@@ -114,5 +129,8 @@ export const Disabled: Story = {
   args: {
     disabled: true,
     placeholder: "비활성화됨",
+  },
+  parameters: {
+    controls: { include: ["disabled", "placeholder"] },
   },
 };
