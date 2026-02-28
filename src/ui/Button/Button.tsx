@@ -6,7 +6,6 @@ import { cn } from "@/lib/utils";
 const buttonVariants = cva(
   [
     "inline-flex items-center justify-center whitespace-nowrap", // 레이아웃 및 정렬
-    "font-sans font-medium", // 폰트 스타일
     "shadow-sm transition-colors", // 그림자 및 전환 효과
     "focus-visible:outline-none", // 포커스 시 아웃라인 제거
     "disabled:pointer-events-none disabled:opacity-50", // 비활성화 상태 스타일
@@ -34,7 +33,7 @@ const buttonVariants = cva(
         "pc-sq-medium": "w-[83px] h-[83px] text-[16px]",
         "pc-sq-tiny": "w-[60px] h-[60px] text-[14px]",
         "mb-large": "w-[150px] h-[55px] px-4 text-[21px]",
-        "mb-small": "w-[90px] h-[35px] px-3 text-[14px]",
+        "mb-small": "w-[86px] h-[35px] px-3 text-[14px]",
         "mb-tiny": "w-[54px] h-[34px] px-2 text-[12px]",
         "mb-sq-medium": "w-[59px] h-[59px] text-[14px]",
         "mb-sq-tiny": "w-[40px] h-[40px] text-[12px]",
