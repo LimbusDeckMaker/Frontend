@@ -12,7 +12,7 @@ import nicknamesData from "@/constants/nicknames.json";
 import Filter from "./IdentityFilter";
 import { IdentityData } from "@/interfaces/identity";
 import { ApiError } from "@/interfaces/apiError";
-import { Input } from "@/ui/inputs/Input";
+import { Input } from "@/ui/Inputs/Input";
 
 interface FilterModalProps {
   openFilter: boolean;
@@ -134,7 +134,7 @@ const TopTitleAndThumnailList = () => {
 
         const list: IdentityData[] = Array.isArray(result)
           ? result
-          : result.list ?? [];
+          : (result.list ?? []);
 
         if (result.last === false) {
           setIsLastPage(true);
