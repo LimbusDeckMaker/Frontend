@@ -15,11 +15,21 @@ const MainCarousel = () => {
   const banners = [
     {
       imageUrl:
-        "https://d33wpd0jv6m86d.cloudfront.net/이상/Identity/거미집 검지 아비/10115_gacksung.webp",
+        "https://d33wpd0jv6m86d.cloudfront.net/료슈/Identity/로보토미 E.G.O::잔향 · 외로움/10414_gacksung.webp",
       spanText: "",
-      headingText: "이번에 읽어줄 [동화책](은)는 이것으로",
-      realeasedText: "거미집 검지 아비 이상 추가",
-      linkPath: "/identity/174",
+      headingText:
+        "… 그 동화의 끝이 고작 그런 결말이었나.\n하. 차라리 듣지 않는 편이 나았겠어.",
+      realeasedText: "로보토미 E.G.O::잔향 · 외로움 로슈 추가",
+      linkPath: "/identity/175",
+      linkText: "인격 정보 바로가기",
+    },
+    {
+      imageUrl:
+        "https://d33wpd0jv6m86d.cloudfront.net/뫼르소/Identity/로보토미 E.G.O::호넷 [변조]/10514_gacksung.webp",
+      spanText: "",
+      headingText: "큭… [군락]의 방어를 목표로.",
+      realeasedText: "로보토미 E.G.O::호넷 [변조] 뫼르소 추가",
+      linkPath: "/identity/176",
       linkText: "인격 정보 바로가기",
     },
   ] as const;
