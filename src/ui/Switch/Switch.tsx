@@ -50,10 +50,12 @@ const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
 
     const trackSize = size === "lg" ? "w-[52px] h-[28px]" : "w-[36px] h-[20px]";
     const thumbSize = size === "lg" ? "w-[22px] h-[22px]" : "w-[14px] h-[14px]";
+    // lg: track 52 - thumb 22 - padding 3*2 = 여유 5px → on: 27px, off: 3px
+    // sm: track 36 - thumb 14 - padding 3*2 = 여유 2px → on: 19px, off: 3px
     const thumbTranslate = checked
       ? size === "lg"
-        ? "translate-x-[26px]"
-        : "translate-x-[18px]"
+        ? "translate-x-[27px]"
+        : "translate-x-[19px]"
       : "translate-x-[3px]";
 
     return (
@@ -89,7 +91,7 @@ const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
           {/* Toggle Thumb */}
           <span
             className={cn(
-              "absolute top-1/2 -translate-y-1/2 rounded-full bg-primary-100 shadow-sm transition-transform duration-200",
+              "absolute left-0 top-1/2 -translate-y-1/2 rounded-full bg-primary-100 shadow-sm transition-transform duration-200",
               thumbSize,
               thumbTranslate
             )}

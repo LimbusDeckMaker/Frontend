@@ -1,4 +1,4 @@
-import IdentityTabs from "@/components/detail/identity/IdentityTabs";
+import IdentityTabs from "@/components/detail/identity/identityTab/IdentityTabs";
 
 export default function IdentityDetailPage() {
   return (
