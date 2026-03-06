@@ -2,12 +2,22 @@
 
 import useStore from "@/zustand/store";
 import { cn } from "@/lib/utils";
+import sinnersData from "@/constants/sinners.json";
 
-const SyncButton = () => {
+interface SyncButtonProps {
+    character?: string;
+}
+
+const SyncButton = ({ character }: SyncButtonProps) => {
     const synchronization = useStore((state) => state.synchronizationState);
     const setSynchronization = useStore((state) => state.setSynchronizationState);
 
     const is4Sync = synchronization.synchronization === 1;
+
+    const sinnerIdx = character
+        ? sinnersData.findIndex((s) => s.name === character)
+        : -1;
+    const logoNumber = sinnerIdx >= 0 ? sinnerIdx + 1 : 1;
 
     const handleToggle = () => {
         setSynchronization({
@@ -19,19 +29,28 @@ const SyncButton = () => {
         <button
             type="button"
             onClick={handleToggle}
-            className="flex items-center justify-end gap-2 w-full h-[29px] bg-primary-500 px-2 md:px-4 font-sansLight text-sm md:text-base text-white rounded-t-lg"
+            className="relative pt-2 sm:pt-0 flex items-center justify-end sm:justify-center gap-2 w-full h-[32px] sm:h-[52px] px-2 sm:pr-0 font-sansLight text-[14px] text-white rounded-t-lg sm:rounded-tl-lg sm:rounded-bl-lg sm:rounded-tr-none sm:rounded-br-none bg-primary-500 overflow-hidden sm:overflow-visible sm:mb-1"
             aria-pressed={is4Sync}
             aria-label={is4Sync ? "IV동기화" : "III동기화"}
         >
-            <span className="whitespace-nowrap font-sans font-medium text-primary-100">동기화</span>
+            {/* small 사이즈 시 왼쪽 136/330 배경 로고 - sm 이상에선 숨김 */}
+            <div
+                className="absolute left-0 top-1/2 min-h-[600%] -translate-y-1/2 sm:hidden bg-no-repeat bg-left pointer-events-none z-0 opacity-40"
+                style={{
+                    width: "calc(136 / 330 * 100%)",
+                    backgroundImage: `url(/assets/profile/logo/${logoNumber}.webp)`,
+                    backgroundSize: "100% auto",
+                }}
+            />
+            <span className="relative z-10 whitespace-nowrap font-sans text-primary-100 text-[12px] sm:text-[16px]">동기화</span>
             <div
                 role="group"
                 aria-label="동기화 레벨 선택"
-                className="flex items-center rounded overflow-hidden bg-primary-400 min-w-24 h-[21.75px]"
+                className="relative z-10 flex items-center rounded overflow-hidden bg-primary-450 min-w-24 sm:min-w-0 sm:w-fit sm:justify-between sm:h-[32px] h-[21.75px]"
             >
                 <span
                     className={cn(
-                        "flex-1 px-2 py-0.5 text-sm font-bold transition-colors cursor-pointer",
+                        "flex-1 sm:flex-none sm:w-[34px] sm:h-[32px] sm:flex sm:items-center sm:justify-center px-2 py-0.5 sm:px-0 sm:py-0 text-[16px] font-bold transition-colors cursor-pointer",
                         !is4Sync ? "bg-primary-300 text-primary-100" : "bg-transparent text-primary-200 hover:bg-primary-450"
                     )}
                 >
@@ -39,7 +58,7 @@ const SyncButton = () => {
                 </span>
                 <span
                     className={cn(
-                        "flex-1 px-2 py-0.5 text-sm font-bold transition-colors cursor-pointer",
+                        "flex-1 sm:flex-none sm:w-[34px] sm:h-[32px] sm:flex sm:items-center sm:justify-center px-2 py-0.5 sm:px-0 sm:py-0 text-[16px] font-bold transition-colors cursor-pointer",
                         is4Sync ? "bg-primary-300 text-primary-100" : "bg-transparent text-primary-200 hover:bg-primary-450"
                     )}
                 >

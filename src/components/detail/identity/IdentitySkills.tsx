@@ -27,11 +27,11 @@ const IdentitySkills = ({ identitySkills }: Props) => {
   const getTypeBySkillSeq = (skillSeq: number) => {
     switch (skillSeq) {
       case 1:
-        return "1 Skill";
+        return "Skill 1";
       case 2:
-        return "2 Skill";
+        return "Skill 2";
       case 3:
-        return "3 Skill";
+        return "Skill 3";
       case 4:
         return "DEFENSE";
       default:
@@ -40,7 +40,7 @@ const IdentitySkills = ({ identitySkills }: Props) => {
   };
 
   return (
-    <div>
+    <div className="px-2 relative rounded-lg overflow-hidden">
       {processedIdentitySkills.map((skills, index) => (
         <IdentitySkillCard
           key={index}
@@ -52,5 +52,6 @@ const IdentitySkills = ({ identitySkills }: Props) => {
     </div>
   );
 };
+
 
 export default IdentitySkills;

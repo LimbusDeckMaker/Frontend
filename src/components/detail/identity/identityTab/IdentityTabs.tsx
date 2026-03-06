@@ -7,6 +7,7 @@ import {
   Tab,
   TabPanel,
   Spinner,
+  useTabs,
 } from "@material-tailwind/react";
 import { useParams } from "next/navigation";
 import SyncButton from "./syncButton";
@@ -19,8 +20,10 @@ import Keyword from "@/components/detail/Keyword";
 // import DetailImage from "@/components/detail/DetailImage";
 import ErrorMessage from "@/ui/ErrorMessage";
 import keyword_data from "@/constants/keyword.json";
+import sinnersData from "@/constants/sinners.json";
 import { IdentityData } from "@/interfaces/identityDetail";
 import { ApiError } from "@/interfaces/apiError";
+import { cn } from "@/lib/utils";
 
 const IdentityTabs = () => {
   const id = useParams().id;
@@ -76,9 +79,14 @@ const IdentityTabs = () => {
     ]
     : [];
 
+  const sinnerIdx = identityData?.character
+    ? sinnersData.findIndex((s) => s.name === identityData.character)
+    : -1;
+  const logoNumber = sinnerIdx >= 0 ? sinnerIdx + 1 : 1;
+
   return (
-    <div className="mb-8 w-5xl">
-      <Tabs value="스킬" orientation="horizontal" className="flex flex-col w-full">
+    <div className="mb-8 overflow-visible">
+      <Tabs value="스킬" orientation="horizontal" className="flex flex-col w-full gap-2 sm:gap-4 overflow-visible">
         <div className="flex flex-col lg:items-start items-center gap-2 mt-4 min-w-96">
           {identityData && (
             <IdentityInfoBox
@@ -95,29 +103,27 @@ const IdentityTabs = () => {
             />
           )}
         </div>
-        <TabsBody
-          placeholder={"TabsBody"}
-          className="w-full min-w-0 flex-1 "
-          animate={{
-            initial: { y: 0, x: 0 },
-            mount: { y: 0, x: 0 },
-            unmount: { y: 50, x: 0 },
-          }}
-        >
-
-          {menu.map((value) => (
-            <TabPanel
-              key={value}
-              value={value}
-              className="text-white font-bold p-0 w-full min-w-0 flex flex-col gap-0"
-            >
-              <div className="w-full flex flex-col lg:flex-col-reverse">
-                <div className="w-full mt-1">
+        <div className="w-full min-w-96 overflow-visible">
+          <div className="flex flex-col sm:flex-row sm:items-stretch sm:gap-0 sm:rounded-lg overflow-visible">
+            <div className="relative w-full sm:w-[144px] sm:flex-shrink-0 sm:min-h-0 flex flex-col gap-1 order-1 sm:flex-col-reverse min-w-0 sm:rounded-l-lg overflow-visible sm:bg-primary-500">
+              {identityData?.character && (
+                <LeftColumnLogo character={identityData.character} />
+              )}
+              <div className="w-full mt-1 sm:mt-0 sm:w-[144px] flex flex-col-reverse sm:flex-1 sm:flex sm:flex-col sm:min-h-0 sm:gap-0 sm:bg-primary-450 sm:items-start">
+                <TabsHeaderRow character={identityData?.character} />
+                <div
+                  className="sm:flex-1 sm:min-h-0 sm:w-full sm:flex [&>nav]:sm:flex-1 [&>nav]:sm:min-h-0 [&>nav]:sm:w-full [&>nav]:sm:h-full bg-no-repeat bg-left-bottom bg-[length:120px_auto] identity-tab-logo-bg"
+                  style={
+                    {
+                      "--identity-logo-bg": `url(/assets/profile/logo/${logoNumber}.webp)`,
+                    } as React.CSSProperties
+                  }
+                >
                   <TabsHeader
-                    className="bg-primary-500 bg-opacity-100 mb-4"
+                    className="bg-primary-500 bg-opacity-100 mb-4 sm:mb-0 sm:flex-col sm:h-full sm:w-full sm:rounded-tl-lg sm:rounded-bl-lg sm:rounded-tr-none sm:rounded-br-none [&_li]:h-[30px] p-1 px-2"
                     placeholder={"TabsHeader"}
                     indicatorProps={{
-                      className: "bg-primary-300 shadow-none mx-1",
+                      className: "bg-primary-300 shadow-none rounded-md",
                     }}
                   >
                     {menu.map((value) => (
@@ -125,50 +131,102 @@ const IdentityTabs = () => {
                         key={value}
                         value={value}
                         placeholder={"Tab"}
-                        className="text-primary-100 mt-1 font-bold md:text-xl text-base p-0 md:p-1"
+                        className="text-primary-100 sm:mt-1 font-sans font-bold text-[14px] p-0 md:p-1"
                       >
                         {value}
                       </Tab>
                     ))}
                   </TabsHeader>
                 </div>
-                <div className="flex justify-end w-full min-w-0">
-                  {(value === "스킬" || value === "패시브") && <SyncButton />}
-                </div>
               </div>
-              <div className="">
-                {value === "스킬" && (
-                  <IdentitySkills identitySkills={identitySkills} />
-                )}
-                {value === "패시브" && identityData && (
-                  <IdentityPassive
-                    identityPassives={identityData.identityPassives}
-                  />
-                )}
-                {value === "키워드" &&
-                  (keywordInfo && identityData ? (
-                    <Keyword keywords={identityData.keyword} />
-                  ) : (
-                    <div className="text-primary-200 text-center w-full my-8">
-                      키워드가 없습니다.
-                    </div>
-                  ))}
-                {/* {value === "이미지" && (
+            </div>
+            <TabsBody
+              placeholder={"TabsBody"}
+              className="w-full min-w-0 flex-1 order-2 sm:rounded-r-lg bg-primary-500 overflow-hidden pt-[10px] pr-[4px] pb-[10px] pl-0"
+              animate={{
+                initial: { y: 0, x: 0 },
+                mount: { y: 0, x: 0 },
+                unmount: { y: 50, x: 0 },
+              }}
+            >
+              {menu.map((value) => (
+                <TabPanel
+                  key={value}
+                  value={value}
+                  className="text-white font-bold p-0 w-full min-w-0 flex flex-col gap-0"
+                >
+                  <div className="">
+                    {value === "스킬" && (
+                      <IdentitySkills identitySkills={identitySkills} />
+                    )}
+                    {value === "패시브" && identityData && (
+                      <IdentityPassive
+                        identityPassives={identityData.identityPassives}
+                      />
+                    )}
+                    {value === "키워드" &&
+                      (keywordInfo && identityData ? (
+                        <Keyword keywords={identityData.keyword} />
+                      ) : (
+                        <div className="text-primary-200 text-center w-full my-8">
+                          키워드가 없습니다.
+                        </div>
+                      ))}
+                    {/* {value === "이미지" && (
                   <DetailImage
                     type="identity"
                     beforeImage={data.beforeImage}
                     afterImage={data.afterImage}
                   />
                 )} */}
-              </div>
-            </TabPanel>
-          ))}
-        </TabsBody>
+                  </div>
+                </TabPanel>
+              ))}
+            </TabsBody>
+          </div>
+        </div>
       </Tabs>
     </div>
   );
 };
 
-const menu = ["스킬", "패시브", "키워드", "인격사용법", "유저평가"];
+const menu = ["스킬", "패시브", "키워드"]; // 인격사용법, 유저평가 - 일단 숨김
+
+const LeftColumnLogo = ({ character }: { character: string }) => {
+  const sinnerIdx = sinnersData.findIndex((s) => s.name === character);
+  const logoNumber = sinnerIdx >= 0 ? sinnerIdx + 1 : 1;
+  return (
+    <div
+      className="hidden sm:block left-0 bottom-0 w-[274px] h-[274px] pointer-events-none z-[1] opacity-60 bg-no-repeat bg-left-top bg-[length:274px_auto]"
+      style={{
+        backgroundImage: `url(/assets/profile/logo/${logoNumber}.webp)`,
+      }}
+    />
+  );
+};
+
+const TabsHeaderRow = ({
+  character,
+}: {
+  character?: string;
+}) => {
+  const { state } = useTabs();
+  const active = state.active as string;
+
+  const showSync = active === "스킬" || active === "패시브";
+
+  return (
+    <div className={cn("flex flex-col w-full min-w-0 sm:bg-primary-450 shrink-0", showSync && "sm:h-[56px]")}>
+      {showSync && (
+        <>
+          <div className="flex justify-end w-full min-w-0">
+            <SyncButton character={character} />
+          </div>
+          <div className="h-0 sm:h-[4px] w-[10px] sm:bg-primary-500 self-end" />
+        </>
+      )}
+    </div>
+  );
+};
 
 export default IdentityTabs;
