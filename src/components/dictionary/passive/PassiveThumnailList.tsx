@@ -11,7 +11,7 @@ import Filter from "./PassiveFilter";
 import { PassiveData } from "@/interfaces/passive";
 import { ApiError } from "@/interfaces/apiError";
 import PassiveThumbnailCard from "./PassiveThumnailCard";
-import { Input } from "@/ui/Inputs/Input";
+import { Input } from "@/ui/Input/Input";
 
 interface FilterModalProps {
   openFilter: boolean;

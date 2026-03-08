@@ -12,7 +12,7 @@ import nicknamesData from "@/constants/nicknames.json";
 import Filter from "./IdentityFilter";
 import { IdentityData } from "@/interfaces/identity";
 import { ApiError } from "@/interfaces/apiError";
-import { Input } from "@/ui/Inputs/Input";
+import { Input } from "@/ui/Input/Input";
 
 interface FilterModalProps {
   openFilter: boolean;

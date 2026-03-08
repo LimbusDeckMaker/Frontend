@@ -10,7 +10,7 @@ import ErrorMessage from "@/ui/ErrorMessage";
 import Filter from "./EgoFilter";
 import { EgoData } from "@/interfaces/ego";
 import { ApiError } from "@/interfaces/apiError";
-import { Input } from "@/ui/Inputs/Input";
+import { Input } from "@/ui/Input/Input";
 
 interface FilterModalProps {
   openFilter: boolean;
