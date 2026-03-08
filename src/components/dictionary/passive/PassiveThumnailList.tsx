@@ -11,7 +11,7 @@ import Filter from "./PassiveFilter";
 import { PassiveData } from "@/interfaces/passive";
 import { ApiError } from "@/interfaces/apiError";
 import PassiveThumbnailCard from "./PassiveThumnailCard";
-import { Input } from "@/ui/inputs/Input";
+import { Input } from "@/ui/Inputs/Input";
 
 interface FilterModalProps {
   openFilter: boolean;
@@ -122,7 +122,7 @@ const PassiveThumbnailList: React.FC = () => {
         });
         const list: PassiveData[] = Array.isArray(result)
           ? result
-          : result.list ?? [];
+          : (result.list ?? []);
 
         if (result.last === false) {
           setIsLastPage(true);

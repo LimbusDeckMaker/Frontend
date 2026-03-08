@@ -15,7 +15,7 @@ import {
   EgoInfoDto,
   SearchResponse,
 } from "@/interfaces/search";
-import { Input } from "@/ui/inputs/Input";
+import { Input } from "@/ui/Inputs/Input";
 
 export interface CardData {
   id: number;
