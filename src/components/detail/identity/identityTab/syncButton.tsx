@@ -20,18 +20,16 @@ const SyncButton = ({ character }: SyncButtonProps) => {
     const logoNumber = sinnerIdx >= 0 ? sinnerIdx + 1 : 1;
 
     const handleToggle = () => {
-        setSynchronization({
-            synchronization: is4Sync ? 0 : 1,
-        });
+        setSynchronization({ synchronization: is4Sync ? 0 : 1 });
     };
 
     return (
         <button
             type="button"
             onClick={handleToggle}
-            className="relative pt-2 sm:pt-0 flex items-center justify-end sm:justify-center gap-2 w-full h-[32px] sm:h-[52px] px-2 sm:pr-0 font-sansLight text-[14px] text-white rounded-t-lg sm:rounded-tl-lg sm:rounded-bl-lg sm:rounded-tr-none sm:rounded-br-none bg-primary-500 overflow-hidden sm:overflow-visible sm:mb-1"
             aria-pressed={is4Sync}
             aria-label={is4Sync ? "IV동기화" : "III동기화"}
+            className="relative pt-2 sm:pt-0 flex items-center justify-end sm:justify-center gap-2 w-full h-[32px] sm:h-[52px] px-2 sm:pr-0 font-sansLight text-[14px] text-white rounded-t-lg sm:rounded-tl-lg sm:rounded-bl-lg sm:rounded-tr-none sm:rounded-br-none bg-primary-500 overflow-hidden sm:overflow-visible sm:mb-1"
         >
             {/* small 사이즈 시 왼쪽 136/330 배경 로고 - sm 이상에선 숨김 */}
             <div
@@ -50,16 +48,16 @@ const SyncButton = ({ character }: SyncButtonProps) => {
             >
                 <span
                     className={cn(
-                        "flex-1 sm:flex-none sm:w-[34px] sm:h-[32px] sm:flex sm:items-center sm:justify-center px-2 py-0.5 sm:px-0 sm:py-0 text-[16px] font-bold transition-colors cursor-pointer",
-                        !is4Sync ? "bg-primary-300 text-primary-100" : "bg-transparent text-primary-200 hover:bg-primary-450"
+                        "flex-1 sm:flex-none sm:w-[34px] sm:h-[32px] sm:flex sm:items-center sm:justify-center px-2 py-0.5 sm:px-0 sm:py-0 text-[16px] font-bold transition-colors pointer-events-none",
+                        !is4Sync ? "bg-primary-300 text-primary-100" : "bg-transparent text-primary-200"
                     )}
                 >
                     III
                 </span>
                 <span
                     className={cn(
-                        "flex-1 sm:flex-none sm:w-[34px] sm:h-[32px] sm:flex sm:items-center sm:justify-center px-2 py-0.5 sm:px-0 sm:py-0 text-[16px] font-bold transition-colors cursor-pointer",
-                        is4Sync ? "bg-primary-300 text-primary-100" : "bg-transparent text-primary-200 hover:bg-primary-450"
+                        "flex-1 sm:flex-none sm:w-[34px] sm:h-[32px] sm:flex sm:items-center sm:justify-center px-2 py-0.5 sm:px-0 sm:py-0 text-[16px] font-bold transition-colors pointer-events-none",
+                        is4Sync ? "bg-primary-300 text-primary-100" : "bg-transparent text-primary-200"
                     )}
                 >
                     IV

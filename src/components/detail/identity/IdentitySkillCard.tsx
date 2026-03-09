@@ -7,6 +7,9 @@ interface SkillCardProps {
   type: string;
   synchronization: number; // 3동기화 기준 0, 4동기화 기준 1
   skill: Skill[];
+  identityId?: number;
+  character?: string;
+  identityName?: string;
 }
 
 interface Skill {
@@ -32,8 +35,13 @@ const IdentitySkillCard = ({
   type,
   synchronization,
   skill,
+  identityId,
+  character,
+  identityName,
 }: SkillCardProps) => {
-  const currentSkill = skill[synchronization];
+  const targetLevel = synchronization + 3; // 0 → level 3, 1 → level 4
+  const currentSkill =
+    skill.find((s) => s.level === targetLevel) ?? skill[synchronization];
 
   const getEngName = useGetEngName();
 
@@ -41,6 +49,10 @@ const IdentitySkillCard = ({
   const typeEngName = getEngName(currentSkill.type);
 
   const resourceGradient = resourceGradientMap[currentSkill.resource];
+
+  // TODO: 동적 경로로 복원
+  const skillImagePath =
+    "/assets/drive/sinners/Ryoshu/Lobotomy E.G.O Faint Aroma & Solitude/1041401.png";
 
   return (
     <div className="p-5 py-4 bg-primary-500 rounded-lg relative overflow-hidden mb-2">
@@ -52,6 +64,27 @@ const IdentitySkillCard = ({
             background: resourceGradient,
           }}
         />
+      )}
+      {/* 스킬 이미지 - 오른쪽 정렬, 208x208, 상하 중앙, 중앙→끝 그라데이션(0 opacity) */}
+      {skillImagePath && (
+        <div
+          className="absolute right-0 top-1/2 w-[208px] h-[208px] -translate-y-1/2 pointer-events-none z-0 overflow-hidden rounded-lg opacity-50"
+          style={{
+            maskImage:
+              "radial-gradient(circle, black 0%, rgba(0,0,0,0.5) 40%, transparent 70%)",
+            WebkitMaskImage:
+              "radial-gradient(circle, black 0%, rgba(0,0,0,0.5) 40%, transparent 70%)",
+          }}
+        >
+          <Image
+            src={skillImagePath}
+            alt=""
+            width={208}
+            height={208}
+            className="w-full h-full object-cover"
+            unoptimized
+          />
+        </div>
       )}
       <div className="relative z-10">
         <div className="xl:flex xl:gap-3 items-center">

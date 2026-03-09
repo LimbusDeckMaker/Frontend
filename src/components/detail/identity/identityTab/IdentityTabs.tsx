@@ -157,7 +157,12 @@ const IdentityTabs = () => {
                 >
                   <div className="">
                     {value === "스킬" && (
-                      <IdentitySkills identitySkills={identitySkills} />
+                      <IdentitySkills
+                        identitySkills={identitySkills}
+                        identityId={identityData?.id}
+                        character={identityData?.character}
+                        identityName={identityData?.name}
+                      />
                     )}
                     {value === "패시브" && identityData && (
                       <IdentityPassive

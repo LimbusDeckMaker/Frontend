@@ -98,5 +98,21 @@
   {
     "name": "회피",
     "eng_name": "Evade"
+  },
+  {
+    "name": "로보토미 E.G.O::램프",
+    "eng_name": "Lobotomy E.G.O Lamp"
+  },
+  {
+    "name": "로보토미 E.G.O 희미한 향기와 고독",
+    "eng_name": "Lobotomy E.G.O Faint Aroma & Solitude"
+  },
+  {
+    "name": "로보토미 E.G.O::희미한 향기와 고독",
+    "eng_name": "Lobotomy E.G.O Faint Aroma & Solitude"
+  },
+  {
+    "name": "로보토미 E.G.O::잔향 · 외로움",
+    "eng_name": "Lobotomy E.G.O Faint Aroma & Solitude"
   }
 ]
