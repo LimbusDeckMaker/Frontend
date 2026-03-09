@@ -10,7 +10,7 @@ import ErrorMessage from "@/ui/ErrorMessage";
 import Filter from "./EgoFilter";
 import { EgoData } from "@/interfaces/ego";
 import { ApiError } from "@/interfaces/apiError";
-import { Input } from "@/ui/inputs/Input";
+import { Input } from "@/ui/Input/Input";
 
 interface FilterModalProps {
   openFilter: boolean;
@@ -120,7 +120,7 @@ const TopTitleAndThumnailList = () => {
 
         const list: EgoData[] = Array.isArray(result)
           ? result
-          : result.list ?? [];
+          : (result.list ?? []);
 
         if (result.last === false) {
           setIsLastPage(true);

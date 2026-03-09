@@ -1,95 +1,51 @@
-"use client";
-
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
+import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
+
 import { cn } from "@/lib/utils";
 
-/**
- * Toggle Design System
- *
- * Size: lg (40×40) | sm (20×20)  — PC/M 동일 사이즈
- * State: On / Off
- */
-
 const toggleVariants = cva(
-  "relative inline-flex shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-200 disabled:cursor-not-allowed disabled:opacity-50",
+  "inline-flex items-center justify-center rounded-full transition-colors focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
-      size: {
-        lg: "w-[72px] h-[40px]",
-        sm: "w-[36px] h-[20px]",
+      color: {
+        "color-1": "bg-primary-300 text-primary-450",
+        "color-2": "bg-primary-100 text-primary-300",
       },
-      checked: {
-        true: "bg-primary-300",
-        false: "bg-primary-450",
+      size: {
+        lg: "w-[40px] h-[40px] text-[24px]",
+        sm: "w-[20px] h-[20px] text-[12px]",
       },
     },
     defaultVariants: {
+      color: "color-1",
       size: "lg",
-      checked: false,
-    },
-  }
-);
-
-const thumbVariants = cva(
-  "pointer-events-none inline-block rounded-full bg-primary-100 shadow-md transition-transform duration-200 ease-in-out",
-  {
-    variants: {
-      size: {
-        lg: "w-[32px] h-[32px]",
-        sm: "w-[16px] h-[16px]",
-      },
-      checked: {
-        true: "",
-        false: "translate-x-[4px]",
-      },
-    },
-    compoundVariants: [
-      { size: "lg", checked: true, class: "translate-x-[36px]" },
-      { size: "sm", checked: true, class: "translate-x-[18px]" },
-    ],
-    defaultVariants: {
-      size: "lg",
-      checked: false,
     },
   }
 );
 
 export interface ToggleProps
-  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "onChange"> {
-  /** 토글 크기 (lg: 40×40, sm: 20×20) */
-  size?: "lg" | "sm";
-  /** 현재 상태 */
-  checked?: boolean;
-  /** 상태 변경 콜백 */
-  onChange?: (checked: boolean) => void;
+  extends
+  Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "color">,
+  VariantProps<typeof toggleVariants> {
+  isToggled?: boolean;
 }
 
 const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
-  ({ className, size = "lg", checked = false, onChange, disabled, ...props }, ref) => {
-    const handleClick = () => {
-      if (!disabled && onChange) {
-        onChange(!checked);
-      }
-    };
-
+  ({ className, color, size, isToggled = false, ...props }, ref) => {
     return (
       <button
+        className={cn(toggleVariants({ color, size, className }))}
         ref={ref}
         type="button"
-        role="switch"
-        aria-checked={checked}
-        disabled={disabled}
-        className={cn(toggleVariants({ size, checked, className }))}
-        onClick={handleClick}
+        aria-pressed={isToggled}
         {...props}
       >
-        <span className={cn(thumbVariants({ size, checked }))} />
+        {isToggled ? <FaCheckCircle /> : <FaRegCircle />}
       </button>
     );
   }
 );
-
 Toggle.displayName = "Toggle";
 
 export { Toggle, toggleVariants };

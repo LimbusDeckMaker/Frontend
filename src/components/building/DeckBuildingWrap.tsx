@@ -6,7 +6,6 @@ import DeckBuildingCard from "./DeckBuildingCard";
 import DeckBuildingPassive, { PassiveData } from "./DeckBuildingPassive";
 import DeckBuildingResource from "./DeckBuildingResource";
 import CardModal, { SelectionData } from "./CardModal";
-// import defaultUrl from "./defaultUrl.json";
 import defaultUrl from "./defaultUrl";
 import { postDeck, getDeck } from "@/api/deckBuilding.api";
 import { getSearch } from "@/api/search.api";
@@ -15,7 +14,7 @@ import {
   EgoInfoDto,
   SearchResponse,
 } from "@/interfaces/search";
-import { Input } from "@/ui/inputs/Input";
+import { Input } from "@/ui/Input/Input";
 
 export interface CardData {
   id: number;

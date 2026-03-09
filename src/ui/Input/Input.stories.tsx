@@ -52,69 +52,35 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-// ─── Size: PC ─────────────────────────────────────────────
-
-export const PC_Default: Story = {
-  name: "PC / Square / No Icon",
+export const Playground: Story = {
   args: {
     size: "pc",
     radius: "square",
-    bgColor: "default",
-    placeholder: "검색어를 입력하세요",
+    placeholder: "Playground",
   },
 };
 
-export const PC_Round: Story = {
-  name: "PC / Round / No Icon",
+export const Color: Story = {
   args: {
     size: "pc",
     radius: "round",
     bgColor: "default",
     placeholder: "검색어를 입력하세요",
   },
-};
-
-export const PC_LeftIcon: Story = {
-  name: "PC / Square / Left Icon",
-  args: {
-    size: "pc",
-    radius: "square",
-    bgColor: "default",
-    leftIcon: <LuSearch />,
-    placeholder: "검색어를 입력하세요",
+  parameters: {
+    controls: { include: ["bgColor", "placeholder"] },
   },
 };
 
-export const PC_Round_LeftIcon: Story = {
-  name: "PC / Round / Left Icon",
-  args: {
-    size: "pc",
-    radius: "round",
-    bgColor: "default",
-    leftIcon: <LuSearch />,
-    placeholder: "검색어를 입력하세요",
-  },
-};
-
-export const PC_Light: Story = {
-  name: "PC / Light Background",
-  args: {
-    size: "pc",
-    radius: "square",
-    bgColor: "light",
-    placeholder: "밝은 배경",
-  },
-};
-
-// ─── Size: Mobile ─────────────────────────────────────────
-
-export const MB_Default: Story = {
-  name: "Mobile / Square / No Icon",
+export const Size: Story = {
   args: {
     size: "mb",
     radius: "square",
     bgColor: "default",
     placeholder: "검색어를 입력하세요",
+  },
+  parameters: {
+    controls: { include: ["size", "placeholder"] },
   },
 };
 
@@ -126,10 +92,12 @@ export const MB_Round: Story = {
     bgColor: "default",
     placeholder: "검색어를 입력하세요",
   },
+  parameters: {
+    controls: { include: ["radius", "placeholder"] },
+  },
 };
 
-export const MB_LeftIcon: Story = {
-  name: "Mobile / Square / Left Icon",
+export const LeftIcon: Story = {
   args: {
     size: "mb",
     radius: "square",
@@ -137,9 +105,20 @@ export const MB_LeftIcon: Story = {
     leftIcon: <LuSearch />,
     placeholder: "검색어를 입력하세요",
   },
+  parameters: {
+    controls: { include: ["placeholder"] },
+  },
 };
 
-// ─── State ────────────────────────────────────────────────
+export const RightIcon: Story = {
+  args: {
+    rightIcon: <LuSearch />,
+    placeholder: "오른쪽 아이콘 포함",
+  },
+  parameters: {
+    controls: { include: ["placeholder"] },
+  },
+};
 
 export const Disabled: Story = {
   name: "State: Disabled",
@@ -149,5 +128,8 @@ export const Disabled: Story = {
     bgColor: "default",
     placeholder: "비활성화됨",
     disabled: true,
+  },
+  parameters: {
+    controls: { include: ["disabled", "placeholder"] },
   },
 };

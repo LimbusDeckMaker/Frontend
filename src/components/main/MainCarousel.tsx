@@ -15,21 +15,21 @@ const MainCarousel = () => {
   const banners = [
     {
       imageUrl:
-        "https://d33wpd0jv6m86d.cloudfront.net/싱클레어/Identity/거미집 소지 제자/11015_gacksung.webp",
+        "https://d33wpd0jv6m86d.cloudfront.net/료슈/Identity/로보토미 E.G.O::잔향 · 외로움/10414_gacksung.webp",
       spanText: "",
       headingText:
-        "사사받은 [월하청도](이)가 부끄럽지 않을 수 있도록, 이 기회를 소중히…!",
-      realeasedText: "거미집 소지 제자 싱클레어 추가",
-      linkPath: "/identity/173",
+        "… 그 동화의 끝이 고작 그런 결말이었나.\n하. 차라리 듣지 않는 편이 나았겠어.",
+      realeasedText: "로보토미 E.G.O::잔향 · 외로움 로슈 추가",
+      linkPath: "/identity/175",
       linkText: "인격 정보 바로가기",
     },
     {
       imageUrl:
-        "https://d33wpd0jv6m86d.cloudfront.net/그레고르/Identity/로보토미 E.G.O::램프/11214_normal.webp",
+        "https://d33wpd0jv6m86d.cloudfront.net/뫼르소/Identity/로보토미 E.G.O::호넷 [변조]/10514_gacksung.webp",
       spanText: "",
-      headingText: "당신이… 이 숲의 [괴수](이)로군.",
-      realeasedText: "로보토미 E.G.O::램프 그레고르 추가",
-      linkPath: "/identity/172",
+      headingText: "큭… [군락]의 방어를 목표로.",
+      realeasedText: "로보토미 E.G.O::호넷 [변조] 뫼르소 추가",
+      linkPath: "/identity/176",
       linkText: "인격 정보 바로가기",
     },
   ] as const;

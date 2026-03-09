@@ -10,80 +10,90 @@ const meta = {
     layout: "centered",
     docs: {
       description: {
-        component: `Toggle 컴포넌트입니다. PC/Mobile 동일 사이즈.
-
-**Size**: lg (40×40 thumb, 72×40 track) | sm (20×20 thumb, 36×20 track)
-**State**: On / Off`,
+        component:
+          "상태를 전환(On/Off)할 수 있는 Toggle 컴포넌트입니다. 색상 테마와 크기 옵션을 지원합니다.",
       },
     },
   },
   tags: ["autodocs"],
   argTypes: {
+    color: {
+      control: "radio",
+      options: ["color-1", "color-2"],
+      description: "Toggle의 색상 테마를 설정합니다.",
+      table: {
+        defaultValue: { summary: "color-1" },
+      },
+    },
     size: {
       control: "radio",
       options: ["lg", "sm"],
-      description: "토글 크기",
-      table: { defaultValue: { summary: "lg" } },
+      description: "Toggle의 크기를 설정합니다.",
+      table: {
+        defaultValue: { summary: "lg" },
+      },
     },
-    checked: {
+    isToggled: {
       control: "boolean",
-      description: "토글 상태 (On/Off)",
-      table: { defaultValue: { summary: "false" } },
+      description: "Toggle의 활성화(On) 상태 여부입니다.",
+      table: {
+        defaultValue: { summary: "false" },
+      },
     },
     disabled: {
       control: "boolean",
-      description: "비활성화",
+      description: "Toggle의 비활성화 상태를 설정합니다.",
     },
   },
-  args: { onChange: fn() },
+  args: {
+    onClick: fn(),
+    isToggled: false,
+  },
 } satisfies Meta<typeof Toggle>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-// ─── Large (40×40) ────────────────────────────────────────
-
-export const LargeOn: Story = {
-  name: "Large / On",
+export const Playground: Story = {
   args: {
+    color: "color-1",
     size: "lg",
-    checked: true,
   },
 };
 
-export const LargeOff: Story = {
-  name: "Large / Off",
+export const Color: Story = {
   args: {
-    size: "lg",
-    checked: false,
+    color: "color-2",
+    isToggled: true,
+  },
+  parameters: {
+    controls: { include: ["color", "isToggled"] },
   },
 };
 
-// ─── Small (20×20) ────────────────────────────────────────
-
-export const SmallOn: Story = {
-  name: "Small / On",
+export const Size: Story = {
   args: {
     size: "sm",
-    checked: true,
+  },
+  parameters: {
+    controls: { include: ["size"] },
   },
 };
 
-export const SmallOff: Story = {
-  name: "Small / Off",
+export const Toggled: Story = {
   args: {
-    size: "sm",
-    checked: false,
+    isToggled: true,
+  },
+  parameters: {
+    controls: { include: ["isToggled"] },
   },
 };
-
-// ─── State ────────────────────────────────────────────────
 
 export const Disabled: Story = {
-  name: "Disabled",
   args: {
-    size: "lg",
-    checked: false,
     disabled: true,
+  },
+  parameters: {
+    controls: { include: ["disabled"] },
   },
 };

@@ -29,6 +29,10 @@ interface Skill {
   coin3Effect: string;
   coin4Effect: string;
   coin5Effect: string;
+  coin6Effect?: string | null;
+  coin7Effect?: string | null;
+  coin8Effect?: string | null;
+  coin9Effect?: string | null;
 }
 
 const IdentitySkillCard = ({

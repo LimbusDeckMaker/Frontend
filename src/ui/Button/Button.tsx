@@ -1,146 +1,131 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
+
 import { cn } from "@/lib/utils";
 
-/**
- * Button Design System
- *
- * Shape: icon-txt | txt | icon | icon-round | full-round | round-15 | round-10 | round-5
- * Size: rect-lg | rect-sm | rect-xs | sphere-md | square-xs
- * Color: color1 ~ color5
- * State: on | off | press (handled via CSS pseudo-classes + variant)
- */
-
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 font-sans transition-all duration-200 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 select-none",
+  [
+    "inline-flex items-center justify-center whitespace-nowrap", // 레이아웃 및 정렬
+    "shadow-sm transition-colors", // 그림자 및 전환 효과
+    "focus-visible:outline-none", // 포커스 시 아웃라인 제거
+    "disabled:pointer-events-none disabled:opacity-50", // 비활성화 상태 스타일
+  ].join(" "),
   {
     variants: {
-      /** 버튼 형태 */
-      shape: {
-        "icon-txt": "rounded-[5px]",
-        txt: "rounded-[5px]",
-        icon: "rounded-[5px]",
-        "icon-round": "rounded-full",
-        "full-round": "rounded-full",
-        "round-15": "rounded-[15px]",
-        "round-10": "rounded-[10px]",
-        "round-5": "rounded-[5px]",
+      colorVariation: {
+        default:
+          "bg-primary-200 text-primary-100 active:bg-primary-400 active:text-primary-200",
+        "color-1":
+          "bg-primary-300 text-primary-100 active:bg-primary-400 active:text-primary-200",
+        "color-2":
+          "bg-primary-200 text-primary-100 active:bg-primary-300 active:text-primary-400",
+        "color-3":
+          "bg-primary-400 text-primary-200 active:bg-primary-300 active:text-primary-400",
+        "color-4":
+          "bg-primary-200 text-primary-100 active:bg-primary-450 active:text-primary-200 focus:bg-primary-300 focus:text-primary-400",
+        "color-4.5":
+          "bg-primary-200 text-primary-100 active:bg-primary-450 active:text-primary-100 focus:bg-primary-100 focus:text-primary-200",
       },
-
-      /** 버튼 크기 */
       size: {
-        "rect-lg": "h-[45px] px-6 text-pc-body",
-        "rect-sm": "h-[36px] px-4 text-pc-caption",
-        "rect-xs": "h-[28px] px-3 text-pc-caption",
-        "sphere-md": "w-[40px] h-[40px] p-0",
-        "square-xs": "w-[28px] h-[28px] p-0",
+        "pc-large": "w-[300px] h-[97px] px-8 text-[24px]",
+        "pc-small": "w-[114px] h-[45px] px-4 text-[16px]",
+        "pc-tiny": "w-[60px] h-[34px] px-2 text-[14px]",
+        "pc-sq-medium": "w-[83px] h-[83px] text-[16px]",
+        "pc-sq-tiny": "w-[60px] h-[60px] text-[14px]",
+        "mb-large": "w-[150px] h-[55px] px-4 text-[21px]",
+        "mb-small": "w-[86px] h-[35px] px-3 text-[14px]",
+        "mb-tiny": "w-[54px] h-[34px] px-2 text-[12px]",
+        "mb-sq-medium": "w-[59px] h-[59px] text-[14px]",
+        "mb-sq-tiny": "w-[40px] h-[40px] text-[12px]",
       },
-
-      /** 컬러 테마 */
-      colorScheme: {
-        color1:
-          "bg-primary-300 text-primary-100 hover:bg-primary-400 active:bg-primary-500",
-        color2:
-          "bg-primary-450 text-primary-100 hover:bg-primary-400 active:bg-primary-500",
-        color3:
-          "bg-primary-200 text-primary-500 hover:bg-primary-300 active:bg-primary-400",
-        color4:
-          "bg-transparent text-primary-100 border border-primary-200 hover:bg-primary-450 active:bg-primary-400",
-        color5:
-          "bg-primary-100 text-primary-500 hover:bg-primary-200 active:bg-primary-300",
+      width: {
+        full: "w-full",
+        auto: "w-auto",
       },
-
-      /** 활성 상태 */
-      state: {
-        on: "",
-        off: "opacity-50",
-        press: "",
+      height: {
+        auto: "h-auto",
+      },
+      radius: {
+        "5": "rounded-[5px]",
+        "10": "rounded-[10px]",
+        "15": "rounded-[15px]",
+        full: "rounded-full",
+      },
+      leftIcon: {
+        true: "gap-2",
+        false: "",
+      },
+      rightIcon: {
+        true: "gap-2",
+        false: "",
       },
     },
     defaultVariants: {
-      shape: "round-5",
-      size: "rect-lg",
-      colorScheme: "color1",
-      state: "on",
+      colorVariation: "default",
+      size: "pc-large",
+      radius: "5",
+      leftIcon: false,
+      rightIcon: false,
     },
   }
 );
 
 export interface ButtonProps
-  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "color">,
-    Omit<VariantProps<typeof buttonVariants>, "state"> {
-  /** 버튼 텍스트 */
-  label?: string;
-  /** 왼쪽 아이콘 */
+  extends
+  React.ButtonHTMLAttributes<HTMLButtonElement>,
+  Omit<VariantProps<typeof buttonVariants>, "leftIcon" | "rightIcon"> {
   leftIcon?: React.ReactNode;
-  /** 오른쪽 아이콘 */
   rightIcon?: React.ReactNode;
-  /** 아이콘 only (shape가 icon, icon-round, sphere-md, square-xs일 때) */
-  icon?: React.ReactNode;
-  /** 비활성 상태 스타일 (on/off) */
-  active?: boolean;
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {
       className,
-      shape,
       size,
-      colorScheme,
-      active = true,
-      label,
+      width,
+      height,
+      radius,
+      colorVariation,
       leftIcon,
       rightIcon,
-      icon,
       children,
       ...props
     },
     ref
   ) => {
-    const isIconOnly =
-      shape === "icon" ||
-      shape === "icon-round" ||
-      size === "sphere-md" ||
-      size === "square-xs";
-
     return (
       <button
-        ref={ref}
         className={cn(
           buttonVariants({
-            shape,
             size,
-            colorScheme,
-            state: active ? "on" : "off",
+            width,
+            height,
+            radius,
+            colorVariation,
+            leftIcon: !!leftIcon,
+            rightIcon: !!rightIcon,
             className,
           })
         )}
+        ref={ref}
         {...props}
       >
-        {isIconOnly ? (
-          icon
-        ) : (
-          <>
-            {leftIcon && (
-              <span className="inline-flex shrink-0 [&>svg]:w-5 [&>svg]:h-5">
-                {leftIcon}
-              </span>
-            )}
-            {label && <span>{label}</span>}
-            {children}
-            {rightIcon && (
-              <span className="inline-flex shrink-0 [&>svg]:w-5 [&>svg]:h-5">
-                {rightIcon}
-              </span>
-            )}
-          </>
+        {leftIcon && (
+          <div className="pointer-events-none [&>svg]:w-[25px] [&>svg]:h-[25px]">
+            {leftIcon}
+          </div>
+        )}
+        {children}
+        {rightIcon && (
+          <div className="pointer-events-none [&>svg]:w-[25px] [&>svg]:h-[25px]">
+            {rightIcon}
+          </div>
         )}
       </button>
     );
   }
 );
-
 Button.displayName = "Button";
 
 export { Button, buttonVariants };
