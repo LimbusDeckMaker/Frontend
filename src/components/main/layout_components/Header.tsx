@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import { Navbar, Typography, IconButton } from "@material-tailwind/react";
+import { Button } from "@/ui/Button/Button";
+import { FaDiscord } from "react-icons/fa";
 import { HiMenuAlt3, HiOutlineX } from "react-icons/hi";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -44,14 +46,24 @@ const Header = () => {
               height={1024}
             />
           </Link>
-          <Typography
-            as="a"
-            href="/"
-            variant="h4"
-            className="mr-4 cursor-pointer py-1.5 font-semibold text-lg md:text-2xl text-primary-100"
-          >
-            단테의 빵과 수프
-          </Typography>
+          <div className="flex items-center gap-[20px] mr-4">
+            <Typography
+              as="a"
+              href="/"
+              variant="h4"
+              className="cursor-pointer py-1.5 font-semibold text-lg md:text-2xl text-primary-100"
+            >
+              단테의 빵과 수프
+            </Typography>
+
+            <Button
+              size="mb-small"
+              className="bg-primary-450 text-primary-300 font-bold"
+              leftIcon={<FaDiscord />}
+            >
+              로그인
+            </Button>
+          </div>
         </div>
         {/* 데스크탑 네비 */}
         <div className="hidden md:block">
