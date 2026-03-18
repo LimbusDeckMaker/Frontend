@@ -1,5 +1,6 @@
 import { ButtonBar } from "@/components/admin/ButtonBar";
 import FilterBar from "@/components/admin/FilterBar";
+import { AdminCard } from "@/components/admin/AdminCard";
 
 const AdminPage = () => {
   return (
@@ -8,7 +9,9 @@ const AdminPage = () => {
 
       <ButtonBar />
 
-      {/* Other admin content will go here */}
+      <div className="mt-8 flex flex-col gap-4 z-0">
+        <AdminCard /> <AdminCard /> <AdminCard />
+      </div>
     </div>
   );
 };

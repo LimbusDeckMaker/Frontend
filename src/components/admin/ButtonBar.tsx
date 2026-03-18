@@ -1,4 +1,4 @@
-'use client';
+"use client";
 import { useState } from "react";
 import { FaCaretDown } from "react-icons/fa";
 
@@ -71,7 +71,7 @@ export const ButtonBar = (): JSX.Element => {
 
   return (
     <div className="flex items-start min-w-[842px]">
-      <div className="fixed w-[842px] h-8 z-[1] flex">
+      <div className="w-[842px] h-8 z-[1] flex">
         {/* Sort group: 신고 수 */}
         <div className="w-[237px] h-8 relative">
           <div className="absolute top-0 left-[61px] w-[170px] h-8 bg-primary-450 rounded-[5px]" />
@@ -180,9 +180,7 @@ export const ButtonBar = (): JSX.Element => {
           <div className="left-[31px] font-sans font-bold text-primary-200 absolute top-[5px] h-[22px] flex items-center justify-center text-base text-center tracking-[0] leading-[21.8px] whitespace-nowrap pointer-events-none">
             {selectedFilter}
           </div>
-          <FaCaretDown
-            className="absolute top-3 left-[89px] w-[13px] h-[11px] pointer-events-none text-primary-200"
-          />
+          <FaCaretDown className="absolute top-3 left-[89px] w-[13px] h-[11px] pointer-events-none text-primary-200" />
           {dropdownOpen && (
             <ul
               role="listbox"
