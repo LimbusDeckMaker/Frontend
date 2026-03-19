@@ -14,23 +14,13 @@ const MainCarousel = () => {
 
   const banners = [
     {
-      imageUrl:
-        "https://d33wpd0jv6m86d.cloudfront.net/료슈/Identity/로보토미 E.G.O::잔향 · 외로움/10414_gacksung.webp",
+      imageUrl: "",
       spanText: "",
       headingText:
-        "… 그 동화의 끝이 고작 그런 결말이었나.\n하. 차라리 듣지 않는 편이 나았겠어.",
-      realeasedText: "로보토미 E.G.O::잔향 · 외로움 로슈 추가",
-      linkPath: "/identity/175",
-      linkText: "인격 정보 바로가기",
-    },
-    {
-      imageUrl:
-        "https://d33wpd0jv6m86d.cloudfront.net/뫼르소/Identity/로보토미 E.G.O::호넷 [변조]/10514_gacksung.webp",
-      spanText: "",
-      headingText: "큭… [군락]의 방어를 목표로.",
-      realeasedText: "로보토미 E.G.O::호넷 [변조] 뫼르소 추가",
-      linkPath: "/identity/176",
-      linkText: "인격 정보 바로가기",
+        "데이터베이스 과부화로 인해 현재 원인 파악중에 있습니다. 빠른 시일 내에 정상화될 수 있도록 노력하겠습니다. 불편을 드려 죄송합니다.",
+      realeasedText: "",
+      linkPath: "",
+      linkText: "",
     },
   ] as const;
 
