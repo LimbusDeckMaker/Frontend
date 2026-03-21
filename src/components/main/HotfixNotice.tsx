@@ -4,7 +4,7 @@ const HotfixNotice = () => {
   return (
     <div className="flex justify-center items-center w-full min-h-screen">
       <div className=" bg-primary-500 overflow-hidden shadow-lg rounded-md">
-        <div className=" flex flex-row md:flex-col items-center gap-2 transition-all duration-300 my-3">
+        <div className=" flex flex-row md:flex-col items-center gap-2 transition-all duration-300 my-3 px-8">
           <Image
             src="/assets/최종본.png"
             alt="점검 안내 이미지"
