@@ -1,12 +1,11 @@
 "use client";
 import { useRef, useState, useMemo, useEffect, useCallback } from "react";
-import { Button, Input, Tooltip, Spinner } from "@material-tailwind/react";
+import { Button, Tooltip, Spinner } from "@material-tailwind/react";
 import styles from "./DeckBuildingWrap.module.css";
 import DeckBuildingCard from "./DeckBuildingCard";
 import DeckBuildingPassive, { PassiveData } from "./DeckBuildingPassive";
 import DeckBuildingResource from "./DeckBuildingResource";
 import CardModal, { SelectionData } from "./CardModal";
-// import defaultUrl from "./defaultUrl.json";
 import defaultUrl from "./defaultUrl";
 import { postDeck, getDeck } from "@/api/deckBuilding.api";
 import { getSearch } from "@/api/search.api";
@@ -15,6 +14,7 @@ import {
   EgoInfoDto,
   SearchResponse,
 } from "@/interfaces/search";
+import { Input } from "@/ui/Input/Input";
 
 export interface CardData {
   id: number;
@@ -385,20 +385,14 @@ export default function DeckBuildingWrap() {
         </span>
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full">
           {/* Input */}
-          <div className="relative flex w-full gap-2 md:w-max">
+          <div className="w-full md:w-auto">
             <Input
               value={uuid}
               type="search"
               onChange={(e) => setUuid(e.currentTarget.value)}
-              className="!border-none placeholder:text-primary-100 text-primary-100 focus:!border-primary-300 !focus:ring-0 !focus:outline-none !focus:ring-0 !focus:ring-offset-0 !focus:ring-offset-transparent !focus:border-transparent !focus:ring-transparent"
-              containerProps={{
-                className:
-                  "min-w-[100px] md:min-w-[200px] !bg-primary-400 !rounded-2xl !pt-1 !h-8 md:!h-10",
-              }}
-              labelProps={{
-                className: "before:content-none after:content-none",
-              }}
-              crossOrigin={undefined}
+              radius="round"
+              bgColor="light"
+              className="!h-8 md:!h-10 w-full min-w-[100px] md:min-w-[200px] text-base placeholder:text-primary-100 text-primary-100"
             />
           </div>
 

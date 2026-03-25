@@ -104,8 +104,6 @@ const SelectIdentity = ({
           보유하고 있는 인격을 모아볼 수 있습니다.
         </span>
         <br />
-
-        <span>※취소는 개별 취소만 가능합니다.</span>
       </p>
 
       <div className="flex justify-end mt-4 mb-6 gap-3">
@@ -124,7 +122,7 @@ const SelectIdentity = ({
           onClick={handleSelectAll}
         >
           <p className="font-sansLight text-primary-100 text-sm text-center">
-            <span>모든인격 선택</span>
+            <span>모든 인격 선택</span>
           </p>
 
           {isSelect ? (

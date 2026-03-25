@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
-import { Button, Tooltip } from "@material-tailwind/react";
+import { Tooltip } from "@material-tailwind/react";
+import { Button } from "@/ui/Button/Button";
 import Image from "next/image";
 
 interface FilterButtonProps {
@@ -19,8 +20,7 @@ const FilterButton = ({
   onClick,
 }: FilterButtonProps) => {
   // width/height 클래스를 조건부로 결정
-  const sizeClasses =
-    type === "largeText" ? "w-[86px] h-[40px]" : "w-[40px] h-[40px]";
+  const buttonSize = type === "largeText" ? "mb-small" : "mb-sq-tiny";
 
   return (
     <Tooltip
@@ -33,19 +33,22 @@ const FilterButton = ({
         key={`button:${name}`}
         className={`
           bg-primary-450
-          ${sizeClasses}
-          px-1 py-1 text-md text-primary-100
+          px-1 py-1 text-primary-100
           hover:bg-primary-300
           rounded
           ${type === "text" ? "!pt-2" : ""}
           ${isSelected ? "bg-primary-400 border border-primary-100" : ""}
         `}
         onClick={onClick}
-        ripple={false}
         value={name}
+        size={buttonSize}
       >
         {type === "text" || type === "largeText" ? (
-          <span className="text-xl text-white">{name}</span>
+          <span
+            className={`${type === "largeText" ? "" : "text-xl"} text-white`}
+          >
+            {name}
+          </span>
         ) : (
           <Image
             src={imgSrc}

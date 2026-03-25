@@ -109,6 +109,7 @@ const Filter = () => {
           { name: "4" },
           { name: "5" },
           { name: "6" },
+          { name: "7" },
         ]}
         src=""
         buttonType="text"

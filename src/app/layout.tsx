@@ -1,3 +1,4 @@
+import Layout from "@/ui/layout/Layout";
 import type { Metadata, Viewport } from "next";
 import Header from "@/components/main/layout_components/Header";
 import Footer from "@/components/main/layout_components/Footer";
@@ -70,9 +71,9 @@ export default function RootLayout({
       <body className={` bg-primary-450`}>
         <Header />
 
-        <div className="w-full max-w-7xl py-4 mx-auto px-3 md:px-16 font-content">
+        <Layout>
           <QueryProvider>{children}</QueryProvider>
-        </div>
+        </Layout>
         <Footer />
       </body>
       <GoogleAdSense />

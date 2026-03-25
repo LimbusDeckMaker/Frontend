@@ -29,10 +29,8 @@ const PassiveThumbnailCard = ({
       ?.identitySkillInfos[0] ?? null;
 
   const activeCondText = baseSkill?.activeCond ?? "";
-
-  const resourceKey = baseSkill ? Object.keys(baseSkill.resource)[0] : "";
-  const resourceEngName = resourceKey ? getEngName(resourceKey) : "";
-  const resourceCount = baseSkill ? baseSkill.resource[resourceKey] : 0;
+  const resources =
+    baseSkill && baseSkill.resource ? Object.entries(baseSkill.resource) : [];
 
   const targetLevel = isSync ? 4 : 3;
   const targetSkill =
@@ -63,21 +61,26 @@ const PassiveThumbnailCard = ({
           <p className="text-base text-white whitespace-nowrap">
             {activeCondText}
           </p>
-          {resourceEngName && (
-            <div className="flex items-center">
-              <Image
-                src={`/assets/resource/${resourceEngName}.webp`}
-                alt={resourceEngName}
-                width={24}
-                height={24}
-                className="inline-block w-6 h-6 object-contain"
-                loading="lazy"
-              />
-              <span className="text-base text-white ml-1">
-                x{resourceCount}
-              </span>
-            </div>
-          )}
+          <div className="flex flex-col gap-1">
+            {resources.map(([key, count]) => {
+              const resourceEngName = getEngName(key);
+              return (
+                <div key={key} className="flex items-center">
+                  <Image
+                    src={`/assets/resource/${resourceEngName}.webp`}
+                    alt={resourceEngName}
+                    width={24}
+                    height={24}
+                    className="inline-block w-6 h-6 object-contain"
+                    loading="lazy"
+                  />
+                  <span className="text-base text-white ml-1">
+                    x{count as number}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
           <Image
             src={afterProfileImage}
             alt={identityName}

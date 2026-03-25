@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { Button, Input, Spinner } from "@material-tailwind/react";
+import { Button, Spinner } from "@material-tailwind/react";
 import { LuSearch } from "react-icons/lu";
 import { getEgoPaginated } from "@/api/dictionaryPaginated.api";
 import useStore from "@/zustand/store";
@@ -10,6 +10,7 @@ import ErrorMessage from "@/ui/ErrorMessage";
 import Filter from "./EgoFilter";
 import { EgoData } from "@/interfaces/ego";
 import { ApiError } from "@/interfaces/apiError";
+import { Input } from "@/ui/Input/Input";
 
 interface FilterModalProps {
   openFilter: boolean;
@@ -119,7 +120,7 @@ const TopTitleAndThumnailList = () => {
 
         const list: EgoData[] = Array.isArray(result)
           ? result
-          : result.list ?? [];
+          : (result.list ?? []);
 
         if (result.last === false) {
           setIsLastPage(true);
@@ -180,25 +181,17 @@ const TopTitleAndThumnailList = () => {
             <span className="whitespace-nowrap">필터</span>
           </Button>
           <div className="flex gap-2">
-            <div className="relative flex w-full gap-2 md:w-max">
+            <div className="w-full md:w-auto">
               <Input
                 type="search"
                 placeholder="이름으로 검색"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                containerProps={{
-                  className:
-                    "min-w-[100px] md:min-w-[200px] !bg-primary-400 !rounded-full !pt-1 !h-8 md:!h-10",
-                }}
-                className="!border-none pl-9 placeholder:text-primary-100 text-white focus:!border-primary-300 !focus:ring-0 !focus:outline-none !focus:ring-0 !focus:ring-offset-0 !focus:ring-offset-transparent !focus:border-transparent !focus:ring-transparent"
-                labelProps={{
-                  className: "before:content-none after:content-none",
-                }}
-                crossOrigin={undefined}
+                radius="round"
+                leftIcon={<LuSearch />}
+                bgColor="light"
+                className="!h-8 md:!h-10 w-full min-w-[100px] md:min-w-[200px] text-base"
               />
-              <div className="!absolute left-3 top-[8px]">
-                <LuSearch className="md:w-6 md:h-6" />
-              </div>
             </div>
           </div>
         </div>

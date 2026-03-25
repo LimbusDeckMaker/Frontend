@@ -14,12 +14,13 @@ const MainCarousel = () => {
 
   const banners = [
     {
-      imageUrl: "/assets/PV.webp",
+      imageUrl: "",
       spanText: "",
-      headingText: "내 인격 분류 리뉴얼",
-      realeasedText: "새 시즌을 위한 내 인격 분류가 리뉴얼되었습니다!",
-      linkPath: "/deck",
-      linkText: "내 인격 분류 바로가기",
+      headingText:
+        "데이터베이스 과부화로 인해 현재 원인 파악중에 있습니다. 빠른 시일 내에 정상화될 수 있도록 노력하겠습니다. 불편을 드려 죄송합니다.",
+      realeasedText: "",
+      linkPath: "",
+      linkText: "",
     },
   ] as const;
 
