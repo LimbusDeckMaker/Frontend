@@ -1,6 +1,7 @@
 import { IdentityOptions } from "@/interfaces/identity";
 import { EgoOptions } from "@/interfaces/ego";
 import { PasiveOptions } from "@/interfaces/passive";
+import { debounce } from "@/utils/debounce";
 
 function getLength(value: string | number | string[]): number {
   if (typeof value === "string" || Array.isArray(value)) {
@@ -12,49 +13,52 @@ function getLength(value: string | number | string[]): number {
   }
 }
 
-export const getIdentityPaginated = async (options: IdentityOptions) => {
-  const query = Object.entries(options)
-    .filter(
-      ([_, value]) =>
-        value !== undefined &&
-        value !== null &&
-        value !== "" &&
-        getLength(value) &&
-        _
-    )
-    .map(([key, value]) => {
-      if (Array.isArray(value)) {
-        if (key === "etcKeyword") {
-          const encodedValues = value
-            .map((val) => encodeURIComponent(val))
-            .join(",");
-          return `keyword=${encodedValues}`;
-        } else {
-          const encodedValues = value
-            .map((val) => encodeURIComponent(val))
-            .join(",");
-          return `${key}=${encodedValues}`;
+export const getIdentityPaginated = debounce(
+  async (options: IdentityOptions) => {
+    const query = Object.entries(options)
+      .filter(
+        ([_, value]) =>
+          value !== undefined &&
+          value !== null &&
+          value !== "" &&
+          getLength(value) &&
+          _
+      )
+      .map(([key, value]) => {
+        if (Array.isArray(value)) {
+          if (key === "etcKeyword") {
+            const encodedValues = value
+              .map((val) => encodeURIComponent(val))
+              .join(",");
+            return `keyword=${encodedValues}`;
+          } else {
+            const encodedValues = value
+              .map((val) => encodeURIComponent(val))
+              .join(",");
+            return `${key}=${encodedValues}`;
+          }
         }
-      }
-      return `${key}=${encodeURIComponent(value)}`;
-    })
-    .join("&");
+        return `${key}=${encodeURIComponent(value)}`;
+      })
+      .join("&");
 
-  const uri = query
-    ? `${process.env.NEXT_PUBLIC_API_URL}/dictionary/paginated/identity?${query}`
-    : `${process.env.NEXT_PUBLIC_API_URL}/dictionary/paginated/identity`;
+    const uri = query
+      ? `${process.env.NEXT_PUBLIC_API_URL}/dictionary/paginated/identity?${query}`
+      : `${process.env.NEXT_PUBLIC_API_URL}/dictionary/paginated/identity`;
 
-  const response = await fetch(uri, {
-    cache: "no-cache",
-    next: { revalidate: 3600 },
-  });
-  if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
-  }
-  return response.json();
-};
+    const response = await fetch(uri, {
+      cache: "no-cache",
+      next: { revalidate: 3600 },
+    });
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    return response.json();
+  },
+  300
+);
 
-export const getEgoPaginated = async (options: EgoOptions) => {
+export const getEgoPaginated = debounce(async (options: EgoOptions) => {
   // 옵션들을 쿼리 문자열로 변환
   const query = Object.entries(options)
     .filter(
@@ -96,9 +100,9 @@ export const getEgoPaginated = async (options: EgoOptions) => {
     throw new Error(`HTTP error! status: ${response.status}`);
   }
   return response.json();
-};
+}, 300);
 
-export const getPassivePaginated = async (options: PasiveOptions) => {
+export const getPassivePaginated = debounce(async (options: PasiveOptions) => {
   // 옵션들을 쿼리 문자열로 변환
   const query = Object.entries(options)
     .filter(
@@ -140,7 +144,7 @@ export const getPassivePaginated = async (options: PasiveOptions) => {
     throw new Error(`HTTP error! status: ${response.status}`);
   }
   return response.json();
-};
+}, 300);
 
 export const getAllIdentityPaginated = async () => {
   const uri = `${process.env.NEXT_PUBLIC_API_URL}/dictionary/paginated/identity?minSpeed=1&maxSpeed=9&minWeight=1&maxWeight=9`;

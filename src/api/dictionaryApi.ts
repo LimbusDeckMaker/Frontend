@@ -1,6 +1,7 @@
 import { IdentityOptions } from "@/interfaces/identity";
 import { EgoOptions } from "@/interfaces/ego";
 import { PasiveOptions } from "@/interfaces/passive";
+import { debounce } from "@/utils/debounce";
 
 function getLength(value: string | number | string[]): number {
   if (typeof value === "string" || Array.isArray(value)) {
@@ -12,7 +13,7 @@ function getLength(value: string | number | string[]): number {
   }
 }
 
-export const getIdentity = async (options: IdentityOptions) => {
+export const getIdentity = debounce(async (options: IdentityOptions) => {
   const query = Object.entries(options)
     .filter(
       ([_, value]) =>
@@ -52,9 +53,9 @@ export const getIdentity = async (options: IdentityOptions) => {
     throw new Error(`HTTP error! status: ${response.status}`);
   }
   return response.json();
-};
+}, 300);
 
-export const getEgo = async (options: EgoOptions) => {
+export const getEgo = debounce(async (options: EgoOptions) => {
   // 옵션들을 쿼리 문자열로 변환
   const query = Object.entries(options)
     .filter(
@@ -96,9 +97,9 @@ export const getEgo = async (options: EgoOptions) => {
     throw new Error(`HTTP error! status: ${response.status}`);
   }
   return response.json();
-};
+}, 300);
 
-export const getPassive = async (options: PasiveOptions) => {
+export const getPassive = debounce(async (options: PasiveOptions) => {
   // 옵션들을 쿼리 문자열로 변환
   const query = Object.entries(options)
     .filter(
@@ -140,7 +141,7 @@ export const getPassive = async (options: PasiveOptions) => {
     throw new Error(`HTTP error! status: ${response.status}`);
   }
   return response.json();
-};
+}, 300);
 
 export const getAllIdentity = async () => {
   const uri = `${process.env.NEXT_PUBLIC_API_URL}/dictionary/identity?minSpeed=1&maxSpeed=9&minWeight=1&maxWeight=9`;
