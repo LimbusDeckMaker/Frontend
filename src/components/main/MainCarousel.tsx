@@ -14,13 +14,13 @@ const MainCarousel = () => {
 
   const banners = [
     {
-      imageUrl: "",
+      imageUrl:
+        "https://d33wpd0jv6m86d.cloudfront.net/그레고르/Identity/LCE E.G.O::AEDD/11314_gacksung.webp",
       spanText: "",
-      headingText:
-        "데이터베이스 과부화로 인해 현재 원인 파악중에 있습니다. 빠른 시일 내에 정상화될 수 있도록 노력하겠습니다. 불편을 드려 죄송합니다.",
-      realeasedText: "",
-      linkPath: "",
-      linkText: "",
+      headingText: "어디, [시험]해보지.",
+      realeasedText: "LCE E.G.O::AEDD 그레고르 추가",
+      linkPath: "/identity/177",
+      linkText: "인격 정보 바로가기",
     },
   ] as const;
 
