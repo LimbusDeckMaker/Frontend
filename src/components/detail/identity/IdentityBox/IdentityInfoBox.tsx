@@ -1,10 +1,22 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useState } from "react";
+import useStore from "@/zustand/store";
+import {
+  resolveIdentityModalEnlargedImageUrl,
+  resolveIdentityProfileCropUrl,
+} from "@/utils/identityCdnImage";
 import IdentityDetail from "./IdentityDetail";
 
 interface IdentityInfoBoxProps {
   character: string;
   name: string;
   affiliation: string;
+  beforeImage: string;
+  beforeZoomImage: string;
+  afterImage: string;
+  afterZoomImage: string;
   afterProfileImage: string;
   grade: number;
   season: number;
@@ -28,6 +40,10 @@ const gradeImg = [
 const IdentityInfoBox = ({
   character,
   name,
+  beforeImage,
+  beforeZoomImage,
+  afterImage,
+  afterZoomImage,
   afterProfileImage,
   affiliation,
   grade,
@@ -38,30 +54,114 @@ const IdentityInfoBox = ({
   status,
 }: IdentityInfoBoxProps) => {
   const statusArray = [status.life, status.speed, status.defend];
+  const [profileModalOpen, setProfileModalOpen] = useState(false);
+  /** 원시값만 구독해야 동기화 토글 시 이 컴포넌트가 확실히 리렌더됨 */
+  const syncLevel = useStore((s) => s.synchronizationState.synchronization);
+  const setSynchronization = useStore((state) => state.setSynchronizationState);
 
+  const handleSyncToggle = () => {
+    const is4Sync = syncLevel === 1;
+    setSynchronization({ synchronization: is4Sync ? 0 : 1 });
+  };
 
+  const modalEnlargedSrc = resolveIdentityModalEnlargedImageUrl({
+    synchronizationIsIV: syncLevel === 1,
+    beforeZoomImage,
+    afterZoomImage,
+    beforeImage,
+    afterImage,
+  });
+
+  /** 모바일 박스: III → normal_profile, IV → gacksung_profile (+ `_info` 제거 정규화는 유틸 내부) */
+  const mobileProfileCropSrc = resolveIdentityProfileCropUrl({
+    synchronizationIsIV: syncLevel === 1,
+    afterProfileImage,
+  });
+  /** 데스크톱 박스: 모달과 동일 줌 이미지, 없으면 프로필 크롭 폴백 */
+  const desktopBoxImageSrc = modalEnlargedSrc || mobileProfileCropSrc;
+
+  useEffect(() => {
+    if (!profileModalOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [profileModalOpen]);
 
   return (
     <div className="bg-primary-500 text-white w-full rounded-md">
       <div className="w-full h-auto px-1 lg:px-0 gap-2 flex flex-col items-center relative">
         {/* tailwind에 퍼c센티지는 없어서 일단 유지 */}
         <div className="w-full flex flex-row items-start lg:items-stretch justify-start gap-4 lg:gap-0 p-3 lg:p-0">
-          <div className="w-2/5 lg:w-[70%] flex flex-col">
-            <Image
-              src={afterProfileImage}
-              alt="profile"
-              className="w-full h-auto rounded-tl-md max-h-40 lg:max-h-96 object-cover"
-              width={1024}
-              height={1024}
-              quality={1}
-              loading="lazy"
-              placeholder="blur"
-              blurDataURL="/images/placeholder.jpg"
-              sizes="(max-width: 768px) 100vw, 512px"
-            />
-            <div className="w-full flex items-center justify-center text-center h-4 font-sans text-[8px] rounded-b-[5px] text-white bg-primary-300 lg:hidden">크게보기</div>
+          <div className="w-2/5 min-w-0 lg:w-[70%] flex flex-col">
+            <div className="flex flex-col lg:hidden">
+              <Image
+                key={`identity-mobile-profile-${syncLevel}-${mobileProfileCropSrc}`}
+                src={mobileProfileCropSrc}
+                alt="profile"
+                className="w-full h-auto rounded-tl-md max-h-40 object-cover"
+                width={1024}
+                height={1024}
+                quality={1}
+                loading="lazy"
+                placeholder="blur"
+                blurDataURL="/images/placeholder.jpg"
+                sizes="(max-width: 768px) 100vw, 512px"
+              />
+              <button
+                type="button"
+                onClick={() => setProfileModalOpen(true)}
+                className="flex h-4 w-full cursor-pointer items-center justify-center rounded-b-md bg-primary-300 text-center font-sans text-[0.5rem] text-white"
+              >
+                크게보기
+              </button>
+            </div>
+
+            <div className="relative hidden w-full overflow-hidden rounded-tl-md lg:block">
+              <Image
+                key={`identity-box-${syncLevel}-${desktopBoxImageSrc}`}
+                src={desktopBoxImageSrc}
+                alt="profile"
+                className="max-h-96 w-full object-cover"
+                width={1024}
+                height={1024}
+                quality={1}
+                loading="lazy"
+                placeholder="blur"
+                blurDataURL="/images/placeholder.jpg"
+                sizes="(max-width: 1024px) 100vw, 896px"
+              />
+              <div
+                className="absolute bottom-0 left-0 z-10 flex w-fit max-w-full flex-row flex-wrap items-center gap-1.5 rounded-md bg-primary-500 p-1.5 sm:gap-2 sm:p-2 md:gap-2 md:p-2.5 lg:gap-2.5 lg:p-3 xl:gap-3 xl:p-3.5"
+                role="group"
+                aria-label="프로필 동기화 및 확대"
+              >
+                <span className="whitespace-nowrap font-sans text-xs text-primary-100">
+                  동기화
+                </span>
+                <button
+                  type="button"
+                  onClick={handleSyncToggle}
+                  aria-pressed={syncLevel === 1}
+                  aria-label={syncLevel === 1 ? "IV 동기화" : "III 동기화"}
+                  className="flex size-[17px] shrink-0 items-center justify-center rounded-full border-2 border-primary-300 bg-primary-300 transition-opacity hover:opacity-90"
+                >
+                  {syncLevel === 1 ? (
+                    <span className="size-1.5 rounded-full bg-primary-100" />
+                  ) : null}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setProfileModalOpen(true)}
+                  className="flex w-fit cursor-pointer items-center justify-center rounded-md bg-primary-300 px-2 py-1 font-sans text-xs text-primary-100 transition-opacity hover:opacity-95 sm:px-2.5 sm:py-1.5 md:px-3 md:py-2 lg:px-3 lg:py-2 xl:px-3.5 xl:py-2"
+                >
+                  크게보기
+                </button>
+              </div>
+            </div>
           </div>
-          <div className="flex flex-col gap-[6px] lg:gap-2 lg:pl-5 lg:pr-5 lg:pt-8 lg:pb-8">
+          <div className="flex min-w-0 flex-1 flex-col gap-1.5 lg:w-[30%] lg:flex-none lg:gap-2 lg:pl-5 lg:pr-5 lg:pt-8 lg:pb-8">
             <Image
               src={gradeImg[grade - 1]}
               alt="grade"
@@ -98,6 +198,52 @@ const IdentityInfoBox = ({
       <div className="lg:hidden">
         <IdentityDetail statusArray={statusArray} resistance={resistance} obtainingMethod={obtainingMethod} affiliation={affiliation} releaseDate={releaseDate} />
       </div>
+
+      {profileModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 bg-black/80"
+          role="dialog"
+          aria-modal="true"
+          aria-label="프로필 이미지"
+          onClick={() => setProfileModalOpen(false)}
+        >
+          <div
+            className="flex max-h-[90vh] w-full flex-col items-center gap-5"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mx-auto w-full min-h-[70vh] sm:min-h-[75vh] lg:min-h-[80vh]">
+              <div className="relative w-full min-h-[70vh] sm:min-h-[75vh] lg:min-h-[80vh]">
+                <Image
+                  key={`identity-modal-${syncLevel}-${modalEnlargedSrc}`}
+                  src={modalEnlargedSrc}
+                  alt="profile enlarged"
+                  className="rounded-md object-cover object-center"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 896px"
+                  quality={100}
+                  priority
+                />
+              </div>
+            </div>
+            <div className="flex w-full max-w-3xl flex-row items-center justify-center gap-2.5">
+              <button
+                type="button"
+                onClick={handleSyncToggle}
+                className="flex h-12 w-36 shrink-0 items-center justify-center rounded-md bg-primary-300 font-sansBold text-xl text-white"
+              >
+                동기화 전환
+              </button>
+              <button
+                type="button"
+                onClick={() => setProfileModalOpen(false)}
+                className="flex h-12 w-20 shrink-0 items-center justify-center rounded-md bg-primary-300 font-sansBold text-xl text-white"
+              >
+                닫기
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

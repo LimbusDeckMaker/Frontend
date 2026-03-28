@@ -31,7 +31,7 @@ const IdentityDetail = ({ statusArray, resistance, obtainingMethod, affiliation,
                             <Image
                                 src={statusImg[index]}
                                 alt="beforeImage"
-                                className="w-[14px] h-[14px] mr-[0.1rem]"
+                                className="size-3.5 mr-0.5"
                                 width={1024}
                                 height={1024}
                                 quality={10}
@@ -58,7 +58,7 @@ const IdentityDetail = ({ statusArray, resistance, obtainingMethod, affiliation,
                             <Image
                                 src={resistanceImg[index]}
                                 alt="beforeImage"
-                                className="w-[14px] h-[14px] mr-[0.1rem]"
+                                className="size-3.5 mr-0.5"
                                 width={1024}
                                 height={1024}
                                 quality={1}

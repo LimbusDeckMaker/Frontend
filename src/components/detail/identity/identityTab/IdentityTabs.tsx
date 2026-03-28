@@ -11,7 +11,7 @@ import {
 } from "@material-tailwind/react";
 import { useParams } from "next/navigation";
 import SyncButton from "./syncButton";
-import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { getIdentityDetail } from "@/api/detailAPI";
 import IdentityInfoBox from "@/components/detail/identity/IdentityBox/IdentityInfoBox";
 import IdentitySkills from "@/components/detail/identity/IdentitySkills";
@@ -21,36 +21,41 @@ import Keyword from "@/components/detail/Keyword";
 import ErrorMessage from "@/ui/ErrorMessage";
 import keyword_data from "@/constants/keyword.json";
 import sinnersData from "@/constants/sinners.json";
-import { IdentityData } from "@/interfaces/identityDetail";
-import { ApiError } from "@/interfaces/apiError";
 import { cn } from "@/lib/utils";
 
+const STALE_MS = 5 * 60 * 1000;
+
 const IdentityTabs = () => {
-  const id = useParams().id;
-  const [identityData, setIdentityData] = useState<IdentityData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<ApiError | null>(null);
+  const rawId = useParams().id;
+  const idParam =
+    typeof rawId === "string"
+      ? rawId
+      : Array.isArray(rawId)
+        ? rawId[0]
+        : undefined;
+  const numericId = idParam != null ? Number(idParam) : NaN;
+  const idValid = Number.isFinite(numericId);
 
-  useEffect(() => {
-    const fetchIdentityDetail = async () => {
-      try {
-        const data = await getIdentityDetail(Number(id));
-        setIdentityData(data);
-      } catch (err) {
-        if (err instanceof Error) {
-          setError({ message: err.message });
-        } else {
-          setError({ message: "An unknown error occurred" });
-        }
-      } finally {
-        setLoading(false);
-      }
-    };
+  const {
+    data: identityData,
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ["identityDetail", numericId] as const,
+    queryFn: () => getIdentityDetail(numericId),
+    enabled: idValid,
+    staleTime: STALE_MS,
+  });
 
-    fetchIdentityDetail();
-  }, [id]);
+  if (!idValid) {
+    return (
+      <div className="text-primary-200 text-center w-full my-8">
+        <ErrorMessage title="잘못된 주소예요." message="인격 ID를 확인해 주세요." />
+      </div>
+    );
+  }
 
-  if (loading) {
+  if (isLoading) {
     return (
       <div className="flex justify-center items-center h-96">
         <Spinner className="w-8 h-8 text-primary-200" />
@@ -58,7 +63,7 @@ const IdentityTabs = () => {
     );
   }
 
-  if (error) {
+  if (isError) {
     return (
       <div className="text-primary-200 text-center w-full my-8">
         <ErrorMessage />
@@ -92,6 +97,10 @@ const IdentityTabs = () => {
             <IdentityInfoBox
               character={identityData.character}
               name={identityData.name}
+              beforeImage={identityData.beforeImage}
+              beforeZoomImage={identityData.beforeZoomImage}
+              afterImage={identityData.afterImage}
+              afterZoomImage={identityData.afterZoomImage}
               afterProfileImage={identityData.afterProfileImage}
               affiliation={identityData.affiliation}
               grade={identityData.grade}
