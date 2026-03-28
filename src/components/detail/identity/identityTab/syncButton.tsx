@@ -46,18 +46,25 @@ const SyncButton = ({ character }: SyncButtonProps) => {
                 aria-label="동기화 레벨 선택"
                 className="relative z-10 flex items-center rounded overflow-hidden bg-primary-450 min-w-24 sm:min-w-0 sm:w-fit sm:justify-between sm:h-[32px] h-[21.75px]"
             >
+                {/* 슬라이딩 배경 인디케이터 */}
+                <div
+                    className="absolute inset-y-0 left-0 w-1/2 rounded bg-primary-300 transition-all duration-200 ease-out"
+                    style={{
+                        transform: is4Sync ? "translateX(100%)" : "translateX(0)",
+                    }}
+                />
                 <span
                     className={cn(
-                        "flex-1 sm:flex-none sm:w-[34px] sm:h-[32px] sm:flex sm:items-center sm:justify-center px-2 py-0.5 sm:px-0 sm:py-0 text-[16px] font-bold transition-colors pointer-events-none",
-                        !is4Sync ? "bg-primary-300 text-primary-100" : "bg-transparent text-primary-200"
+                        "relative z-10 flex-1 sm:flex-none sm:w-[34px] sm:h-[32px] sm:flex sm:items-center sm:justify-center px-2 py-0.5 sm:px-0 sm:py-0 text-[16px] font-bold transition-colors duration-200 pointer-events-none",
+                        !is4Sync ? "text-primary-100" : "text-primary-200"
                     )}
                 >
                     III
                 </span>
                 <span
                     className={cn(
-                        "flex-1 sm:flex-none sm:w-[34px] sm:h-[32px] sm:flex sm:items-center sm:justify-center px-2 py-0.5 sm:px-0 sm:py-0 text-[16px] font-bold transition-colors pointer-events-none",
-                        is4Sync ? "bg-primary-300 text-primary-100" : "bg-transparent text-primary-200"
+                        "relative z-10 flex-1 sm:flex-none sm:w-[34px] sm:h-[32px] sm:flex sm:items-center sm:justify-center px-2 py-0.5 sm:px-0 sm:py-0 text-[16px] font-bold transition-colors duration-200 pointer-events-none",
+                        is4Sync ? "text-primary-100" : "text-primary-200"
                     )}
                 >
                     IV

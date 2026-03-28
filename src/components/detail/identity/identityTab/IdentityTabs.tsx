@@ -140,7 +140,7 @@ const IdentityTabs = () => {
                 </div>
               </div>
             </div>
-            <TabsBody
+            <TabsBodyWithKey
               placeholder={"TabsBody"}
               className="w-full min-w-0 flex-1 order-2 sm:rounded-r-lg bg-primary-500 overflow-hidden pt-[10px] pr-[4px] pb-[10px] pl-0"
               animate={{
@@ -187,7 +187,7 @@ const IdentityTabs = () => {
                   </div>
                 </TabPanel>
               ))}
-            </TabsBody>
+            </TabsBodyWithKey>
           </div>
         </div>
       </Tabs>
@@ -196,6 +196,19 @@ const IdentityTabs = () => {
 };
 
 const menu = ["스킬", "패시브", "키워드"]; // 인격사용법, 유저평가 - 일단 숨김
+
+/** TabsBody에 key를 주입해 탭 전환 시 애니메이션 상태를 초기화 (빠른 탭 전환 시 꼬임 방지) */
+const TabsBodyWithKey = ({
+  children,
+  ...props
+}: React.ComponentProps<typeof TabsBody>) => {
+  const { state } = useTabs();
+  return (
+    <TabsBody key={state.active} {...props}>
+      {children}
+    </TabsBody>
+  );
+};
 
 const LeftColumnLogo = ({ character }: { character: string }) => {
   const sinnerIdx = sinnersData.findIndex((s) => s.name === character);
