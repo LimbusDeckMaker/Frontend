@@ -7,7 +7,7 @@ interface KeywordHighlightedProps {
 // 정규식 특수문자를 이스케이프해 주는 헬퍼
 const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const KeywordHighlighted = ({ text }: KeywordHighlightedProps) => {
-  if (text === "") return <span></span>;
+  if (text == null || text === "") return <span></span>;
 
   const keywordNames = keywords.map((k) => escapeRegExp(k.name));
   const regex = new RegExp(
@@ -20,7 +20,7 @@ const KeywordHighlighted = ({ text }: KeywordHighlightedProps) => {
   const targets = ["[피아식별불가]", "[합 불가능]"];
 
   return (
-    <span className="font-body font-thin text-brown-100 text-xs sm:text-sm">
+    <span className="font-body text-brown-100 text-sm font-semibold">
       {lines.map((line, lineIndex) => (
         <span key={lineIndex}>
           {line.split(regex).map((part, index) => {

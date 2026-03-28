@@ -7,10 +7,10 @@ interface Props {
 }
 
 const IdentityPassive = ({ identityPassives }: Props) => {
-  const synchroNum = useStore((state) => state.synchronizationState);
+  const synchronization = useStore((state) => state.synchronizationState.synchronization);
 
   const filteredPassives: Passives[] = identityPassives.filter(
-    (passive) => passive.level === synchroNum.synchronization + 3
+    (passive) => passive.level === synchronization + 3
   );
 
   const passivesToRender = filteredPassives.map((passive, index) => (

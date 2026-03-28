@@ -46,8 +46,11 @@ const meta = {
         "mb-tiny",
         "mb-sq-medium",
         "mb-sq-tiny",
+        "fit",
+        "fit-sm",
       ],
-      description: "버튼의 크기를 설정합니다.",
+      description:
+        "버튼의 크기를 설정합니다. fit/fit-sm은 width·height를 제외하고, 부모가 크기 제어.",
       table: {
         defaultValue: { summary: "pc-large" },
       },

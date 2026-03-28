@@ -4,10 +4,13 @@ import { Skill } from "@/interfaces/identityDetail";
 
 interface Props {
   identitySkills: Skill[][];
+  identityId?: number;
+  character?: string;
+  identityName?: string;
 }
 
-const IdentitySkills = ({ identitySkills }: Props) => {
-  const synchronization = useStore((state) => state.synchronizationState);
+const IdentitySkills = ({ identitySkills, identityId, character, identityName }: Props) => {
+  const synchronization = useStore((state) => state.synchronizationState.synchronization);
 
   // 배열을 크기가 2인 배열로 변환하는 함수
   const splitIntoPairs = (skillsArray: Skill[][]): Skill[][] => {
@@ -27,11 +30,11 @@ const IdentitySkills = ({ identitySkills }: Props) => {
   const getTypeBySkillSeq = (skillSeq: number) => {
     switch (skillSeq) {
       case 1:
-        return "1 Skill";
+        return "Skill 1";
       case 2:
-        return "2 Skill";
+        return "Skill 2";
       case 3:
-        return "3 Skill";
+        return "Skill 3";
       case 4:
         return "DEFENSE";
       default:
@@ -40,17 +43,21 @@ const IdentitySkills = ({ identitySkills }: Props) => {
   };
 
   return (
-    <div>
+    <div className="px-2 relative rounded-lg overflow-hidden">
       {processedIdentitySkills.map((skills, index) => (
         <IdentitySkillCard
           key={index}
           type={getTypeBySkillSeq(skills[0]?.skillSeq || 0)}
-          synchronization={synchronization.synchronization}
+          synchronization={synchronization}
           skill={skills}
+          identityId={identityId}
+          character={character}
+          identityName={identityName}
         />
       ))}
     </div>
   );
 };
+
 
 export default IdentitySkills;

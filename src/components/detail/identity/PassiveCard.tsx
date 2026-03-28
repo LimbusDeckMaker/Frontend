@@ -23,7 +23,7 @@ const PassiveCard = ({ type, passive }: PassiveCardProps) => {
   const resources = (passive.resource ?? "")
     .split(",")
     .map((res) => res.trim())
-    .filter((res) => res.length > 0); 
+    .filter((res) => res.length > 0);
 
   // resQuantity를 십의 자리와 일의 자리로 분리하여 resource 개수에 맞게 배열 생성
   const quantities =
@@ -35,9 +35,8 @@ const PassiveCard = ({ type, passive }: PassiveCardProps) => {
     <div className="p-3 bg-primary-500 mb-2 rounded-md">
       <div className="xl:flex xl:gap-3 items-center pb-2 lg:pb-4">
         <div
-          className={`text-sm sm:text-lg xl:text-xl font-bold pr-4 lg:p-0 pb-2 mb-2 xl:mb-0 border-b-4 ${
-            resourceColorMap[resources[0]]
-          }`}
+          className={`text-sm sm:text-lg xl:text-xl font-bold pr-4 lg:p-0 pb-2 mb-2 xl:mb-0 border-b-4 ${resourceColorMap[resources[0]]
+            }`}
         >
           <span className="pr-4">{type}</span>
           <span>{passive.name}</span>

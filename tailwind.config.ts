@@ -80,6 +80,7 @@ module.exports = withMT({
         "m-body-lg": "19px",
         "m-body": "16px",
         "m-caption": "12px",
+        "2xs": "10px",
       },
     },
   },

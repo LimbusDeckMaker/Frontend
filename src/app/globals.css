@@ -135,4 +135,14 @@ input[type="search"]::-webkit-search-cancel-button {
     -ms-overflow-style: none; /* IE, Edge */
     scrollbar-width: none; /* Firefox */
   }
+
+  /* Identity tab logo background - sm 이상에서만 노출 */
+  .identity-tab-logo-bg {
+    background-image: none;
+  }
+  @media (min-width: 640px) {
+    .identity-tab-logo-bg {
+      background-image: var(--identity-logo-bg);
+    }
+  }
 } /* ← 이 닫는 괄호가 누락돼 있었음 */

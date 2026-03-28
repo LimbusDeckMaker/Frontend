@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { fn } from "storybook/test";
+import { LuSearch } from "react-icons/lu";
 
 import { Input } from "./Input";
-import { LuSearch } from "react-icons/lu"; // 아이콘 예시를 위해 임포트
 
 const meta = {
   title: "UI/Input",
@@ -11,8 +11,13 @@ const meta = {
     layout: "centered",
     docs: {
       description: {
-        component:
-          "사용자 입력을 받기 위한 Input 컴포넌트입니다. 다양한 크기와 아이콘 옵션을 지원합니다.",
+        component: `Input 컴포넌트입니다.
+
+**Size**: pc (609×45) | mb (320×45)
+**Radius**: square (R5) | round (R20)
+**BgColor**: default (dark) | light
+**Icon**: No Icon | Left Icon | Right Icon
+**State**: Basics (placeholder 표시) → Typing (포커스 시 ring)`,
       },
     },
   },
@@ -21,47 +26,27 @@ const meta = {
     bgColor: {
       control: "radio",
       options: ["default", "light"],
-      description: "Input의 배경색을 설정합니다.",
-      table: {
-        defaultValue: { summary: "default" },
-      },
+      description: "배경색 (default: 어두운, light: 밝은)",
+      table: { defaultValue: { summary: "default" } },
     },
     size: {
       control: "radio",
       options: ["pc", "mb"],
-      description: "Input의 크기를 설정합니다. (pc: 609px, mb: 320px)",
-      table: {
-        defaultValue: { summary: "pc" },
-      },
+      description: "크기 (pc: 609×45, mb: 320×45)",
+      table: { defaultValue: { summary: "pc" } },
     },
     radius: {
       control: "radio",
       options: ["square", "round"],
-      description: "Input의 모서리 둥글기를 설정합니다.",
-      table: {
-        defaultValue: { summary: "square" },
-      },
+      description: "모서리 (square: R5, round: R20)",
+      table: { defaultValue: { summary: "square" } },
     },
-    leftIcon: {
-      control: false,
-      description: "Input 왼쪽에 표시될 아이콘 요소입니다.",
-    },
-    rightIcon: {
-      control: false,
-      description: "Input 오른쪽에 표시될 아이콘 요소입니다.",
-    },
-    placeholder: {
-      control: "text",
-      description: "입력 필드에 표시될 도움말 텍스트입니다.",
-    },
-    disabled: {
-      control: "boolean",
-      description: "Input의 비활성화 상태를 설정합니다.",
-    },
+    leftIcon: { control: false, description: "왼쪽 아이콘" },
+    rightIcon: { control: false, description: "오른쪽 아이콘" },
+    placeholder: { control: "text", description: "플레이스홀더 텍스트" },
+    disabled: { control: "boolean", description: "비활성화" },
   },
-  args: {
-    onChange: fn(),
-  },
+  args: { onChange: fn() },
 } satisfies Meta<typeof Input>;
 
 export default meta;
@@ -77,8 +62,10 @@ export const Playground: Story = {
 
 export const Color: Story = {
   args: {
-    bgColor: "light",
-    placeholder: "밝은 배경색",
+    size: "pc",
+    radius: "round",
+    bgColor: "default",
+    placeholder: "검색어를 입력하세요",
   },
   parameters: {
     controls: { include: ["bgColor", "placeholder"] },
@@ -88,17 +75,22 @@ export const Color: Story = {
 export const Size: Story = {
   args: {
     size: "mb",
-    placeholder: "모바일 사이즈 입력 필드",
+    radius: "square",
+    bgColor: "default",
+    placeholder: "검색어를 입력하세요",
   },
   parameters: {
     controls: { include: ["size", "placeholder"] },
   },
 };
 
-export const Round: Story = {
+export const MB_Round: Story = {
+  name: "Mobile / Round / No Icon",
   args: {
+    size: "mb",
     radius: "round",
-    placeholder: "둥근 모서리 입력 필드",
+    bgColor: "default",
+    placeholder: "검색어를 입력하세요",
   },
   parameters: {
     controls: { include: ["radius", "placeholder"] },
@@ -107,8 +99,11 @@ export const Round: Story = {
 
 export const LeftIcon: Story = {
   args: {
+    size: "mb",
+    radius: "square",
+    bgColor: "default",
     leftIcon: <LuSearch />,
-    placeholder: "왼쪽 아이콘 포함",
+    placeholder: "검색어를 입력하세요",
   },
   parameters: {
     controls: { include: ["placeholder"] },
@@ -126,9 +121,13 @@ export const RightIcon: Story = {
 };
 
 export const Disabled: Story = {
+  name: "State: Disabled",
   args: {
-    disabled: true,
+    size: "pc",
+    radius: "square",
+    bgColor: "default",
     placeholder: "비활성화됨",
+    disabled: true,
   },
   parameters: {
     controls: { include: ["disabled", "placeholder"] },

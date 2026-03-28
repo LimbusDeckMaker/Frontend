@@ -20,6 +20,7 @@ export interface CardData {
   id: number;
   identityName: string;
   url: string;
+  urlNormal?: string;
   afterProfileImage: string;
   ego: number[];
   useCase: "편성" | "서포트" | null;
@@ -207,7 +208,7 @@ export default function DeckBuildingWrap() {
     (card: CardData, idx: number) => (
       <DeckBuildingCard
         key={`${card.id}-${idx}`}
-        url={card.url}
+        url={card.urlNormal ?? card.url}
         identityName={card.identityName}
         useCase={card.useCase}
         egoResources={card.egoResources}
@@ -215,27 +216,27 @@ export default function DeckBuildingWrap() {
         onClick={
           !openModal
             ? async () => {
-                const data = await getSearch(idx + 1);
-                setSearchData(data);
-                setSelectedIdx(idx);
+              const data = await getSearch(idx + 1);
+              setSearchData(data);
+              setSelectedIdx(idx);
 
-                const selId =
-                  data.identityListInfoDto.find(
-                    (i: IdentityListInfoDto) => i.identityId === card.id
-                  ) || null;
-                const selEgos = data.egoListInfoDto.filter((e: EgoInfoDto) =>
-                  card.ego.includes(e.id)
-                );
+              const selId =
+                data.identityListInfoDto.find(
+                  (i: IdentityListInfoDto) => i.identityId === card.id
+                ) || null;
+              const selEgos = data.egoListInfoDto.filter((e: EgoInfoDto) =>
+                card.ego.includes(e.id)
+              );
 
-                setModalSelection({
-                  selectedIdentity: selId,
-                  selectedEgos: selEgos,
-                  useCase: card.useCase === null ? null : card.useCase,
-                  orderIndex: card.orderIndex,
-                });
+              setModalSelection({
+                selectedIdentity: selId,
+                selectedEgos: selEgos,
+                useCase: card.useCase === null ? null : card.useCase,
+                orderIndex: card.orderIndex,
+              });
 
-                setOpenModal(true);
-              }
+              setOpenModal(true);
+            }
             : undefined
         }
       />
@@ -453,9 +454,8 @@ export default function DeckBuildingWrap() {
           </div>
           <div
             ref={scrollRef}
-            className={`hidden sm:block ${styles.scrollXTouch} ${
-              dragging ? styles.dragging : ""
-            }`}
+            className={`hidden sm:block ${styles.scrollXTouch} ${dragging ? styles.dragging : ""
+              }`}
             onMouseDown={(e) => {
               if (!openModal) onMouseDown(e);
             }}
