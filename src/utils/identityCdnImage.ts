@@ -59,14 +59,6 @@ export function normalizeIdentityImageUrlDropInfoSuffix(url: string): string {
   return normalized + query;
 }
 
-/** CDN 베이스 (NEXT_PUBLIC_CDN_URL 우선, 없으면 기존 CloudFront 호스트) */
-export function getIdentityCdnBaseUrl(): string {
-  return (
-    process.env.NEXT_PUBLIC_CDN_URL?.replace(/\/$/, "") ??
-    "https://d33wpd0jv6m86d.cloudfront.net"
-  );
-}
-
 /** 신규 조합 시 사용하는 변종(`_info` 없음 — normal은 `_normal.webp`) */
 export type IdentityImageBuildVariant =
   | "normal"
@@ -88,7 +80,7 @@ export function buildIdentityCdnImageUrl(
         : variant === "gacksung"
           ? `${assetCode}_gacksung.webp`
           : `${assetCode}_gacksung_profile.webp`;
-  return `${getIdentityCdnBaseUrl()}/${sinnerName}/Identity/${identityName}/${file}`;
+  return `https://image.baslimbus.info/${sinnerName}/Identity/${identityName}/${file}`;
 }
 
 /**

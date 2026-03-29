@@ -1,38 +1,50 @@
 [
   {
-    "name": "이상"
+    "name": "이상",
+    "engName": "Yi Sang"
   },
   {
-    "name": "파우스트"
+    "name": "파우스트",
+    "engName": "Faust"
   },
   {
-    "name": "돈키호테"
+    "name": "돈키호테",
+    "engName": "Don_Quixote"
   },
   {
-    "name": "료슈"
+    "name": "료슈",
+    "engName": "Ryoshu"
   },
   {
-    "name": "뫼르소"
+    "name": "뫼르소",
+    "engName": "Meursault"
   },
   {
-    "name": "홍루"
+    "name": "홍루",
+    "engName": "Hong_Lu"
   },
   {
-    "name": "히스클리프"
+    "name": "히스클리프",
+    "engName": "Heathcliff"
   },
   {
-    "name": "이스마엘"
+    "name": "이스마엘",
+    "engName": "Ishmael"
   },
   {
-    "name": "로쟈"
+    "name": "로쟈",
+    "engName": "Rodion"
   },
   {
-    "name": "싱클레어"
+    "name": "싱클레어",
+    "engName": "Sinclair"
   },
   {
-    "name": "오티스"
+    "name": "오티스",
+    "engName": "Outis"
   },
   {
-    "name": "그레고르"
+    "name": "그레고르",
+    "engName": "Gregor"
   }
 ]

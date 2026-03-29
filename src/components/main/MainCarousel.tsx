@@ -15,7 +15,7 @@ const MainCarousel = () => {
   const banners = [
     {
       imageUrl:
-        "https://d33wpd0jv6m86d.cloudfront.net/그레고르/Identity/LCE E.G.O::AEDD/11314_gacksung.webp",
+        "https://image.baslimbus.info/Gregor/Identities/LCE_E.G.O_AEDD/11215_gacksung.webp",
       spanText: "",
       headingText: "어디, [시험]해보지.",
       realeasedText: "LCE E.G.O::AEDD 그레고르 추가",
@@ -95,9 +95,8 @@ const MainCarousel = () => {
         {banners.map((_, i) => (
           <span
             key={i}
-            className={`block h-[2px] cursor-pointer rounded-2xl transition-all ${
-              activeIndex === i ? "w-8 bg-white" : "w-4 bg-white/50"
-            }`}
+            className={`block h-[2px] cursor-pointer rounded-2xl transition-all ${activeIndex === i ? "w-8 bg-white" : "w-4 bg-white/50"
+              }`}
             onClick={() => handleDotClick(i)}
           />
         ))}
