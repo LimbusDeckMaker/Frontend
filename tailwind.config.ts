@@ -53,6 +53,7 @@ module.exports = withMT({
        * Font Family (이전 설정 그대로 유지)
        */
       fontFamily: {
+        pretendard: ["Pretendard", "system-ui", "sans-serif"],
         sans: ["GmarketSansMedium", "Roboto", "sans-serif"],
         title: ["KOTRA_BOLD", "sans-serif"],
         sansBold: ["GmarketSansBold", "sans-serif"],

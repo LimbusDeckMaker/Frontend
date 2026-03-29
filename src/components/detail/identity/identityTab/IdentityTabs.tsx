@@ -9,6 +9,7 @@ import {
   Spinner,
   useTabs,
 } from "@material-tailwind/react";
+import Image from "next/image";
 import { useParams } from "next/navigation";
 import SyncButton from "./syncButton";
 import { useQuery } from "@tanstack/react-query";
@@ -96,7 +97,7 @@ const IdentityTabs = () => {
           {identityData && (
             <IdentityInfoBox
               character={identityData.character}
-              name={identityData.name}
+              name={identityData.nameEn || identityData.name}
               beforeImage={identityData.beforeImage}
               beforeZoomImage={identityData.beforeZoomImage}
               afterImage={identityData.afterImage}
@@ -118,7 +119,7 @@ const IdentityTabs = () => {
               {identityData?.character && (
                 <LeftColumnLogo character={identityData.character} />
               )}
-              <div className="w-full mt-1 sm:mt-0 sm:w-[144px] flex flex-col-reverse sm:flex-1 sm:flex sm:flex-col sm:min-h-0 sm:gap-0 sm:bg-primary-450 sm:items-start">
+              <div className="w-full mt-1 sm:mt-0 sm:w-[144px] flex flex-col-reverse sm:flex-1 sm:flex sm:flex-col sm:min-h-0 sm:gap-1 sm:bg-primary-450 sm:items-start">
                 <TabsHeaderRow character={identityData?.character} />
                 <div
                   className="sm:flex-1 sm:min-h-0 sm:w-full sm:flex [&>nav]:sm:flex-1 [&>nav]:sm:min-h-0 [&>nav]:sm:w-full [&>nav]:sm:h-full bg-no-repeat bg-left-bottom bg-[length:120px_auto] identity-tab-logo-bg"
@@ -151,7 +152,7 @@ const IdentityTabs = () => {
             </div>
             <TabsBodyWithKey
               placeholder={"TabsBody"}
-              className="w-full min-w-0 flex-1 order-2 sm:rounded-r-lg bg-primary-500 overflow-hidden pt-[10px] pr-[4px] pb-[10px] pl-0"
+              className="w-full min-w-0 flex-1 order-2 sm:rounded-r-lg bg-primary-500 overflow-hidden pt-[10px] pr-2 pb-[10px] pl-0"
               animate={{
                 initial: { y: 0, x: 0 },
                 mount: { y: 0, x: 0 },
@@ -222,13 +223,18 @@ const TabsBodyWithKey = ({
 const LeftColumnLogo = ({ character }: { character: string }) => {
   const sinnerIdx = sinnersData.findIndex((s) => s.name === character);
   const logoNumber = sinnerIdx >= 0 ? sinnerIdx + 1 : 1;
+  const src = `/assets/profile/logo/${logoNumber}.webp`;
   return (
-    <div
-      className="hidden sm:block left-0 bottom-0 w-[274px] h-[274px] pointer-events-none z-[1] opacity-60 bg-no-repeat bg-left-top bg-[length:274px_auto]"
-      style={{
-        backgroundImage: `url(/assets/profile/logo/${logoNumber}.webp)`,
-      }}
-    />
+    <div className="pointer-events-none absolute bottom-0 left-0 z-[1] hidden h-[274px] w-[274px] overflow-hidden sm:block">
+      <Image
+        src={src}
+        alt=""
+        fill
+        sizes="274px"
+        className="object-contain object-left-bottom opacity-60"
+        unoptimized
+      />
+    </div>
   );
 };
 
@@ -240,7 +246,8 @@ const TabsHeaderRow = ({
   const { state } = useTabs();
   const active = state.active as string;
 
-  const showSync = active === "스킬" || active === "패시브";
+  const showSync =
+    active === "스킬" || active === "패시브" || active === "키워드";
 
   return (
     <div className={cn("flex flex-col w-full min-w-0 sm:bg-primary-450 shrink-0", showSync && "sm:h-[56px]")}>

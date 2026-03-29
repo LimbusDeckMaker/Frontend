@@ -20,7 +20,7 @@ const KeywordHighlighted = ({ text }: KeywordHighlightedProps) => {
   const targets = ["[피아식별불가]", "[합 불가능]"];
 
   return (
-    <span className="font-body text-brown-100 text-sm font-semibold">
+    <span className="font-pretendard text-brown-100 text-sm font-normal">
       {lines.map((line, lineIndex) => (
         <span key={lineIndex}>
           {line.split(regex).map((part, index) => {
@@ -55,7 +55,7 @@ const KeywordHighlighted = ({ text }: KeywordHighlightedProps) => {
               );
             } else if (/^'.*?'$/.test(part)) {
               return (
-                <span key={index} className="text-red-500 font-semibold">
+                <span key={index} className="text-red-500 font-normal">
                   {part}
                 </span>
               );
