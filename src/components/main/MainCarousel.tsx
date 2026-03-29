@@ -19,7 +19,7 @@ const MainCarousel = () => {
       spanText: "",
       headingText: "어디, [시험]해보지.",
       realeasedText: "LCE E.G.O::AEDD 그레고르 추가",
-      linkPath: "/identity/177",
+      linkPath: "/identity/179",
       linkText: "인격 정보 바로가기",
     },
   ] as const;
