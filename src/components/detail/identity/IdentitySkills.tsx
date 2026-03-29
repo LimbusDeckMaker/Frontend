@@ -43,7 +43,7 @@ const IdentitySkills = ({ identitySkills, identityId, character, identityName }:
   };
 
   return (
-    <div className="px-2 relative rounded-lg overflow-hidden">
+    <div className="relative flex flex-col gap-2 overflow-hidden rounded-lg px-2">
       {processedIdentitySkills.map((skills, index) => (
         <IdentitySkillCard
           key={index}

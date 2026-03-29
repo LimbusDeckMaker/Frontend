@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import useStore from "@/zustand/store";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import {
+  identityImageUrlWithInfoSuffix,
   resolveIdentityModalEnlargedImageUrl,
   resolveIdentityProfileCropUrl,
 } from "@/utils/identityCdnImage";
@@ -37,6 +37,20 @@ const gradeImg = [
   "/assets/common/3.webp",
 ];
 
+/** lg 미만 뷰포트 — 모바일 모달에서만 `_info` 일러스트 사용 */
+function useIsBelowLgViewport() {
+  return useSyncExternalStore(
+    (onChange) => {
+      if (typeof window === "undefined") return () => {};
+      const mq = window.matchMedia("(max-width: 1023px)");
+      mq.addEventListener("change", onChange);
+      return () => mq.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia("(max-width: 1023px)").matches,
+    () => false
+  );
+}
+
 const IdentityInfoBox = ({
   character,
   name,
@@ -55,17 +69,20 @@ const IdentityInfoBox = ({
 }: IdentityInfoBoxProps) => {
   const statusArray = [status.life, status.speed, status.defend];
   const [profileModalOpen, setProfileModalOpen] = useState(false);
-  /** 원시값만 구독해야 동기화 토글 시 이 컴포넌트가 확실히 리렌더됨 */
-  const syncLevel = useStore((s) => s.synchronizationState.synchronization);
-  const setSynchronization = useStore((state) => state.setSynchronizationState);
+  /** 인포 영역(모바일·데스크 프로필 이미지) 전용 0=III, 1=IV — 탭 동기화와 독립 */
+  const [infoImageSync, setInfoImageSync] = useState(0);
+  /** 모달 확대 이미지 전용 0=III, 1=IV — 인포·탭과 독립 */
+  const [modalImageSync, setModalImageSync] = useState(0);
 
-  const handleSyncToggle = () => {
-    const is4Sync = syncLevel === 1;
-    setSynchronization({ synchronization: is4Sync ? 0 : 1 });
+  const toggleInfoImageSync = () => {
+    setInfoImageSync((v) => (v === 1 ? 0 : 1));
+  };
+  const toggleModalImageSync = () => {
+    setModalImageSync((v) => (v === 1 ? 0 : 1));
   };
 
-  const modalEnlargedSrc = resolveIdentityModalEnlargedImageUrl({
-    synchronizationIsIV: syncLevel === 1,
+  const infoBoxEnlargedSrc = resolveIdentityModalEnlargedImageUrl({
+    synchronizationIsIV: infoImageSync === 1,
     beforeZoomImage,
     afterZoomImage,
     beforeImage,
@@ -74,11 +91,32 @@ const IdentityInfoBox = ({
 
   /** 모바일 박스: III → normal_profile, IV → gacksung_profile (+ `_info` 제거 정규화는 유틸 내부) */
   const mobileProfileCropSrc = resolveIdentityProfileCropUrl({
-    synchronizationIsIV: syncLevel === 1,
+    synchronizationIsIV: infoImageSync === 1,
     afterProfileImage,
   });
-  /** 데스크톱 박스: 모달과 동일 줌 이미지, 없으면 프로필 크롭 폴백 */
-  const desktopBoxImageSrc = modalEnlargedSrc || mobileProfileCropSrc;
+  /** 데스크톱 박스: 인포 동기화 상태 기준 줌 이미지, 없으면 프로필 크롭 폴백 */
+  const desktopBoxImageSrc = infoBoxEnlargedSrc || mobileProfileCropSrc;
+
+  const isMobileViewport = useIsBelowLgViewport();
+
+  const modalEnlargedSrc = useMemo(() => {
+    const src = resolveIdentityModalEnlargedImageUrl({
+      synchronizationIsIV: modalImageSync === 1,
+      beforeZoomImage,
+      afterZoomImage,
+      beforeImage,
+      afterImage,
+    });
+    if (isMobileViewport) return identityImageUrlWithInfoSuffix(src);
+    return src;
+  }, [
+    modalImageSync,
+    beforeZoomImage,
+    afterZoomImage,
+    beforeImage,
+    afterImage,
+    isMobileViewport,
+  ]);
 
   useEffect(() => {
     if (!profileModalOpen) return;
@@ -92,23 +130,29 @@ const IdentityInfoBox = ({
   return (
     <div className="bg-primary-500 text-white w-full rounded-md">
       <div className="w-full h-auto px-1 lg:px-0 gap-2 flex flex-col items-center relative">
-        {/* tailwind에 퍼c센티지는 없어서 일단 유지 */}
         <div className="w-full flex flex-row items-start lg:items-stretch justify-start gap-4 lg:gap-0 p-3 lg:p-0">
           <div className="w-2/5 min-w-0 lg:w-[70%] flex flex-col">
             <div className="flex flex-col lg:hidden">
-              <Image
-                key={`identity-mobile-profile-${syncLevel}-${mobileProfileCropSrc}`}
-                src={mobileProfileCropSrc}
-                alt="profile"
-                className="w-full h-auto rounded-tl-md max-h-40 object-cover"
-                width={1024}
-                height={1024}
-                quality={1}
-                loading="lazy"
-                placeholder="blur"
-                blurDataURL="/images/placeholder.jpg"
-                sizes="(max-width: 768px) 100vw, 512px"
-              />
+              <button
+                type="button"
+                onClick={() => setProfileModalOpen(true)}
+                className="block w-full cursor-pointer border-0 bg-transparent p-0 text-left"
+                aria-label="프로필 크게 보기"
+              >
+                <Image
+                  key={`identity-mobile-profile-${infoImageSync}-${mobileProfileCropSrc}`}
+                  src={mobileProfileCropSrc}
+                  alt="profile"
+                  className="w-full h-auto max-h-40 rounded-tl-md object-cover"
+                  width={1024}
+                  height={1024}
+                  quality={1}
+                  loading="lazy"
+                  placeholder="blur"
+                  blurDataURL="/images/placeholder.jpg"
+                  sizes="(max-width: 768px) 100vw, 512px"
+                />
+              </button>
               <button
                 type="button"
                 onClick={() => setProfileModalOpen(true)}
@@ -118,22 +162,29 @@ const IdentityInfoBox = ({
               </button>
             </div>
 
-            <div className="relative hidden w-full overflow-hidden rounded-tl-md lg:block">
-              <Image
-                key={`identity-box-${syncLevel}-${desktopBoxImageSrc}`}
-                src={desktopBoxImageSrc}
-                alt="profile"
-                className="max-h-96 w-full object-cover"
-                width={1024}
-                height={1024}
-                quality={1}
-                loading="lazy"
-                placeholder="blur"
-                blurDataURL="/images/placeholder.jpg"
-                sizes="(max-width: 1024px) 100vw, 896px"
-              />
+            <div className="relative hidden w-full overflow-hidden rounded-tr-md lg:block">
+              <button
+                type="button"
+                onClick={() => setProfileModalOpen(true)}
+                className="relative z-0 block w-full cursor-pointer border-0 bg-transparent p-0 text-left"
+                aria-label="프로필 크게 보기"
+              >
+                <Image
+                  key={`identity-box-${infoImageSync}-${desktopBoxImageSrc}`}
+                  src={desktopBoxImageSrc}
+                  alt="profile"
+                  className="max-h-96 w-full object-cover"
+                  width={1024}
+                  height={1024}
+                  quality={1}
+                  loading="lazy"
+                  placeholder="blur"
+                  blurDataURL="/images/placeholder.jpg"
+                  sizes="(max-width: 1024px) 100vw, 896px"
+                />
+              </button>
               <div
-                className="absolute bottom-0 left-0 z-10 flex w-fit max-w-full flex-row flex-wrap items-center gap-1.5 rounded-md bg-primary-500 p-1.5 sm:gap-2 sm:p-2 md:gap-2 md:p-2.5 lg:gap-2.5 lg:p-3 xl:gap-3 xl:p-3.5"
+                className="absolute bottom-0 left-0 z-10 flex w-fit max-w-full overflow-hidden flex-row flex-wrap items-center gap-1.5 rounded-tr-md bg-primary-500 p-1.5 sm:gap-2 sm:p-2 md:gap-2 md:p-2.5 lg:gap-2.5 lg:p-3 xl:gap-3 xl:p-3.5"
                 role="group"
                 aria-label="프로필 동기화 및 확대"
               >
@@ -142,12 +193,12 @@ const IdentityInfoBox = ({
                 </span>
                 <button
                   type="button"
-                  onClick={handleSyncToggle}
-                  aria-pressed={syncLevel === 1}
-                  aria-label={syncLevel === 1 ? "IV 동기화" : "III 동기화"}
+                  onClick={toggleInfoImageSync}
+                  aria-pressed={infoImageSync === 1}
+                  aria-label={infoImageSync === 1 ? "IV 동기화" : "III 동기화"}
                   className="flex size-[17px] shrink-0 items-center justify-center rounded-full border-2 border-primary-300 bg-primary-300 transition-opacity hover:opacity-90"
                 >
-                  {syncLevel === 1 ? (
+                  {infoImageSync === 1 ? (
                     <span className="size-1.5 rounded-full bg-primary-100" />
                   ) : null}
                 </button>
@@ -214,7 +265,7 @@ const IdentityInfoBox = ({
             <div className="mx-auto w-full min-h-[70vh] sm:min-h-[75vh] lg:min-h-[80vh]">
               <div className="relative w-full min-h-[70vh] sm:min-h-[75vh] lg:min-h-[80vh]">
                 <Image
-                  key={`identity-modal-${syncLevel}-${modalEnlargedSrc}`}
+                  key={`identity-modal-${modalImageSync}-${modalEnlargedSrc}`}
                   src={modalEnlargedSrc}
                   alt="profile enlarged"
                   className="rounded-md object-cover object-center"
@@ -228,7 +279,7 @@ const IdentityInfoBox = ({
             <div className="flex w-full max-w-3xl flex-row items-center justify-center gap-2.5">
               <button
                 type="button"
-                onClick={handleSyncToggle}
+                onClick={toggleModalImageSync}
                 className="flex h-12 w-36 shrink-0 items-center justify-center rounded-md bg-primary-300 font-sansBold text-xl text-white"
               >
                 동기화 전환

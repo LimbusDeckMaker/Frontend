@@ -21,7 +21,7 @@ const IdentityPassive = ({ identityPassives }: Props) => {
     />
   ));
 
-  return <div>{passivesToRender}</div>;
+  return <div className="flex flex-col gap-2">{passivesToRender}</div>;
 };
 
 export default IdentityPassive;

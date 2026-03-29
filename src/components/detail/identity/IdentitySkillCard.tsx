@@ -53,15 +53,22 @@ const IdentitySkillCard = ({
   const typeEngName = getEngName(currentSkill.type);
 
   const resourceGradient = resourceGradientMap[currentSkill.resource];
+  const isDefense = type === "DEFENSE";
 
   // TODO: 동적 경로로 복원
   const skillImagePath =
     "/assets/drive/sinners/Ryoshu/Lobotomy E.G.O Faint Aroma & Solitude/1041401.png";
 
   return (
-    <div className="p-5 py-4 bg-primary-500 rounded-lg relative overflow-hidden mb-2">
-      {/* 자원색 그라데이션 레이어 */}
-      {resourceGradient && (
+    <div
+      className={
+        isDefense
+          ? "relative overflow-hidden rounded-lg bg-gradient-to-r from-primary-400 to-primary-450 p-5 py-4 font-pretendard"
+          : "relative overflow-hidden rounded-lg bg-primary-500 p-5 py-4 font-pretendard"
+      }
+    >
+      {/* 자원색 그라데이션 레이어 (수비 카드는 키워드·패시브와 동일 배경만 사용) */}
+      {!isDefense && resourceGradient && (
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
@@ -93,7 +100,7 @@ const IdentitySkillCard = ({
       <div className="relative z-10">
         <div className="xl:flex xl:gap-3 items-center">
           {/* 스킬 이름 */}
-          <div className="text-sm sm:text-lg xl:text-xl font-bold pr-4 lg:p-0 xl:mb-0">
+          <div className="text-sm sm:text-lg xl:text-xl pr-4 lg:p-0 xl:mb-0">
             {/* {currentSkill.resource !== "없음" && (
               //  자원 이미지
               <Image
@@ -108,7 +115,7 @@ const IdentitySkillCard = ({
             )} */}
             <span className="pr-2 font-sansBold text-m-title">{type}</span>{" "}
             {/* 1 Skill, 2 Skill, 3 Skill, DEFENSE */}
-            <span className="pr-2 font-sansBold text-m-title">{currentSkill.name}</span>
+            <span className="pr-2 text-m-title font-normal">{currentSkill.name}</span>
             {/* 공격 타입 이미지 */}
             <span className="pr-2">
               <Image
@@ -150,7 +157,7 @@ const IdentitySkillCard = ({
           </div>
 
           {/* 스킬 스펙 - 공격타입 오른쪽에 코인, 가중치 등 */}
-          <div className="items-center text-primary-100 font-sans text-[12px]">
+          <div className="items-center text-primary-100 text-[12px]">
             {/* 윗단 */}
             <div className="flex items-center pb-2 gap-1 md:gap-3">
 
@@ -197,7 +204,7 @@ const IdentitySkillCard = ({
 
         <div className="text-xs sm:text-sm">
           <KeywordHighlighted text={currentSkill.normalEffect} />
-          <div className="mt-1 font-semibold">
+          <div className="mt-1 font-normal">
             {[...Array(currentSkill.coinNum)].map((_, index) => {
               const effectKey = `coin${index + 1}Effect`;
               const effect = (currentSkill[effectKey as keyof Skill] as string) ?? "";
@@ -248,11 +255,12 @@ const resourceConfig: { [key: string]: { borderClass: string; hex: string } } = 
   질투: { borderClass: "border-b-res-purple", hex: "#653E76" },
 };
 
+/** 왼쪽: 자원색 60% 불투명 → 카드 너비 86% 지점에서 0%까지 감소 (이후 투명) */
 const hexToGradient = (hex: string) => {
   const r = parseInt(hex.slice(1, 3), 16);
   const g = parseInt(hex.slice(3, 5), 16);
   const b = parseInt(hex.slice(5, 7), 16);
-  return `linear-gradient(to right, rgb(${r} ${g} ${b} / 0.25) 0%, transparent 86%)`;
+  return `linear-gradient(to right, rgb(${r} ${g} ${b} / 0.6) 0%, transparent 86%)`;
 };
 
 const resourceGradientMap = Object.fromEntries(

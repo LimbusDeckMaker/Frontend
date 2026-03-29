@@ -132,3 +132,28 @@ export function resolveIdentityModalEnlargedImageUrl(input: {
   const base = normalizeIdentityImageUrlDropInfoSuffix(baseRaw.trimEnd());
   return zoom || base;
 }
+
+/**
+ * 모바일 모달 전용: `*_normal.webp` / `*_gacksung.webp`(·`gaksung`) → `*_normal_info.webp` / `*_gacksung_info.webp`.
+ * 이미 `_info`가 붙은 경로는 그대로 둠. 쿼리스트링 유지.
+ */
+export function identityImageUrlWithInfoSuffix(url: string): string {
+  const u = url.trimEnd();
+  if (!u) return u;
+  const qIdx = u.indexOf("?");
+  const path = qIdx === -1 ? u : u.slice(0, qIdx);
+  const query = qIdx === -1 ? "" : u.slice(qIdx);
+  if (/_normal_info\.webp$/i.test(path) || /_gacksung_info\.webp$/i.test(path)) {
+    return path + query;
+  }
+  if (/_normal\.webp$/i.test(path)) {
+    return path.replace(/_normal\.webp$/i, "_normal_info.webp") + query;
+  }
+  if (/_gacksung\.webp$/i.test(path)) {
+    return path.replace(/_gacksung\.webp$/i, "_gacksung_info.webp") + query;
+  }
+  if (/_gaksung\.webp$/i.test(path)) {
+    return path.replace(/_gaksung\.webp$/i, "_gacksung_info.webp") + query;
+  }
+  return path + query;
+}
