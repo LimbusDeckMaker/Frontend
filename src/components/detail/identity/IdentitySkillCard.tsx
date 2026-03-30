@@ -12,11 +12,11 @@ interface SkillCardProps {
   characterNameEn?: string;
   identityNameEn?: string;
   /**
-   * 목록에 Skill 3 카드가 2장 이상일 때, 두 번째 카드(skillSeq 3)는 일러스트 파일 번호 `…05.png` 사용.
-   * 첫 번째는 `…03.png`. `skill3DuplicateRank`가 1이고 `skill3CardCount`≥2일 때만 치환.
+   * 같은 skillSeq 카드가 2장 이상일 때 행 순번·총개수.
+   * 첫 장은 `…NN.png`, 둘째 장부터는 `…NN_N.png` 우선 (스킬 1~4·수비 공통).
    */
-  skill3DuplicateRank?: number;
-  skill3CardCount?: number;
+  skillDuplicateRank?: number;
+  skillDuplicateCount?: number;
 }
 
 interface Skill {
@@ -49,8 +49,8 @@ const IdentitySkillCard = ({
   referenceImageUrl,
   characterNameEn,
   identityNameEn,
-  skill3DuplicateRank,
-  skill3CardCount,
+  skillDuplicateRank,
+  skillDuplicateCount,
 }: SkillCardProps) => {
   const targetLevel = synchronization + 3;
   const currentSkill =
@@ -64,18 +64,7 @@ const IdentitySkillCard = ({
   const resourceGradient =
     resourceGradientMap[currentSkill.resource] ?? amber600Gradient;
 
-  /** Skill 3 카드가 2장 이상이면 두 번째 장만 일러스트 `05`, 나머지는 API skillSeq 그대로 */
-  const imageSkillSeq = useMemo(() => {
-    const seq = currentSkill.skillSeq;
-    if (
-      seq === 3 &&
-      skill3DuplicateRank === 1 &&
-      (skill3CardCount ?? 0) >= 2
-    ) {
-      return 5;
-    }
-    return seq;
-  }, [currentSkill.skillSeq, skill3DuplicateRank, skill3CardCount]);
+  const imageSkillSeq = currentSkill.skillSeq;
 
   const skillImageCandidates = useMemo(
     () =>
@@ -84,9 +73,19 @@ const IdentitySkillCard = ({
         characterNameEn,
         identityNameEn,
         imageSkillSeq,
-        synchronization
+        synchronization,
+        skillDuplicateRank,
+        skillDuplicateCount
       ),
-    [referenceImageUrl, characterNameEn, identityNameEn, imageSkillSeq, synchronization]
+    [
+      referenceImageUrl,
+      characterNameEn,
+      identityNameEn,
+      imageSkillSeq,
+      synchronization,
+      skillDuplicateRank,
+      skillDuplicateCount,
+    ]
   );
 
   const [candidateIdx, setCandidateIdx] = useState(0);

@@ -11,6 +11,8 @@ import {
 } from "@material-tailwind/react";
 import Image from "next/image";
 import { useParams } from "next/navigation";
+import { useEffect } from "react";
+import useStore from "@/zustand/store";
 import SyncButton from "./syncButton";
 import { useQuery } from "@tanstack/react-query";
 import { getIdentityDetail } from "@/api/detailAPI";
@@ -27,6 +29,14 @@ import { cn } from "@/lib/utils";
 const STALE_MS = 5 * 60 * 1000;
 
 const IdentityTabs = () => {
+  const setSynchronization = useStore((state) => state.setSynchronizationState);
+
+  useEffect(() => {
+    return () => {
+      setSynchronization({ synchronization: 0 });
+    };
+  }, [setSynchronization]);
+
   const rawId = useParams().id;
   const idParam =
     typeof rawId === "string"

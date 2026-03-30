@@ -37,17 +37,36 @@ const IdentitySkills = ({
     [identitySkills]
   );
 
-  /** 카드 타입이 Skill 3인 행(skillSeq===3인 첫 스킬 기준)의 순번·총개수 — 두 번째 Skill3 카드는 일러스트 `05` */
-  const skill3CardMeta = useMemo(() => {
-    const rankByCardIndex = new Map<number, number>();
-    let n = 0;
-    processedIdentitySkills.forEach((skills, index) => {
-      if (skills[0]?.skillSeq === 3) {
-        rankByCardIndex.set(index, n);
-        n += 1;
-      }
+  /**
+   * 같은 skillSeq(1~4) 카드가 2장 이상일 때 행 순번·총개수.
+   * 첫 장은 `…NN.png`, 둘째 장부터는 `…NN_N.png` 우선 (수비 04/04_4 포함 동일 규칙).
+   */
+  const duplicateSkillMeta = useMemo(() => {
+    const countBySeq = new Map<number, number>();
+    processedIdentitySkills.forEach((skills) => {
+      const seq = skills[0]?.skillSeq;
+      if (seq === undefined || seq <= 0) return;
+      countBySeq.set(seq, (countBySeq.get(seq) ?? 0) + 1);
     });
-    return { rankByCardIndex, totalSkill3Cards: n };
+
+    const rankBySeqAndIndex = new Map<number, Map<number, number>>();
+    const nextRank = new Map<number, number>();
+
+    processedIdentitySkills.forEach((skills, index) => {
+      const seq = skills[0]?.skillSeq;
+      if (seq === undefined || seq <= 0) return;
+      if ((countBySeq.get(seq) ?? 0) < 2) return;
+
+      if (!rankBySeqAndIndex.has(seq)) {
+        rankBySeqAndIndex.set(seq, new Map());
+        nextRank.set(seq, 0);
+      }
+      const r = nextRank.get(seq) ?? 0;
+      rankBySeqAndIndex.get(seq)!.set(index, r);
+      nextRank.set(seq, r + 1);
+    });
+
+    return { countBySeq, rankBySeqAndIndex };
   }, [processedIdentitySkills]);
 
   // skillSeq에 따라 type을 설정하는 함수
@@ -77,14 +96,16 @@ const IdentitySkills = ({
           referenceImageUrl={beforeImage}
           characterNameEn={characterNameEn}
           identityNameEn={identityNameEn}
-          skill3DuplicateRank={
-            skills[0]?.skillSeq === 3
-              ? skill3CardMeta.rankByCardIndex.get(index)
+          skillDuplicateRank={
+            skills[0]?.skillSeq != null
+              ? duplicateSkillMeta.rankBySeqAndIndex
+                  .get(skills[0].skillSeq)
+                  ?.get(index)
               : undefined
           }
-          skill3CardCount={
-            skills[0]?.skillSeq === 3
-              ? skill3CardMeta.totalSkill3Cards
+          skillDuplicateCount={
+            skills[0]?.skillSeq != null
+              ? duplicateSkillMeta.countBySeq.get(skills[0].skillSeq)
               : undefined
           }
         />
