@@ -14,6 +14,25 @@ export function extractIdentityBaseCodeFromImageUrl(url: string): string | null 
   return base;
 }
 
+/**
+ * API `nameEn` 등과 로컬 `public/assets/drive/sinners/...` 폴더명을 맞춤.
+ * - NFKC 호환 문자 정리
+ * - 유니코드 공백 → 일반 공백
+ * - `::` / `：：` 등 콜론 2개 이상(ASCII `:` 또는 전각 `：`·사이 공백 허용) → 공백
+ * - `[]` / `［］` → `【】`, `()` → `（）`
+ */
+export function normalizeDriveFolderNameForLocal(name: string): string {
+  let s = name.normalize("NFKC");
+  s = s.replace(/[\s\u00A0\u1680\u2000-\u200A\u202F\u205F\u3000]+/g, " ");
+  // 두 글자 이상의 콜론 구간(::, ：：, : ： 혼합 등) — E.G.O 단일 마침표는 유지
+  s = s.replace(/(?:\s*[\u003A\uFF1A]\s*){2,}/g, " ");
+  s = s.replace(/\[/g, "【").replace(/\]/g, "】");
+  s = s.replace(/\uFF3B/g, "【").replace(/\uFF3D/g, "】");
+  s = s.replace(/\(/g, "（").replace(/\)/g, "）");
+  s = s.replace(/\uFF08/g, "（").replace(/\uFF09/g, "）");
+  return s.replace(/\s+/g, " ").trim();
+}
+
 /** `Don_Quixote` → `Don Quixote`, `Heishou_Pack_-_Wei_Branch` → `Heishou Pack - Wei Branch` */
 function underscoreSegmentsToFolderName(seg: string): string {
   return seg.replace(/_-_/g, " - ").replace(/_/g, " ");
@@ -61,54 +80,57 @@ export function parseSinnerIdentityFoldersFromImageUrl(
 }
 
 /**
- * `10313` + 스킬 순서(01~04) → 파일명 후보 목록 (앞에서부터 시도).
- * 수비(4) + 4동기화: `1031304_4.png` → 없으면 `1031304.png`.
+ * `10313` + 이미지용 스킬 번호(01·02·03·04 또는 두 번째 3스킬이면 05 등) → 파일명 후보 (앞에서부터 시도).
+ * - 스킬 1~3·5(중복 3스킬): `…NN_N.png` → `…NN.png`
+ * - 수비(04): **동기화**에 따라 우선순위만 다름 — 4동기화(`synchronization===1`)는 `…04_4.png` 우선, 3동기화는 `…04.png` 우선
  */
 function getSkillImageFileNameCandidates(
   base: string,
-  skillSeq: number,
+  imageSkillSeq: number,
   synchronization: number
 ): string[] {
-  const suffix = String(skillSeq).padStart(2, "0");
+  const suffix = String(imageSkillSeq).padStart(2, "0");
   const n = `${base}${suffix}`;
-  if (skillSeq === 4 && synchronization === 1) {
-    return [`${n}_4.png`, `${n}.png`];
+  const underscored = `${n}_${imageSkillSeq}.png`;
+  const plain = `${n}.png`;
+
+  if (imageSkillSeq === 4) {
+    if (synchronization === 1) {
+      return [underscored, plain];
+    }
+    return [plain, underscored];
   }
-  return [`${n}.png`];
+
+  return [underscored, plain];
 }
 
 /**
  * 로컬 스킬 일러스트 전체 경로 후보 (`/assets/drive/sinners/...`).
- * `referenceImageUrl`(보통 `beforeImage`)에서 기본 번호·폴더를 파싱하고,
- * 폴더 파싱 실패 시 `characterNameEn` / `identityNameEn` 폴백.
+ * `beforeImage` URL에서 기본 번호(파일명)만 쓰고, 폴더명은 `characterNameEn` / `identityNameEn`이 있으면 **API 값 우선**,
+ * 없을 때만 URL 경로 세그먼트 사용. 둘 다 `normalizeDriveFolderNameForLocal` 통과.
  */
 export function getSkillImagePathCandidates(
   referenceImageUrl: string | undefined,
   characterNameEn: string | undefined,
   identityNameEn: string | undefined,
-  skillSeq: number,
+  imageSkillSeq: number,
   synchronization: number
 ): string[] | null {
   const ref = referenceImageUrl?.trim();
   const base = ref ? extractIdentityBaseCodeFromImageUrl(ref) : null;
   if (!base) return null;
 
-  let sinner: string | undefined;
-  let identity: string | undefined;
-  if (ref) {
-    const parsed = parseSinnerIdentityFoldersFromImageUrl(ref);
-    if (parsed) {
-      sinner = parsed.sinner;
-      identity = parsed.identity;
-    }
-  }
-  if (!sinner?.trim() || !identity?.trim()) {
-    sinner = characterNameEn?.trim();
-    identity = identityNameEn?.trim();
-  }
+  const parsed = ref ? parseSinnerIdentityFoldersFromImageUrl(ref) : null;
+  /** API 영문명이 있으면 URL 경로 세그먼트보다 우선 — 로컬 폴더명과 동일 규칙으로 맞춤 */
+  const sinnerRaw = characterNameEn?.trim() || parsed?.sinner;
+  const identityRaw = identityNameEn?.trim() || parsed?.identity;
+  if (!sinnerRaw?.trim() || !identityRaw?.trim()) return null;
+
+  const sinner = normalizeDriveFolderNameForLocal(sinnerRaw);
+  const identity = normalizeDriveFolderNameForLocal(identityRaw);
   if (!sinner || !identity) return null;
 
-  const files = getSkillImageFileNameCandidates(base, skillSeq, synchronization);
+  const files = getSkillImageFileNameCandidates(base, imageSkillSeq, synchronization);
   const encS = encodeURIComponent(sinner);
   const encI = encodeURIComponent(identity);
   return files.map((f) => `/assets/drive/sinners/${encS}/${encI}/${f}`);
