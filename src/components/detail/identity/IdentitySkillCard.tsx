@@ -1,15 +1,16 @@
-import React from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import KeywordHighlighted from "../KeywordHighlighted";
 import Image from "next/image";
 import useGetEngName from "@/hooks/useGetEngName";
+import { getSkillImagePathCandidates } from "@/utils/getSkillImagePath";
 
 interface SkillCardProps {
   type: string;
-  synchronization: number; // 3동기화 기준 0, 4동기화 기준 1
+  synchronization: number;
   skill: Skill[];
-  identityId?: number;
-  character?: string;
-  identityName?: string;
+  referenceImageUrl?: string;
+  characterNameEn?: string;
+  identityNameEn?: string;
 }
 
 interface Skill {
@@ -39,11 +40,11 @@ const IdentitySkillCard = ({
   type,
   synchronization,
   skill,
-  identityId,
-  character,
-  identityName,
+  referenceImageUrl,
+  characterNameEn,
+  identityNameEn,
 }: SkillCardProps) => {
-  const targetLevel = synchronization + 3; // 0 → level 3, 1 → level 4
+  const targetLevel = synchronization + 3;
   const currentSkill =
     skill.find((s) => s.level === targetLevel) ?? skill[synchronization];
 
@@ -52,34 +53,48 @@ const IdentitySkillCard = ({
   const resourceEngName = getEngName(currentSkill.resource);
   const typeEngName = getEngName(currentSkill.type);
 
-  const resourceGradient = resourceGradientMap[currentSkill.resource];
-  const isDefense = type === "DEFENSE";
+  const resourceGradient =
+    resourceGradientMap[currentSkill.resource] ?? amber600Gradient;
 
-  // TODO: 동적 경로로 복원
-  const skillImagePath =
-    "/assets/drive/sinners/Ryoshu/Lobotomy E.G.O Faint Aroma & Solitude/1041401.png";
+  const skillImageCandidates = useMemo(
+    () =>
+      getSkillImagePathCandidates(
+        referenceImageUrl,
+        characterNameEn,
+        identityNameEn,
+        currentSkill.skillSeq,
+        synchronization
+      ),
+    [
+      referenceImageUrl,
+      characterNameEn,
+      identityNameEn,
+      currentSkill.skillSeq,
+      synchronization,
+    ]
+  );
+
+  const [candidateIdx, setCandidateIdx] = useState(0);
+  const [skillImageVisible, setSkillImageVisible] = useState(true);
+  const skillImagePath = skillImageCandidates?.[candidateIdx] ?? null;
+
+  useEffect(() => {
+    setCandidateIdx(0);
+    setSkillImageVisible(true);
+  }, [skillImageCandidates]);
 
   return (
-    <div
-      className={
-        isDefense
-          ? "relative overflow-hidden rounded-lg bg-gradient-to-r from-primary-400 to-primary-450 p-5 py-4 font-pretendard"
-          : "relative overflow-hidden rounded-lg bg-primary-500 p-5 py-4 font-pretendard"
-      }
-    >
-      {/* 자원색 그라데이션 레이어 (수비 카드는 키워드·패시브와 동일 배경만 사용) */}
-      {!isDefense && resourceGradient && (
+    <div className="relative overflow-hidden rounded-lg bg-primary-500 px-4 py-4 font-pretendard sm:px-5">
+      {/* 자원색 그라데이션 레이어 — 수비 포함 동일, 자원 없으면 amber-600 */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: resourceGradient,
+        }}
+      />
+      {skillImagePath && skillImageVisible ? (
         <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: resourceGradient,
-          }}
-        />
-      )}
-      {/* 스킬 이미지 - 오른쪽 정렬, 208x208, 상하 중앙, 중앙→끝 그라데이션(0 opacity) */}
-      {skillImagePath && (
-        <div
-          className="absolute right-0 top-1/2 w-[208px] h-[208px] -translate-y-1/2 pointer-events-none z-0 overflow-hidden rounded-lg opacity-50"
+          className="absolute right-0 top-1/2 z-0 h-[208px] w-[208px] -translate-y-1/2 overflow-hidden rounded-lg opacity-50 pointer-events-none"
           style={{
             maskImage:
               "radial-gradient(circle, black 0%, rgba(0,0,0,0.5) 40%, transparent 70%)",
@@ -92,11 +107,21 @@ const IdentitySkillCard = ({
             alt=""
             width={208}
             height={208}
-            className="w-full h-full object-cover"
+            className="h-full w-full object-cover"
             unoptimized
+            onError={() => {
+              if (
+                skillImageCandidates &&
+                candidateIdx < skillImageCandidates.length - 1
+              ) {
+                setCandidateIdx((i) => i + 1);
+              } else {
+                setSkillImageVisible(false);
+              }
+            }}
           />
         </div>
-      )}
+      ) : null}
       <div className="relative z-10">
         <div className="xl:flex xl:gap-3 items-center">
           {/* 스킬 이름 */}
@@ -262,6 +287,9 @@ const hexToGradient = (hex: string) => {
   const b = parseInt(hex.slice(5, 7), 16);
   return `linear-gradient(to right, rgb(${r} ${g} ${b} / 0.6) 0%, transparent 86%)`;
 };
+
+/** Tailwind `amber-600` — 자원이 없거나 매핑에 없을 때 */
+const amber600Gradient = hexToGradient("#d97706");
 
 const resourceGradientMap = Object.fromEntries(
   Object.entries(resourceConfig).map(([k, v]) => [k, hexToGradient(v.hex)])

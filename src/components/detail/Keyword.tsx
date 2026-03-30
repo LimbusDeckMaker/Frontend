@@ -11,7 +11,7 @@ interface KeywordProps {
 // 바꿀 부분만
 const Keyword = ({ keywords }: KeywordProps) => {
   return (
-    <div className="columns-1 gap-x-2 sm:columns-2 lg:columns-3">
+    <div className="columns-1 gap-x-2 px-2 sm:columns-2 lg:columns-3">
       {keywords.map((keyword, index) => {
         const keywordInfo = keyword_data.find((item) => item.name === keyword);
         if (keywordInfo?.content) {
@@ -22,7 +22,7 @@ const Keyword = ({ keywords }: KeywordProps) => {
           return (
             <div
               key={index}
-              className="mb-2 break-inside-avoid rounded-md bg-gradient-to-r from-primary-400 to-primary-450 p-4 font-pretendard"
+              className="mb-2 break-inside-avoid rounded-md bg-gradient-to-r from-primary-400 to-primary-450 px-4 py-4 font-pretendard sm:px-5"
             >
               <Image
                 src={`/assets/keyword/${encoded}.webp`}

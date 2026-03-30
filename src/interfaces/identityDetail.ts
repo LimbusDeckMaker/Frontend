@@ -1,7 +1,14 @@
 export interface IdentityData {
   id: number;
   character: string;
+  /** 인격 표시명 (한글 등) */
   name: string;
+  /** 인격 폴더명 등 경로용 영문 — 예: `Heishou Pack - Wei Branch` */
+  nameEn?: string;
+  /** 캐릭터 폴더명 경로용 영문 — 예: `Don Quixote` */
+  characterNameEn?: string;
+  /** 인격 서브폴더 경로용 영문 (`nameEn`과 동일 케이스 많음) */
+  identityNameEn?: string;
   beforeImage: string;
   beforeZoomImage: string;
   afterImage: string;
