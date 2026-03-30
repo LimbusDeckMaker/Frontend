@@ -80,9 +80,10 @@ export function parseSinnerIdentityFoldersFromImageUrl(
 }
 
 /**
- * `10313` + 이미지용 스킬 번호(01·02·03·04 또는 두 번째 3스킬이면 05 등) → 파일명 후보 (앞에서부터 시도).
- * - 스킬 1~3·5(중복 3스킬): `…NN_N.png` → `…NN.png` → `…NN 2.png`(공백+2, 드라이브 별명)
- * - 수비(04): **동기화**에 따라 `…04_4.png` / `…04.png` 만 (위 ` 2` 패턴은 제외)
+ * `10313` + 이미지용 스킬 번호(01·02·03·04·05 등) → 파일명 후보 (앞에서부터 시도).
+ * 공통: `…NN_N.png` / `…NN.png` / `…NN 2.png` (수비 04면 `…04_4.png`)
+ * - **3동기화** (`synchronization===0`): `_N` → 기본 → ` 2` 순
+ * - **4동기화** (`synchronization===1`): ` 2` → `_N` → 기본 순 (두 번째 일러 우선)
  */
 function getSkillImageFileNameCandidates(
   base: string,
@@ -95,13 +96,9 @@ function getSkillImageFileNameCandidates(
   const plain = `${n}.png`;
   const spaceBefore2 = `${n} 2.png`;
 
-  if (imageSkillSeq === 4) {
-    if (synchronization === 1) {
-      return [underscored, plain];
-    }
-    return [plain, underscored];
+  if (synchronization === 1) {
+    return [spaceBefore2, underscored, plain];
   }
-
   return [underscored, plain, spaceBefore2];
 }
 
