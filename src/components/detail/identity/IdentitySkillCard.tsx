@@ -86,13 +86,7 @@ const IdentitySkillCard = ({
         imageSkillSeq,
         synchronization
       ),
-    [
-      referenceImageUrl,
-      characterNameEn,
-      identityNameEn,
-      imageSkillSeq,
-      synchronization,
-    ]
+    [referenceImageUrl, characterNameEn, identityNameEn, imageSkillSeq, synchronization]
   );
 
   const [candidateIdx, setCandidateIdx] = useState(0);
