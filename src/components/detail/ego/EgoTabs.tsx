@@ -51,6 +51,12 @@ const EgoTabs = () => {
     fetchEgoDetail();
   }, [id]);
 
+  useEffect(() => {
+    return () => {
+      setSynchronization({ synchronization: 0 });
+    };
+  }, [setSynchronization]);
+
   if (loading) {
     return (
       <div className="flex justify-center items-center h-96">
