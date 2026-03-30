@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import IdentitySkillCard from "./IdentitySkillCard";
 import useStore from "@/zustand/store";
 import { Skill } from "@/interfaces/identityDetail";
@@ -31,8 +32,23 @@ const IdentitySkills = ({
     return result;
   };
 
-  // 변환된 배열을 저장
-  const processedIdentitySkills = splitIntoPairs(identitySkills);
+  const processedIdentitySkills = useMemo(
+    () => splitIntoPairs(identitySkills),
+    [identitySkills]
+  );
+
+  /** 카드 타입이 Skill 3인 행(skillSeq===3인 첫 스킬 기준)의 순번·총개수 — 두 번째 Skill3 카드는 일러스트 `05` */
+  const skill3CardMeta = useMemo(() => {
+    const rankByCardIndex = new Map<number, number>();
+    let n = 0;
+    processedIdentitySkills.forEach((skills, index) => {
+      if (skills[0]?.skillSeq === 3) {
+        rankByCardIndex.set(index, n);
+        n += 1;
+      }
+    });
+    return { rankByCardIndex, totalSkill3Cards: n };
+  }, [processedIdentitySkills]);
 
   // skillSeq에 따라 type을 설정하는 함수
   const getTypeBySkillSeq = (skillSeq: number) => {
@@ -61,6 +77,16 @@ const IdentitySkills = ({
           referenceImageUrl={beforeImage}
           characterNameEn={characterNameEn}
           identityNameEn={identityNameEn}
+          skill3DuplicateRank={
+            skills[0]?.skillSeq === 3
+              ? skill3CardMeta.rankByCardIndex.get(index)
+              : undefined
+          }
+          skill3CardCount={
+            skills[0]?.skillSeq === 3
+              ? skill3CardMeta.totalSkill3Cards
+              : undefined
+          }
         />
       ))}
     </div>

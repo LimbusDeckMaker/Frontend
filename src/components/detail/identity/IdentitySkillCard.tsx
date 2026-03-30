@@ -11,6 +11,12 @@ interface SkillCardProps {
   referenceImageUrl?: string;
   characterNameEn?: string;
   identityNameEn?: string;
+  /**
+   * 목록에 Skill 3 카드가 2장 이상일 때, 두 번째 카드(skillSeq 3)는 일러스트 파일 번호 `…05.png` 사용.
+   * 첫 번째는 `…03.png`. `skill3DuplicateRank`가 1이고 `skill3CardCount`≥2일 때만 치환.
+   */
+  skill3DuplicateRank?: number;
+  skill3CardCount?: number;
 }
 
 interface Skill {
@@ -43,6 +49,8 @@ const IdentitySkillCard = ({
   referenceImageUrl,
   characterNameEn,
   identityNameEn,
+  skill3DuplicateRank,
+  skill3CardCount,
 }: SkillCardProps) => {
   const targetLevel = synchronization + 3;
   const currentSkill =
@@ -56,20 +64,33 @@ const IdentitySkillCard = ({
   const resourceGradient =
     resourceGradientMap[currentSkill.resource] ?? amber600Gradient;
 
+  /** Skill 3 카드가 2장 이상이면 두 번째 장만 일러스트 `05`, 나머지는 API skillSeq 그대로 */
+  const imageSkillSeq = useMemo(() => {
+    const seq = currentSkill.skillSeq;
+    if (
+      seq === 3 &&
+      skill3DuplicateRank === 1 &&
+      (skill3CardCount ?? 0) >= 2
+    ) {
+      return 5;
+    }
+    return seq;
+  }, [currentSkill.skillSeq, skill3DuplicateRank, skill3CardCount]);
+
   const skillImageCandidates = useMemo(
     () =>
       getSkillImagePathCandidates(
         referenceImageUrl,
         characterNameEn,
         identityNameEn,
-        currentSkill.skillSeq,
+        imageSkillSeq,
         synchronization
       ),
     [
       referenceImageUrl,
       characterNameEn,
       identityNameEn,
-      currentSkill.skillSeq,
+      imageSkillSeq,
       synchronization,
     ]
   );
