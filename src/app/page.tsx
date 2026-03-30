@@ -14,7 +14,7 @@ import { lazy } from "react";
 const YoutubePlay = lazy(() => import("@/components/main/YoutubePlay"));
 //const NewsCard = lazy(() => import("@/components/main/NewsCard"));
 
-const isHotfix = true; // 핫픽스 여부를 나타내는 변수 (true로 설정하면 핫픽스 공지 표시)
+const isHotfix = false; // 핫픽스 여부를 나타내는 변수 (true로 설정하면 핫픽스 공지 표시)
 
 export default function Home() {
   if (isHotfix) {

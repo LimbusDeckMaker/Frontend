@@ -14,13 +14,13 @@ const MainCarousel = () => {
 
   const banners = [
     {
-      imageUrl: "",
+      imageUrl:
+        "https://image.baslimbus.info/Gregor/Identities/LCE_E.G.O_AEDD/11215_gacksung.webp",
       spanText: "",
-      headingText:
-        "데이터베이스 과부화로 인해 현재 원인 파악중에 있습니다. 빠른 시일 내에 정상화될 수 있도록 노력하겠습니다. 불편을 드려 죄송합니다.",
-      realeasedText: "",
-      linkPath: "",
-      linkText: "",
+      headingText: "어디, [시험]해보지.",
+      realeasedText: "LCE E.G.O::AEDD 그레고르 추가",
+      linkPath: "/identity/179",
+      linkText: "인격 정보 바로가기",
     },
   ] as const;
 
@@ -95,9 +95,8 @@ const MainCarousel = () => {
         {banners.map((_, i) => (
           <span
             key={i}
-            className={`block h-[2px] cursor-pointer rounded-2xl transition-all ${
-              activeIndex === i ? "w-8 bg-white" : "w-4 bg-white/50"
-            }`}
+            className={`block h-[2px] cursor-pointer rounded-2xl transition-all ${activeIndex === i ? "w-8 bg-white" : "w-4 bg-white/50"
+              }`}
             onClick={() => handleDotClick(i)}
           />
         ))}

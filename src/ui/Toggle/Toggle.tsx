@@ -26,8 +26,8 @@ const toggleVariants = cva(
 
 export interface ToggleProps
   extends
-    Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "color">,
-    VariantProps<typeof toggleVariants> {
+  Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "color">,
+  VariantProps<typeof toggleVariants> {
   isToggled?: boolean;
 }
 
