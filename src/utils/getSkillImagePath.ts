@@ -81,8 +81,8 @@ export function parseSinnerIdentityFoldersFromImageUrl(
 
 /**
  * `10313` + 이미지용 스킬 번호(01·02·03·04 또는 두 번째 3스킬이면 05 등) → 파일명 후보 (앞에서부터 시도).
- * - 스킬 1~3·5(중복 3스킬): `…NN_N.png` → `…NN.png`
- * - 수비(04): **동기화**에 따라 우선순위만 다름 — 4동기화(`synchronization===1`)는 `…04_4.png` 우선, 3동기화는 `…04.png` 우선
+ * - 스킬 1~3·5(중복 3스킬): `…NN_N.png` → `…NN.png` → `…NN 2.png`(공백+2, 드라이브 별명)
+ * - 수비(04): **동기화**에 따라 `…04_4.png` / `…04.png` 만 (위 ` 2` 패턴은 제외)
  */
 function getSkillImageFileNameCandidates(
   base: string,
@@ -93,6 +93,7 @@ function getSkillImageFileNameCandidates(
   const n = `${base}${suffix}`;
   const underscored = `${n}_${imageSkillSeq}.png`;
   const plain = `${n}.png`;
+  const spaceBefore2 = `${n} 2.png`;
 
   if (imageSkillSeq === 4) {
     if (synchronization === 1) {
@@ -101,7 +102,7 @@ function getSkillImageFileNameCandidates(
     return [plain, underscored];
   }
 
-  return [underscored, plain];
+  return [underscored, plain, spaceBefore2];
 }
 
 /**
@@ -133,5 +134,7 @@ export function getSkillImagePathCandidates(
   const files = getSkillImageFileNameCandidates(base, imageSkillSeq, synchronization);
   const encS = encodeURIComponent(sinner);
   const encI = encodeURIComponent(identity);
-  return files.map((f) => `/assets/drive/sinners/${encS}/${encI}/${f}`);
+  return files.map(
+    (f) => `/assets/drive/sinners/${encS}/${encI}/${encodeURIComponent(f)}`
+  );
 }
