@@ -99,8 +99,8 @@ const IdentitySkills = ({
           skillDuplicateRank={
             skills[0]?.skillSeq != null
               ? duplicateSkillMeta.rankBySeqAndIndex
-                  .get(skills[0].skillSeq)
-                  ?.get(index)
+                .get(skills[0].skillSeq)
+                ?.get(index)
               : undefined
           }
           skillDuplicateCount={
