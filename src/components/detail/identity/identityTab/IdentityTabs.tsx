@@ -97,7 +97,7 @@ const IdentityTabs = () => {
           {identityData && (
             <IdentityInfoBox
               character={identityData.character}
-              name={identityData.nameEn || identityData.name}
+              name={identityData.name || identityData.nameEn}
               beforeImage={identityData.beforeImage}
               beforeZoomImage={identityData.beforeZoomImage}
               afterImage={identityData.afterImage}
@@ -169,9 +169,11 @@ const IdentityTabs = () => {
                     {value === "스킬" && (
                       <IdentitySkills
                         identitySkills={identitySkills}
-                        identityId={identityData?.id}
-                        character={identityData?.character}
-                        identityName={identityData?.name}
+                        beforeImage={identityData?.beforeImage}
+                        characterNameEn={identityData?.characterNameEn}
+                        identityNameEn={
+                          identityData?.identityNameEn ?? identityData?.nameEn
+                        }
                       />
                     )}
                     {value === "패시브" && identityData && (
@@ -231,7 +233,7 @@ const LeftColumnLogo = ({ character }: { character: string }) => {
         alt=""
         fill
         sizes="274px"
-        className="object-contain object-left-bottom opacity-60"
+        className="object-contain object-left-bottom opacity-40"
         unoptimized
       />
     </div>

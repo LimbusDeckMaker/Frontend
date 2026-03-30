@@ -4,12 +4,20 @@ import { Skill } from "@/interfaces/identityDetail";
 
 interface Props {
   identitySkills: Skill[][];
-  identityId?: number;
-  character?: string;
-  identityName?: string;
+  /** API 일러스트 URL — 스킬 PNG 경로의 기본 번호·폴더 파싱에 사용 */
+  beforeImage?: string;
+  /** 경로용 — 예: `Don Quixote` (`beforeImage` 파싱 실패 시) */
+  characterNameEn?: string;
+  /** 경로용 — 예: `Heishou Pack - Wei Branch` */
+  identityNameEn?: string;
 }
 
-const IdentitySkills = ({ identitySkills, identityId, character, identityName }: Props) => {
+const IdentitySkills = ({
+  identitySkills,
+  beforeImage,
+  characterNameEn,
+  identityNameEn,
+}: Props) => {
   const synchronization = useStore((state) => state.synchronizationState.synchronization);
 
   // 배열을 크기가 2인 배열로 변환하는 함수
@@ -36,7 +44,7 @@ const IdentitySkills = ({ identitySkills, identityId, character, identityName }:
       case 3:
         return "Skill 3";
       case 4:
-        return "DEFENSE";
+        return "Defense";
       default:
         return "Unknown Skill";
     }
@@ -50,9 +58,9 @@ const IdentitySkills = ({ identitySkills, identityId, character, identityName }:
           type={getTypeBySkillSeq(skills[0]?.skillSeq || 0)}
           synchronization={synchronization}
           skill={skills}
-          identityId={identityId}
-          character={character}
-          identityName={identityName}
+          referenceImageUrl={beforeImage}
+          characterNameEn={characterNameEn}
+          identityNameEn={identityNameEn}
         />
       ))}
     </div>
