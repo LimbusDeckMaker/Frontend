@@ -144,9 +144,9 @@ const IdentitySkillCard = ({
         </div>
       ) : null}
       <div className="relative z-10">
-        <div className="xl:flex xl:gap-3 items-center">
+        <div className="flex flex-col">
           {/* 스킬 이름 */}
-          <div className="text-sm sm:text-lg xl:text-xl pr-4 lg:p-0 xl:mb-0">
+          <div className="text-sm sm:text-lg xl:text-xl">
             {/* {currentSkill.resource !== "없음" && (
               //  자원 이미지
               <Image
