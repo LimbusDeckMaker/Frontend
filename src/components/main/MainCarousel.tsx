@@ -14,8 +14,7 @@ const MainCarousel = () => {
   const [flicking, setFlicking] = useState<FlickingCore | null>(null);
   const [showButtons, setShowButtons] = useState(false);
 
-  // const aprilFool = moment.tz("Asia/Seoul").format("MM-DD") === "04-01";
-  const aprilFool = true;
+  const aprilFool = moment.tz("Asia/Seoul").format("MM-DD") === "04-01";
   const banners = aprilFool
     ? ([
       {
