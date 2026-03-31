@@ -22,10 +22,11 @@ type RerollTierItem = {
   season: number;
 };
 
+import moment from "moment-timezone";
 import aprilFoolData from "@/constants/aprilFool.json";
 
 const WALPURGIS_ON = false; // 발푸밤 여부
-const aprilFool = true;
+const aprilFool = moment.tz("Asia/Seoul").format("MM-DD") === "04-01";
 
 const TierTable = () => {
   const [sortedDataS, setSortedDataS] = useState<TierData[]>([]);

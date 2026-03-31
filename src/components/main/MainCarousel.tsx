@@ -7,22 +7,24 @@ import "@egjs/react-flicking/dist/flicking.css";
 import type FlickingCore from "@egjs/flicking";
 import type { ReadyEvent, ChangedEvent } from "@egjs/flicking";
 
+import moment from "moment-timezone";
+
 const MainCarousel = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [flicking, setFlicking] = useState<FlickingCore | null>(null);
   const [showButtons, setShowButtons] = useState(false);
 
+  // const aprilFool = moment.tz("Asia/Seoul").format("MM-DD") === "04-01";
   const aprilFool = true;
-
   const banners = aprilFool
     ? ([
       {
-        imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Heathcliff/Identities/Lobotomy_E.G.O_Sunshower/10705_gacksung.webp`,
+        imageUrl: "/assets/event/배길수말.webp",
         spanText: "",
-        headingText: "…저리 가라. 괜히 와서 들쑤시지 마.",
-        realeasedText: "로보토미 E.G.O::여우비 히스클리프 추가",
-        linkPath: "/tier",
-        linkText: "여히스의 위대함 확인하기",
+        headingText: "길이 보이지 않을 때, 어디로 어떻게 나아가야 할지 모를 때. 그래서 길잡이가 있는 겁니다.",
+        realeasedText: "길잡이 베르길리우스 추가?",
+        linkPath: "/aprilFool",
+        linkText: "??? 확인하기",
       },
     ] as const)
     : ([
