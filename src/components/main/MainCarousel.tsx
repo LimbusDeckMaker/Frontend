@@ -12,17 +12,29 @@ const MainCarousel = () => {
   const [flicking, setFlicking] = useState<FlickingCore | null>(null);
   const [showButtons, setShowButtons] = useState(false);
 
-  const banners = [
-    {
-      imageUrl:
-        "https://image.baslimbus.info/Gregor/Identities/LCE_E.G.O_AEDD/11215_gacksung.webp",
-      spanText: "",
-      headingText: "어디, [시험]해보지.",
-      realeasedText: "LCE E.G.O::AEDD 그레고르 추가",
-      linkPath: "/identity/179",
-      linkText: "인격 정보 바로가기",
-    },
-  ] as const;
+  const aprilFool = true;
+
+  const banners = aprilFool
+    ? ([
+      {
+        imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Heathcliff/Identities/Lobotomy_E.G.O_Sunshower/10705_gacksung.webp`,
+        spanText: "",
+        headingText: "…저리 가라. 괜히 와서 들쑤시지 마.",
+        realeasedText: "로보토미 E.G.O::여우비 히스클리프 추가",
+        linkPath: "/tier",
+        linkText: "여히스의 위대함 확인하기",
+      },
+    ] as const)
+    : ([
+      {
+        imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Gregor/Identities/LCE_E.G.O_AEDD/11215_gacksung.webp`,
+        spanText: "",
+        headingText: "어디, [시험]해보지.",
+        realeasedText: "LCE E.G.O::AEDD 그레고르 추가",
+        linkPath: "/identity/179",
+        linkText: "인격 정보 바로가기",
+      },
+    ] as const);
 
   useEffect(() => {
     const updateButtonVisibility = () =>
