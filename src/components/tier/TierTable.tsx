@@ -22,12 +22,17 @@ type RerollTierItem = {
   season: number;
 };
 
+import moment from "moment-timezone";
+import aprilFoolData from "@/constants/aprilFool.json";
+
 const WALPURGIS_ON = false; // 발푸밤 여부
+const aprilFool = moment.tz("Asia/Seoul").format("MM-DD") === "04-01";
 
 const TierTable = () => {
   const [sortedDataS, setSortedDataS] = useState<TierData[]>([]);
   const [sortedDataA, setSortedDataA] = useState<TierData[]>([]);
   const [sortedDataB, setSortedDataB] = useState<TierData[]>([]);
+  const [aprilFoolItem, setAprilFoolItem] = useState<TierData[]>([]);
   const [isSync] = useState(false);
   const [loading, setLoading] = useState(true);
 
@@ -43,7 +48,7 @@ const TierTable = () => {
           afterImage: v.afterProfileImage?.trim(),
           beforeZoomImage: v.beforeZoomImage,
           afterZoomImage: v.afterZoomImage,
-          grade: v.grade,
+          grade: v.grade as any,
           type: v.type,
           keywordType: v.keywordType ?? [],
           beforeSeason: v.beforeSeason,
@@ -66,6 +71,26 @@ const TierTable = () => {
         setSortedDataS(visible.filter((m) => m.grade === "S"));
         setSortedDataA(visible.filter((m) => m.grade === "A"));
         setSortedDataB(visible.filter((m) => m.grade === "B"));
+
+        if (aprilFool) {
+          const cdn = process.env.NEXT_PUBLIC_CDN_URL || "";
+          const afMpped: TierData = {
+            id: aprilFoolData.identityId,
+            name: aprilFoolData.identityName,
+            beforeImage: aprilFoolData.beforeProfileImage.replace("https://image.baslimbus.info", cdn),
+            afterImage: aprilFoolData.afterProfileImage.replace("https://image.baslimbus.info", cdn),
+            beforeZoomImage: aprilFoolData.beforeZoomImage.replace("https://image.baslimbus.info", cdn),
+            afterZoomImage: aprilFoolData.afterZoomImage.replace("https://image.baslimbus.info", cdn),
+            grade: aprilFoolData.grade as any,
+            type: aprilFoolData.type as any,
+            keywordType: aprilFoolData.keywordType,
+            beforeSeason: aprilFoolData.beforeSeason,
+            sinnerName: aprilFoolData.sinnerName,
+            character: aprilFoolData.sinnerName,
+            season: aprilFoolData.season,
+          };
+          setAprilFoolItem([afMpped]);
+        }
       } catch (err) {
         console.error(err);
       } finally {
@@ -102,6 +127,14 @@ const TierTable = () => {
         </div>
       ) : (
         <div className="flex flex-col gap-2 rounded-lg overflow-hidden my-8">
+          {aprilFool && (
+            <TierLine
+              title="S++"
+              color="bg-purple-800"
+              data={aprilFoolItem}
+              isSync={isSync}
+            />
+          )}
           <TierLine
             title="S"
             color="bg-res-red"

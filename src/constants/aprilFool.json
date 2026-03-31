@@ -1,0 +1,18 @@
+{
+  "sinnerName": "히스클리프",
+    "sinnerNameEn": "Heathcliff",
+    "identityId": 25,
+    "identityName": "로보토미 E.G.O::여우비",
+    "identityNameEn": "Lobotomy E.G.O::Sunshower",
+    "afterProfileImage": "/assets/베길수.webp",
+    "afterZoomImage": "/assets/베길수.webp",
+    "beforeZoomImage": "/assets/베길수.webp",
+    "beforeProfileImage": "/assets/베길수.webp",
+    "grade": "S++",
+    "type": "통상",
+    "keywordType": [
+     
+    ],
+    "season": 2,
+    "beforeSeason": false
+}

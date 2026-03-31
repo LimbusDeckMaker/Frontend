@@ -7,22 +7,35 @@ import "@egjs/react-flicking/dist/flicking.css";
 import type FlickingCore from "@egjs/flicking";
 import type { ReadyEvent, ChangedEvent } from "@egjs/flicking";
 
+import moment from "moment-timezone";
+
 const MainCarousel = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [flicking, setFlicking] = useState<FlickingCore | null>(null);
   const [showButtons, setShowButtons] = useState(false);
 
-  const banners = [
-    {
-      imageUrl:
-        "https://image.baslimbus.info/Gregor/Identities/LCE_E.G.O_AEDD/11215_gacksung.webp",
-      spanText: "",
-      headingText: "어디, [시험]해보지.",
-      realeasedText: "LCE E.G.O::AEDD 그레고르 추가",
-      linkPath: "/identity/179",
-      linkText: "인격 정보 바로가기",
-    },
-  ] as const;
+  const aprilFool = moment.tz("Asia/Seoul").format("MM-DD") === "04-01";
+  const banners = aprilFool
+    ? ([
+      {
+        imageUrl: "/assets/event/배길수말.webp",
+        spanText: "",
+        headingText: "길이 보이지 않을 때, 어디로 어떻게 나아가야 할지 모를 때. 그래서 길잡이가 있는 겁니다.",
+        realeasedText: "길잡이 베르길리우스 추가?",
+        linkPath: "/aprilFool",
+        linkText: "??? 확인하기",
+      },
+    ] as const)
+    : ([
+      {
+        imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Gregor/Identities/LCE_E.G.O_AEDD/11215_gacksung.webp`,
+        spanText: "",
+        headingText: "어디, [시험]해보지.",
+        realeasedText: "LCE E.G.O::AEDD 그레고르 추가",
+        linkPath: "/identity/179",
+        linkText: "인격 정보 바로가기",
+      },
+    ] as const);
 
   useEffect(() => {
     const updateButtonVisibility = () =>
