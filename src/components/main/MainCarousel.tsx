@@ -28,11 +28,18 @@ const MainCarousel = () => {
     ] as const)
     : ([
       {
-        imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Gregor/Identities/LCE_E.G.O_AEDD/11215_gacksung.webp`,
+        imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Hong_Lu/Identities/The%20House%20of%20Spiders%20The%20Ring%20Nursefather/10614_gacksung.webp`,
         spanText: "",
-        headingText: "어디, [시험]해보지.",
-        realeasedText: "LCE E.G.O::AEDD 그레고르 추가",
-        linkPath: "/identity/179",
+        headingText: "[감상](은)는 어떤가요!",
+        realeasedText: "거미집 약지 아비 홍루 추가",
+        linkPath: "/identity/181",
+        linkText: "인격 정보 바로가기",
+      }, {
+        imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Faust/Identities/The%20House%20of%20Spiders%20The%20Ring%20Apprentice/10215_gacksung.webp`,
+        spanText: "",
+        headingText: "두려우신가요, [파시아]?",
+        realeasedText: "거미집 약지 제자 파우스트 추가",
+        linkPath: "/identity/180",
         linkText: "인격 정보 바로가기",
       },
     ] as const);
