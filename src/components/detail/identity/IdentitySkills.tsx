@@ -21,21 +21,41 @@ const IdentitySkills = ({
 }: Props) => {
   const synchronization = useStore((state) => state.synchronizationState.synchronization);
 
-  // 배열을 크기가 2인 배열로 변환하는 함수
-  const splitIntoPairs = (skillsArray: Skill[][]): Skill[][] => {
+  const processedIdentitySkills = useMemo(() => {
+    // identitySkill3s 등은 [슬롯A_lv3, 슬롯B_lv3, ..., 슬롯A_lv4, 슬롯B_lv4, ...] 형태로 옴.
+    // level 값을 기준으로 그룹을 나눈 뒤, 동일 슬롯 인덱스끼리 묶어
+    // IdentitySkillCard가 받을 [lv3버전, lv4버전] 쌍을 만든다.
     const result: Skill[][] = [];
-    for (const skills of skillsArray) {
-      for (let i = 0; i < skills.length; i += 2) {
-        result.push(skills.slice(i, i + 2));
+
+    for (const skills of identitySkills) {
+      if (skills.length === 0) continue;
+
+      // level 값 목록 (순서 보존, 중복 제거)
+      const levels = [...new Set(skills.map((s) => s.level))];
+
+      if (levels.length <= 1) {
+        // level이 하나뿐이면 각 스킬을 그대로 카드 하나씩으로
+        skills.forEach((s) => result.push([s]));
+      } else {
+        // level별로 묶기
+        const byLevel = new Map<number, Skill[]>();
+        for (const lv of levels) {
+          byLevel.set(lv, skills.filter((s) => s.level === lv));
+        }
+        // 각 level 안의 슬롯 수 (= 스킬 종류 수)
+        const slotCount = byLevel.get(levels[0])!.length;
+        for (let slot = 0; slot < slotCount; slot++) {
+          // 같은 슬롯 인덱스의 모든 level 버전을 하나의 카드에 묶음
+          const pair: Skill[] = levels
+            .map((lv) => byLevel.get(lv)?.[slot])
+            .filter((s): s is Skill => s !== undefined);
+          result.push(pair);
+        }
       }
     }
-    return result;
-  };
 
-  const processedIdentitySkills = useMemo(
-    () => splitIntoPairs(identitySkills),
-    [identitySkills]
-  );
+    return result;
+  }, [identitySkills]);
 
   /**
    * 같은 skillSeq(1~4) 카드가 2장 이상일 때 행 순번·총개수.
