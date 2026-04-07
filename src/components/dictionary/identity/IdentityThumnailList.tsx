@@ -5,12 +5,12 @@ import { Button, Tooltip, Spinner } from "@material-tailwind/react";
 import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
 import { LuSearch } from "react-icons/lu";
 import { getIdentityPaginated } from "@/api/dictionaryPaginated.api";
-import useStore from "@/zustand/store"; // zustand 스토어 import
+import useStore from "@/zustand/store";
 import IdentityThumbnailCard from "./IdentityThumbnailCard";
 import ErrorMessage from "@/ui/ErrorMessage";
 import nicknamesData from "@/constants/nicknames.json";
 import Filter from "./IdentityFilter";
-import { IdentityData } from "@/interfaces/identity";
+import { IdentityData, IdentityOptions } from "@/interfaces/identity";
 import { ApiError } from "@/interfaces/apiError";
 import { Input } from "@/ui/Input/Input";
 
@@ -57,57 +57,61 @@ const FilterModal: React.FC<FilterModalProps> = ({
   );
 };
 
+const PAGE_SIZE = 15;
+
 const TopTitleAndThumnailList = () => {
   const [data, setData] = useState<IdentityData[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<ApiError | null>(null);
   const [isSync, setIsSync] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [openFilter, setOpenFilter] = useState(false);
-  const options = useStore((state) => state.optionsState); // options 상태 가져오기
+  const options = useStore((state) => state.optionsState) as IdentityOptions;
 
-  const [nicknames, setNicknames] = useState<{ [key: string]: string[] }>({});
+  const [nicknames, setNicknames] = useState<Record<string, string[]>>({});
   const [filteredData, setFilteredData] = useState<IdentityData[]>([]);
   const [page, setPage] = useState(0);
   const [isLastPage, setIsLastPage] = useState(false);
   const observerElem = useRef<HTMLDivElement | null>(null);
 
+  // Observer 콜백: isLoading이나 isLastPage 상태를 직접 체크
   const handleObserver = useCallback(
     (entries: IntersectionObserverEntry[]) => {
       const target = entries[0];
-      if (
-        target.isIntersecting &&
-        !isLoading &&
-        !isLastPage &&
-        error === null
-      ) {
+      if (target.isIntersecting && !isLoading && !isLastPage && error === null) {
         setPage((prev) => prev + 1);
       }
     },
-    [isLoading, isLastPage, error] // ← now depends on isLoading
+    [isLoading, isLastPage, error]
   );
 
+  // 옵션 변경 시 전체 초기화
   useEffect(() => {
     setPage(0);
     setData([]);
+    setIsLastPage(false);
+    setError(null);
   }, [options]);
 
+  // Observer 등록
   useEffect(() => {
-    const option = {
+    const observer = new IntersectionObserver(handleObserver, {
       root: null,
-      rootMargin: "20px",
-      threshold: 0.2,
-    };
-    const observer = new IntersectionObserver(handleObserver, option);
+      rootMargin: "200px", // 바닥에 닿기 전에 미리 로드
+      threshold: 0,
+    });
+
     const currentElem = observerElem.current;
     if (currentElem) observer.observe(currentElem);
+
     return () => {
       if (currentElem) observer.unobserve(currentElem);
     };
   }, [handleObserver]);
 
+  // 닉네임 데이터 초기화
   useEffect(() => {
-    const nicknamesMap: { [key: string]: string[] } = {};
+    const nicknamesMap: Record<string, string[]> = {};
     nicknamesData.forEach((item: { id: string; nicknames: string[] }) => {
       nicknamesMap[item.id] = item.nicknames;
     });
@@ -116,31 +120,28 @@ const TopTitleAndThumnailList = () => {
 
   const lastFetchKeyRef = useRef<string>("");
 
+  // 데이터 페칭
   useEffect(() => {
     const fetchKey = JSON.stringify(options) + "|" + page;
-    if (lastFetchKeyRef.current === fetchKey) {
-      return; // 이미 동일한 options+page로 fetch한 적이 있으면 중복 호출 금지
-    }
+    if (lastFetchKeyRef.current === fetchKey) return;
     lastFetchKeyRef.current = fetchKey;
+
     const fetchPage = async () => {
       setIsLoading(true);
       try {
-        // size=15, page는 0부터 시작
         const result = await getIdentityPaginated({
           ...options,
-          size: 15,
+          size: PAGE_SIZE,
           page,
         });
 
         const list: IdentityData[] = Array.isArray(result)
           ? result
-          : (result.list ?? []);
+          : result.list ?? [];
 
-        if (result.last === false) {
-          setIsLastPage(true);
-        } else {
-          setIsLastPage(false);
-        }
+        // 데이터가 없거나 페이지 사이즈보다 작으면 마지막 페이지로 간주
+        const isLast = result.last === true || list.length < PAGE_SIZE;
+        setIsLastPage(isLast);
 
         if (page === 0) {
           setData(list);
@@ -153,37 +154,30 @@ const TopTitleAndThumnailList = () => {
           message: err instanceof Error ? err.message : "An error occurred",
           status: 500,
         });
-        if (page === 0) {
-          setData([]);
-        }
       } finally {
         setIsLoading(false);
       }
     };
+
     fetchPage();
   }, [options, page]);
 
+  // 검색 필터링
   useEffect(() => {
-    if (!data || data.length === 0) {
-      setFilteredData([]);
-      return;
-    }
-
-    const filtered = data.filter((item: IdentityData) => {
+    const filtered = data.filter((item) => {
       const nameMatch = item.name
         .toLowerCase()
         .includes(searchTerm.toLowerCase());
       const nicknameMatch =
         nicknames[item.id]?.some((nickname) =>
           nickname.toLowerCase().includes(searchTerm.toLowerCase())
-        ) || false;
+        ) ?? false;
 
       return nameMatch || nicknameMatch;
     });
 
-    const paginated = filtered.slice(0, (page + 1) * 15);
-    setFilteredData(paginated);
-  }, [data, searchTerm, nicknames, page]);
+    setFilteredData(filtered);
+  }, [data, searchTerm, nicknames]);
 
   return (
     <>
@@ -238,47 +232,44 @@ const TopTitleAndThumnailList = () => {
         </div>
       </div>
       <FilterModal openFilter={openFilter} setOpenFilter={setOpenFilter} />
-      {isLoading && data.length === 0 ? (
-        <div className="flex justify-center items-center h-screen">
+      
+      {/* 리스트 렌더링 */}
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 my-8">
+        {filteredData.map((item: IdentityData, index: number) => (
+          <IdentityThumbnailCard
+            key={`${item.id}-${index}`}
+            id={item.id}
+            grade={item.grade}
+            name={item.name}
+            character={item.character}
+            imageBefore={item.beforeImage}
+            imageAfter={item.afterImage}
+            isSync={isSync}
+          />
+        ))}
+      </div>
+
+      {/* 상태 메시지 */}
+      {isLoading && (
+        <div className="flex justify-center items-center py-10">
           <Spinner className="w-8 h-8 text-primary-200" />
         </div>
-      ) : error ? (
-        error.status === 404 ? (
-          <div className="text-primary-200 text-center w-full my-8 h-screen">
-            해당하는 인격이 없습니다.
-          </div>
-        ) : (
-          <div className="text-primary-200 text-center w-full my-8">
-            <ErrorMessage />
-          </div>
-        )
-      ) : (
-        <>
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 my-8">
-            {filteredData.length > 0 ? (
-              filteredData.map((item: IdentityData, index: number) => (
-                <IdentityThumbnailCard
-                  key={index}
-                  id={item.id}
-                  grade={item.grade}
-                  name={item.name}
-                  character={item.character}
-                  imageBefore={item.beforeImage}
-                  imageAfter={item.afterImage}
-                  isSync={isSync}
-                />
-              ))
-            ) : (
-              <div className="text-primary-200 text-center w-full">
-                검색 결과가 없습니다.
-              </div>
-            )}
-          </div>
-        </>
       )}
 
-      {/* ─── 반드시 항상 렌더되어야 하는 교차점 감지용 요소 ─── */}
-      <div ref={observerElem} className="h-10" />
+      {!isLoading && filteredData.length === 0 && !error && (
+        <div className="text-primary-200 text-center w-full my-8">
+          결과가 없습니다.
+        </div>
+      )}
+
+      {error && (
+        <div className="text-primary-200 text-center w-full my-8">
+          <ErrorMessage />
+        </div>
+      )}
+
+      {/* ─── 관찰 지점 ─── */}
+      <div ref={observerElem} className="h-10 w-full" />
     </>
   );
 };

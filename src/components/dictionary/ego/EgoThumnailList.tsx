@@ -8,7 +8,7 @@ import useStore from "@/zustand/store";
 import EgoThumbnailCard from "./EgoThumbnailCard";
 import ErrorMessage from "@/ui/ErrorMessage";
 import Filter from "./EgoFilter";
-import { EgoData } from "@/interfaces/ego";
+import { EgoData, EgoOptions } from "@/interfaces/ego";
 import { ApiError } from "@/interfaces/apiError";
 import { Input } from "@/ui/Input/Input";
 
@@ -55,13 +55,15 @@ const FilterModal: React.FC<FilterModalProps> = ({
   );
 };
 
+const PAGE_SIZE = 15;
+
 const TopTitleAndThumnailList = () => {
   const [data, setData] = useState<EgoData[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<ApiError | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [openFilter, setOpenFilter] = useState(false);
-  const options = useStore((state) => state.egoOptionsState);
+  const options = useStore((state) => state.egoOptionsState) as EgoOptions;
 
   const [filteredData, setFilteredData] = useState<EgoData[]>([]);
   const [page, setPage] = useState(0);
@@ -80,21 +82,22 @@ const TopTitleAndThumnailList = () => {
         setPage((prev) => prev + 1);
       }
     },
-    [isLoading, isLastPage, error] // ← now depends on isLoading
+    [isLoading, isLastPage, error]
   );
 
   useEffect(() => {
     setPage(0);
     setData([]);
+    setIsLastPage(false);
+    setError(null);
   }, [options]);
 
   useEffect(() => {
-    const option = {
+    const observer = new IntersectionObserver(handleObserver, {
       root: null,
-      rootMargin: "20px",
-      threshold: 0.2,
-    };
-    const observer = new IntersectionObserver(handleObserver, option);
+      rootMargin: "200px",
+      threshold: 0,
+    });
     const currentElem = observerElem.current;
     if (currentElem) observer.observe(currentElem);
     return () => {
@@ -102,31 +105,27 @@ const TopTitleAndThumnailList = () => {
     };
   }, [handleObserver]);
 
-  const lastFetchKeyRef = useRef<string>(""); // 중복 호출 방지용 키
+  const lastFetchKeyRef = useRef<string>("");
   useEffect(() => {
     const fetchKey = JSON.stringify(options) + "|" + page;
-    if (lastFetchKeyRef.current === fetchKey) {
-      return; // 동일한 (options, page)이면 fetch 중복 금지
-    }
+    if (lastFetchKeyRef.current === fetchKey) return;
     lastFetchKeyRef.current = fetchKey;
+
     const fetchPage = async () => {
       setIsLoading(true);
       try {
         const result = await getEgoPaginated({
           ...options,
-          size: 15,
+          size: PAGE_SIZE,
           page,
         });
 
         const list: EgoData[] = Array.isArray(result)
           ? result
-          : (result.list ?? []);
+          : result.list ?? [];
 
-        if (result.last === false) {
-          setIsLastPage(true);
-        } else {
-          setIsLastPage(false);
-        }
+        const isLast = result.last === true || list.length < PAGE_SIZE;
+        setIsLastPage(isLast);
 
         if (page === 0) {
           setData(list);
@@ -139,9 +138,6 @@ const TopTitleAndThumnailList = () => {
           message: err instanceof Error ? err.message : "An error occurred",
           status: 500,
         });
-        if (page === 0) {
-          setData([]);
-        }
       } finally {
         setIsLoading(false);
       }
@@ -151,22 +147,14 @@ const TopTitleAndThumnailList = () => {
   }, [options, page]);
 
   useEffect(() => {
-    if (!data || data.length === 0) {
-      setFilteredData([]);
-      return;
-    }
-
     const filtered = data.filter((item: EgoData) =>
       item.name.toLowerCase().includes(searchTerm.toLowerCase())
     );
-
-    const paginated = filtered.slice(0, (page + 1) * 15);
-    setFilteredData(paginated);
-  }, [data, searchTerm, page]);
+    setFilteredData(filtered);
+  }, [data, searchTerm]);
 
   return (
     <>
-      {/* 상단 제목, 버튼 */}
       <div className="flex justify-between items-center">
         <span className="text-3xl lg:text-4xl whitespace-nowrap hidden lg:block pr-2">
           에고
@@ -199,43 +187,39 @@ const TopTitleAndThumnailList = () => {
 
       <FilterModal openFilter={openFilter} setOpenFilter={setOpenFilter} />
 
-      {/* 썸네일 리스트 */}
-      {isLoading && data.length === 0 ? (
-        <div className="flex justify-center items-center h-screen">
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 my-8">
+        {filteredData.map((item: EgoData, index: number) => (
+          <EgoThumbnailCard
+            key={`${item.id}-${index}`}
+            id={item.id}
+            grade={item.grade}
+            name={item.name}
+            character={item.character}
+            imageZoomIn={item.zoomImage}
+            imageZoomOut={item.image}
+          />
+        ))}
+      </div>
+
+      {isLoading && (
+        <div className="flex justify-center items-center py-10">
           <Spinner className="w-8 h-8 text-primary-200" />
         </div>
-      ) : error ? (
-        error.status === 404 ? (
-          <div className="text-primary-200 text-center w-full my-8 h-screen">
-            해당하는 에고가 없습니다.
-          </div>
-        ) : (
-          <div className="text-primary-200 text-center w-full my-8">
-            <ErrorMessage />
-          </div>
-        )
-      ) : (
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 my-8">
-          {filteredData.length > 0 ? (
-            filteredData.map((item: EgoData, index: number) => (
-              <EgoThumbnailCard
-                key={index}
-                id={item.id}
-                grade={item.grade}
-                name={item.name}
-                character={item.character}
-                imageZoomIn={item.zoomImage}
-                imageZoomOut={item.image}
-              />
-            ))
-          ) : (
-            <div className="text-primary-200 text-center w-full">
-              검색 결과가 없습니다.
-            </div>
-          )}
+      )}
+
+      {!isLoading && filteredData.length === 0 && !error && (
+        <div className="text-primary-200 text-center w-full my-8">
+          결과가 없습니다.
         </div>
       )}
-      <div ref={observerElem} className="h-10" />
+
+      {error && (
+        <div className="text-primary-200 text-center w-full my-8">
+          <ErrorMessage />
+        </div>
+      )}
+
+      <div ref={observerElem} className="h-10 w-full" />
     </>
   );
 };
