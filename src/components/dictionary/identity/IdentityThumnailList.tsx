@@ -74,15 +74,29 @@ const TopTitleAndThumnailList = () => {
   const [isLastPage, setIsLastPage] = useState(false);
   const observerElem = useRef<HTMLDivElement | null>(null);
 
-  // Observer 콜백: isLoading이나 isLastPage 상태를 직접 체크
+  // Ref로 최신 상태를 추적하여 Observer 콜백이 항상 최신 값을 참조
+  const isLoadingRef = useRef(false);
+  const isLastPageRef = useRef(false);
+  const errorRef = useRef<ApiError | null>(null);
+
+  isLoadingRef.current = isLoading;
+  isLastPageRef.current = isLastPage;
+  errorRef.current = error;
+
+  // Observer 콜백: ref로 최신 상태를 읽으므로 의존성 없음
   const handleObserver = useCallback(
     (entries: IntersectionObserverEntry[]) => {
       const target = entries[0];
-      if (target.isIntersecting && !isLoading && !isLastPage && error === null) {
+      if (
+        target.isIntersecting &&
+        !isLoadingRef.current &&
+        !isLastPageRef.current &&
+        errorRef.current === null
+      ) {
         setPage((prev) => prev + 1);
       }
     },
-    [isLoading, isLastPage, error]
+    [] // 의존성 없음 — ref를 통해 항상 최신 값 참조
   );
 
   // 옵션 변경 시 전체 초기화
@@ -93,11 +107,11 @@ const TopTitleAndThumnailList = () => {
     setError(null);
   }, [options]);
 
-  // Observer 등록
+  // Observer 등록 — handleObserver가 안정적이므로 한 번만 등록
   useEffect(() => {
     const observer = new IntersectionObserver(handleObserver, {
       root: null,
-      rootMargin: "200px", // 바닥에 닿기 전에 미리 로드
+      rootMargin: "200px",
       threshold: 0,
     });
 
@@ -139,8 +153,8 @@ const TopTitleAndThumnailList = () => {
           ? result
           : result.list ?? [];
 
-        // 데이터가 없거나 페이지 사이즈보다 작으면 마지막 페이지로 간주
-        const isLast = result.last === true || list.length < PAGE_SIZE;
+        // API 규칙: last === false이면 마지막 페이지, 빈 리스트도 마지막으로 간주
+        const isLast = result.last === false || list.length === 0;
         setIsLastPage(isLast);
 
         if (page === 0) {
@@ -275,3 +289,4 @@ const TopTitleAndThumnailList = () => {
 };
 
 export default TopTitleAndThumnailList;
+
