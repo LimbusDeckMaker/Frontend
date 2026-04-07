@@ -1,16 +1,19 @@
 "use client";
 
 import { getAllIdentity } from "@/api/dictionaryApi";
-import { queryClient } from "@/api/queryClient";
 import SelectIdentity from "@/components/deck/SelectIdentity";
 import ShowIdentity from "@/components/deck/ShowIdentity";
 import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 
 const DeckMaking = () => {
   const [mine, setMine] = useState<number[]>([]);
   const [isResult, setIsResult] = useState(false);
 
-  const [data, setData] = useState([]);
+  const { data = [] } = useQuery({
+    queryKey: ["allIdentity"],
+    queryFn: getAllIdentity,
+  });
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -28,19 +31,7 @@ const DeckMaking = () => {
     }
   }, []);
 
-  useEffect(() => {
-    const fetchIdentity = async () => {
-      try {
-        const data = await getAllIdentity();
-        queryClient.setQueryData(["allIdentity"], data);
-        setData(data);
-      } catch (err) {
-        console.error(err);
-      }
-    };
-
-    fetchIdentity();
-  }, []);
+  console.log(data)
 
   return (
     <div>
@@ -59,3 +50,4 @@ const DeckMaking = () => {
 };
 
 export default DeckMaking;
+

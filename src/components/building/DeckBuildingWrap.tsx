@@ -9,6 +9,7 @@ import CardModal, { SelectionData } from "./CardModal";
 import defaultUrl from "./defaultUrl";
 import { postDeck, getDeck } from "@/api/deckBuilding.api";
 import { getSearch } from "@/api/search.api";
+import { queryClient } from "@/api/queryClient";
 import {
   IdentityListInfoDto,
   EgoInfoDto,
@@ -216,7 +217,10 @@ export default function DeckBuildingWrap() {
         onClick={
           !openModal
             ? async () => {
-              const data = await getSearch(idx + 1);
+              const data = await queryClient.fetchQuery({
+                queryKey: ["search", idx + 1],
+                queryFn: () => getSearch(idx + 1),
+              });
               setSearchData(data);
               setSelectedIdx(idx);
 
