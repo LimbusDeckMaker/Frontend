@@ -23,6 +23,8 @@ import ErrorMessage from "@/ui/ErrorMessage";
 import useStore from "@/zustand/store";
 import keyword_data from "@/constants/keyword.json";
 
+const STALE_MS = 24 * 60 * 60 * 1000; // 24시간
+
 const EgoTabs = () => {
   const setSynchronization = useStore((state) => state.setSynchronizationState);
   const synchronization = useStore((state) => state.synchronizationState);
@@ -51,6 +53,7 @@ const EgoTabs = () => {
     queryKey: ["egoDetail", numericId] as const,
     queryFn: () => getEgoDetail(numericId),
     enabled: idValid,
+    staleTime: STALE_MS,
   });
 
   if (!idValid) {

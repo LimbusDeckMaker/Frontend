@@ -19,6 +19,13 @@ export interface CreateDeckResponse {
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
+// 캐시 시간 상수 (초 단위)
+const CACHE_TIME = {
+  ALL: 86400, // 24시간
+  FILTER: 3600, // 1시간
+  DETAIL: 86400, // 24시간
+};
+
 /**
  * 거던 덱 리스트 등록
  * @param payload CreateDeckRequest 타입의 요청 바디
@@ -34,7 +41,7 @@ export const postDeck = async (
     headers: {
       "Content-Type": "application/json",
     },
-    cache: "no-cache",
+    cache: "no-store",
     body: JSON.stringify(payload),
   });
 
@@ -50,7 +57,7 @@ export const getDeck = async (uuid: string) => {
   const url = `${BASE_URL}/deck/${encodeURIComponent(uuid)}`;
   const response = await fetch(url, {
     method: "GET",
-    cache: "no-cache",
+    cache: "no-store",
   });
   if (!response.ok) {
     throw new Error(`GET /deck/${uuid} failed: ${response.statusText}`);

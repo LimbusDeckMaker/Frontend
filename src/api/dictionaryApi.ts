@@ -6,11 +6,18 @@ function getLength(value: string | number | string[]): number {
   if (typeof value === "string" || Array.isArray(value)) {
     return value.length;
   } else if (typeof value === "number") {
-    return 1; // 숫자 타입의 값은 항상 유효한 값으로 간주
+    return 1;
   } else {
     return 0;
   }
 }
+
+// 캐시 시간 상수 (초 단위)
+const CACHE_TIME = {
+  ALL: 86400, // 24시간
+  FILTER: 3600, // 1시간
+  DETAIL: 86400, // 24시간
+};
 
 export const getIdentity = async (options: IdentityOptions) => {
   const query = Object.entries(options)
@@ -24,17 +31,12 @@ export const getIdentity = async (options: IdentityOptions) => {
     )
     .map(([key, value]) => {
       if (Array.isArray(value)) {
-        if (key === "etcKeyword") {
-          const encodedValues = value
-            .map((val) => encodeURIComponent(val))
-            .join(",");
-          return `keyword=${encodedValues}`;
-        } else {
-          const encodedValues = value
-            .map((val) => encodeURIComponent(val))
-            .join(",");
-          return `${key}=${encodedValues}`;
-        }
+        const encodedValues = value
+          .map((val) => encodeURIComponent(val))
+          .join(",");
+        return key === "etcKeyword"
+          ? `keyword=${encodedValues}`
+          : `${key}=${encodedValues}`;
       }
       return `${key}=${encodeURIComponent(value)}`;
     })
@@ -45,17 +47,13 @@ export const getIdentity = async (options: IdentityOptions) => {
     : `${process.env.NEXT_PUBLIC_API_URL}/dictionary/identity`;
 
   const response = await fetch(uri, {
-    cache: "no-cache",
-    next: { revalidate: 3600 },
+    next: { revalidate: CACHE_TIME.FILTER },
   });
-  if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
-  }
+  if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
   return response.json();
 };
 
 export const getEgo = async (options: EgoOptions) => {
-  // 옵션들을 쿼리 문자열로 변환
   const query = Object.entries(options)
     .filter(
       ([_, value]) =>
@@ -67,39 +65,29 @@ export const getEgo = async (options: EgoOptions) => {
     )
     .map(([key, value]) => {
       if (Array.isArray(value)) {
-        if (key === "etcKeyword") {
-          const encodedValues = value
-            .map((val) => encodeURIComponent(val))
-            .join(",");
-          return `keyword=${encodedValues}`;
-        } else {
-          const encodedValues = value
-            .map((val) => encodeURIComponent(val))
-            .join(",");
-          return `${key}=${encodedValues}`;
-        }
+        const encodedValues = value
+          .map((val) => encodeURIComponent(val))
+          .join(",");
+        return key === "etcKeyword"
+          ? `keyword=${encodedValues}`
+          : `${key}=${encodedValues}`;
       }
       return `${key}=${encodeURIComponent(value)}`;
     })
     .join("&");
 
-  // 배열이 아닌 경우: 속도랑 가중치 현재 API 에러로 제외하고 호출
   const uri = query
     ? `${process.env.NEXT_PUBLIC_API_URL}/dictionary/ego?${query}`
     : `${process.env.NEXT_PUBLIC_API_URL}/dictionary/ego`;
 
   const response = await fetch(uri, {
-    cache: "no-cache",
-    next: { revalidate: 3600 },
+    next: { revalidate: CACHE_TIME.FILTER },
   });
-  if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
-  }
+  if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
   return response.json();
 };
 
 export const getPassive = async (options: PasiveOptions) => {
-  // 옵션들을 쿼리 문자열로 변환
   const query = Object.entries(options)
     .filter(
       ([_, value]) =>
@@ -111,34 +99,25 @@ export const getPassive = async (options: PasiveOptions) => {
     )
     .map(([key, value]) => {
       if (Array.isArray(value)) {
-        if (key === "etcKeyword") {
-          const encodedValues = value
-            .map((val) => encodeURIComponent(val))
-            .join(",");
-          return `keyword=${encodedValues}`;
-        } else {
-          const encodedValues = value
-            .map((val) => encodeURIComponent(val))
-            .join(",");
-          return `${key}=${encodedValues}`;
-        }
+        const encodedValues = value
+          .map((val) => encodeURIComponent(val))
+          .join(",");
+        return key === "etcKeyword"
+          ? `keyword=${encodedValues}`
+          : `${key}=${encodedValues}`;
       }
       return `${key}=${encodeURIComponent(value)}`;
     })
     .join("&");
 
-  // 배열이 아닌 경우: 속도랑 가중치 현재 API 에러로 제외하고 호출
   const uri = query
     ? `${process.env.NEXT_PUBLIC_API_URL}/dictionary/skill/6?${query}`
     : `${process.env.NEXT_PUBLIC_API_URL}/dictionary/skill/6`;
 
   const response = await fetch(uri, {
-    cache: "no-cache",
-    next: { revalidate: 3600 },
+    next: { revalidate: CACHE_TIME.FILTER },
   });
-  if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
-  }
+  if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
   return response.json();
 };
 
@@ -146,11 +125,17 @@ export const getAllIdentity = async () => {
   const uri = `${process.env.NEXT_PUBLIC_API_URL}/dictionary/identity`;
 
   const response = await fetch(uri, {
-    cache: "no-cache",
-    next: { revalidate: 86400 },
+    next: {
+      revalidate: CACHE_TIME.ALL,
+      tags: ["identities"],
+    },
   });
+
   if (!response.ok) {
     throw new Error(`HTTP error! status: ${response.status}`);
   }
-  return response.json();
+
+  const result = await response.json();
+  // 배열 보장 로직 추가
+  return Array.isArray(result) ? result : (result.list ?? []);
 };

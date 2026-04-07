@@ -12,6 +12,13 @@ function getLength(value: string | number | string[]): number {
   }
 }
 
+// 캐시 시간 상수 (초 단위)
+const CACHE_TIME = {
+  ALL: 86400, // 24시간
+  FILTER: 3600, // 1시간
+  DETAIL: 86400, // 24시간
+};
+
 export const getIdentityPaginated = async (options: IdentityOptions) => {
   const query = Object.entries(options)
     .filter(
@@ -45,8 +52,7 @@ export const getIdentityPaginated = async (options: IdentityOptions) => {
     : `${process.env.NEXT_PUBLIC_API_URL}/dictionary/paginated/identity`;
 
   const response = await fetch(uri, {
-    cache: "no-cache",
-    next: { revalidate: 3600 },
+    next: { revalidate: CACHE_TIME.FILTER },
   });
   if (!response.ok) {
     throw new Error(`HTTP error! status: ${response.status}`);
@@ -89,8 +95,7 @@ export const getEgoPaginated = async (options: EgoOptions) => {
     : `${process.env.NEXT_PUBLIC_API_URL}/dictionary/paginated/ego`;
 
   const response = await fetch(uri, {
-    cache: "no-cache",
-    next: { revalidate: 3600 },
+    next: { revalidate: CACHE_TIME.FILTER },
   });
   if (!response.ok) {
     throw new Error(`HTTP error! status: ${response.status}`);
@@ -133,8 +138,7 @@ export const getPassivePaginated = async (options: PasiveOptions) => {
     : `${process.env.NEXT_PUBLIC_API_URL}/dictionary/paginated/skill/6`;
 
   const response = await fetch(uri, {
-    cache: "no-cache",
-    next: { revalidate: 3600 },
+    next: { revalidate: CACHE_TIME.FILTER },
   });
   if (!response.ok) {
     throw new Error(`HTTP error! status: ${response.status}`);
@@ -146,8 +150,7 @@ export const getAllIdentityPaginated = async () => {
   const uri = `${process.env.NEXT_PUBLIC_API_URL}/dictionary/paginated/identity?minSpeed=1&maxSpeed=9&minWeight=1&maxWeight=9`;
 
   const response = await fetch(uri, {
-    cache: "force-cache",
-    next: { revalidate: 86400 },
+    next: { revalidate: CACHE_TIME.ALL },
   });
   if (!response.ok) {
     throw new Error(`HTTP error! status: ${response.status}`);
