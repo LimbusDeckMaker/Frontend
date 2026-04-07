@@ -1,16 +1,26 @@
 "use client";
 
 import { getAllIdentity } from "@/api/dictionaryApi";
-import { queryClient } from "@/api/queryClient";
 import SelectIdentity from "@/components/deck/SelectIdentity";
 import ShowIdentity from "@/components/deck/ShowIdentity";
 import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Spinner } from "@material-tailwind/react";
+import ErrorMessage from "@/ui/ErrorMessage";
 
 const DeckMaking = () => {
   const [mine, setMine] = useState<number[]>([]);
   const [isResult, setIsResult] = useState(false);
 
-  const [data, setData] = useState([]);
+  const {
+    data: identities = [],
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ["allIdentity"],
+    queryFn: getAllIdentity,
+    staleTime: 1000 * 60 * 60 * 24, // 24시간 동안 브라우저 캐시 유지
+  });
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -22,33 +32,38 @@ const DeckMaking = () => {
             setMine(ids);
           }
         } catch {
-          // parse 오류 시 무시
+          // ignore parse errors
         }
       }
     }
   }, []);
 
-  useEffect(() => {
-    const fetchIdentity = async () => {
-      try {
-        const data = await getAllIdentity();
-        queryClient.setQueryData(["allIdentity"], data);
-        setData(data);
-      } catch (err) {
-        console.error(err);
-      }
-    };
+  if (isLoading)
+    return (
+      <div className="flex justify-center items-center h-screen">
+        <Spinner className="w-8 h-8 text-primary-200" />
+      </div>
+    );
 
-    fetchIdentity();
-  }, []);
+  if (isError) {
+    return (
+      <div className="text-primary-200 text-center w-full my-8">
+        <ErrorMessage />
+      </div>
+    );
+  }
 
   return (
     <div>
       {isResult ? (
-        <ShowIdentity identities={data} mine={mine} setIsResult={setIsResult} />
+        <ShowIdentity
+          identities={identities}
+          mine={mine}
+          setIsResult={setIsResult}
+        />
       ) : (
         <SelectIdentity
-          identities={data}
+          identities={identities}
           initialSelected={mine}
           setMine={setMine}
           setIsResult={setIsResult}

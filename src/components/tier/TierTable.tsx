@@ -2,8 +2,8 @@
 
 import { TierData } from "@/interfaces/identity";
 import { getRerollTier } from "@/api/tier.api";
-
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useMemo, useState } from "react";
 import TierLine from "./TierLine";
 import { Spinner } from "@material-tailwind/react";
 
@@ -27,79 +27,90 @@ import aprilFoolData from "@/constants/aprilFool.json";
 
 const WALPURGIS_ON = false; // 발푸밤 여부
 const aprilFool = moment.tz("Asia/Seoul").format("MM-DD") === "04-01";
+const STALE_MS = 5 * 60 * 1000;
 
 const TierTable = () => {
-  const [sortedDataS, setSortedDataS] = useState<TierData[]>([]);
-  const [sortedDataA, setSortedDataA] = useState<TierData[]>([]);
-  const [sortedDataB, setSortedDataB] = useState<TierData[]>([]);
-  const [aprilFoolItem, setAprilFoolItem] = useState<TierData[]>([]);
   const [isSync] = useState(false);
-  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const fetchTier = async () => {
-      try {
-        const list: RerollTierItem[] = await getRerollTier();
+  const { data: list, isLoading: loading } = useQuery<RerollTierItem[]>({
+    queryKey: ["rerollTier"],
+    queryFn: getRerollTier,
+    staleTime: STALE_MS,
+  });
 
-        const mapped: TierData[] = list.map((v) => ({
-          id: v.identityId,
-          name: v.identityName,
-          beforeImage: v.beforeProfileImage?.trim(),
-          afterImage: v.afterProfileImage?.trim(),
-          beforeZoomImage: v.beforeZoomImage,
-          afterZoomImage: v.afterZoomImage,
-          grade: v.grade as any,
-          type: v.type,
-          keywordType: v.keywordType ?? [],
-          beforeSeason: v.beforeSeason,
-          sinnerName: v.sinnerName,
-          character: v.sinnerName,
-          season: v.season,
-        }));
-        const uniqById = Array.from(
-          mapped
-            .reduce((acc, cur) => {
-              if (!acc.has(cur.id)) acc.set(cur.id, cur);
-              return acc;
-            }, new Map<number, TierData>())
-            .values()
-        );
+  const processedData = useMemo(() => {
+    if (!list) return { s: [], a: [], b: [], af: [] };
 
-        const visible = WALPURGIS_ON
-          ? uniqById
-          : uniqById.filter((m) => m.type !== "발푸르기스의 밤");
-        setSortedDataS(visible.filter((m) => m.grade === "S"));
-        setSortedDataA(visible.filter((m) => m.grade === "A"));
-        setSortedDataB(visible.filter((m) => m.grade === "B"));
+    const mapped: TierData[] = list.map((v) => ({
+      id: v.identityId,
+      name: v.identityName,
+      beforeImage: v.beforeProfileImage?.trim(),
+      afterImage: v.afterProfileImage?.trim(),
+      beforeZoomImage: v.beforeZoomImage,
+      afterZoomImage: v.afterZoomImage,
+      grade: v.grade as any,
+      type: v.type,
+      keywordType: v.keywordType ?? [],
+      beforeSeason: v.beforeSeason,
+      sinnerName: v.sinnerName,
+      character: v.sinnerName,
+      season: v.season,
+    }));
 
-        if (aprilFool) {
-          const cdn = process.env.NEXT_PUBLIC_CDN_URL || "";
-          const afMpped: TierData = {
-            id: aprilFoolData.identityId,
-            name: aprilFoolData.identityName,
-            beforeImage: aprilFoolData.beforeProfileImage.replace("https://image.baslimbus.info", cdn),
-            afterImage: aprilFoolData.afterProfileImage.replace("https://image.baslimbus.info", cdn),
-            beforeZoomImage: aprilFoolData.beforeZoomImage.replace("https://image.baslimbus.info", cdn),
-            afterZoomImage: aprilFoolData.afterZoomImage.replace("https://image.baslimbus.info", cdn),
-            grade: aprilFoolData.grade as any,
-            type: aprilFoolData.type as any,
-            keywordType: aprilFoolData.keywordType,
-            beforeSeason: aprilFoolData.beforeSeason,
-            sinnerName: aprilFoolData.sinnerName,
-            character: aprilFoolData.sinnerName,
-            season: aprilFoolData.season,
-          };
-          setAprilFoolItem([afMpped]);
-        }
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
+    const uniqById = Array.from(
+      mapped
+        .reduce((acc, cur) => {
+          if (!acc.has(cur.id)) acc.set(cur.id, cur);
+          return acc;
+        }, new Map<number, TierData>())
+        .values()
+    );
+
+    const visible = WALPURGIS_ON
+      ? uniqById
+      : uniqById.filter((m) => m.type !== "발푸르기스의 밤");
+
+    let af: TierData[] = [];
+    if (aprilFool) {
+      const cdn = process.env.NEXT_PUBLIC_CDN_URL || "";
+      af = [
+        {
+          id: aprilFoolData.identityId,
+          name: aprilFoolData.identityName,
+          beforeImage: aprilFoolData.beforeProfileImage.replace(
+            "https://image.baslimbus.info",
+            cdn
+          ),
+          afterImage: aprilFoolData.afterProfileImage.replace(
+            "https://image.baslimbus.info",
+            cdn
+          ),
+          beforeZoomImage: aprilFoolData.beforeZoomImage.replace(
+            "https://image.baslimbus.info",
+            cdn
+          ),
+          afterZoomImage: aprilFoolData.afterZoomImage.replace(
+            "https://image.baslimbus.info",
+            cdn
+          ),
+          grade: aprilFoolData.grade as any,
+          type: aprilFoolData.type as any,
+          keywordType: aprilFoolData.keywordType,
+          beforeSeason: aprilFoolData.beforeSeason,
+          sinnerName: aprilFoolData.sinnerName,
+          character: aprilFoolData.sinnerName,
+          season: aprilFoolData.season,
+        },
+      ];
+    }
+
+    return {
+      s: visible.filter((m) => m.grade === "S"),
+      a: visible.filter((m) => m.grade === "A"),
+      b: visible.filter((m) => m.grade === "B"),
+      af,
     };
-
-    fetchTier();
-  }, []);
+  }, [list]);
 
   return (
     <div className="w-full min-w-0">
@@ -131,26 +142,26 @@ const TierTable = () => {
             <TierLine
               title="S++"
               color="bg-purple-800"
-              data={aprilFoolItem}
+              data={processedData.af}
               isSync={isSync}
             />
           )}
           <TierLine
             title="S"
             color="bg-res-red"
-            data={sortedDataS}
+            data={processedData.s}
             isSync={isSync}
           />
           <TierLine
             title="A"
             color="bg-res-orange"
-            data={sortedDataA}
+            data={processedData.a}
             isSync={isSync}
           />
           <TierLine
             title="B"
             color="bg-res-yellow"
-            data={sortedDataB}
+            data={processedData.b}
             isSync={isSync}
           />
         </div>

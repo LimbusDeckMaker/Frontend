@@ -1,9 +1,15 @@
+// 캐시 시간 상수 (초 단위)
+const CACHE_TIME = {
+  ALL: 86400, // 24시간
+  FILTER: 3600, // 1시간
+  DETAIL: 86400, // 24시간
+};
+
 export const getRerollTier = async () => {
   const uri = `${process.env.NEXT_PUBLIC_API_URL}/dictionary/tier/identity/reroll`;
 
   const response = await fetch(uri, {
-    cache: "no-cache",
-    next: { revalidate: 86400 },
+    next: { revalidate: CACHE_TIME.ALL },
   });
   if (!response.ok) {
     throw new Error(`HTTP error! status: ${response.status}`);
@@ -15,8 +21,7 @@ export const getKeywordTier = async () => {
   const uri = `${process.env.NEXT_PUBLIC_API_URL}/dictionary/tier/identity/keyword`;
 
   const response = await fetch(uri, {
-    cache: "no-cache",
-    next: { revalidate: 86400 },
+    next: { revalidate: CACHE_TIME.ALL },
   });
   if (!response.ok) {
     throw new Error(`HTTP error! status: ${response.status}`);
