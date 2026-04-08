@@ -11,9 +11,12 @@ import {
 } from "@material-tailwind/react";
 import Image from "next/image";
 import { useParams } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import useStore from "@/zustand/store";
 import SyncButton from "./syncButton";
+import SortOrderButton, { type SortOrder } from "./sortOrderButton";
+import UserReviewCard from "./UserReviewCard";
+import ReviewInput from "./ReviewInput";
 import { useQuery } from "@tanstack/react-query";
 import { getIdentityDetail } from "@/api/detailAPI";
 import IdentityInfoBox from "@/components/detail/identity/IdentityBox/IdentityInfoBox";
@@ -30,6 +33,7 @@ const STALE_MS = 24 * 60 * 60 * 1000; // 24시간
 
 const IdentityTabs = () => {
   const setSynchronization = useStore((state) => state.setSynchronizationState);
+  const [sortOrder, setSortOrder] = useState<SortOrder>("인기순");
 
   useEffect(() => {
     return () => {
@@ -124,13 +128,17 @@ const IdentityTabs = () => {
           )}
         </div>
         <div className="w-full min-w-96 overflow-visible">
-          <div className="flex flex-col sm:flex-row sm:items-stretch sm:gap-0 sm:rounded-lg overflow-visible">
-            <div className="relative w-full sm:w-[144px] sm:flex-shrink-0 sm:min-h-0 flex flex-col gap-1 order-1 sm:flex-col-reverse min-w-0 sm:rounded-l-lg overflow-visible sm:bg-primary-500">
+          <div className="flex flex-col sm:flex-row sm:items-stretch sm:gap-0 sm:rounded-lg overflow-hidden">
+            <div className="relative w-full sm:w-[144px] sm:flex-shrink-0 sm:min-h-0 flex flex-col gap-1 order-1 sm:flex-col-reverse min-w-0 sm:rounded-l-lg overflow-hidden sm:bg-primary-500">
               {identityData?.character && (
                 <LeftColumnLogo character={identityData.character} />
               )}
               <div className="w-full mt-1 sm:mt-0 sm:w-[144px] flex flex-col-reverse sm:flex-1 sm:flex sm:flex-col sm:min-h-0 sm:gap-1 sm:bg-primary-450 sm:items-start">
-                <TabsHeaderRow character={identityData?.character} />
+                <TabsHeaderRow
+                  character={identityData?.character}
+                  sortOrder={sortOrder}
+                  setSortOrder={setSortOrder}
+                />
                 <div
                   className="sm:flex-1 sm:min-h-0 sm:w-full sm:flex [&>nav]:sm:flex-1 [&>nav]:sm:min-h-0 [&>nav]:sm:w-full [&>nav]:sm:h-full bg-no-repeat bg-left-bottom bg-[length:120px_auto] identity-tab-logo-bg"
                   style={
@@ -199,6 +207,21 @@ const IdentityTabs = () => {
                           키워드가 없습니다.
                         </div>
                       ))}
+                    {value === "유저 평가" && (
+                      <div className="flex flex-col gap-2.5 sm:gap-[15px] px-2 sm:px-3 py-2">
+                        <ReviewInput />
+                        {PLACEHOLDER_REVIEWS.map((review) => (
+                          <UserReviewCard
+                            key={review.id}
+                            profileImage={review.profileImage}
+                            username={review.username}
+                            score={review.score}
+                            content={review.content}
+                            date={review.date}
+                          />
+                        ))}
+                      </div>
+                    )}
                     {/* {value === "이미지" && (
                   <DetailImage
                     type="identity"
@@ -217,7 +240,36 @@ const IdentityTabs = () => {
   );
 };
 
-const menu = ["스킬", "패시브", "키워드"]; // 인격사용법, 유저평가 - 일단 숨김
+const menu = ["스킬", "패시브", "키워드", "유저 평가"]; // 인격사용법 - 일단 숨김
+
+const PLACEHOLDER_PROFILE = "/assets/profile/그레고르.webp";
+
+const PLACEHOLDER_REVIEWS = [
+  {
+    id: 1,
+    profileImage: PLACEHOLDER_PROFILE,
+    username: "유저명",
+    score: 365,
+    content: "현 블록이 최소 사이즈. 여백은 가로 20, 세로 30. 블록간 간격 15. 리뷰 내용이 들어가는 영역입니다.",
+    date: "2072.12.38",
+  },
+  {
+    id: 2,
+    profileImage: PLACEHOLDER_PROFILE,
+    username: "유저명",
+    score: 120,
+    content: "현 블록이 최소 사이즈. 여백은 가로 20, 세로 30. 블록간 간격 15. 리뷰 내용이 들어가는 영역입니다.",
+    date: "2072.12.38",
+  },
+  {
+    id: 3,
+    profileImage: PLACEHOLDER_PROFILE,
+    username: "유저명",
+    score: 88,
+    content: "현 블록이 최소 사이즈. 여백은 가로 20, 세로 30. 블록간 간격 15. 리뷰 내용이 들어가는 영역입니다.",
+    date: "2072.12.38",
+  },
+] satisfies { id: number; profileImage: string; username: string; score: number; content: string; date: string }[];
 
 /** TabsBody에 key를 주입해 탭 전환 시 애니메이션 상태를 초기화 (빠른 탭 전환 시 꼬임 방지) */
 const TabsBodyWithKey = ({
@@ -252,21 +304,35 @@ const LeftColumnLogo = ({ character }: { character: string }) => {
 
 const TabsHeaderRow = ({
   character,
+  sortOrder,
+  setSortOrder,
 }: {
   character?: string;
+  sortOrder: SortOrder;
+  setSortOrder: (order: SortOrder) => void;
 }) => {
   const { state } = useTabs();
   const active = state.active as string;
 
   const showSync =
     active === "스킬" || active === "패시브" || active === "키워드";
+  const showSort = active === "유저 평가";
+  const showRow = showSync || showSort;
 
   return (
-    <div className={cn("flex flex-col w-full min-w-0 sm:bg-primary-450 shrink-0", showSync && "sm:h-[56px]")}>
+    <div className={cn("flex flex-col w-full min-w-0 sm:bg-primary-450 shrink-0", showRow && "sm:h-[56px]")}>
       {showSync && (
         <>
           <div className="flex justify-end w-full min-w-0">
             <SyncButton character={character} />
+          </div>
+          <div className="h-0 sm:h-[4px] w-[10px] sm:bg-primary-500 self-end" />
+        </>
+      )}
+      {showSort && (
+        <>
+          <div className="flex justify-end w-full min-w-0">
+            <SortOrderButton sortOrder={sortOrder} setSortOrder={setSortOrder} />
           </div>
           <div className="h-0 sm:h-[4px] w-[10px] sm:bg-primary-500 self-end" />
         </>
