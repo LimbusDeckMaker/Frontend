@@ -12,7 +12,8 @@ import {
 import { useParams } from "next/navigation";
 import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
 import { getEgoDetail } from "@/api/detailAPI";
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import EgoInfoBox from "@/components/detail/ego/EgoInfoBox";
 import EgoSkills from "@/components/detail/ego/EgoSkills";
 import EgoPassive from "@/components/detail/ego/EgoPassive";
@@ -21,40 +22,44 @@ import Keyword from "@/components/detail/Keyword";
 import ErrorMessage from "@/ui/ErrorMessage";
 import useStore from "@/zustand/store";
 import keyword_data from "@/constants/keyword.json";
-import { EgoDetail } from "@/interfaces/egoDetail";
-import { ApiError } from "@/interfaces/apiError";
+
+const STALE_MS = 24 * 60 * 60 * 1000; // 24시간
 
 const EgoTabs = () => {
-  const id = useParams().id;
   const setSynchronization = useStore((state) => state.setSynchronizationState);
   const synchronization = useStore((state) => state.synchronizationState);
-  const [EgoData, setEgoData] = useState<EgoDetail | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<ApiError | null>(null);
 
   useEffect(() => {
-    const fetchEgoDetail = async () => {
-      try {
-        const data = await getEgoDetail(Number(id));
-        setEgoData(data);
-      } catch (err) {
-        if (err instanceof Error) {
-          setError({ message: err.message });
-        } else {
-          setError({ message: "An unknown error occurred" });
-        }
-      } finally {
-        setLoading(false);
-      }
+    return () => {
+      setSynchronization({ synchronization: 0 });
     };
+  }, [setSynchronization]);
 
-    fetchEgoDetail();
-  }, [id]);
+  const rawId = useParams().id;
+  const idParam =
+    typeof rawId === "string"
+      ? rawId
+      : Array.isArray(rawId)
+        ? rawId[0]
+        : undefined;
+  const numericId = idParam != null ? Number(idParam) : NaN;
+  const idValid = Number.isFinite(numericId);
 
-  if (loading) {
+  const {
+    data: EgoData,
+    isLoading: loading,
+    isError,
+  } = useQuery({
+    queryKey: ["egoDetail", numericId] as const,
+    queryFn: () => getEgoDetail(numericId),
+    enabled: idValid,
+    staleTime: STALE_MS,
+  });
+
+  if (!idValid) {
     return (
-      <div className="flex justify-center items-center h-96">
-        <Spinner className="w-8 h-8 text-primary-200" />
+      <div className="text-primary-200 text-center w-full my-8">
+        <ErrorMessage title="잘못된 주소예요." message="에고 ID를 확인해 주세요." />
       </div>
     );
   }
@@ -67,7 +72,7 @@ const EgoTabs = () => {
     );
   }
 
-  if (error) {
+  if (isError) {
     return (
       <div className="text-primary-200 text-center w-full my-8">
         <ErrorMessage />
@@ -198,3 +203,4 @@ const EgoTabs = () => {
 const menu = ["스킬", "패시브", "키워드"];
 
 export default EgoTabs;
+

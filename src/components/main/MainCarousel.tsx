@@ -7,32 +7,42 @@ import "@egjs/react-flicking/dist/flicking.css";
 import type FlickingCore from "@egjs/flicking";
 import type { ReadyEvent, ChangedEvent } from "@egjs/flicking";
 
+import moment from "moment-timezone";
+
 const MainCarousel = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [flicking, setFlicking] = useState<FlickingCore | null>(null);
   const [showButtons, setShowButtons] = useState(false);
 
-  const banners = [
-    {
-      imageUrl:
-        "https://d33wpd0jv6m86d.cloudfront.net/료슈/Identity/로보토미 E.G.O::잔향 · 외로움/10414_gacksung.webp",
-      spanText: "",
-      headingText:
-        "… 그 동화의 끝이 고작 그런 결말이었나.\n하. 차라리 듣지 않는 편이 나았겠어.",
-      realeasedText: "로보토미 E.G.O::잔향 · 외로움 로슈 추가",
-      linkPath: "/identity/175",
-      linkText: "인격 정보 바로가기",
-    },
-    {
-      imageUrl:
-        "https://d33wpd0jv6m86d.cloudfront.net/뫼르소/Identity/로보토미 E.G.O::호넷 [변조]/10514_gacksung.webp",
-      spanText: "",
-      headingText: "큭… [군락]의 방어를 목표로.",
-      realeasedText: "로보토미 E.G.O::호넷 [변조] 뫼르소 추가",
-      linkPath: "/identity/176",
-      linkText: "인격 정보 바로가기",
-    },
-  ] as const;
+  const aprilFool = moment.tz("Asia/Seoul").format("MM-DD") === "04-01";
+  const banners = aprilFool
+    ? ([
+      {
+        imageUrl: "/assets/event/배길수말.webp",
+        spanText: "",
+        headingText: "길이 보이지 않을 때, 어디로 어떻게 나아가야 할지 모를 때. 그래서 길잡이가 있는 겁니다.",
+        realeasedText: "길잡이 베르길리우스 추가?",
+        linkPath: "/aprilFool",
+        linkText: "??? 확인하기",
+      },
+    ] as const)
+    : ([
+      {
+        imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Hong_Lu/Identities/The%20House%20of%20Spiders%20The%20Ring%20Nursefather/10614_gacksung.webp`,
+        spanText: "",
+        headingText: "[감상](은)는 어떤가요!",
+        realeasedText: "거미집 약지 아비 홍루 추가",
+        linkPath: "/identity/181",
+        linkText: "인격 정보 바로가기",
+      }, {
+        imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Faust/Identities/The%20House%20of%20Spiders%20The%20Ring%20Apprentice/10215_gacksung.webp`,
+        spanText: "",
+        headingText: "두려우신가요, [파시아]?",
+        realeasedText: "거미집 약지 제자 파우스트 추가",
+        linkPath: "/identity/180",
+        linkText: "인격 정보 바로가기",
+      },
+    ] as const);
 
   useEffect(() => {
     const updateButtonVisibility = () =>
@@ -105,9 +115,8 @@ const MainCarousel = () => {
         {banners.map((_, i) => (
           <span
             key={i}
-            className={`block h-[2px] cursor-pointer rounded-2xl transition-all ${
-              activeIndex === i ? "w-8 bg-white" : "w-4 bg-white/50"
-            }`}
+            className={`block h-[2px] cursor-pointer rounded-2xl transition-all ${activeIndex === i ? "w-8 bg-white" : "w-4 bg-white/50"
+              }`}
             onClick={() => handleDotClick(i)}
           />
         ))}

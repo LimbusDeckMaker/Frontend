@@ -1,7 +1,7 @@
 "use client";
 
 import { getNotice } from "@/api/mainApi";
-import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 
 interface News {
   id: number;
@@ -11,20 +11,10 @@ interface News {
 }
 
 const NewsCard = () => {
-  const [data, setData] = useState<News[]>([]);
-
-  useEffect(() => {
-    const fetchNews = async () => {
-      try {
-        const data = await getNotice();
-        setData(data);
-      } catch (err) {
-        console.error(err);
-      }
-    };
-
-    fetchNews();
-  }, []);
+  const { data = [] } = useQuery<News[]>({
+    queryKey: ["notice"],
+    queryFn: getNotice,
+  });
 
   return (
     <div className="w-full h-fit bg-primary-300 text-primary-100 rounded-md p-4 md:p-6 lg:p-10 flex flex-col justify-between">
@@ -45,3 +35,4 @@ const NewsCard = () => {
 };
 
 export default NewsCard;
+

@@ -1,0 +1,47 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="System/Layout" />
+
+# Layout
+
+**단테의 빵과 수프** 프로젝트의 레이아웃 시스템입니다.
+
+## Breakpoints
+
+| Device  | Width    | 설명                      |
+| :------ | :------- | :------------------------ |
+| PC      | 1280px   | 기본 PC 레이아웃          |
+| Mobile  | 390px    | 모바일 레이아웃           |
+
+## Grid
+
+- PC: 좌우 마진 없음, 콘텐츠 영역 1280px
+- Mobile: 콘텐츠 영역 390px, 컴포넌트 내부에 자체 패딩 포함
+
+## 컴포넌트별 사이즈 가이드
+
+### Input
+
+| Device | Width | Height |
+| :----- | :---- | :----- |
+| PC     | 609px | 45px   |
+| Mobile | 320px | 45px   |
+
+### Toggle
+
+PC/Mobile 동일 사이즈
+
+| Size   | Thumb  | Track   |
+| :----- | :----- | :------ |
+| Large  | 32×32  | 72×40   |
+| Small  | 16×16  | 36×20   |
+
+### Button Sizes
+
+| Variant       | Height | 설명              |
+| :------------ | :----- | :---------------- |
+| rect-lg       | 45px   | Rectangle Large   |
+| rect-sm       | 36px   | Rectangle Small   |
+| rect-xs       | 28px   | Rectangle Tiny    |
+| sphere-md     | 40×40  | Sphere Medium     |
+| square-xs     | 28×28  | Square Tiny       |

@@ -72,8 +72,8 @@ const buttonVariants = cva(
 
 export interface ButtonProps
   extends
-    React.ButtonHTMLAttributes<HTMLButtonElement>,
-    Omit<VariantProps<typeof buttonVariants>, "leftIcon" | "rightIcon"> {
+  React.ButtonHTMLAttributes<HTMLButtonElement>,
+  Omit<VariantProps<typeof buttonVariants>, "leftIcon" | "rightIcon"> {
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
 }

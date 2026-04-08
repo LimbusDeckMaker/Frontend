@@ -1,47 +1,38 @@
 "use client";
 
-import { Suspense, useState, useEffect } from "react";
+import { Suspense } from "react";
 import { getYoutube } from "@/api/mainApi";
 import YouTube from "react-youtube";
 import { ErrorBoundary } from "react-error-boundary";
+import { useQuery } from "@tanstack/react-query";
 
 type YoutubeVideo = {
   videoId: string;
   // 추가 필드가 있을 경우 여기에 확장
 };
 
+const DEFAULT_VIDEO: YoutubeVideo = { videoId: "HTRQgFYCXHY" };
+
+const selectVideo = (response: unknown): YoutubeVideo => {
+  const isValidSingle = (data: unknown): data is YoutubeVideo =>
+    !!data && typeof data === "object" && "videoId" in data;
+
+  const isValidArray = (data: unknown): data is YoutubeVideo[] =>
+    Array.isArray(data) && data.length > 0 && isValidSingle(data[0]);
+
+  if (isValidSingle(response)) return response;
+  if (isValidArray(response)) return response[0];
+
+  console.warn("Unexpected API response structure:", response);
+  return DEFAULT_VIDEO;
+};
+
 const YoutubePlayerContent = () => {
-  const [videoData, setVideoData] = useState<YoutubeVideo>({
-    videoId: "HTRQgFYCXHY",
+  const { data: videoData = DEFAULT_VIDEO } = useQuery({
+    queryKey: ["youtube"],
+    queryFn: getYoutube,
+    select: selectVideo,
   });
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await getYoutube();
-        // 응답 데이터 구조 검증 강화
-        const isValidSingle = (data: unknown): data is YoutubeVideo =>
-          !!data && typeof data === "object" && "videoId" in data;
-
-        const isValidArray = (data: unknown): data is YoutubeVideo[] =>
-          Array.isArray(data) && data.length > 0 && isValidSingle(data[0]);
-
-        if (isValidSingle(response)) {
-          setVideoData(response);
-        } else if (isValidArray(response)) {
-          setVideoData(response[0]);
-        } else {
-          console.warn("Unexpected API response structure:", response);
-          throw new Error("Invalid API response format");
-        }
-      } catch (error) {
-        console.error("YouTube data fetch failed:", error);
-        // 오류 발생 시 기본 영상 ID 유지
-      }
-    };
-
-    fetchData();
-  }, []);
 
   return (
     <YouTube
@@ -72,3 +63,4 @@ const YoutubePlay = () => (
 );
 
 export default YoutubePlay;
+
