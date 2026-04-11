@@ -32,7 +32,7 @@ const EgoSkills = ({ EgoSkills }: Props) => {
   const synchronization = useStore((state) => state.synchronizationState);
 
   return (
-    <div>
+    <div className="relative flex flex-col gap-2 overflow-hidden rounded-lg pl-2">
       {EgoSkill1s.map((skills, idx) => {
         // 2개씩 잘라서 chunk 배열 생성
         const chunks: Skill[][] = [];
