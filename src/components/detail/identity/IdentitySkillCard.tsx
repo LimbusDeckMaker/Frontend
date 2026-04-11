@@ -154,7 +154,7 @@ const IdentitySkillCard = ({
             )} */}
             <span className="pr-2 font-sansBold text-m-title">{type}</span>{" "}
             {/* 1 Skill, 2 Skill, 3 Skill, DEFENSE */}
-            <span className="pr-2 text-m-title font-normal">{currentSkill.name}</span>
+            <span className="pr-2 text-m-title font-sans">{currentSkill.name}</span>
             {/* 공격 타입 이미지 */}
             <span className="pr-2">
               <Image
