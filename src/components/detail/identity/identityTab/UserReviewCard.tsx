@@ -38,7 +38,7 @@ const UserReviewCard = ({
       {/* 컨텐츠 */}
       <div className="relative z-10 h-full flex flex-col justify-between px-2.5 sm:px-5 py-5 sm:py-[30px]">
         {/* 상단 행 */}
-        <div className="flex justify-between items-start">
+        <div className="flex justify-between items-center">
           {/* 프로필 + 유저명 */}
           <div className="flex items-center gap-[5px] sm:gap-[15px]">
             <div className="w-9 h-9 rounded-full bg-primary-450 overflow-hidden flex-shrink-0">
@@ -54,7 +54,7 @@ const UserReviewCard = ({
                 <div className="w-full h-full bg-primary-400" />
               )}
             </div>
-            <span className="font-bold text-primary-300 text-sm sm:text-[19px] leading-[21.8px] whitespace-nowrap">
+            <span className="font-roboto text-primary-300 text-sm sm:text-[19px] leading-[22px] whitespace-nowrap">
               {username}
             </span>
           </div>
@@ -66,11 +66,11 @@ const UserReviewCard = ({
             aria-label="좋아요"
             className="flex items-center gap-1.5 sm:gap-2.5"
           >
-            <span className="font-bold text-primary-200 text-sm sm:text-[19px] text-right leading-[21px] whitespace-nowrap">
+            <span className="font-roboto text-primary-200 text-sm sm:text-[19px] text-right leading-[21px] whitespace-nowrap">
               {score}
             </span>
             {liked ? (
-              <FaThumbsUp className="text-primary-300 text-xl sm:text-2xl flex-shrink-0" />
+              <FaThumbsUp className="text-primary-200 text-xl sm:text-2xl flex-shrink-0" />
             ) : (
               <FaRegThumbsUp className="text-primary-200 text-xl sm:text-2xl flex-shrink-0" />
             )}
@@ -78,13 +78,13 @@ const UserReviewCard = ({
         </div>
 
         {/* 리뷰 내용 */}
-        <p className="font-normal text-white text-sm sm:text-base leading-[16.8px] sm:leading-[19.2px] line-clamp-2">
+        <p className="font-roboto font-normal text-white text-sm sm:text-base leading-[17px] sm:leading-[19px] line-clamp-2">
           {content}
         </p>
 
         {/* 하단 행 */}
         <div className="flex justify-end">
-          <span className="font-medium text-primary-300 text-sm sm:text-[19px] leading-[21.8px] whitespace-nowrap">
+          <span className="font-roboto medium text-primary-300 text-sm sm:text-[19px] leading-[22px] whitespace-nowrap">
             {date}
           </span>
         </div>

@@ -8,7 +8,7 @@ export const AdminCard = () => {
       <div className="absolute top-0 left-0 w-full h-full bg-[linear-gradient(90deg,rgba(58,39,22,1)_0%,rgba(58,39,22,0)_100%)]" />
 
       {/* 설명 텍스트 */}
-      <p className="absolute top-[81px] left-5 w-[705px] font-sansLight text-white text-base tracking-[0] leading-[19.2px]">
+      <p className="absolute top-[81px] left-5 w-[705px] font-roboto font-light text-white text-base tracking-[0] leading-[19px]">
         신고목록: 차단 전 리스트,&nbsp;&nbsp;차단목록: 차단 후 리스트
         <br />
         필터 / 신고수: 숫자 오름&내림,&nbsp;&nbsp;등록순: 게시글
@@ -19,16 +19,16 @@ export const AdminCard = () => {
       </p>
 
       {/* 날짜 */}
-      <div className="absolute top-[148px] left-[725px] h-[22px] flex items-center justify-center font-sans font-medium text-primary-300 text-[19px] text-center tracking-[0] leading-[21.8px] whitespace-nowrap">
+      <div className="absolute top-[148px] left-[725px] h-[22px] flex items-center justify-center font-roboto font-medium text-primary-300 text-[19px] text-center tracking-[0] leading-[22px] whitespace-nowrap">
         2072.12.38
       </div>
 
       {/* 추천 수 영역 */}
       <div className="absolute top-[30px] left-[749px] w-[75px] h-8 flex items-center gap-2.5">
-        <div className="flex items-center justify-center mt-2 w-[33px] h-[22px] font-sans font-bold text-primary-200 text-[19px] text-center tracking-[0] leading-[21.8px] whitespace-nowrap">
+        <div className="flex items-center justify-center mt-2 w-[33px] h-[22px] font-roboto font-bold text-primary-200 text-[19px] text-center tracking-[0] leading-[22px] whitespace-nowrap">
           365
         </div>
-        <FaThumbsUp className="w-[30.39px] h-[31.82px] text-primary-200" />
+        <FaThumbsUp className="w-[30px] h-[32px] text-primary-200" />
       </div>
 
       {/* 프로필 이미지 & 차단/신고 뱃지 */}
@@ -41,11 +41,11 @@ export const AdminCard = () => {
           height={36}
         />
 
-        <div className="w-[35px] text-[#8a3126] flex items-center mt-2 h-[22px] font-sans font-bold text-[19px] tracking-[0] leading-[21.8px] whitespace-nowrap">
+        <div className="w-[35px] text-[#8a3126] flex items-center mt-2 h-[22px] font-roboto font-bold text-[19px] tracking-[0] leading-[22px] whitespace-nowrap">
           차단
         </div>
 
-        <div className="w-[62px] text-primary-300 flex items-center mt-2 h-[22px] font-sans font-bold text-[19px] tracking-[0] leading-[21.8px] whitespace-nowrap">
+        <div className="w-[62px] text-primary-300 flex items-center mt-2 h-[22px] font-roboto font-bold text-[19px] tracking-[0] leading-[22px] whitespace-nowrap">
           신고 23
         </div>
       </div>
