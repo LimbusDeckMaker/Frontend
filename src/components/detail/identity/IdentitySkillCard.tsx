@@ -54,9 +54,11 @@ const IdentitySkillCard = ({
 }: SkillCardProps) => {
   const targetLevel = synchronization + 3;
   const currentSkill =
-    skill.find((s) => s.level === targetLevel) ?? skill[synchronization];
+    skill.find((s) => s.level === targetLevel) ?? skill[synchronization] ?? skill[0];
 
   const getEngName = useGetEngName();
+
+  if (!currentSkill) return null;
 
   const resourceEngName = getEngName(currentSkill.resource);
   const typeEngName = getEngName(currentSkill.type);
