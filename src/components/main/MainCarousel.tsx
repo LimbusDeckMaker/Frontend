@@ -28,18 +28,18 @@ const MainCarousel = () => {
     ] as const)
     : ([
       {
-        imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Hong_Lu/Identities/The%20House%20of%20Spiders%20The%20Ring%20Nursefather/10614_gacksung.webp`,
+        imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Rodion/Identities/The_Ring_Fauvist_Docent/10915_gacksung.webp`,
         spanText: "",
-        headingText: "[감상](은)는 어떤가요!",
-        realeasedText: "거미집 약지 아비 홍루 추가",
-        linkPath: "/identity/181",
+        headingText: "거칠고 야만적이라고 할 땐 언제고, 왜들 이렇게 눈을 못 떼? 반하기라도 한 것처럼.",
+        realeasedText: "약지 야수파 도슨트 로쟈 추가",
+        linkPath: "/identity/189",
         linkText: "인격 정보 바로가기",
       }, {
-        imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Faust/Identities/The%20House%20of%20Spiders%20The%20Ring%20Apprentice/10215_gacksung.webp`,
+        imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Meursault/Identities/The_Ring_Fauvist_Student/10515_gacksung.webp`,
         spanText: "",
-        headingText: "두려우신가요, [파시아]?",
-        realeasedText: "거미집 약지 제자 파우스트 추가",
-        linkPath: "/identity/180",
+        headingText: "예. 피드백에 따라 결점을 보완하겠습니다. 도슨트님.",
+        realeasedText: "약지 야수파 스튜던트 뫼르소 추가",
+        linkPath: "/identity/188",
         linkText: "인격 정보 바로가기",
       },
     ] as const);
