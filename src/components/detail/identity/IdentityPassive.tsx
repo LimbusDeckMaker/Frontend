@@ -4,9 +4,10 @@ import { Passives } from "@/interfaces/identityDetail";
 
 interface Props {
   identityPassives: Passives[];
+  keywords: string[];
 }
 
-const IdentityPassive = ({ identityPassives }: Props) => {
+const IdentityPassive = ({ identityPassives, keywords }: Props) => {
   const synchronization = useStore((state) => state.synchronizationState.synchronization);
 
   const filteredPassives: Passives[] = identityPassives.filter(
@@ -18,6 +19,7 @@ const IdentityPassive = ({ identityPassives }: Props) => {
       key={index}
       type={passive.isMain ? "Passive" : "Support Passive"}
       passive={passive}
+      keywords={keywords}
     />
   ));
 

@@ -171,10 +171,11 @@ const EgoTabs = () => {
                         EgoSkill1s: [EgoData.egoskills],
                         EgoSkill2s: [EgoData.egoCorSkills],
                       }}
+                      keywords={EgoData.keyword}
                     />
                   )}
                 {value === "패시브" && EgoData?.passive && (
-                  <EgoPassive Egodata={EgoData.passive} />
+                  <EgoPassive Egodata={EgoData.passive} keywords={EgoData.keyword} />
                 )}
                 {value === "키워드" &&
                   (keywordInfo && EgoData ? (

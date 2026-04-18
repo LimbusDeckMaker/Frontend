@@ -6,6 +6,7 @@ interface Props {
     EgoSkill1s: Skill[][];
     EgoSkill2s: Skill[][];
   };
+  keywords: string[];
 }
 
 interface Skill {
@@ -27,7 +28,7 @@ interface Skill {
   coin5Effect: string;
 }
 
-const EgoSkills = ({ EgoSkills }: Props) => {
+const EgoSkills = ({ EgoSkills, keywords }: Props) => {
   const { EgoSkill1s, EgoSkill2s } = EgoSkills;
   const synchronization = useStore((state) => state.synchronizationState);
 
@@ -45,6 +46,7 @@ const EgoSkills = ({ EgoSkills }: Props) => {
             type="Awakening"
             synchronization={synchronization.synchronization}
             skill={chunk}
+            keywords={keywords}
           />
         ));
       })}
@@ -59,6 +61,7 @@ const EgoSkills = ({ EgoSkills }: Props) => {
             type="Corrosion"
             synchronization={synchronization.synchronization}
             skill={chunk}
+            keywords={keywords}
           />
         ));
       })}

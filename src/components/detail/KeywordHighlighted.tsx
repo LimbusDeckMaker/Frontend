@@ -1,23 +1,19 @@
-import React from "react";
 import keywords from "@/constants/keyword.json";
+import {
+  buildHighlightRegex,
+  SPECIAL_RED_TARGETS,
+} from "@/utils/keywordHighlight";
 
 interface KeywordHighlightedProps {
   text: string;
 }
-// 정규식 특수문자를 이스케이프해 주는 헬퍼
-const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const KeywordHighlighted = ({ text }: KeywordHighlightedProps) => {
+
+const KeywordHighlightedComponent = ({ text }: KeywordHighlightedProps) => {
   if (text == null || text === "") return <span></span>;
 
-  const keywordNames = keywords.map((k) => escapeRegExp(k.name));
-  const regex = new RegExp(
-    `(${keywordNames.join("|")}|\\[.*?\\]|정신력|\\[피아식별불가\\]|'[^']*')`,
-    "gi"
-  );
-
-  // \n을 기준으로 텍스트를 분할
+  const keywordNames = keywords.map((k) => k.name);
+  const regex = buildHighlightRegex(keywordNames);
   const lines = text.split("\n");
-  const targets = ["[피아식별불가]", "[합 불가능]"];
 
   return (
     <span className="font-pretendard text-brown-100 text-sm font-normal">
@@ -35,7 +31,7 @@ const KeywordHighlighted = ({ text }: KeywordHighlightedProps) => {
                 </span>
               );
             } else if (part.match(/^\[.*?\]$/)) {
-              if (targets.includes(part.toLowerCase())) {
+              if (SPECIAL_RED_TARGETS.includes(part.toLowerCase())) {
                 return (
                   <span key={index} className="text-red-500">
                     {part}
@@ -63,11 +59,11 @@ const KeywordHighlighted = ({ text }: KeywordHighlightedProps) => {
               return <span key={index}>{part}</span>;
             }
           })}
-          {lineIndex <= lines.length - 1 && <br />} {/* 줄바꿈 처리 */}
+          {lineIndex <= lines.length - 1 && <br />}
         </span>
       ))}
     </span>
   );
 };
 
-export default KeywordHighlighted;
+export default KeywordHighlightedComponent;

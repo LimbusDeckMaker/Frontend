@@ -184,11 +184,13 @@ const IdentityTabs = () => {
                         identityNameEn={
                           identityData?.identityNameEn ?? identityData?.nameEn
                         }
+                        keywords={identityData?.keyword ?? []}
                       />
                     )}
                     {value === "패시브" && identityData && (
                       <IdentityPassive
                         identityPassives={identityData.identityPassives}
+                        keywords={identityData.keyword}
                       />
                     )}
                     {value === "키워드" &&

@@ -1,5 +1,5 @@
 import React from "react";
-import KeywordHighlighted from "../KeywordHighlighted";
+import KeywordHighlightedFiltered from "../KeywordHighlightedFiltered";
 import Image from "next/image";
 import useGetEngName from "@/hooks/useGetEngName";
 
@@ -7,6 +7,7 @@ interface SkillCardProps {
   type: string;
   synchronization: number; // 3동기화 기준 0, 4동기화 기준 1
   skill: Skill[];
+  keywords: string[];
 }
 
 interface Skill {
@@ -28,7 +29,7 @@ interface Skill {
   coin5Effect: string;
 }
 
-const EgoSkillCard = ({ type, synchronization, skill }: SkillCardProps) => {
+const EgoSkillCard = ({ type, synchronization, skill, keywords }: SkillCardProps) => {
   const getEngName = useGetEngName();
   const currentSkill = skill[synchronization];
 
@@ -162,7 +163,7 @@ const EgoSkillCard = ({ type, synchronization, skill }: SkillCardProps) => {
       </div>
 
       <div className="text-sm sm:text-base">
-        <KeywordHighlighted text={currentSkill.normalEffect} />
+        <KeywordHighlightedFiltered text={currentSkill.normalEffect} keywords={keywords} />
         <div>
           {[...Array(currentSkill.coinNum)].map((_, index) => {
             const effectKey = `coin${index + 1}Effect`;
@@ -185,7 +186,7 @@ const EgoSkillCard = ({ type, synchronization, skill }: SkillCardProps) => {
                   <div>
                     {effectParts.map((part: string, partIndex: number) => (
                       <React.Fragment key={partIndex}>
-                        <KeywordHighlighted text={part} />
+                        <KeywordHighlightedFiltered text={part} keywords={keywords} />
                         {partIndex !== effectParts.length - 1}
                       </React.Fragment>
                     ))}
