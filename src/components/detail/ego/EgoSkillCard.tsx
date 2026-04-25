@@ -67,20 +67,23 @@ const EgoSkillCard = ({
     resourceGradientMap[currentSkill.resource] ?? amber600Gradient;
 
   const skillKindLabel =
-    type === "Corrosion" ? "Corrosion Skill" : "Awakening Skill";
+    type === "Corrosion" ? "침식 스킬" : "각성 스킬";
 
   return (
-    <div
-      className={`relative overflow-hidden rounded-lg bg-primary-500 px-4 py-4 font-pretendard sm:px-5 ${
-        type === "Corrosion"
-          ? "shadow-[inset_0_0_80px_rgba(0,0,0,0.22)]"
-          : ""
-      }`}
-    >
+    <div className="relative overflow-hidden rounded-lg bg-primary-500 px-4 py-4 font-pretendard sm:px-5">
       <div
-        className="absolute inset-0 pointer-events-none"
+        className="absolute inset-0 z-0 pointer-events-none"
         style={{ background: resourceGradient }}
       />
+      {/*
+        침식: 루트는 overflow-hidden → inset shadow는 자식 레이어에만 (shadow-inner-red)
+      */}
+      {type === "Corrosion" ? (
+        <div
+          className="pointer-events-none absolute inset-0 z-[1] rounded-lg shadow-inner-red"
+          aria-hidden
+        />
+      ) : null}
       {profileBgUrl && profileBgVisible ? (
         <div
           className="absolute right-0 top-1/2 z-0 h-[208px] w-[208px] -translate-y-1/2 overflow-hidden rounded-lg opacity-50 pointer-events-none"
