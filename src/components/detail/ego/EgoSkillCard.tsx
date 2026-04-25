@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import KeywordHighlighted from "../KeywordHighlighted";
 import Image from "next/image";
 import useGetEngName from "@/hooks/useGetEngName";
@@ -6,11 +6,13 @@ import {
   amber600Gradient,
   resourceGradientMap,
 } from "@/utils/resourceSkillCardGradient";
+import { resolveEgoSkillCardProfileBgUrl } from "@/utils/egoCdnImage";
 
 interface SkillCardProps {
   type: string;
   synchronization: number;
   skill: Skill[];
+  profileBaseImageUrl: string;
 }
 
 interface Skill {
@@ -32,7 +34,12 @@ interface Skill {
   coin5Effect: string;
 }
 
-const EgoSkillCard = ({ type, synchronization, skill }: SkillCardProps) => {
+const EgoSkillCard = ({
+  type,
+  synchronization,
+  skill,
+  profileBaseImageUrl,
+}: SkillCardProps) => {
   const getEngName = useGetEngName();
   const currentSkill = skill[synchronization];
 
@@ -40,12 +47,27 @@ const EgoSkillCard = ({ type, synchronization, skill }: SkillCardProps) => {
     return null;
   }
 
+  const profileBgUrl = useMemo(
+    () =>
+      resolveEgoSkillCardProfileBgUrl(
+        profileBaseImageUrl,
+        type === "Corrosion" ? "erosion" : "awaken"
+      ),
+    [profileBaseImageUrl, type]
+  );
+
+  const [profileBgVisible, setProfileBgVisible] = useState(true);
+  useEffect(() => {
+    setProfileBgVisible(true);
+  }, [profileBgUrl]);
+
   const resourceEngName = getEngName(currentSkill.resource);
   const typeEngName = getEngName(currentSkill.atkType);
   const resourceGradient =
     resourceGradientMap[currentSkill.resource] ?? amber600Gradient;
 
-  const typeLabel = type === "Corrosion" ? "침식" : "각성";
+  const skillKindLabel =
+    type === "Corrosion" ? "Corrosion Skill" : "Awakening Skill";
 
   return (
     <div
@@ -59,6 +81,27 @@ const EgoSkillCard = ({ type, synchronization, skill }: SkillCardProps) => {
         className="absolute inset-0 pointer-events-none"
         style={{ background: resourceGradient }}
       />
+      {profileBgUrl && profileBgVisible ? (
+        <div
+          className="absolute right-0 top-1/2 z-0 h-[208px] w-[208px] -translate-y-1/2 overflow-hidden rounded-lg opacity-50 pointer-events-none"
+          style={{
+            maskImage:
+              "radial-gradient(circle, black 0%, rgba(0,0,0,0.5) 40%, transparent 70%)",
+            WebkitMaskImage:
+              "radial-gradient(circle, black 0%, rgba(0,0,0,0.5) 40%, transparent 70%)",
+          }}
+        >
+          <Image
+            src={profileBgUrl}
+            alt=""
+            width={208}
+            height={208}
+            className="h-full w-full object-cover"
+            unoptimized
+            onError={() => setProfileBgVisible(false)}
+          />
+        </div>
+      ) : null}
       <div className="relative z-10">
         <div className="flex flex-col">
           <div className="text-sm sm:text-lg xl:text-xl">
@@ -73,14 +116,9 @@ const EgoSkillCard = ({ type, synchronization, skill }: SkillCardProps) => {
                 loading="lazy"
               />
             )}
-            <span
-              className={`pr-2 font-sansBold text-m-title ${
-                type === "Corrosion" ? "text-primary-200" : "text-primary-100"
-              }`}
-            >
-              {typeLabel}
+            <span className="pr-2 font-sansBold text-m-title text-white">
+              {skillKindLabel}
             </span>
-            <span className="pr-2 text-m-title font-sans">{currentSkill.name}</span>
             <span className="pr-2">
               <Image
                 src={`/assets/attackType/${typeEngName}.webp`}

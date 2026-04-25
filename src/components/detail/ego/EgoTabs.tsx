@@ -174,6 +174,7 @@ const EgoTabs = () => {
                             EgoSkill1s: [egoData.egoskills],
                             EgoSkill2s: [egoData.egoCorSkills],
                           }}
+                          profileBaseImageUrl={egoData.zoomImage}
                         />
                       )}
                     {value === menu[1] && egoData.passive && (

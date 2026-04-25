@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import useStore from "@/zustand/store";
+import { useEffect, useState, type ReactNode } from "react";
+import { cn } from "@/lib/utils";
+import { resolveEgoArtImageUrl } from "@/utils/egoCdnImage";
 import EgoDetail from "./EgoDetail";
 
 interface EgoInfoBoxProps {
@@ -18,6 +19,52 @@ interface EgoInfoBoxProps {
   cost: number[];
 }
 
+/** 가장자리는 순검정(#000), 중앙부는 이전과 같은 소프트 비네트만(위 레이어가 투명이면 그대로 보임). */
+function EgoArtEdgeVignette({ roundedClassName }: { roundedClassName?: string }) {
+  return (
+    <div
+      className={cn(
+        "pointer-events-none absolute inset-0 z-[1]",
+        roundedClassName
+      )}
+      style={{
+        background: [
+          "linear-gradient(to bottom, #000 0%, transparent 12%)",
+          "linear-gradient(to top, #000 0%, transparent 12%)",
+          "linear-gradient(to right, #000 0%, transparent 12%)",
+          "linear-gradient(to left, #000 0%, transparent 12%)",
+          "radial-gradient(ellipse 72% 72% at 0% 0%, rgb(0 0 0 / 0.62) 0%, rgb(0 0 0 / 0.28) 38%, transparent 58%)",
+          "radial-gradient(ellipse 72% 72% at 100% 0%, rgb(0 0 0 / 0.62) 0%, rgb(0 0 0 / 0.28) 38%, transparent 58%)",
+          "radial-gradient(ellipse 72% 72% at 0% 100%, rgb(0 0 0 / 0.62) 0%, rgb(0 0 0 / 0.28) 38%, transparent 58%)",
+          "radial-gradient(ellipse 72% 72% at 100% 100%, rgb(0 0 0 / 0.62) 0%, rgb(0 0 0 / 0.28) 38%, transparent 58%)",
+          "radial-gradient(ellipse 105% 105% at 50% 50%, rgb(0 0 0 / 0) 28%, rgb(0 0 0 / 0.14) 58%, rgb(0 0 0 / 0.58) 100%)",
+        ].join(", "),
+        boxShadow: "inset 0 0 60px 32px rgb(0 0 0 / 0.32)",
+      }}
+      aria-hidden
+    />
+  );
+}
+
+function EgoArtFrame({
+  children,
+  className,
+  roundedClassName,
+}: {
+  children: ReactNode;
+  className?: string;
+  roundedClassName?: string;
+}) {
+  return (
+    <div
+      className={cn("relative overflow-hidden", roundedClassName, className)}
+    >
+      {children}
+      <EgoArtEdgeVignette roundedClassName={roundedClassName} />
+    </div>
+  );
+}
+
 const EgoInfoBox = ({
   character,
   name,
@@ -30,13 +77,13 @@ const EgoInfoBox = ({
   obtainingMethod,
   cost,
 }: EgoInfoBoxProps) => {
-  const synchronization = useStore((s) => s.synchronizationState.synchronization);
-  const setSynchronization = useStore((s) => s.setSynchronizationState);
+  /** 일러스트 침식(IV) 여부 — 하단 스킬 동기화(SyncButton)와 별도 */
+  const [corrosionSync, setCorrosionSync] = useState(0);
   const [profileModalOpen, setProfileModalOpen] = useState(false);
 
-  const isIv = synchronization === 1;
-  const boxImageSrc =
-    isIv && corImage?.trim() ? corImage : zoomImage;
+  const isIv = corrosionSync === 1;
+  const baseArtUrl = zoomImage?.trim() || corImage?.trim() || "";
+  const boxImageSrc = resolveEgoArtImageUrl(baseArtUrl, isIv);
 
   useEffect(() => {
     if (!profileModalOpen) return;
@@ -47,8 +94,8 @@ const EgoInfoBox = ({
     };
   }, [profileModalOpen]);
 
-  const toggleSync = () => {
-    setSynchronization({ synchronization: isIv ? 0 : 1 });
+  const toggleCorrosion = () => {
+    setCorrosionSync((v) => (v === 1 ? 0 : 1));
   };
 
   return (
@@ -63,19 +110,21 @@ const EgoInfoBox = ({
                 className="block w-full cursor-pointer border-0 bg-transparent p-0 text-left"
                 aria-label="Open enlarged ego art"
               >
-                <Image
-                  key={`ego-mobile-${synchronization}-${boxImageSrc}`}
-                  src={boxImageSrc}
-                  alt=""
-                  className="w-full h-auto max-h-40 rounded-tl-md object-cover"
-                  width={1024}
-                  height={1024}
-                  quality={1}
-                  loading="lazy"
-                  placeholder="blur"
-                  blurDataURL="/images/placeholder.jpg"
-                  sizes="(max-width: 768px) 100vw, 512px"
-                />
+                <EgoArtFrame roundedClassName="rounded-tl-md">
+                  <Image
+                    key={`ego-mobile-${corrosionSync}-${boxImageSrc}`}
+                    src={boxImageSrc}
+                    alt=""
+                    className="relative z-0 w-full h-auto max-h-40 object-cover"
+                    width={1024}
+                    height={1024}
+                    quality={1}
+                    loading="lazy"
+                    placeholder="blur"
+                    blurDataURL="/images/placeholder.jpg"
+                    sizes="(max-width: 768px) 100vw, 512px"
+                  />
+                </EgoArtFrame>
               </button>
               <button
                 type="button"
@@ -93,33 +142,35 @@ const EgoInfoBox = ({
                 className="relative z-0 block w-full cursor-pointer border-0 bg-transparent p-0 text-left"
                 aria-label="Open enlarged ego art"
               >
-                <Image
-                  key={`ego-desktop-${synchronization}-${boxImageSrc}`}
-                  src={boxImageSrc}
-                  alt=""
-                  className="max-h-96 w-full object-cover"
-                  width={1024}
-                  height={1024}
-                  quality={1}
-                  loading="lazy"
-                  placeholder="blur"
-                  blurDataURL="/images/placeholder.jpg"
-                  sizes="(max-width: 1024px) 100vw, 896px"
-                />
+                <EgoArtFrame roundedClassName="rounded-l-md">
+                  <Image
+                    key={`ego-desktop-${corrosionSync}-${boxImageSrc}`}
+                    src={boxImageSrc}
+                    alt=""
+                    className="relative z-0 max-h-96 w-full object-cover"
+                    width={1024}
+                    height={1024}
+                    quality={1}
+                    loading="lazy"
+                    placeholder="blur"
+                    blurDataURL="/images/placeholder.jpg"
+                    sizes="(max-width: 1024px) 100vw, 896px"
+                  />
+                </EgoArtFrame>
               </button>
               <div
                 className="absolute bottom-0 left-0 z-10 flex w-fit max-w-full overflow-hidden flex-row flex-wrap items-center gap-1.5 rounded-tr-md bg-primary-500 p-1.5 sm:gap-2 sm:p-2 md:gap-2 md:p-2.5 lg:gap-2.5 lg:p-3"
                 role="group"
-                aria-label="Sync and zoom"
+                aria-label="침식 및 크게보기"
               >
                 <span className="whitespace-nowrap font-sans text-xs text-primary-100">
-                  동기화
+                  침식
                 </span>
                 <button
                   type="button"
-                  onClick={toggleSync}
+                  onClick={toggleCorrosion}
                   aria-pressed={isIv}
-                  aria-label={isIv ? "IV sync" : "III sync"}
+                  aria-label={isIv ? "침식 IV" : "침식 III"}
                   className="flex size-[17px] shrink-0 items-center justify-center rounded-full border-2 border-primary-300 bg-primary-300 transition-opacity hover:opacity-90"
                 >
                   {isIv ? (
@@ -189,26 +240,29 @@ const EgoInfoBox = ({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mx-auto w-full min-h-[70vh] sm:min-h-[75vh] lg:min-h-[80vh]">
-              <div className="relative w-full min-h-[70vh] sm:min-h-[75vh] lg:min-h-[80vh]">
+              <EgoArtFrame
+                className="relative w-full min-h-[70vh] sm:min-h-[75vh] lg:min-h-[80vh]"
+                roundedClassName="rounded-md"
+              >
                 <Image
-                  key={`ego-modal-${synchronization}-${boxImageSrc}`}
+                  key={`ego-modal-${corrosionSync}-${boxImageSrc}`}
                   src={boxImageSrc}
                   alt=""
-                  className="rounded-md object-cover object-center"
+                  className="relative z-0 rounded-md object-cover object-center"
                   fill
                   sizes="(max-width: 1024px) 100vw, 896px"
                   quality={100}
                   priority
                 />
-              </div>
+              </EgoArtFrame>
             </div>
             <div className="flex w-full max-w-3xl flex-row items-center justify-center gap-2.5">
               <button
                 type="button"
-                onClick={toggleSync}
+                onClick={toggleCorrosion}
                 className="flex h-12 w-36 shrink-0 items-center justify-center rounded-md bg-primary-300 font-sansBold text-xl text-white"
               >
-                동기화 전환
+                전환
               </button>
               <button
                 type="button"
