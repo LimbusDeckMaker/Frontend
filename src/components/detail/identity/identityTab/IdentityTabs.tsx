@@ -20,6 +20,7 @@ import ReviewInput from "./ReviewInput";
 import { useQuery } from "@tanstack/react-query";
 import { getIdentityDetail } from "@/api/detailAPI";
 import { useSession } from "next-auth/react";
+import type { Post } from "@/types/index";
 import IdentityInfoBox from "@/components/detail/identity/IdentityBox/IdentityInfoBox";
 import IdentitySkills from "@/components/detail/identity/IdentitySkills";
 import IdentityPassive from "@/components/detail/identity/IdentityPassive";
@@ -31,16 +32,6 @@ import sinnersData from "@/constants/sinners.json";
 import { cn } from "@/lib/utils";
 
 const STALE_MS = 24 * 60 * 60 * 1000; // 24시간
-
-interface Post {
-  id: string;
-  identity_id: number;
-  content: string;
-  author_id: string | null;
-  likes: number;
-  created_at: string;
-  users: { id: string; username: string; avatar: string | null } | null;
-}
 
 const IdentityTabs = () => {
   const setSynchronization = useStore((state) => state.setSynchronizationState);
@@ -241,20 +232,7 @@ const IdentityTabs = () => {
                           posts.map((post) => (
                             <UserReviewCard
                               key={post.id}
-                              id={post.id}
-                              profileImage={post.users?.avatar ?? undefined}
-                              username={post.users?.username ?? "알 수 없음"}
-                              score={post.likes}
-                              content={post.content}
-                              date={new Date(post.created_at).toLocaleDateString("ko-KR", {
-                                year: "numeric",
-                                month: "2-digit",
-                                day: "2-digit",
-                              })}
-                              isOwner={
-                                !!session?.user?.supabaseId &&
-                                post.author_id === session.user.supabaseId
-                              }
+                              post={post}
                               onDelete={(deletedId) =>
                                 setPosts((prev) => prev.filter((p) => p.id !== deletedId))
                               }
@@ -262,6 +240,13 @@ const IdentityTabs = () => {
                                 setPosts((prev) =>
                                   prev.map((p) =>
                                     p.id === editedId ? { ...p, content: newContent } : p
+                                  )
+                                )
+                              }
+                              onLikeToggle={(toggledId, likes, isLiked) =>
+                                setPosts((prev) =>
+                                  prev.map((p) =>
+                                    p.id === toggledId ? { ...p, likes, isLiked } : p
                                   )
                                 )
                               }
