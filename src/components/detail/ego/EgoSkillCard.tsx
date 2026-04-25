@@ -1,18 +1,24 @@
-import React from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import KeywordHighlighted from "../KeywordHighlighted";
 import Image from "next/image";
 import useGetEngName from "@/hooks/useGetEngName";
+import {
+  amber600Gradient,
+  resourceGradientMap,
+} from "@/utils/resourceSkillCardGradient";
+import { resolveEgoSkillCardProfileBgUrl } from "@/utils/egoCdnImage";
 
 interface SkillCardProps {
   type: string;
-  synchronization: number; // 3동기화 기준 0, 4동기화 기준 1
+  synchronization: number;
   skill: Skill[];
+  profileBaseImageUrl: string;
 }
 
 interface Skill {
   name: string;
   power: string;
-  mentalConsume: number; // 정신력 소모량
+  mentalConsume: number;
   atkType: string;
   resource: string;
   skillPower: number;
@@ -28,7 +34,12 @@ interface Skill {
   coin5Effect: string;
 }
 
-const EgoSkillCard = ({ type, synchronization, skill }: SkillCardProps) => {
+const EgoSkillCard = ({
+  type,
+  synchronization,
+  skill,
+  profileBaseImageUrl,
+}: SkillCardProps) => {
   const getEngName = useGetEngName();
   const currentSkill = skill[synchronization];
 
@@ -36,180 +47,197 @@ const EgoSkillCard = ({ type, synchronization, skill }: SkillCardProps) => {
     return null;
   }
 
+  const profileBgUrl = useMemo(
+    () =>
+      resolveEgoSkillCardProfileBgUrl(
+        profileBaseImageUrl,
+        type === "Corrosion" ? "erosion" : "awaken"
+      ),
+    [profileBaseImageUrl, type]
+  );
+
+  const [profileBgVisible, setProfileBgVisible] = useState(true);
+  useEffect(() => {
+    setProfileBgVisible(true);
+  }, [profileBgUrl]);
+
   const resourceEngName = getEngName(currentSkill.resource);
   const typeEngName = getEngName(currentSkill.atkType);
+  const resourceGradient =
+    resourceGradientMap[currentSkill.resource] ?? amber600Gradient;
+
+  const skillKindLabel =
+    type === "Corrosion" ? "침식 스킬" : "각성 스킬";
 
   return (
-    <div
-      className={`p-3 mb-2 bg-primary-450 rounded-md border-primary-300 border ${
-        type === "Corrosion" && "shadow-inner-black border-primary-450"
-      }`}
-    >
-      <div className="xl:flex xl:gap-3 items-center pb-2 lg:pb-4">
-        {/* 스킬 이름 */}
+    <div className="relative overflow-hidden rounded-lg bg-primary-500 px-4 py-4 font-pretendard sm:px-5">
+      <div
+        className="absolute inset-0 z-0 pointer-events-none"
+        style={{ background: resourceGradient }}
+      />
+      {/*
+        침식: 루트는 overflow-hidden → inset shadow는 자식 레이어에만 (shadow-inner-red)
+      */}
+      {type === "Corrosion" ? (
         <div
-          className={`text-sm sm:text-lg xl:text-xl font-bold pr-4 lg:p-0 pb-2 mb-2 xl:mb-0 border-b-4 ${
-            resourceColorMap[currentSkill.resource]
-          }`}
+          className="pointer-events-none absolute inset-0 z-[1] rounded-lg shadow-inner-red"
+          aria-hidden
+        />
+      ) : null}
+      {profileBgUrl && profileBgVisible ? (
+        <div
+          className="absolute right-0 top-1/2 z-0 h-[208px] w-[208px] -translate-y-1/2 overflow-hidden rounded-lg opacity-50 pointer-events-none"
+          style={{
+            maskImage:
+              "radial-gradient(circle, black 0%, rgba(0,0,0,0.5) 40%, transparent 70%)",
+            WebkitMaskImage:
+              "radial-gradient(circle, black 0%, rgba(0,0,0,0.5) 40%, transparent 70%)",
+          }}
         >
-          {currentSkill.resource !== "없음" && (
-            <Image
-              src={`/assets/resource/${resourceEngName}.webp`}
-              alt="resourceImg"
-              className="inline-block w-auto h-6 mr-1 mb-1"
-              width={1024}
-              height={1024}
-              quality={10}
-              loading="lazy"
-            />
-          )}
-          {/* 각성, 침식 */}
-          <span
-            className={type === "Corrosion" ? "text-gray-600" : "text-white"}
-          >
-            {currentSkill.name}
-          </span>
           <Image
-            src={`/assets/attackType/${typeEngName}.webp`}
-            alt="attackTypeImg"
-            className="inline-block w-auto h-8 ml-[1px] mb-1"
-            width={1024}
-            height={1024}
-            quality={10}
-            loading="lazy"
+            src={profileBgUrl}
+            alt=""
+            width={208}
+            height={208}
+            className="h-full w-full object-cover"
+            unoptimized
+            onError={() => setProfileBgVisible(false)}
           />
         </div>
-        {/* 스킬 스펙 */}
-        <div className=" items-center text-primary-100 text-xs lg:text-sm">
-          {/* 윗단 */}
-          <div className="md:flex pb-2 items-center gap-1 md:gap-3">
-            <span className="flex items-center">
-              <span className="flex items-center justify-center">
-                {/* 코인 이미지 */}
-                {[...Array(currentSkill.coinNum)].map((_, index) => {
-                  const effectKey = `coin${index + 1}Effect`;
-                  const effect = currentSkill[
-                    effectKey as keyof Skill
-                  ] as string;
-                  const effectParts = effect.split("\n");
-                  let coinString = "normal_coin";
-                  // 첫 문장이 '파괴 불가 코인'인 경우
-                  const isUnbreakableCoin = effectParts[0] === "파괴 불가 코인";
-                  if (isUnbreakableCoin) {
-                    coinString = "unbreakable_coin";
-                  }
-                  return (
-                    <Image
-                      key={index}
-                      src={`/assets/coin/${coinString}.webp`}
-                      alt="coinImg"
-                      className="w-auto h-[1em] mr-[2px]"
-                      width={16}
-                      height={16}
-                      loading="lazy"
-                    />
-                  );
-                })}
-              </span>
-              <span className="pr-1">정신력 소모량</span>
-              <span className="flex items-center gap-1">
-                <Image
-                  src={`/assets/Sanity.webp`}
-                  alt="attackTypeImg"
-                  className="inline-block w-auto h-5 ml-[1px] mb-1"
-                  width={1024}
-                  height={1024}
-                  quality={10}
-                  loading="lazy"
-                />
-                <span className="text-white">{currentSkill.mentalConsume}</span>
-              </span>
-            </span>
-
-            <span className="">
-              공격 레벨{" "}
+      ) : null}
+      <div className="relative z-10">
+        <div className="flex flex-col">
+          <div className="text-sm sm:text-lg xl:text-xl">
+            {currentSkill.resource !== "없음" && (
               <Image
-                src={`/assets/attack_level.webp`}
-                alt="attackTypeImg"
-                className="inline-block w-auto h-5 pr-1 mb-1"
+                src={`/assets/resource/${resourceEngName}.webp`}
+                alt=""
+                className="inline-block w-auto h-6 mr-1 mb-1"
                 width={1024}
                 height={1024}
                 quality={10}
                 loading="lazy"
               />
-              <span className="text-white">{currentSkill.power}</span>
+            )}
+            <span className="pr-2 font-sansBold text-m-title text-white">
+              {skillKindLabel}
             </span>
-
-            <span className="flex items-center">
-              <span className="w-[3em]">가중치 </span>
-              {[...Array(currentSkill.atkWeight)].map((_, index) => (
-                <div
-                  key={index}
-                  className="w-2 h-2 sm:w-3 sm:h-3 bg-yellow-600 ml-[3px] mb-0.5"
-                ></div>
-              ))}
+            <span className="pr-2">
+              <Image
+                src={`/assets/attackType/${typeEngName}.webp`}
+                alt=""
+                className="inline-block w-auto h-8 ml-[1px] mb-1"
+                width={1024}
+                height={1024}
+                quality={10}
+                loading="lazy"
+              />
             </span>
-            <span className="mr-2 sm:mr-0">
-              스킬 위력{" "}
-              <span className="text-white">{currentSkill.skillPower}</span>
-            </span>
-            <span className="">
-              코인 위력{" "}
-              <span className="text-white">{currentSkill.coinPower}</span>
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <div className="text-sm sm:text-base">
-        <KeywordHighlighted text={currentSkill.normalEffect} />
-        <div>
-          {[...Array(currentSkill.coinNum)].map((_, index) => {
-            const effectKey = `coin${index + 1}Effect`;
-            const effect = currentSkill[effectKey as keyof Skill] as string;
-            if (effect.trim() !== "") {
-              const effectParts = effect.split("\n");
-
-              return (
-                <div className="flex items-start" key={index}>
+            <span className="inline-flex items-center translate-y-[3px]">
+              {[...Array(currentSkill.coinNum)].map((_, index) => {
+                const effectKey = `coin${index + 1}Effect`;
+                const effect = currentSkill[effectKey as keyof Skill] as string;
+                const effectParts = effect.split("\n");
+                let coinString = "normal_coin";
+                const isUnbreakableCoin = effectParts[0] === "파게 불가 코인";
+                if (isUnbreakableCoin) {
+                  coinString = "unbreakable_coin";
+                }
+                return (
                   <Image
-                    src={`/assets/coin/coin${index + 1}.webp`}
-                    alt="coinImg"
-                    className="mr-1 mt-0.5"
-                    style={{ width: "auto", height: "16px" }}
-                    width={1024}
-                    height={1024}
-                    quality={10}
+                    key={index}
+                    src={`/assets/coin/${coinString}.webp`}
+                    alt=""
+                    className="w-auto h-[1em] mr-[2px]"
+                    width={16}
+                    height={16}
                     loading="lazy"
                   />
-                  <div>
-                    {effectParts.map((part: string, partIndex: number) => (
-                      <React.Fragment key={partIndex}>
-                        <KeywordHighlighted text={part} />
-                        {partIndex !== effectParts.length - 1}
-                      </React.Fragment>
-                    ))}
+                );
+              })}
+            </span>
+          </div>
+
+          <div className="items-center text-primary-100 text-[12px]">
+            <div className="flex flex-wrap items-center pb-2 gap-x-2 gap-y-1 md:gap-3">
+              <span className="flex items-center gap-1">
+                <Image
+                  src="/assets/Sanity.webp"
+                  alt=""
+                  className="inline-block w-auto h-5"
+                  width={1024}
+                  height={1024}
+                  quality={10}
+                  loading="lazy"
+                />
+                <span>정신력 소모량</span>
+                <span className="text-white">{currentSkill.mentalConsume}</span>
+              </span>
+
+              <span className="flex items-center">
+                <span className="w-[3em]">가중치 </span>
+                {[...Array(currentSkill.atkWeight)].map((_, index) => (
+                  <div
+                    key={index}
+                    className="w-2 h-2 sm:w-3 sm:h-3 bg-yellow-600 ml-[3px] mb-0.5"
+                  />
+                ))}
+              </span>
+
+              <span className="pr-2">
+                공격 레벨{" "}
+                <span className="text-white pl-1">{currentSkill.power}</span>
+              </span>
+
+              <span>
+                기본 위력{" "}
+                <span className="text-white">{currentSkill.skillPower}</span>
+              </span>
+              <span>
+                코인 위력{" "}
+                <span className="text-white">{currentSkill.coinPower}</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="text-xs sm:text-sm">
+          <KeywordHighlighted text={currentSkill.normalEffect} />
+          <div className="mt-1 font-normal">
+            {[...Array(currentSkill.coinNum)].map((_, index) => {
+              const effectKey = `coin${index + 1}Effect`;
+              const effect = currentSkill[effectKey as keyof Skill] as string;
+              if (effect.trim() !== "") {
+                const effectParts = effect.split("\n");
+                return (
+                  <div className="flex items-start" key={index}>
+                    <Image
+                      src={`/assets/coin/coin${index + 1}.webp`}
+                      alt=""
+                      className="mr-1 mt-0.5 w-auto h-4"
+                      width={1024}
+                      height={1024}
+                      quality={10}
+                      loading="lazy"
+                    />
+                    <div>
+                      {effectParts.map((part: string, partIndex: number) => (
+                        <React.Fragment key={partIndex}>
+                          <KeywordHighlighted text={part} />
+                          {partIndex !== effectParts.length - 1}
+                        </React.Fragment>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              );
-            } else {
+                );
+              }
               return null;
-            }
-          })}
+            })}
+          </div>
         </div>
       </div>
     </div>
   );
-};
-
-const resourceColorMap: { [key: string]: string } = {
-  분노: "border-b-res-red",
-  색욕: "border-b-res-orange",
-  나태: "border-b-res-yellow",
-  탐식: "border-b-res-green",
-  우울: "border-b-res-blue",
-  오만: "border-b-res-navy",
-  질투: "border-b-res-purple",
 };
 
 export default EgoSkillCard;

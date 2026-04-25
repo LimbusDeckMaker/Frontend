@@ -6,6 +6,8 @@ interface Props {
     EgoSkill1s: Skill[][];
     EgoSkill2s: Skill[][];
   };
+  /** 에고 `zoomImage` — 스킬 카드 우측 `_awaken_profile` / `_erosion_profile` 경로 생성 */
+  profileBaseImageUrl: string;
 }
 
 interface Skill {
@@ -27,12 +29,12 @@ interface Skill {
   coin5Effect: string;
 }
 
-const EgoSkills = ({ EgoSkills }: Props) => {
+const EgoSkills = ({ EgoSkills, profileBaseImageUrl }: Props) => {
   const { EgoSkill1s, EgoSkill2s } = EgoSkills;
   const synchronization = useStore((state) => state.synchronizationState);
 
   return (
-    <div>
+    <div className="relative flex flex-col gap-2 overflow-hidden rounded-lg pl-2">
       {EgoSkill1s.map((skills, idx) => {
         // 2개씩 잘라서 chunk 배열 생성
         const chunks: Skill[][] = [];
@@ -45,6 +47,7 @@ const EgoSkills = ({ EgoSkills }: Props) => {
             type="Awakening"
             synchronization={synchronization.synchronization}
             skill={chunk}
+            profileBaseImageUrl={profileBaseImageUrl}
           />
         ));
       })}
@@ -59,6 +62,7 @@ const EgoSkills = ({ EgoSkills }: Props) => {
             type="Corrosion"
             synchronization={synchronization.synchronization}
             skill={chunk}
+            profileBaseImageUrl={profileBaseImageUrl}
           />
         ));
       })}

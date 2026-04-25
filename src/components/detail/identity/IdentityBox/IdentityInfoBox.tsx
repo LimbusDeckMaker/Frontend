@@ -41,7 +41,7 @@ const gradeImg = [
 function useIsBelowLgViewport() {
   return useSyncExternalStore(
     (onChange) => {
-      if (typeof window === "undefined") return () => {};
+      if (typeof window === "undefined") return () => { };
       const mq = window.matchMedia("(max-width: 1023px)");
       mq.addEventListener("change", onChange);
       return () => mq.removeEventListener("change", onChange);
@@ -162,7 +162,7 @@ const IdentityInfoBox = ({
               </button>
             </div>
 
-            <div className="relative hidden w-full overflow-hidden rounded-tr-md lg:block">
+            <div className="relative hidden w-full overflow-hidden rounded-l-md lg:block">
               <button
                 type="button"
                 onClick={() => setProfileModalOpen(true)}
