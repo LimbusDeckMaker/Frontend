@@ -7,22 +7,42 @@ import "@egjs/react-flicking/dist/flicking.css";
 import type FlickingCore from "@egjs/flicking";
 import type { ReadyEvent, ChangedEvent } from "@egjs/flicking";
 
+import moment from "moment-timezone";
+
 const MainCarousel = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [flicking, setFlicking] = useState<FlickingCore | null>(null);
   const [showButtons, setShowButtons] = useState(false);
 
-  const banners = [
-    {
-      imageUrl:
-        "https://image.baslimbus.info/Gregor/Identities/LCE_E.G.O_AEDD/11215_gacksung.webp",
-      spanText: "",
-      headingText: "어디, [시험]해보지.",
-      realeasedText: "LCE E.G.O::AEDD 그레고르 추가",
-      linkPath: "/identity/179",
-      linkText: "인격 정보 바로가기",
-    },
-  ] as const;
+  const aprilFool = moment.tz("Asia/Seoul").format("MM-DD") === "04-01";
+  const banners = aprilFool
+    ? ([
+      {
+        imageUrl: "/assets/event/배길수말.webp",
+        spanText: "",
+        headingText: "길이 보이지 않을 때, 어디로 어떻게 나아가야 할지 모를 때. 그래서 길잡이가 있는 겁니다.",
+        realeasedText: "길잡이 베르길리우스 추가?",
+        linkPath: "/aprilFool",
+        linkText: "??? 확인하기",
+      },
+    ] as const)
+    : ([
+      {
+        imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Rodion/Identities/The_Ring_Fauvist_Docent/10915_gacksung.webp`,
+        spanText: "",
+        headingText: "거칠고 야만적이라고 할 땐 언제고, 왜들 이렇게 눈을 못 떼? 반하기라도 한 것처럼.",
+        realeasedText: "약지 야수파 도슨트 로쟈 추가",
+        linkPath: "/identity/189",
+        linkText: "인격 정보 바로가기",
+      }, {
+        imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Meursault/Identities/The_Ring_Fauvist_Student/10515_gacksung.webp`,
+        spanText: "",
+        headingText: "예. 피드백에 따라 결점을 보완하겠습니다. 도슨트님.",
+        realeasedText: "약지 야수파 스튜던트 뫼르소 추가",
+        linkPath: "/identity/188",
+        linkText: "인격 정보 바로가기",
+      },
+    ] as const);
 
   useEffect(() => {
     const updateButtonVisibility = () =>

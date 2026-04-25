@@ -14,6 +14,8 @@ import { useParams } from "next/navigation";
 import { useEffect, type CSSProperties, type ComponentProps } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getEgoDetail } from "@/api/detailAPI";
+import { useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import EgoInfoBox from "@/components/detail/ego/EgoInfoBox";
 import EgoSkills from "@/components/detail/ego/EgoSkills";
 import EgoPassive from "@/components/detail/ego/EgoPassive";
@@ -255,3 +257,4 @@ const EgoTabsHeaderRow = ({
 };
 
 export default EgoTabs;
+

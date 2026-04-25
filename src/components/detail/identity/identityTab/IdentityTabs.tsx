@@ -26,7 +26,7 @@ import keyword_data from "@/constants/keyword.json";
 import sinnersData from "@/constants/sinners.json";
 import { cn } from "@/lib/utils";
 
-const STALE_MS = 5 * 60 * 1000;
+const STALE_MS = 24 * 60 * 60 * 1000; // 24시간
 
 const IdentityTabs = () => {
   const setSynchronization = useStore((state) => state.setSynchronizationState);

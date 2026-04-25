@@ -80,7 +80,7 @@ export function buildIdentityCdnImageUrl(
         : variant === "gacksung"
           ? `${assetCode}_gacksung.webp`
           : `${assetCode}_gacksung_profile.webp`;
-  return `https://image.baslimbus.info/${sinnerName}/Identity/${identityName}/${file}`;
+  return `${process.env.NEXT_PUBLIC_CDN_URL}/${sinnerName}/Identity/${identityName}/${file}`;
 }
 
 /**

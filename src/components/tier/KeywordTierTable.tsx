@@ -2,7 +2,8 @@
 
 import { TierData } from "@/interfaces/identity";
 import { getKeywordTier } from "@/api/tier.api";
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useMemo, useState } from "react";
 import TierLine from "./TierLine";
 import { Spinner } from "@material-tailwind/react";
 
@@ -14,100 +15,83 @@ type KeywordTierItem = {
   afterZoomImage?: string;
   beforeZoomImage?: string;
   beforeProfileImage: string;
-  grade: "S" | "A" | "B" | null; // API에서는 null 가능
+  grade: "S" | "A" | "B" | null;
   type: "통상" | "이벤트" | "발푸르기스의 밤";
-  keywordType: string[]; // ["출혈","화상",...]
+  keywordType: string[];
   beforeSeason: boolean;
   season: number;
 };
 
-// 발푸르기스 노출 토글
 const WALPURGIS_ON = false;
+const STALE_MS = 5 * 60 * 1000;
 
 const KeywordTierTable = () => {
-  const [sortedDataS, setSortedDataS] = useState<TierData[]>([]); // 출혈
-  const [sortedDataA, setSortedDataA] = useState<TierData[]>([]); // 화상
-  const [sortedDataB, setSortedDataB] = useState<TierData[]>([]); // 진동
-  const [sortedDataC, setSortedDataC] = useState<TierData[]>([]); // 파열
-  const [sortedDataD, setSortedDataD] = useState<TierData[]>([]); // 침잠
-  const [sortedDataE, setSortedDataE] = useState<TierData[]>([]); // 호흡
-  const [sortedDataF, setSortedDataF] = useState<TierData[]>([]); // 충전
   const [isSync] = useState(false);
-  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const fetchKeywordTier = async () => {
-      try {
-        const list: KeywordTierItem[] = await getKeywordTier();
+  const { data: list, isLoading: loading } = useQuery<KeywordTierItem[]>({
+    queryKey: ["keywordTier"],
+    queryFn: getKeywordTier,
+    staleTime: STALE_MS,
+  });
 
-        // 1) 발푸르기스 필터링
-        const visible = WALPURGIS_ON
-          ? list
-          : list.filter((v) => v.type !== "발푸르기스의 밤");
+  const processedData = useMemo(() => {
+    if (!list) return { s: [], a: [], b: [], c: [], d: [], e: [], f: [] };
 
-        // 2) API → TierData 매핑
-        const mapToTierData = (v: KeywordTierItem): TierData => ({
-          id: v.identityId,
-          name: v.identityName,
-          beforeImage: v.beforeProfileImage?.trim(),
-          afterImage: v.afterProfileImage?.trim(),
-          beforeZoomImage: v.beforeZoomImage,
-          afterZoomImage: v.afterZoomImage,
-          // grade는 이 화면에서 직접 쓰진 않지만 타입 충족을 위해 기본값 부여
-          grade: (v.grade ?? "A") as "S" | "A" | "B",
-          type: v.type,
-          keywordType: v.keywordType ?? [],
-          beforeSeason: v.beforeSeason,
-          sinnerName: v.sinnerName,
-          // 레거시 호환(optional)
-          character: v.sinnerName,
-          season: v.season,
-        });
+    const visible = WALPURGIS_ON
+      ? list
+      : list.filter((v) => v.type !== "발푸르기스의 밤");
 
-        // 3) 버킷에 분배 (중복 방지)
-        const bleed = new Map<number, TierData>(); // 출혈 (S)
-        const burn = new Map<number, TierData>(); // 화상 (A)
-        const vib = new Map<number, TierData>(); // 진동 (B)
-        const rupture = new Map<number, TierData>(); // 파열 (C)
-        const sink = new Map<number, TierData>(); // 침잠 (D)
-        const breath = new Map<number, TierData>(); // 호흡 (E)
-        const charge = new Map<number, TierData>(); // 충전 (F)
+    const mapToTierData = (v: KeywordTierItem): TierData => ({
+      id: v.identityId,
+      name: v.identityName,
+      beforeImage: v.beforeProfileImage?.trim(),
+      afterImage: v.afterProfileImage?.trim(),
+      beforeZoomImage: v.beforeZoomImage,
+      afterZoomImage: v.afterZoomImage,
+      grade: (v.grade ?? "A") as "S" | "A" | "B",
+      type: v.type,
+      keywordType: v.keywordType ?? [],
+      beforeSeason: v.beforeSeason,
+      sinnerName: v.sinnerName,
+      character: v.sinnerName,
+      season: v.season,
+    });
 
-        const put = (bucket: Map<number, TierData>, td: TierData) => {
-          if (!bucket.has(td.id)) bucket.set(td.id, td);
-        };
+    const bleed = new Map<number, TierData>();
+    const burn = new Map<number, TierData>();
+    const vib = new Map<number, TierData>();
+    const rupture = new Map<number, TierData>();
+    const sink = new Map<number, TierData>();
+    const breath = new Map<number, TierData>();
+    const charge = new Map<number, TierData>();
 
-        for (const v of visible) {
-          const td = mapToTierData(v);
-          // 하나의 인격이 여러 키워드에 들어갈 수 있음
-          for (const k of td.keywordType) {
-            if (k === "출혈") put(bleed, td);
-            else if (k === "화상") put(burn, td);
-            else if (k === "진동") put(vib, td);
-            else if (k === "파열") put(rupture, td);
-            else if (k === "침잠") put(sink, td);
-            else if (k === "호흡") put(breath, td);
-            else if (k === "충전") put(charge, td);
-          }
-        }
-
-        // 4) 상태 반영
-        setSortedDataS(Array.from(bleed.values()));
-        setSortedDataA(Array.from(burn.values()));
-        setSortedDataB(Array.from(vib.values()));
-        setSortedDataC(Array.from(rupture.values()));
-        setSortedDataD(Array.from(sink.values()));
-        setSortedDataE(Array.from(breath.values()));
-        setSortedDataF(Array.from(charge.values()));
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
+    const put = (bucket: Map<number, TierData>, td: TierData) => {
+      if (!bucket.has(td.id)) bucket.set(td.id, td);
     };
 
-    fetchKeywordTier();
-  }, []);
+    for (const v of visible) {
+      const td = mapToTierData(v);
+      for (const k of td.keywordType) {
+        if (k === "출혈") put(bleed, td);
+        else if (k === "화상") put(burn, td);
+        else if (k === "진동") put(vib, td);
+        else if (k === "파열") put(rupture, td);
+        else if (k === "침잠") put(sink, td);
+        else if (k === "호흡") put(breath, td);
+        else if (k === "충전") put(charge, td);
+      }
+    }
+
+    return {
+      s: Array.from(bleed.values()),
+      a: Array.from(burn.values()),
+      b: Array.from(vib.values()),
+      c: Array.from(rupture.values()),
+      d: Array.from(sink.values()),
+      e: Array.from(breath.values()),
+      f: Array.from(charge.values()),
+    };
+  }, [list]);
 
   return (
     <div className="w-full min-w-0">
@@ -138,43 +122,43 @@ const KeywordTierTable = () => {
           <TierLine
             title="화상"
             color="bg-res-red"
-            data={sortedDataA}
+            data={processedData.a}
             isSync={isSync}
           />
           <TierLine
             title="출혈"
             color="bg-res-orange"
-            data={sortedDataS}
+            data={processedData.s}
             isSync={isSync}
           />
           <TierLine
             title="진동"
             color="bg-res-yellow"
-            data={sortedDataB}
+            data={processedData.b}
             isSync={isSync}
           />
           <TierLine
             title="파열"
             color="bg-res-green"
-            data={sortedDataC}
+            data={processedData.c}
             isSync={isSync}
           />
           <TierLine
             title="침잠"
             color="bg-res-blue"
-            data={sortedDataD}
+            data={processedData.d}
             isSync={isSync}
           />
           <TierLine
             title="호흡"
             color="bg-res-navy"
-            data={sortedDataE}
+            data={processedData.e}
             isSync={isSync}
           />
           <TierLine
             title="충전"
             color="bg-res-purple"
-            data={sortedDataF}
+            data={processedData.f}
             isSync={isSync}
           />
         </div>
