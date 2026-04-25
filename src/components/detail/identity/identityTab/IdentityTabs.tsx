@@ -11,7 +11,7 @@ import {
 } from "@material-tailwind/react";
 import Image from "next/image";
 import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import useStore from "@/zustand/store";
 import SyncButton from "./syncButton";
 import SortOrderButton, { type SortOrder } from "./sortOrderButton";
@@ -19,6 +19,8 @@ import UserReviewCard from "./UserReviewCard";
 import ReviewInput from "./ReviewInput";
 import { useQuery } from "@tanstack/react-query";
 import { getIdentityDetail } from "@/api/detailAPI";
+import { useSession } from "next-auth/react";
+import type { Post } from "@/types/index";
 import IdentityInfoBox from "@/components/detail/identity/IdentityBox/IdentityInfoBox";
 import IdentitySkills from "@/components/detail/identity/IdentitySkills";
 import IdentityPassive from "@/components/detail/identity/IdentityPassive";
@@ -34,6 +36,8 @@ const STALE_MS = 24 * 60 * 60 * 1000; // 24시간
 const IdentityTabs = () => {
   const setSynchronization = useStore((state) => state.setSynchronizationState);
   const [sortOrder, setSortOrder] = useState<SortOrder>("인기순");
+  const [posts, setPosts] = useState<Post[]>([]);
+  const { data: session } = useSession();
 
   useEffect(() => {
     return () => {
@@ -50,6 +54,16 @@ const IdentityTabs = () => {
         : undefined;
   const numericId = idParam != null ? Number(idParam) : NaN;
   const idValid = Number.isFinite(numericId);
+
+  const fetchPosts = useCallback(async () => {
+    if (!idValid) return;
+    const res = await fetch(`/api/posts?identity_id=${numericId}`);
+    if (res.ok) setPosts(await res.json());
+  }, [numericId, idValid]);
+
+  useEffect(() => {
+    fetchPosts();
+  }, [fetchPosts]);
 
   const {
     data: identityData,
@@ -209,17 +223,36 @@ const IdentityTabs = () => {
                       ))}
                     {value === "유저 평가" && (
                       <div className="flex flex-col gap-2.5 sm:gap-[15px] px-2 sm:px-3 py-2">
-                        <ReviewInput />
-                        {PLACEHOLDER_REVIEWS.map((review) => (
-                          <UserReviewCard
-                            key={review.id}
-                            profileImage={review.profileImage}
-                            username={review.username}
-                            score={review.score}
-                            content={review.content}
-                            date={review.date}
-                          />
-                        ))}
+                        <ReviewInput identityId={numericId} onPosted={fetchPosts} />
+                        {posts.length === 0 ? (
+                          <p className="text-primary-200 text-center text-sm py-4">
+                            아직 리뷰가 없습니다. 첫 번째 리뷰를 남겨보세요!
+                          </p>
+                        ) : (
+                          posts.map((post) => (
+                            <UserReviewCard
+                              key={post.id}
+                              post={post}
+                              onDelete={(deletedId) =>
+                                setPosts((prev) => prev.filter((p) => p.id !== deletedId))
+                              }
+                              onEdit={(editedId, newContent) =>
+                                setPosts((prev) =>
+                                  prev.map((p) =>
+                                    p.id === editedId ? { ...p, content: newContent } : p
+                                  )
+                                )
+                              }
+                              onLikeToggle={(toggledId, likes, isLiked) =>
+                                setPosts((prev) =>
+                                  prev.map((p) =>
+                                    p.id === toggledId ? { ...p, likes, isLiked } : p
+                                  )
+                                )
+                              }
+                            />
+                          ))
+                        )}
                       </div>
                     )}
                     {/* {value === "이미지" && (
@@ -241,35 +274,6 @@ const IdentityTabs = () => {
 };
 
 const menu = ["스킬", "패시브", "키워드", "유저 평가"]; // 인격사용법 - 일단 숨김
-
-const PLACEHOLDER_PROFILE = "/assets/profile/그레고르.webp";
-
-const PLACEHOLDER_REVIEWS = [
-  {
-    id: 1,
-    profileImage: PLACEHOLDER_PROFILE,
-    username: "유저명",
-    score: 365,
-    content: "현 블록이 최소 사이즈. 여백은 가로 20, 세로 30. 블록간 간격 15. 리뷰 내용이 들어가는 영역입니다.",
-    date: "2072.12.38",
-  },
-  {
-    id: 2,
-    profileImage: PLACEHOLDER_PROFILE,
-    username: "유저명",
-    score: 120,
-    content: "현 블록이 최소 사이즈. 여백은 가로 20, 세로 30. 블록간 간격 15. 리뷰 내용이 들어가는 영역입니다.",
-    date: "2072.12.38",
-  },
-  {
-    id: 3,
-    profileImage: PLACEHOLDER_PROFILE,
-    username: "유저명",
-    score: 88,
-    content: "현 블록이 최소 사이즈. 여백은 가로 20, 세로 30. 블록간 간격 15. 리뷰 내용이 들어가는 영역입니다.",
-    date: "2072.12.38",
-  },
-] satisfies { id: number; profileImage: string; username: string; score: number; content: string; date: string }[];
 
 /** TabsBody에 key를 주입해 탭 전환 시 애니메이션 상태를 초기화 (빠른 탭 전환 시 꼬임 방지) */
 const TabsBodyWithKey = ({
