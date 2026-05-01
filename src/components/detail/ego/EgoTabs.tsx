@@ -115,7 +115,7 @@ const EgoTabs = () => {
         </div>
         <div className="w-full overflow-visible">
           <div className="flex flex-col sm:flex-row sm:items-stretch sm:gap-0 sm:rounded-lg overflow-visible">
-            <div className="relative w-full sm:w-[144px] sm:flex-shrink-0 sm:min-h-0 flex flex-col gap-1 order-1 sm:flex-col-reverse min-w-0 sm:rounded-l-lg overflow-visible sm:bg-primary-500">
+            <div className="relative w-full sm:w-[144px] sm:flex-shrink-0 sm:min-h-0 flex flex-col gap-1 order-1 sm:flex-col-reverse min-w-0 sm:rounded-l-lg overflow-hidden sm:bg-primary-500">
               {egoData.character && (
                 <LeftColumnLogo character={egoData.character} />
               )}
@@ -175,11 +175,11 @@ const EgoTabs = () => {
                             EgoSkill2s: [egoData.egoCorSkills],
                           }}
                           profileBaseImageUrl={egoData.zoomImage}
-                          keywords={EgoData.keyword}
+                          keywords={egoData.keyword}
                         />
                       )}
                     {value === menu[1] && egoData.passive && (
-                      <EgoPassive Egodata={egoData.passive} keywords={EgoData.keyword} />
+                      <EgoPassive Egodata={egoData.passive} keywords={egoData.keyword} />
                     )}
                     {value === menu[2] &&
                       (keywordInfo ? (
