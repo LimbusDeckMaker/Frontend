@@ -36,8 +36,6 @@ const KeywordHighlightedFiltered = ({
         {lines.map((line, lineIndex) => (
           <span key={lineIndex}>
             {line.split(regex).map((part, index) => {
-              // 원본 keyword 이름과 대소문자 무시 비교 (escape된 패턴이 아닌 원본 이름으로 비교해야
-              // '찢긴 색채 [루주]' 같이 대괄호가 포함된 키워드도 올바르게 인식됨)
               if (
                 keywords.some((k) => k.toLowerCase() === part.toLowerCase())
               ) {
@@ -50,7 +48,7 @@ const KeywordHighlightedFiltered = ({
                           {part}
                         </span>
                       </TooltipTrigger>
-                      <TooltipContent className="max-w-xs whitespace-pre-line bg-primary-500 font-pretendard text-xs text-primary-100">
+                      <TooltipContent className="max-w-xs whitespace-pre-line bg-primary-500 font-pretendard text-xs text-primary-100 p-4 border-2 border-primary-200">
                         {content}
                       </TooltipContent>
                     </Tooltip>

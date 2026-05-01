@@ -24,7 +24,7 @@ const PrivacyPolicy = () => {
         onClick={handleOpen}
         placeholder=""
       >
-        Policy
+        이용약관
       </Typography>
       <Dialog
         open={open}
