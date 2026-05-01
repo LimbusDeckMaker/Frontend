@@ -175,10 +175,11 @@ const EgoTabs = () => {
                             EgoSkill2s: [egoData.egoCorSkills],
                           }}
                           profileBaseImageUrl={egoData.zoomImage}
+                          keywords={EgoData.keyword}
                         />
                       )}
                     {value === menu[1] && egoData.passive && (
-                      <EgoPassive Egodata={egoData.passive} />
+                      <EgoPassive Egodata={egoData.passive} keywords={EgoData.keyword} />
                     )}
                     {value === menu[2] &&
                       (keywordInfo ? (

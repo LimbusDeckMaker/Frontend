@@ -8,6 +8,7 @@ interface Props {
   };
   /** 에고 `zoomImage` — 스킬 카드 우측 `_awaken_profile` / `_erosion_profile` 경로 생성 */
   profileBaseImageUrl: string;
+  keywords: string[];
 }
 
 interface Skill {
@@ -29,7 +30,7 @@ interface Skill {
   coin5Effect: string;
 }
 
-const EgoSkills = ({ EgoSkills, profileBaseImageUrl }: Props) => {
+const EgoSkills = ({ EgoSkills, profileBaseImageUrl, keywords }: Props) => {
   const { EgoSkill1s, EgoSkill2s } = EgoSkills;
   const synchronization = useStore((state) => state.synchronizationState);
 
@@ -48,6 +49,7 @@ const EgoSkills = ({ EgoSkills, profileBaseImageUrl }: Props) => {
             synchronization={synchronization.synchronization}
             skill={chunk}
             profileBaseImageUrl={profileBaseImageUrl}
+            keywords={keywords}
           />
         ));
       })}
@@ -63,6 +65,7 @@ const EgoSkills = ({ EgoSkills, profileBaseImageUrl }: Props) => {
             synchronization={synchronization.synchronization}
             skill={chunk}
             profileBaseImageUrl={profileBaseImageUrl}
+            keywords={keywords}
           />
         ));
       })}

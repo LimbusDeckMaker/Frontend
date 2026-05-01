@@ -1,7 +1,8 @@
-import KeywordHighlighted from "@/components/detail/KeywordHighlighted";
+import KeywordHighlightedFiltered from "@/components/detail/KeywordHighlightedFiltered";
 
 interface Props {
   Egodata: Passives;
+  keywords: string[];
 }
 
 interface Passives {
@@ -9,7 +10,7 @@ interface Passives {
   content: string;
 }
 
-const EgoPassive = ({ Egodata }: Props) => {
+const EgoPassive = ({ Egodata, keywords }: Props) => {
   // 패시브는 4동기화 변화가 없음
   // const syschroNum = synchroOption.synchronization;
 
@@ -22,7 +23,7 @@ const EgoPassive = ({ Egodata }: Props) => {
           <span>{Egodata.name}</span>
         </div>
       </div>
-      <KeywordHighlighted text={Egodata.content} />
+      <KeywordHighlightedFiltered text={Egodata.content} keywords={keywords} />
     </div>
   );
 };
