@@ -1,10 +1,62 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { resolveEgoArtImageUrl } from "@/utils/egoCdnImage";
 import EgoDetail from "./EgoDetail";
+
+/** 에고 상세·크게보기 — 원본이 정사각+거친 원형 알파일 때 흰 코너 숨김. 기본: 검정 패딩 링 + primary-300 테두리 + 살짝 확대 클립. modal: 패딩/배경 검정 링 없음. */
+function EgoDetailCircularArt({
+  src,
+  alt,
+  className,
+  priority,
+  quality = 88,
+  variant = "default",
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+  priority?: boolean;
+  quality?: number;
+  variant?: "default" | "modal";
+}) {
+  const isModal = variant === "modal";
+  return (
+    <div
+      className={cn(
+        "relative aspect-square rounded-full",
+        isModal ? "p-0" : "bg-black p-[5px]",
+        className
+      )}
+    >
+      <div
+        className={cn(
+          "relative box-border h-full w-full rounded-full border-[4px] border-primary-300",
+          isModal ? "bg-transparent" : "bg-black"
+        )}
+      >
+        <div
+          className={cn(
+            "relative h-full w-full overflow-hidden rounded-full",
+            isModal ? "bg-transparent" : "bg-black"
+          )}
+        >
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes="(max-width: 1024px) 45vw, min(70vw, 640px)"
+            quality={quality}
+            priority={priority}
+            className="object-cover object-center scale-[1.15]"
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 interface EgoInfoBoxProps {
   character: string;
@@ -17,52 +69,6 @@ interface EgoInfoBoxProps {
   releaseDate: string;
   obtainingMethod: string;
   cost: number[];
-}
-
-/** 가장자리는 순검정(#000), 중앙부는 이전과 같은 소프트 비네트만(위 레이어가 투명이면 그대로 보임). */
-function EgoArtEdgeVignette({ roundedClassName }: { roundedClassName?: string }) {
-  return (
-    <div
-      className={cn(
-        "pointer-events-none absolute inset-0 z-[1]",
-        roundedClassName
-      )}
-      style={{
-        background: [
-          "linear-gradient(to bottom, #000 0%, transparent 12%)",
-          "linear-gradient(to top, #000 0%, transparent 12%)",
-          "linear-gradient(to right, #000 0%, transparent 12%)",
-          "linear-gradient(to left, #000 0%, transparent 12%)",
-          "radial-gradient(ellipse 72% 72% at 0% 0%, rgb(0 0 0 / 0.62) 0%, rgb(0 0 0 / 0.28) 38%, transparent 58%)",
-          "radial-gradient(ellipse 72% 72% at 100% 0%, rgb(0 0 0 / 0.62) 0%, rgb(0 0 0 / 0.28) 38%, transparent 58%)",
-          "radial-gradient(ellipse 72% 72% at 0% 100%, rgb(0 0 0 / 0.62) 0%, rgb(0 0 0 / 0.28) 38%, transparent 58%)",
-          "radial-gradient(ellipse 72% 72% at 100% 100%, rgb(0 0 0 / 0.62) 0%, rgb(0 0 0 / 0.28) 38%, transparent 58%)",
-          "radial-gradient(ellipse 105% 105% at 50% 50%, rgb(0 0 0 / 0) 28%, rgb(0 0 0 / 0.14) 58%, rgb(0 0 0 / 0.58) 100%)",
-        ].join(", "),
-        boxShadow: "inset 0 0 60px 32px rgb(0 0 0 / 0.32)",
-      }}
-      aria-hidden
-    />
-  );
-}
-
-function EgoArtFrame({
-  children,
-  className,
-  roundedClassName,
-}: {
-  children: ReactNode;
-  className?: string;
-  roundedClassName?: string;
-}) {
-  return (
-    <div
-      className={cn("relative overflow-hidden", roundedClassName, className)}
-    >
-      {children}
-      <EgoArtEdgeVignette roundedClassName={roundedClassName} />
-    </div>
-  );
 }
 
 const EgoInfoBox = ({
@@ -101,30 +107,22 @@ const EgoInfoBox = ({
   return (
     <div className="bg-primary-500 text-white w-full rounded-md">
       <div className="w-full h-auto px-1 lg:px-0 gap-2 flex flex-col items-center relative">
-        <div className="w-full flex flex-row items-start lg:items-stretch justify-start gap-4 lg:gap-0 p-3 lg:p-0">
-          <div className="w-2/5 min-w-0 lg:w-[70%] flex flex-col">
-            <div className="flex flex-col lg:hidden">
+        <div className="w-full p-3 lg:p-0">
+          <div className="flex w-full flex-row items-stretch gap-4 lg:hidden">
+            <div className="flex w-[40%] min-w-0 shrink-0 flex-col">
               <button
                 type="button"
                 onClick={() => setProfileModalOpen(true)}
-                className="block w-full cursor-pointer border-0 bg-transparent p-0 text-left"
+                className="flex w-full cursor-pointer justify-center border-0 bg-transparent p-0"
                 aria-label="Open enlarged ego art"
               >
-                <EgoArtFrame roundedClassName="rounded-tl-md">
-                  <Image
-                    key={`ego-mobile-${corrosionSync}-${boxImageSrc}`}
-                    src={boxImageSrc}
-                    alt=""
-                    className="relative z-0 w-full h-auto max-h-40 object-cover"
-                    width={1024}
-                    height={1024}
-                    quality={1}
-                    loading="lazy"
-                    placeholder="blur"
-                    blurDataURL="/images/placeholder.jpg"
-                    sizes="(max-width: 768px) 100vw, 512px"
-                  />
-                </EgoArtFrame>
+                <EgoDetailCircularArt
+                  key={`ego-mobile-${corrosionSync}-${boxImageSrc}`}
+                  src={boxImageSrc}
+                  alt=""
+                  className="mx-auto w-[min(100%,10rem)]"
+                  quality={85}
+                />
               </button>
               <button
                 type="button"
@@ -133,30 +131,64 @@ const EgoInfoBox = ({
               >
                 크게보기
               </button>
+              <div className="mt-2 w-full text-start font-sans text-2xs text-white md:text-sm">
+                <p className="break-words">
+                  <span className="text-primary-100">시즌 </span>: {season}
+                </p>
+                <p className="break-words">
+                  <span className="text-primary-100">출시시기 </span>: {releaseDate}
+                </p>
+              </div>
             </div>
+            <div className="flex min-h-0 min-w-0 flex-1 flex-col justify-between">
+              <div className="flex shrink-0 flex-col gap-1.5">
+                <Image
+                  src={`/assets/common/${grade}.webp`}
+                  alt="grade"
+                  className="h-5 w-auto max-w-none object-contain object-left md:h-8"
+                  width={200}
+                  height={72}
+                  quality={10}
+                  loading="lazy"
+                />
+                <div className="mt-1 flex min-w-0 w-full flex-col gap-0">
+                  <p className="w-full text-start break-words text-xl font-bold leading-tight font-sans text-primary-100 md:text-2xl lg:font-sansBold">
+                    {name}
+                  </p>
+                  <p className="text-xl font-bold leading-tight font-sans text-primary-100 md:text-2xl lg:font-sansBold">
+                    {character}
+                  </p>
+                </div>
+              </div>
+              <div className="w-full min-w-0 shrink-0">
+                <EgoDetail
+                  resistance={resistance}
+                  cost={cost}
+                  season={season}
+                  releaseDate={releaseDate}
+                  obtainingMethod={obtainingMethod}
+                  omitSeasonRelease
+                  embeddedInInfoColumn
+                />
+              </div>
+            </div>
+          </div>
 
-            <div className="relative hidden w-full overflow-hidden rounded-l-md lg:block">
+          <div className="hidden lg:flex lg:w-full lg:flex-row lg:items-stretch lg:gap-0">
+            <div className="relative min-w-0 w-[70%] overflow-hidden rounded-l-md">
               <button
                 type="button"
                 onClick={() => setProfileModalOpen(true)}
-                className="relative z-0 block w-full cursor-pointer border-0 bg-transparent p-0 text-left"
+                className="relative z-0 flex w-full cursor-pointer items-center justify-center border-0 bg-transparent px-4 py-6"
                 aria-label="Open enlarged ego art"
               >
-                <EgoArtFrame roundedClassName="rounded-l-md">
-                  <Image
-                    key={`ego-desktop-${corrosionSync}-${boxImageSrc}`}
-                    src={boxImageSrc}
-                    alt=""
-                    className="relative z-0 max-h-96 w-full object-cover"
-                    width={1024}
-                    height={1024}
-                    quality={1}
-                    loading="lazy"
-                    placeholder="blur"
-                    blurDataURL="/images/placeholder.jpg"
-                    sizes="(max-width: 1024px) 100vw, 896px"
-                  />
-                </EgoArtFrame>
+                <EgoDetailCircularArt
+                  key={`ego-desktop-${corrosionSync}-${boxImageSrc}`}
+                  src={boxImageSrc}
+                  alt=""
+                  className="mx-auto w-[min(100%,22rem)]"
+                  quality={85}
+                />
               </button>
               <div
                 className="absolute bottom-0 left-0 z-10 flex w-fit max-w-full overflow-hidden flex-row flex-wrap items-center gap-1.5 rounded-tr-md bg-primary-500 p-1.5 sm:gap-2 sm:p-2 md:gap-2 md:p-2.5 lg:gap-2.5 lg:p-3"
@@ -186,45 +218,36 @@ const EgoInfoBox = ({
                 </button>
               </div>
             </div>
-          </div>
-
-          <div className="flex min-w-0 flex-1 flex-col gap-1.5 lg:w-[30%] lg:flex-none lg:gap-2 lg:pl-5 lg:pr-5 lg:pt-8 lg:pb-8">
-            <Image
-              src={`/assets/common/${grade}.webp`}
-              alt="grade"
-              className="w-9 h-5 md:w-14 md:h-8"
-              width={1024}
-              height={1024}
-              quality={10}
-              loading="lazy"
-            />
-            <p className="w-full text-start break-words text-xl md:text-2xl font-bold font-sans lg:font-sansBold text-primary-100 mt-1">
-              {name}
-            </p>
-            <p className="text-xl md:text-2xl font-bold font-sans lg:font-sansBold text-primary-100">
-              {character}
-            </p>
-            <div className="hidden lg:block mt-auto">
-              <EgoDetail
-                resistance={resistance}
-                cost={cost}
-                season={season}
-                releaseDate={releaseDate}
-                obtainingMethod={obtainingMethod}
+            <div className="flex min-w-0 w-[30%] flex-none flex-col gap-2 pl-5 pr-5 pt-8 pb-8">
+              <Image
+                src={`/assets/common/${grade}.webp`}
+                alt="grade"
+                className="h-5 w-auto max-w-none object-contain object-left md:h-8"
+                width={200}
+                height={72}
+                quality={10}
+                loading="lazy"
               />
+              <div className="mt-1 flex min-w-0 w-full flex-col gap-0">
+                <p className="w-full text-start break-words text-xl font-bold leading-tight font-sans text-primary-100 md:text-2xl lg:font-sansBold">
+                  {name}
+                </p>
+                <p className="text-xl font-bold leading-tight font-sans text-primary-100 md:text-2xl lg:font-sansBold">
+                  {character}
+                </p>
+              </div>
+              <div className="mt-auto">
+                <EgoDetail
+                  resistance={resistance}
+                  cost={cost}
+                  season={season}
+                  releaseDate={releaseDate}
+                  obtainingMethod={obtainingMethod}
+                />
+              </div>
             </div>
           </div>
         </div>
-      </div>
-
-      <div className="lg:hidden">
-        <EgoDetail
-          resistance={resistance}
-          cost={cost}
-          season={season}
-          releaseDate={releaseDate}
-          obtainingMethod={obtainingMethod}
-        />
       </div>
 
       {profileModalOpen ? (
@@ -239,22 +262,16 @@ const EgoInfoBox = ({
             className="flex max-h-[90vh] w-full flex-col items-center gap-5"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mx-auto w-full min-h-[70vh] sm:min-h-[75vh] lg:min-h-[80vh]">
-              <EgoArtFrame
-                className="relative w-full min-h-[70vh] sm:min-h-[75vh] lg:min-h-[80vh]"
-                roundedClassName="rounded-md"
-              >
-                <Image
-                  key={`ego-modal-${corrosionSync}-${boxImageSrc}`}
-                  src={boxImageSrc}
-                  alt=""
-                  className="relative z-0 rounded-md object-cover object-center"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 896px"
-                  quality={100}
-                  priority
-                />
-              </EgoArtFrame>
+            <div className="mx-auto flex w-full items-center justify-center">
+              <EgoDetailCircularArt
+                key={`ego-modal-${corrosionSync}-${boxImageSrc}`}
+                variant="modal"
+                src={boxImageSrc}
+                alt=""
+                className="h-[min(78vh,92vw)] w-[min(78vh,92vw)] max-w-[40rem]"
+                quality={100}
+                priority
+              />
             </div>
             <div className="flex w-full max-w-3xl flex-row items-center justify-center gap-2.5">
               <button

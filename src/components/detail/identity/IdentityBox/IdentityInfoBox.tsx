@@ -130,9 +130,9 @@ const IdentityInfoBox = ({
   return (
     <div className="bg-primary-500 text-white w-full rounded-md">
       <div className="w-full h-auto px-1 lg:px-0 gap-2 flex flex-col items-center relative">
-        <div className="w-full flex flex-row items-start lg:items-stretch justify-start gap-4 lg:gap-0 p-3 lg:p-0">
-          <div className="w-2/5 min-w-0 lg:w-[70%] flex flex-col">
-            <div className="flex flex-col lg:hidden">
+        <div className="w-full p-3 lg:p-0">
+          <div className="flex w-full flex-row items-stretch gap-4 lg:hidden">
+            <div className="flex w-[40%] min-w-0 shrink-0 flex-col">
               <button
                 type="button"
                 onClick={() => setProfileModalOpen(true)}
@@ -160,9 +160,51 @@ const IdentityInfoBox = ({
               >
                 크게보기
               </button>
+              <div className="mt-2 w-full text-start font-sans text-2xs text-white md:text-sm">
+                <p className="break-words">
+                  <span className="text-primary-100">소속 </span>: {affiliation}
+                </p>
+                <p className="break-words">
+                  <span className="text-primary-100">출시시기 </span>: {releaseDate}
+                </p>
+              </div>
             </div>
+            <div className="flex min-h-0 min-w-0 flex-1 flex-col justify-between">
+              <div className="flex shrink-0 flex-col gap-1.5">
+                <Image
+                  src={gradeImg[grade - 1]}
+                  alt="grade"
+                  className="h-5 w-auto max-w-none object-contain object-left md:h-8"
+                  width={200}
+                  height={72}
+                  quality={10}
+                  loading="lazy"
+                />
+                <div className="mt-1 flex min-w-0 w-full flex-col gap-0">
+                  <p className="w-full text-start break-words text-xl font-bold leading-tight font-sans text-primary-100 md:text-2xl lg:font-sansBold">
+                    {name}
+                  </p>
+                  <p className="text-xl font-bold leading-tight font-sans text-primary-100 md:text-2xl lg:font-sansBold">
+                    {character}
+                  </p>
+                </div>
+              </div>
+              <div className="w-full min-w-0 shrink-0">
+                <IdentityDetail
+                  statusArray={statusArray}
+                  resistance={resistance}
+                  obtainingMethod={obtainingMethod}
+                  affiliation={affiliation}
+                  releaseDate={releaseDate}
+                  omitAffiliationRelease
+                  embeddedInInfoColumn
+                />
+              </div>
+            </div>
+          </div>
 
-            <div className="relative hidden w-full overflow-hidden rounded-l-md lg:block">
+          <div className="hidden lg:flex lg:w-full lg:flex-row lg:items-stretch lg:gap-0">
+            <div className="relative min-w-0 w-[70%] overflow-hidden rounded-l-md">
               <button
                 type="button"
                 onClick={() => setProfileModalOpen(true)}
@@ -211,26 +253,33 @@ const IdentityInfoBox = ({
                 </button>
               </div>
             </div>
-          </div>
-          <div className="flex min-w-0 flex-1 flex-col gap-1.5 lg:w-[30%] lg:flex-none lg:gap-2 lg:pl-5 lg:pr-5 lg:pt-8 lg:pb-8">
-            <Image
-              src={gradeImg[grade - 1]}
-              alt="grade"
-              className="w-9 h-5 md:w-14 md:h-8"
-              width={1024}
-              height={1024}
-              quality={10}
-              loading="lazy"
-            />
-
-            <p className="w-full text-start break-words text-xl md:text-2xl font-bold font-sans lg:font-sansBold text-primary-100 mt-1">
-              {name}
-            </p>
-            <p className="text-xl md:text-2xl font-bold font-sans lg:font-sansBold text-primary-100">
-              {character}
-            </p>
-            <div className="hidden lg:block mt-auto">
-              <IdentityDetail statusArray={statusArray} resistance={resistance} obtainingMethod={obtainingMethod} affiliation={affiliation} releaseDate={releaseDate} />
+            <div className="flex min-w-0 w-[30%] flex-none flex-col gap-2 pl-5 pr-5 pt-8 pb-8">
+              <Image
+                src={gradeImg[grade - 1]}
+                alt="grade"
+                className="h-5 w-auto max-w-none object-contain object-left md:h-8"
+                width={200}
+                height={72}
+                quality={10}
+                loading="lazy"
+              />
+              <div className="mt-1 flex min-w-0 w-full flex-col gap-0">
+                <p className="w-full text-start break-words text-xl font-bold leading-tight font-sans text-primary-100 md:text-2xl lg:font-sansBold">
+                  {name}
+                </p>
+                <p className="text-xl font-bold leading-tight font-sans text-primary-100 md:text-2xl lg:font-sansBold">
+                  {character}
+                </p>
+              </div>
+              <div className="mt-auto">
+                <IdentityDetail
+                  statusArray={statusArray}
+                  resistance={resistance}
+                  obtainingMethod={obtainingMethod}
+                  affiliation={affiliation}
+                  releaseDate={releaseDate}
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -245,9 +294,6 @@ const IdentityInfoBox = ({
             {open ? <FaArrowUp /> : <FaArrowDown />}
           </Button>
         </div> */}
-      </div>
-      <div className="lg:hidden">
-        <IdentityDetail statusArray={statusArray} resistance={resistance} obtainingMethod={obtainingMethod} affiliation={affiliation} releaseDate={releaseDate} />
       </div>
 
       {profileModalOpen && (
