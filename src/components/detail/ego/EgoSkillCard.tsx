@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import KeywordHighlighted from "../KeywordHighlighted";
+import KeywordHighlightedFiltered from "../KeywordHighlightedFiltered";
 import Image from "next/image";
 import useGetEngName from "@/hooks/useGetEngName";
 import {
@@ -12,6 +12,7 @@ interface SkillCardProps {
   type: string;
   synchronization: number;
   skill: Skill[];
+  keywords: string[];
   profileBaseImageUrl: string;
 }
 
@@ -37,7 +38,7 @@ interface Skill {
 const EgoSkillCard = ({
   type,
   synchronization,
-  skill,
+  skill, keywords,
   profileBaseImageUrl,
 }: SkillCardProps) => {
   const getEngName = useGetEngName();
@@ -202,7 +203,7 @@ const EgoSkillCard = ({
         </div>
 
         <div className="text-xs sm:text-sm">
-          <KeywordHighlighted text={currentSkill.normalEffect} />
+          <KeywordHighlightedFiltered text={currentSkill.normalEffect} keywords={keywords} />
           <div className="mt-1 font-normal">
             {[...Array(currentSkill.coinNum)].map((_, index) => {
               const effectKey = `coin${index + 1}Effect`;
@@ -223,7 +224,7 @@ const EgoSkillCard = ({
                     <div>
                       {effectParts.map((part: string, partIndex: number) => (
                         <React.Fragment key={partIndex}>
-                          <KeywordHighlighted text={part} />
+                          <KeywordHighlightedFiltered text={part} keywords={keywords} />
                           {partIndex !== effectParts.length - 1}
                         </React.Fragment>
                       ))}

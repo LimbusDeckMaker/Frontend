@@ -1,14 +1,12 @@
 import React from "react";
 import Image from "next/image";
 import keyword_data from "@/constants/keyword.json";
-// import keyword_names from "@/constants/keyword_names.json";
-import KeywordHighlighted from "@/components/detail/KeywordHighlighted";
+import KeywordHighlightedFiltered from "@/components/detail/KeywordHighlightedFiltered";
 
 interface KeywordProps {
   keywords: string[];
 }
 
-// 바꿀 부분만
 const Keyword = ({ keywords }: KeywordProps) => {
   return (
     <div className="columns-1 gap-x-2 px-2 sm:columns-2 lg:columns-3">
@@ -36,7 +34,7 @@ const Keyword = ({ keywords }: KeywordProps) => {
               />
               <span>{keyword}</span>
               <br />
-              <KeywordHighlighted text={content} />
+              <KeywordHighlightedFiltered text={content} keywords={keywords} />
             </div>
           );
         }

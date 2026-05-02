@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import KeywordHighlighted from "../KeywordHighlighted";
+import KeywordHighlightedFiltered from "../KeywordHighlightedFiltered";
 import Image from "next/image";
 import useGetEngName from "@/hooks/useGetEngName";
 import { getSkillImagePathCandidates } from "@/utils/getSkillImagePath";
@@ -15,6 +15,7 @@ interface SkillCardProps {
   referenceImageUrl?: string;
   characterNameEn?: string;
   identityNameEn?: string;
+  keywords: string[];
   /**
    * 같은 skillSeq 카드가 2장 이상일 때 행 순번·총개수.
    * 첫 장은 `…NN.png`, 둘째 장부터는 `…NN_N.png` 우선 (스킬 1~4·수비 공통).
@@ -53,6 +54,7 @@ const IdentitySkillCard = ({
   referenceImageUrl,
   characterNameEn,
   identityNameEn,
+  keywords,
   skillDuplicateRank,
   skillDuplicateCount,
 }: SkillCardProps) => {
@@ -248,7 +250,7 @@ const IdentitySkillCard = ({
         </div>
 
         <div className="text-xs sm:text-sm">
-          <KeywordHighlighted text={currentSkill.normalEffect} />
+          <KeywordHighlightedFiltered text={currentSkill.normalEffect} keywords={keywords} />
           <div className="mt-1 font-normal">
             {[...Array(currentSkill.coinNum)].map((_, index) => {
               const effectKey = `coin${index + 1}Effect`;
@@ -270,7 +272,7 @@ const IdentitySkillCard = ({
                     <div>
                       {effectParts.map((part: string, partIndex: number) => (
                         <React.Fragment key={partIndex}>
-                          <KeywordHighlighted text={part} />
+                          <KeywordHighlightedFiltered text={part} keywords={keywords} />
                           {partIndex !== effectParts.length - 1}
                         </React.Fragment>
                       ))}
