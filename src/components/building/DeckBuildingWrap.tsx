@@ -230,7 +230,7 @@ export default function DeckBuildingWrap() {
         onClick={
           !openModal
             ? async () => {
-              const data = await queryClient.fetchQuery({
+              const data = await queryClient.fetchQuery<SearchResponse>({
                 queryKey: ["search", idx + 1],
                 queryFn: () => getSearch(idx + 1),
               });
@@ -245,7 +245,7 @@ export default function DeckBuildingWrap() {
                 new Map(
                   data.egoListInfoDto
                     .filter((e: EgoInfoDto) => card.ego.includes(e.id))
-                    .map((e: EgoInfoDto) => [e.id, e])
+                    .map((e: EgoInfoDto) => [e.id, e] as [number, EgoInfoDto])
                 ).values()
               );
 
@@ -338,7 +338,7 @@ export default function DeckBuildingWrap() {
               new Map(
                 egoListInfoDto
                   .filter((e) => e.character === identity.sinnerName)
-                  .map((e) => [e.id, e])
+                  .map((e) => [e.id, e] as [number, EgoInfoDto])
               ).values()
             ).slice(0, 4);
             return {
