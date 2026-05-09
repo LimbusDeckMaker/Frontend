@@ -8,20 +8,18 @@ import TierLine from "./TierLine";
 import { Spinner } from "@material-tailwind/react";
 
 type KeywordTierItem = {
-  sinnerName: string;
-  identityId: number;
-  identityName: string;
-  afterProfileImage: string;
-  afterZoomImage?: string;
-  beforeZoomImage?: string;
-  beforeProfileImage: string;
-  grade: "S" | "A" | "B" | null;
+  id: number;
+  name: string;
+  character: string;
+  beforeZoomImage: string;
+  grade: 3 | 2 | 1 | null;
   type: "통상" | "이벤트" | "발푸르기스의 밤";
-  keywordType: string[];
+  keywordType?: string[];
   beforeSeason: boolean;
   season: number;
 };
 
+const GRADE_MAP: Record<number, "S" | "A" | "B"> = { 3: "S", 2: "A", 1: "B" };
 const WALPURGIS_ON = false;
 const STALE_MS = 5 * 60 * 1000;
 
@@ -42,18 +40,15 @@ const KeywordTierTable = () => {
       : list.filter((v) => v.type !== "발푸르기스의 밤");
 
     const mapToTierData = (v: KeywordTierItem): TierData => ({
-      id: v.identityId,
-      name: v.identityName,
-      beforeImage: v.beforeProfileImage?.trim(),
-      afterImage: v.afterProfileImage?.trim(),
-      beforeZoomImage: v.beforeZoomImage,
-      afterZoomImage: v.afterZoomImage,
-      grade: (v.grade ?? "A") as "S" | "A" | "B",
+      id: v.id,
+      name: v.name,
+      beforeImage: v.beforeZoomImage?.trim() ?? "",
+      grade: GRADE_MAP[v.grade ?? 2],
       type: v.type,
       keywordType: v.keywordType ?? [],
       beforeSeason: v.beforeSeason,
-      sinnerName: v.sinnerName,
-      character: v.sinnerName,
+      sinnerName: v.character,
+      character: v.character,
       season: v.season,
     });
 
