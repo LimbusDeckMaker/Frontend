@@ -6,7 +6,7 @@ const CACHE_TIME = {
 };
 
 export const getRerollTier = async () => {
-  const uri = `${process.env.NEXT_PUBLIC_API_URL}/dictionary/tier/identity/reroll`;
+  const uri = `${process.env.NEXT_PUBLIC_API_URL}/dictionary/tier/new/identity/reroll`;
 
   const response = await fetch(uri, {
     next: { revalidate: CACHE_TIME.ALL },
@@ -18,7 +18,7 @@ export const getRerollTier = async () => {
 };
 
 export const getKeywordTier = async () => {
-  const uri = `${process.env.NEXT_PUBLIC_API_URL}/dictionary/tier/identity/keyword`;
+  const uri = `${process.env.NEXT_PUBLIC_API_URL}/dictionary/tier/new/identity/keyword`;
 
   const response = await fetch(uri, {
     next: { revalidate: CACHE_TIME.ALL },
