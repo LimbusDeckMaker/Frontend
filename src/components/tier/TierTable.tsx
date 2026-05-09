@@ -12,14 +12,12 @@ type RerollTierItem = {
   name: string;
   character: string;
   beforeZoomImage: string;
-  grade: 3 | 2 | 1;
+  grade: "S" | "A" | "B";
   type: "통상" | "이벤트" | "발푸르기스의 밤";
   keywordType?: string[];
   beforeSeason: boolean;
   season: number;
 };
-
-const GRADE_MAP: Record<number, "S" | "A" | "B"> = { 3: "S", 2: "A", 1: "B" };
 
 import moment from "moment-timezone";
 import aprilFoolData from "@/constants/aprilFool.json";
@@ -44,7 +42,7 @@ const TierTable = () => {
       id: v.id,
       name: v.name,
       beforeImage: v.beforeZoomImage?.trim() ?? "",
-      grade: GRADE_MAP[v.grade],
+      grade: v.grade,
       type: v.type,
       keywordType: v.keywordType ?? [],
       beforeSeason: v.beforeSeason,

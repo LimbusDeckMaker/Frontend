@@ -10,16 +10,15 @@ import { Spinner } from "@material-tailwind/react";
 type KeywordTierItem = {
   id: number;
   name: string;
+  nameEn: string;
   character: string;
+  characterEn: string;
   beforeZoomImage: string;
-  grade: 3 | 2 | 1 | null;
+  keyword: string[];
   type: "통상" | "이벤트" | "발푸르기스의 밤";
-  keywordType?: string[];
   beforeSeason: boolean;
   season: number;
 };
-
-const GRADE_MAP: Record<number, "S" | "A" | "B"> = { 3: "S", 2: "A", 1: "B" };
 const WALPURGIS_ON = false;
 const STALE_MS = 5 * 60 * 1000;
 
@@ -39,13 +38,15 @@ const KeywordTierTable = () => {
       ? list
       : list.filter((v) => v.type !== "발푸르기스의 밤");
 
+    const TITLE_KEYWORDS = new Set(["출혈", "화상", "진동", "파열", "침잠", "호흡", "충전"]);
+
     const mapToTierData = (v: KeywordTierItem): TierData => ({
       id: v.id,
       name: v.name,
       beforeImage: v.beforeZoomImage?.trim() ?? "",
-      grade: GRADE_MAP[v.grade ?? 2],
+      grade: "A",
       type: v.type,
-      keywordType: v.keywordType ?? [],
+      keywordType: v.keyword.filter((k) => TITLE_KEYWORDS.has(k)),
       beforeSeason: v.beforeSeason,
       sinnerName: v.character,
       character: v.character,
