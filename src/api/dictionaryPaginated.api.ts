@@ -38,12 +38,11 @@ export const getEgoPaginated = async (options: EgoOptions) => {
 export const getPassivePaginated = async (options: PasiveOptions) => {
   const query = buildDictionaryQuery(options);
   const uri = query
-    ? `${process.env.NEXT_PUBLIC_API_URL}/dictionary/paginated/skill/6?${query}`
-    : `${process.env.NEXT_PUBLIC_API_URL}/dictionary/paginated/skill/6`;
+    ? `/api/dictionary/paginated/new/passive?${query}`
+    : `/api/dictionary/paginated/new/passive`;
 
-  const response = await fetch(uri, {
-    next: { revalidate: 3600 },
-  });
+  const response = await fetch(uri);
+
   if (!response.ok) {
     throw new Error(`HTTP error! status: ${response.status}`);
   }
