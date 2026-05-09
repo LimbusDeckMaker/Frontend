@@ -122,7 +122,7 @@ export const getPassive = async (options: PasiveOptions) => {
 };
 
 export const getAllIdentity = async () => {
-  const uri = `${process.env.NEXT_PUBLIC_API_URL}/dictionary/identity`;
+  const uri = `${process.env.NEXT_PUBLIC_API_URL}/dictionary/my-identity`;
 
   const response = await fetch(uri, {
     next: {

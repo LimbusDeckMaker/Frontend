@@ -17,6 +17,16 @@ import {
 } from "@/interfaces/search";
 import { Input } from "@/ui/Input/Input";
 
+const RESOURCE_NAMES = ["분노", "색욕", "나태", "탐식", "우울", "오만", "질투"] as const;
+
+function getPrimaryResource(ego: EgoInfoDto): string {
+  if (ego.egoskills?.[0]?.resource) return ego.egoskills[0].resource;
+  const cost = ego.cost ?? [];
+  if (!cost.length) return "";
+  const maxIdx = cost.reduce((mi, v, i, arr) => (v > arr[mi] ? i : mi), 0);
+  return cost[maxIdx] > 0 ? RESOURCE_NAMES[maxIdx] : "";
+}
+
 export interface CardData {
   id: number;
   identityName: string;
@@ -80,6 +90,7 @@ export default function DeckBuildingWrap() {
   );
   const [searchData, setSearchData] = useState<SearchResponse | null>(null);
   const [uuid, setUuid] = useState("");
+  const [copied, setCopied] = useState(false);
   const [openModal, setOpenModal] = useState(false);
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
   const [modalSelection, setModalSelection] = useState<SelectionData>({
@@ -127,7 +138,8 @@ export default function DeckBuildingWrap() {
                 effect: info.effect,
                 skillType: info.skillType,
               };
-            });
+            })
+            .filter((p) => p.resource || p.activeCond);
         });
 
       return raw;
@@ -164,7 +176,8 @@ export default function DeckBuildingWrap() {
                 effect: info.effect,
                 skillType: info.skillType,
               };
-            });
+            })
+            .filter((p) => p.resource || p.activeCond);
         });
 
       return raw;
@@ -228,8 +241,12 @@ export default function DeckBuildingWrap() {
                 data.identityListInfoDto.find(
                   (i: IdentityListInfoDto) => i.identityId === card.id
                 ) || null;
-              const selEgos = data.egoListInfoDto.filter((e: EgoInfoDto) =>
-                card.ego.includes(e.id)
+              const selEgos = Array.from(
+                new Map(
+                  data.egoListInfoDto
+                    .filter((e: EgoInfoDto) => card.ego.includes(e.id))
+                    .map((e: EgoInfoDto) => [e.id, e])
+                ).values()
               );
 
               setModalSelection({
@@ -295,7 +312,7 @@ export default function DeckBuildingWrap() {
 
             const egoResources = gradeOrder.map((grade) => {
               const egoForGrade = matchedEgos.find((e) => e.grade === grade);
-              return egoForGrade?.egoskills?.[0]?.resource ?? "";
+              return egoForGrade ? getPrimaryResource(egoForGrade) : "";
             });
             return {
               id: identity.identityId,
@@ -317,9 +334,13 @@ export default function DeckBuildingWrap() {
 
         const selectionArray: SelectionData[] = identityListInfoDto.map(
           (identity, i): SelectionData => {
-            const slotEgos = egoListInfoDto
-              .filter((e) => e.character === identity.sinnerName)
-              .slice(0, 4);
+            const slotEgos = Array.from(
+              new Map(
+                egoListInfoDto
+                  .filter((e) => e.character === identity.sinnerName)
+                  .map((e) => [e.id, e])
+              ).values()
+            ).slice(0, 4);
             return {
               selectedIdentity: identity,
               selectedEgos: slotEgos,
@@ -380,6 +401,8 @@ export default function DeckBuildingWrap() {
       document.execCommand("copy");
       document.body.removeChild(ta);
     }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   return (
@@ -426,6 +449,7 @@ export default function DeckBuildingWrap() {
               <Tooltip
                 className="bg-primary-500 text-primary-100 text-xs"
                 content={<span>편성코드 복사 완료!</span>}
+                open={copied}
               >
                 <Button
                   onClick={handleCopy}
@@ -513,7 +537,7 @@ export default function DeckBuildingWrap() {
                         const ego = modalSelection.selectedEgos.find(
                           (e) => e.grade === grade
                         );
-                        return ego ? ego.egoskills[0].resource : "";
+                        return ego ? getPrimaryResource(ego) : "";
                       }
                     ),
                     sinnerName:
