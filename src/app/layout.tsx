@@ -3,7 +3,6 @@ import type { Metadata, Viewport } from "next";
 import Header from "@/components/main/layout_components/Header";
 import Footer from "@/components/main/layout_components/Footer";
 import QueryProvider from "@/components/main/layout_components/QueryProvider";
-import SessionProviderWrapper from "@/components/main/layout_components/SessionProviderWrapper";
 import "./globals.css";
 import { GoogleAdSense } from "@/components/main/GoogleAdSense";
 import { GoogleAnalytics } from "@/components/main/GoogleAnalytics";
@@ -70,14 +69,12 @@ export default function RootLayout({
         />
       </head>
       <body className={` bg-primary-450`}>
-        <SessionProviderWrapper>
           <Header />
 
           <Layout>
             <QueryProvider>{children}</QueryProvider>
           </Layout>
           <Footer />
-        </SessionProviderWrapper>
       </body>
       <GoogleAdSense />
       <GoogleAnalytics />

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useSession, signIn } from "next-auth/react";
 
 interface ReviewInputProps {
   identityId: number;
@@ -11,13 +10,8 @@ interface ReviewInputProps {
 const ReviewInput = ({ identityId, onPosted }: ReviewInputProps) => {
   const [value, setValue] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const { data: session } = useSession();
 
   const handleSubmit = async () => {
-    if (!session) {
-      signIn("discord");
-      return;
-    }
     if (!value.trim()) return;
 
     setSubmitting(true);
@@ -44,7 +38,7 @@ const ReviewInput = ({ identityId, onPosted }: ReviewInputProps) => {
           value={value}
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
-          placeholder={session ? "리뷰를 입력하세요" : "로그인 후 리뷰를 작성할 수 있습니다"}
+          placeholder="리뷰를 입력하세요"
           className="w-full text-primary-200 font-sans text-sm sm:text-base leading-[21.8px] bg-transparent border-none outline-none placeholder-primary-200"
           disabled={submitting}
         />
@@ -55,7 +49,7 @@ const ReviewInput = ({ identityId, onPosted }: ReviewInputProps) => {
         disabled={submitting}
         className="h-8 px-3 sm:px-4 bg-primary-300 rounded-[5px] text-primary-100 font-sans text-sm sm:text-base leading-[21.8px] whitespace-nowrap flex-shrink-0 disabled:opacity-50"
       >
-        {session ? "게시하기" : "로그인"}
+        게시하기
       </button>
     </div>
   );
