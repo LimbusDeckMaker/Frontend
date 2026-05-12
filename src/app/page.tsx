@@ -138,7 +138,7 @@ const menu = [
     name: "림북스 바로가기",
     subTitle: "인게임에서의 감동을 다시 한 번",
     image:
-      "https://d33wpd0jv6m86d.cloudfront.net/이상/Identity/N사 E.G.O::흉탄/10113_normal.webp",
+      "https://image.baslimbus.info/Heathcliff/Identities/The_Middle_Big_Brother/10715_gacksung.webp",
     link: "https://noita0130.github.io/LimBooks/",
     isLimBooks: true,
   },

@@ -9,6 +9,7 @@ interface TierLineProps {
 }
 
 const TierLine = ({ title, data, color, isSync }: TierLineProps) => {
+  console.log(`Rendering TierLine: ${title} with ${data.length} items`);
   return (
     <div className="flex">
       <div

@@ -28,18 +28,11 @@ const MainCarousel = () => {
     ] as const)
     : ([
       {
-        imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Rodion/Identities/The_Ring_Fauvist_Docent/10915_gacksung.webp`,
+        imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Heathcliff/Identities/The_Middle_Big_Brother/10715_gacksung.webp`,
         spanText: "",
-        headingText: "거칠고 야만적이라고 할 땐 언제고, 왜들 이렇게 눈을 못 떼? 반하기라도 한 것처럼.",
-        realeasedText: "약지 야수파 도슨트 로쟈 추가",
-        linkPath: "/identity/189",
-        linkText: "인격 정보 바로가기",
-      }, {
-        imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Meursault/Identities/The_Ring_Fauvist_Student/10515_gacksung.webp`,
-        spanText: "",
-        headingText: "예. 피드백에 따라 결점을 보완하겠습니다. 도슨트님.",
-        realeasedText: "약지 야수파 스튜던트 뫼르소 추가",
-        linkPath: "/identity/188",
+        headingText: "흠… 어때, 훨씬 [푹신]해 보이지?",
+        realeasedText: "중지 작은 형님 히스클리프 추가",
+        linkPath: "/identity/190",
         linkText: "인격 정보 바로가기",
       },
     ] as const);

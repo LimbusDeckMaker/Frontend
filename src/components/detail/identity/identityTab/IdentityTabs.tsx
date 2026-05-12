@@ -121,7 +121,7 @@ const IdentityTabs = () => {
   return (
     <div className="mb-8 overflow-visible">
       <Tabs value="스킬" orientation="horizontal" className="flex flex-col w-full gap-2 sm:gap-4 overflow-visible">
-        <div className="flex flex-col lg:items-start items-center gap-2 mt-4 min-w-96">
+        <div className="flex flex-col lg:items-start items-center gap-2 mt-4">
           {identityData && (
             <IdentityInfoBox
               character={identityData.character}
@@ -141,9 +141,9 @@ const IdentityTabs = () => {
             />
           )}
         </div>
-        <div className="w-full min-w-96 overflow-visible">
-          <div className="flex flex-col sm:flex-row sm:items-stretch sm:gap-0 sm:rounded-lg overflow-hidden">
-            <div className="relative w-full sm:w-[144px] sm:flex-shrink-0 sm:min-h-0 flex flex-col gap-1 order-1 sm:flex-col-reverse min-w-0 sm:rounded-l-lg overflow-hidden sm:bg-primary-500">
+        <div className="w-full overflow-visible">
+          <div className="flex flex-col sm:flex-row sm:items-stretch sm:gap-0 sm:rounded-lg overflow-visible">
+            <div className="relative w-full sm:w-[144px] sm:flex-shrink-0 sm:min-h-0 flex flex-col gap-1 order-1 sm:flex-col-reverse min-w-0 sm:rounded-l-lg overflow-visible sm:bg-primary-500">
               {identityData?.character && (
                 <LeftColumnLogo character={identityData.character} />
               )}
@@ -206,11 +206,13 @@ const IdentityTabs = () => {
                         identityNameEn={
                           identityData?.identityNameEn ?? identityData?.nameEn
                         }
+                        keywords={identityData?.keyword ?? []}
                       />
                     )}
                     {value === "패시브" && identityData && (
                       <IdentityPassive
                         identityPassives={identityData.identityPassives}
+                        keywords={identityData.keyword}
                       />
                     )}
                     {value === "키워드" &&

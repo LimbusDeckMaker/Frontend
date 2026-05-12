@@ -18,9 +18,7 @@ export interface TierData {
   id: number;
   name: string;
   beforeImage: string;
-  afterImage: string;
   beforeZoomImage?: string;
-  afterZoomImage?: string;
   grade: "S" | "A" | "B";
   type: "통상" | "이벤트" | "발푸르기스의 밤" | "상시";
   keywordType: string[];

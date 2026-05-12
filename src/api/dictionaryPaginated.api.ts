@@ -7,8 +7,8 @@ export const getIdentityPaginated = async (options: IdentityOptions) => {
   const query = buildDictionaryQuery(options);
 
   const uri = query
-    ? `/api/dictionary/paginated/identity?${query}`
-    : `/api/dictionary/paginated/identity`;
+    ? `/api/dictionary/paginated/new/identity?${query}`
+    : `/api/dictionary/paginated/new/identity`;
 
   const response = await fetch(uri);
 
@@ -23,8 +23,8 @@ export const getEgoPaginated = async (options: EgoOptions) => {
   const query = buildDictionaryQuery(options);
 
   const uri = query
-    ? `/api/dictionary/paginated/ego?${query}`
-    : `/api/dictionary/paginated/ego`;
+    ? `/api/dictionary/paginated/new/ego?${query}`
+    : `/api/dictionary/paginated/new/ego`;
 
   const response = await fetch(uri);
 
@@ -38,12 +38,11 @@ export const getEgoPaginated = async (options: EgoOptions) => {
 export const getPassivePaginated = async (options: PasiveOptions) => {
   const query = buildDictionaryQuery(options);
   const uri = query
-    ? `${process.env.NEXT_PUBLIC_API_URL}/dictionary/paginated/skill/6?${query}`
-    : `${process.env.NEXT_PUBLIC_API_URL}/dictionary/paginated/skill/6`;
+    ? `/api/dictionary/paginated/new/passive?${query}`
+    : `/api/dictionary/paginated/new/passive`;
 
-  const response = await fetch(uri, {
-    next: { revalidate: 3600 },
-  });
+  const response = await fetch(uri);
+
   if (!response.ok) {
     throw new Error(`HTTP error! status: ${response.status}`);
   }
@@ -51,7 +50,7 @@ export const getPassivePaginated = async (options: PasiveOptions) => {
 };
 
 export const getAllIdentityPaginated = async () => {
-  const uri = `${process.env.NEXT_PUBLIC_API_URL}/dictionary/paginated/identity?minSpeed=1&maxSpeed=9&minWeight=1&maxWeight=9`;
+  const uri = `${process.env.NEXT_PUBLIC_API_URL}/dictionary/paginated/new/identity?minSpeed=1&maxSpeed=9&minWeight=1&maxWeight=9`;
 
   const response = await fetch(uri, {
     next: { revalidate: 86400 },

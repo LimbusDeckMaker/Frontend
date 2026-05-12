@@ -8,17 +8,14 @@ import TierLine from "./TierLine";
 import { Spinner } from "@material-tailwind/react";
 
 type RerollTierItem = {
-  sinnerName: string;
-  identityId: number;
-  identityName: string;
-  afterProfileImage: string;
-  beforeProfileImage: string;
+  id: number;
+  name: string;
+  character: string;
+  beforeZoomImage: string;
   grade: "S" | "A" | "B";
   type: "통상" | "이벤트" | "발푸르기스의 밤";
-  keywordType: string[];
+  keywordType?: string[];
   beforeSeason: boolean;
-  beforeZoomImage?: string;
-  afterZoomImage?: string;
   season: number;
 };
 
@@ -42,18 +39,15 @@ const TierTable = () => {
     if (!list) return { s: [], a: [], b: [], af: [] };
 
     const mapped: TierData[] = list.map((v) => ({
-      id: v.identityId,
-      name: v.identityName,
-      beforeImage: v.beforeProfileImage?.trim(),
-      afterImage: v.afterProfileImage?.trim(),
-      beforeZoomImage: v.beforeZoomImage,
-      afterZoomImage: v.afterZoomImage,
-      grade: v.grade as any,
+      id: v.id,
+      name: v.name,
+      beforeImage: v.beforeZoomImage?.trim() ?? "",
+      grade: v.grade,
       type: v.type,
       keywordType: v.keywordType ?? [],
       beforeSeason: v.beforeSeason,
-      sinnerName: v.sinnerName,
-      character: v.sinnerName,
+      sinnerName: v.character,
+      character: v.character,
       season: v.season,
     }));
 
@@ -81,15 +75,7 @@ const TierTable = () => {
             "https://image.baslimbus.info",
             cdn
           ),
-          afterImage: aprilFoolData.afterProfileImage.replace(
-            "https://image.baslimbus.info",
-            cdn
-          ),
           beforeZoomImage: aprilFoolData.beforeZoomImage.replace(
-            "https://image.baslimbus.info",
-            cdn
-          ),
-          afterZoomImage: aprilFoolData.afterZoomImage.replace(
             "https://image.baslimbus.info",
             cdn
           ),

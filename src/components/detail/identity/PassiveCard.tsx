@@ -1,11 +1,12 @@
 import React from "react";
-import KeywordHighlighted from "../KeywordHighlighted";
+import KeywordHighlightedFiltered from "../KeywordHighlightedFiltered";
 import Image from "next/image";
 import useGetEngName from "@/hooks/useGetEngName";
 
 interface PassiveCardProps {
   type: string; // 패시브, 서포트 패시브
   passive: Passive;
+  keywords: string[];
 }
 
 interface Passive {
@@ -17,7 +18,7 @@ interface Passive {
   effect: string;
 }
 
-const PassiveCard = ({ type, passive }: PassiveCardProps) => {
+const PassiveCard = ({ type, passive, keywords }: PassiveCardProps) => {
   const getEngName = useGetEngName();
   const resources = (passive.resource ?? "")
     .split(",")
@@ -69,7 +70,7 @@ const PassiveCard = ({ type, passive }: PassiveCardProps) => {
         )}
       </div>
       <div className="relative z-[1] text-sm sm:text-base">
-        <KeywordHighlighted text={passive.effect} />
+        <KeywordHighlightedFiltered text={passive.effect} keywords={keywords} />
       </div>
     </div>
   );

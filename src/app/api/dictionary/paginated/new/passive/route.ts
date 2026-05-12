@@ -9,13 +9,13 @@ export async function GET(request: NextRequest) {
 
     const baseUrl = process.env.NEXT_PUBLIC_API_URL;
     const upstreamUrl = query
-      ? `${baseUrl}/dictionary/paginated/ego?${query}`
-      : `${baseUrl}/dictionary/paginated/ego`;
+      ? `${baseUrl}/dictionary/paginated/new/skill/6?${query}`
+      : `${baseUrl}/dictionary/paginated/new/skill/6`;
 
     const upstreamResponse = await fetch(upstreamUrl, {
       next: {
         revalidate: CACHE_TIME,
-        tags: ["ego-paginated"],
+        tags: ["passive-paginated"],
       },
     });
 

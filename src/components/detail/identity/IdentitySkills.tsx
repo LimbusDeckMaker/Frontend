@@ -11,6 +11,7 @@ interface Props {
   characterNameEn?: string;
   /** 경로용 — 예: `Heishou Pack - Wei Branch` */
   identityNameEn?: string;
+  keywords: string[];
 }
 
 const IdentitySkills = ({
@@ -18,6 +19,7 @@ const IdentitySkills = ({
   beforeImage,
   characterNameEn,
   identityNameEn,
+  keywords,
 }: Props) => {
   const synchronization = useStore((state) => state.synchronizationState.synchronization);
 
@@ -106,7 +108,7 @@ const IdentitySkills = ({
   };
 
   return (
-    <div className="relative flex flex-col gap-2 overflow-hidden rounded-lg px-2">
+    <div className="relative flex flex-col gap-2 overflow-hidden rounded-lg pl-2">
       {processedIdentitySkills.map((skills, index) => (
         <IdentitySkillCard
           key={index}
@@ -116,6 +118,7 @@ const IdentitySkills = ({
           referenceImageUrl={beforeImage}
           characterNameEn={characterNameEn}
           identityNameEn={identityNameEn}
+          keywords={keywords}
           skillDuplicateRank={
             skills[0]?.skillSeq != null
               ? duplicateSkillMeta.rankBySeqAndIndex

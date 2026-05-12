@@ -8,20 +8,17 @@ import TierLine from "./TierLine";
 import { Spinner } from "@material-tailwind/react";
 
 type KeywordTierItem = {
-  sinnerName: string;
-  identityId: number;
-  identityName: string;
-  afterProfileImage: string;
-  afterZoomImage?: string;
-  beforeZoomImage?: string;
-  beforeProfileImage: string;
-  grade: "S" | "A" | "B" | null;
+  id: number;
+  name: string;
+  nameEn: string;
+  character: string;
+  characterEn: string;
+  beforeZoomImage: string;
+  keyword: string[];
   type: "통상" | "이벤트" | "발푸르기스의 밤";
-  keywordType: string[];
   beforeSeason: boolean;
   season: number;
 };
-
 const WALPURGIS_ON = false;
 const STALE_MS = 5 * 60 * 1000;
 
@@ -41,19 +38,18 @@ const KeywordTierTable = () => {
       ? list
       : list.filter((v) => v.type !== "발푸르기스의 밤");
 
+    const TITLE_KEYWORDS = new Set(["출혈", "화상", "진동", "파열", "침잠", "호흡", "충전"]);
+
     const mapToTierData = (v: KeywordTierItem): TierData => ({
-      id: v.identityId,
-      name: v.identityName,
-      beforeImage: v.beforeProfileImage?.trim(),
-      afterImage: v.afterProfileImage?.trim(),
-      beforeZoomImage: v.beforeZoomImage,
-      afterZoomImage: v.afterZoomImage,
-      grade: (v.grade ?? "A") as "S" | "A" | "B",
+      id: v.id,
+      name: v.name,
+      beforeImage: v.beforeZoomImage?.trim() ?? "",
+      grade: "A",
       type: v.type,
-      keywordType: v.keywordType ?? [],
+      keywordType: v.keyword.filter((k) => TITLE_KEYWORDS.has(k)),
       beforeSeason: v.beforeSeason,
-      sinnerName: v.sinnerName,
-      character: v.sinnerName,
+      sinnerName: v.character,
+      character: v.character,
       season: v.season,
     });
 

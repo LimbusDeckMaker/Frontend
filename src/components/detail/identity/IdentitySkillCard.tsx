@@ -1,8 +1,12 @@
 import React, { useEffect, useMemo, useState } from "react";
-import KeywordHighlighted from "../KeywordHighlighted";
+import KeywordHighlightedFiltered from "../KeywordHighlightedFiltered";
 import Image from "next/image";
 import useGetEngName from "@/hooks/useGetEngName";
 import { getSkillImagePathCandidates } from "@/utils/getSkillImagePath";
+import {
+  amber600Gradient,
+  resourceGradientMap,
+} from "@/utils/resourceSkillCardGradient";
 
 interface SkillCardProps {
   type: string;
@@ -11,6 +15,7 @@ interface SkillCardProps {
   referenceImageUrl?: string;
   characterNameEn?: string;
   identityNameEn?: string;
+  keywords: string[];
   /**
    * 같은 skillSeq 카드가 2장 이상일 때 행 순번·총개수.
    * 첫 장은 `…NN.png`, 둘째 장부터는 `…NN_N.png` 우선 (스킬 1~4·수비 공통).
@@ -49,6 +54,7 @@ const IdentitySkillCard = ({
   referenceImageUrl,
   characterNameEn,
   identityNameEn,
+  keywords,
   skillDuplicateRank,
   skillDuplicateCount,
 }: SkillCardProps) => {
@@ -156,7 +162,7 @@ const IdentitySkillCard = ({
             )} */}
             <span className="pr-2 font-sansBold text-m-title">{type}</span>{" "}
             {/* 1 Skill, 2 Skill, 3 Skill, DEFENSE */}
-            <span className="pr-2 text-m-title font-normal">{currentSkill.name}</span>
+            <span className="pr-2 text-m-title font-sans">{currentSkill.name}</span>
             {/* 공격 타입 이미지 */}
             <span className="pr-2">
               <Image
@@ -244,7 +250,7 @@ const IdentitySkillCard = ({
         </div>
 
         <div className="text-xs sm:text-sm">
-          <KeywordHighlighted text={currentSkill.normalEffect} />
+          <KeywordHighlightedFiltered text={currentSkill.normalEffect} keywords={keywords} />
           <div className="mt-1 font-normal">
             {[...Array(currentSkill.coinNum)].map((_, index) => {
               const effectKey = `coin${index + 1}Effect`;
@@ -266,7 +272,7 @@ const IdentitySkillCard = ({
                     <div>
                       {effectParts.map((part: string, partIndex: number) => (
                         <React.Fragment key={partIndex}>
-                          <KeywordHighlighted text={part} />
+                          <KeywordHighlightedFiltered text={part} keywords={keywords} />
                           {partIndex !== effectParts.length - 1}
                         </React.Fragment>
                       ))}
@@ -285,30 +291,5 @@ const IdentitySkillCard = ({
   );
 };
 
-// 단일 소스: 자원별 border 클래스 + hex (tailwind res-*와 동기화)
-const resourceConfig: { [key: string]: { borderClass: string; hex: string } } = {
-  분노: { borderClass: "border-b-res-red", hex: "#8A3126" },
-  색욕: { borderClass: "border-b-res-orange", hex: "#B3622E" },
-  나태: { borderClass: "border-b-res-yellow", hex: "#E48800" },
-  탐식: { borderClass: "border-b-res-green", hex: "#618129" },
-  우울: { borderClass: "border-b-res-blue", hex: "#316672" },
-  오만: { borderClass: "border-b-res-navy", hex: "#175184" },
-  질투: { borderClass: "border-b-res-purple", hex: "#653E76" },
-};
-
-/** 왼쪽: 자원색 60% 불투명 → 카드 너비 86% 지점에서 0%까지 감소 (이후 투명) */
-const hexToGradient = (hex: string) => {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  return `linear-gradient(to right, rgb(${r} ${g} ${b} / 0.6) 0%, transparent 86%)`;
-};
-
-/** Tailwind `amber-600` — 자원이 없거나 매핑에 없을 때 */
-const amber600Gradient = hexToGradient("#d97706");
-
-const resourceGradientMap = Object.fromEntries(
-  Object.entries(resourceConfig).map(([k, v]) => [k, hexToGradient(v.hex)])
-);
 
 export default IdentitySkillCard;

@@ -9,8 +9,8 @@ export async function GET(request: NextRequest) {
 
     const baseUrl = process.env.NEXT_PUBLIC_API_URL;
     const upstreamUrl = query
-      ? `${baseUrl}/dictionary/paginated/identity?${query}`
-      : `${baseUrl}/dictionary/paginated/identity`;
+      ? `${baseUrl}/dictionary/paginated/new/identity?${query}`
+      : `${baseUrl}/dictionary/paginated/new/identity`;
 
     const upstreamResponse = await fetch(upstreamUrl, {
       next: {

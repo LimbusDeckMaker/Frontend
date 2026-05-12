@@ -23,10 +23,10 @@ const TierCard = ({ data, isSync }: { data: TierData; isSync: boolean }) => {
     if (isPreviousSeason) return "bg-yellow-700";
     return "";
   };
-
+  console.log("TierCard Rendered: ", data);
   return (
-    <Link href={`/identity/${data.id}`}>
-      <li key={data.id} className="relative w-full aspect-[5/3]">
+    <Link key={data.id} href={`/identity/${data.id}`}>
+      <li className="relative w-full aspect-[5/3]">
         {getBottomStripClass() && (
           <div
             className={`absolute bottom-0 left-0 right-0 h-1.5 ${getBottomStripClass()} z-20`}
@@ -35,9 +35,7 @@ const TierCard = ({ data, isSync }: { data: TierData; isSync: boolean }) => {
 
         <div className="h-full w-full overflow-hidden flex items-center justify-center">
           <Image
-            src={
-              isSync ? data.afterImage.trimEnd() : data.beforeImage.trimEnd()
-            }
+            src={data.beforeImage?.trimEnd() ?? ""}
             alt={data.name}
             className="min-h-full min-w-full object-center"
             width={1024}

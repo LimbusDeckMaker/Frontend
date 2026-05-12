@@ -146,19 +146,24 @@ export default function CardModal({
   };
 
   // ▼ 새 섹션 컴포넌트로 넘길 데이터 매핑
-  const identityItems: SelectItem[] = searchData.identityListInfoDto.map(
-    (identity) => ({
-      key: identity.identityId,
-      name: identity.identityName,
-      gradeImgSrc:
-        gradeImg[
-          Math.min(Math.max(identity.grade - 1, 0), gradeImg.length - 1)
-        ],
-      selected: selectedIdentityObj?.identityId === identity.identityId,
-    })
+  const uniqueIdentities = Array.from(
+    new Map(searchData.identityListInfoDto.map((i) => [i.identityId, i])).values()
+  );
+  const uniqueEgos = Array.from(
+    new Map(searchData.egoListInfoDto.map((e) => [e.id, e])).values()
   );
 
-  const egoItems: SelectItem[] = searchData.egoListInfoDto.map((ego) => ({
+  const identityItems: SelectItem[] = uniqueIdentities.map((identity) => ({
+    key: identity.identityId,
+    name: identity.identityName,
+    gradeImgSrc:
+      gradeImg[
+        Math.min(Math.max(identity.grade - 1, 0), gradeImg.length - 1)
+      ],
+    selected: selectedIdentityObj?.identityId === identity.identityId,
+  }));
+
+  const egoItems: SelectItem[] = uniqueEgos.map((ego) => ({
     key: ego.id,
     name: ego.name,
     gradeImgSrc: egoGradeImg[ego.grade] ?? null,

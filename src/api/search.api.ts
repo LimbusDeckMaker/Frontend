@@ -8,7 +8,7 @@ const CACHE_TIME = {
 export const getSearch = async (sinneridx: number) => {
   const baseUrl = process.env.NEXT_PUBLIC_API_URL;
 
-  const uri = `${baseUrl}/dictionary/search/${sinneridx}`;
+  const uri = `${baseUrl}/dictionary/search/new/${sinneridx}`;
 
   const response = await fetch(uri, {
     next: { revalidate: CACHE_TIME.ALL },

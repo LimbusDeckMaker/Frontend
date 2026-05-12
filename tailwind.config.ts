@@ -8,7 +8,8 @@ module.exports = withMT({
   theme: {
     extend: {
       boxShadow: {
-        "inner-black": "inset 0 0 20px rgb(188 28 28)",
+        /** E.G.O 침식 스킬 카드 — 안쪽 빨강 포인트 (`shadow-inner-red`) */
+        "inner-red": "inset 0 0 20px rgb(188 28 28)",
       },
 
       colors: {
