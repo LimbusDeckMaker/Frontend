@@ -24,6 +24,7 @@ import keyword_data from "@/constants/keyword.json";
 import sinnersData from "@/constants/sinners.json";
 import { cn } from "@/lib/utils";
 import SyncButton from "@/components/detail/identity/identityTab/syncButton";
+import { normalizeKeyword } from "@/utils/keywordHighlight";
 
 const STALE_MS = 5 * 60 * 1000;
 
@@ -83,9 +84,12 @@ const EgoTabs = () => {
     );
   }
 
-  const keywordInfo = egoData.keyword.some((kw: string) =>
-    keyword_data.some((item) => item.name === kw && item.content)
-  );
+  const keywordInfo = egoData.keyword.some((kw: string) => {
+    const normalizedKw = normalizeKeyword(kw);
+    return keyword_data.some(
+      (item) => normalizeKeyword(item.name) === normalizedKw && item.content
+    );
+  });
 
   const sinnerIdx = egoData.character
     ? sinnersData.findIndex((s) => s.name === egoData.character)

@@ -25,6 +25,7 @@ import ErrorMessage from "@/ui/ErrorMessage";
 import keyword_data from "@/constants/keyword.json";
 import sinnersData from "@/constants/sinners.json";
 import { cn } from "@/lib/utils";
+import { normalizeKeyword } from "@/utils/keywordHighlight";
 
 const STALE_MS = 24 * 60 * 60 * 1000; // 24시간
 
@@ -82,9 +83,12 @@ const IdentityTabs = () => {
     );
   }
 
-  const keywordInfo = identityData?.keyword.some((kw: string) =>
-    keyword_data.some((item) => item.name === kw && item.content)
-  );
+  const keywordInfo = identityData?.keyword.some((kw: string) => {
+    const normalizedKw = normalizeKeyword(kw);
+    return keyword_data.some(
+      (item) => normalizeKeyword(item.name) === normalizedKw && item.content
+    );
+  });
 
   const identitySkills = identityData
     ? [
