@@ -108,7 +108,7 @@ const KeywordHighlightedFiltered = ({
             </Fragment>
           ));
           return seg.italic ? (
-            <i key={segIndex} className="italic opacity-40">
+            <i key={segIndex} className="italic opacity-70">
               {rendered}
             </i>
           ) : (
