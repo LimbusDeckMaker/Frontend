@@ -30,6 +30,7 @@ import ErrorMessage from "@/ui/ErrorMessage";
 import keyword_data from "@/constants/keyword.json";
 import sinnersData from "@/constants/sinners.json";
 import { cn } from "@/lib/utils";
+import { normalizeKeyword } from "@/utils/keywordHighlight";
 
 const STALE_MS = 24 * 60 * 60 * 1000; // 24시간
 
@@ -100,9 +101,12 @@ const IdentityTabs = () => {
     );
   }
 
-  const keywordInfo = identityData?.keyword.some((kw: string) =>
-    keyword_data.some((item) => item.name === kw && item.content)
-  );
+  const keywordInfo = identityData?.keyword.some((kw: string) => {
+    const normalizedKw = normalizeKeyword(kw);
+    return keyword_data.some(
+      (item) => normalizeKeyword(item.name) === normalizedKw && item.content
+    );
+  });
 
   const identitySkills = identityData
     ? [
@@ -143,7 +147,7 @@ const IdentityTabs = () => {
         </div>
         <div className="w-full overflow-visible">
           <div className="flex flex-col sm:flex-row sm:items-stretch sm:gap-0 sm:rounded-lg overflow-visible">
-            <div className="relative w-full sm:w-[144px] sm:flex-shrink-0 sm:min-h-0 flex flex-col gap-1 order-1 sm:flex-col-reverse min-w-0 sm:rounded-l-lg overflow-visible sm:bg-primary-500">
+            <div className="relative w-full sm:w-[144px] sm:flex-shrink-0 sm:min-h-0 flex flex-col gap-1 order-1 sm:flex-col-reverse min-w-0 sm:rounded-l-lg overflow-hidden sm:bg-primary-500">
               {identityData?.character && (
                 <LeftColumnLogo character={identityData.character} />
               )}
