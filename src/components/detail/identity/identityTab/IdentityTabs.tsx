@@ -19,7 +19,6 @@ import UserReviewCard from "./UserReviewCard";
 import ReviewInput from "./ReviewInput";
 import { useQuery } from "@tanstack/react-query";
 import { getIdentityDetail } from "@/api/detailAPI";
-import { useSession } from "next-auth/react";
 import type { Post } from "@/types/index";
 import IdentityInfoBox from "@/components/detail/identity/IdentityBox/IdentityInfoBox";
 import IdentitySkills from "@/components/detail/identity/IdentitySkills";
@@ -38,7 +37,6 @@ const IdentityTabs = () => {
   const setSynchronization = useStore((state) => state.setSynchronizationState);
   const [sortOrder, setSortOrder] = useState<SortOrder>("인기순");
   const [posts, setPosts] = useState<Post[]>([]);
-  const { data: session } = useSession();
 
   useEffect(() => {
     return () => {
@@ -239,16 +237,6 @@ const IdentityTabs = () => {
                             <UserReviewCard
                               key={post.id}
                               post={post}
-                              onDelete={(deletedId) =>
-                                setPosts((prev) => prev.filter((p) => p.id !== deletedId))
-                              }
-                              onEdit={(editedId, newContent) =>
-                                setPosts((prev) =>
-                                  prev.map((p) =>
-                                    p.id === editedId ? { ...p, content: newContent } : p
-                                  )
-                                )
-                              }
                               onLikeToggle={(toggledId, likes, isLiked) =>
                                 setPosts((prev) =>
                                   prev.map((p) =>
