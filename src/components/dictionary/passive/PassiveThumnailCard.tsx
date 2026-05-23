@@ -26,7 +26,7 @@ const PassiveThumbnailCard = ({
 
   const baseSkill =
     identitySkillLevelInfos.find((lvl) => lvl.level === 3)
-      ?.identitySkillInfos[0] ?? null;
+      ?.identitySkillInfos.find((s) => s.skillType === "SUPPORT_PASSIVE") ?? null;
 
   const activeCondText = baseSkill?.activeCond ?? "";
   const resources =
@@ -35,7 +35,7 @@ const PassiveThumbnailCard = ({
   const targetLevel = isSync ? 4 : 3;
   const targetSkill =
     identitySkillLevelInfos.find((lvl) => lvl.level === targetLevel)
-      ?.identitySkillInfos[0] ?? null;
+      ?.identitySkillInfos.find((s) => s.skillType === "SUPPORT_PASSIVE") ?? null;
   const effectText = targetSkill?.effect ?? "";
 
   return (

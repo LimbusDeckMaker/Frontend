@@ -28,11 +28,11 @@ const MainCarousel = () => {
     ] as const)
     : ([
       {
-        imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Heathcliff/Identities/The_Middle_Big_Brother/10715_gacksung.webp`,
+        imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Ryoshu/Identities/Blade_of_the_House_of_Spiders/10415_gacksung.webp`,
         spanText: "",
-        headingText: "흠… 어때, 훨씬 [푹신]해 보이지?",
-        realeasedText: "중지 작은 형님 히스클리프 추가",
-        linkPath: "/identity/190",
+        headingText: "자유로워질 수 없어. 이[거미줄](을)를 끊어내지 않고서는…",
+        realeasedText: "거미집의 검 료슈 추가",
+        linkPath: "/identity/191",
         linkText: "인격 정보 바로가기",
       },
     ] as const);

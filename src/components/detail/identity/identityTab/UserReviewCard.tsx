@@ -3,14 +3,34 @@
 import Image from "next/image";
 import { useState } from "react";
 import { FaThumbsUp, FaRegThumbsUp } from "react-icons/fa";
+import { toast } from "react-toastify";
 import type { Post } from "@/types/index";
+import profanityWords from "@/constants/profanity.json";
 
 interface UserReviewCardProps {
   post: Post;
-  onDelete?: (id: string) => void;
-  onEdit?: (id: string, newContent: string) => void;
   onLikeToggle?: (id: string, likes: number, isLiked: boolean) => void;
 }
+
+const MAX_CONTENT_LENGTH = 300;
+
+const filterProfanity = (text: string): string => {
+  let result = text;
+  for (const word of profanityWords) {
+    const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const regex = new RegExp(escaped, "gi");
+    result = result.replace(regex, (match) => "♥" + match.slice(1));
+  }
+  return result;
+};
+
+const truncateContent = (text: string): string =>
+  text.length > MAX_CONTENT_LENGTH
+    ? text.slice(0, MAX_CONTENT_LENGTH) + "..."
+    : text;
+
+const formatContent = (text: string): string =>
+  filterProfanity(truncateContent(text));
 
 const formatDate = (date: string) =>
   new Date(date)
@@ -18,11 +38,9 @@ const formatDate = (date: string) =>
     .replace(/\. /g, ".")
     .replace(/\.$/, "");
 
-const UserReviewCard = ({ post, onDelete, onEdit, onLikeToggle }: UserReviewCardProps) => {
-  const [editing, setEditing] = useState(false);
-  const [editValue, setEditValue] = useState(post.content);
-  const [saving, setSaving] = useState(false);
+const UserReviewCard = ({ post, onLikeToggle }: UserReviewCardProps) => {
   const [liking, setLiking] = useState(false);
+  const [reporting, setReporting] = useState(false);
 
   const handleLike = async () => {
     if (liking) return;
@@ -38,29 +56,21 @@ const UserReviewCard = ({ post, onDelete, onEdit, onLikeToggle }: UserReviewCard
     }
   };
 
-  const handleSave = async () => {
-    if (!editValue.trim() || !onEdit) return;
-    setSaving(true);
+  const handleReport = async () => {
+    if (reporting) return;
+    setReporting(true);
     try {
-      const res = await fetch(`/api/posts/${post.id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ content: editValue.trim() }),
-      });
+      const res = await fetch(`/api/posts/${post.id}/report`, { method: "POST" });
       if (res.ok) {
-        onEdit(post.id, editValue.trim());
-        setEditing(false);
+        toast.success("신고가 접수되었습니다.");
+      } else {
+        toast.error("신고 처리에 실패했습니다.");
       }
+    } catch {
+      toast.error("신고 처리에 실패했습니다.");
     } finally {
-      setSaving(false);
+      setReporting(false);
     }
-  };
-
-  const handleDelete = async () => {
-    if (!onDelete) return;
-    if (!window.confirm("이 리뷰를 삭제하시겠습니까?")) return;
-    const res = await fetch(`/api/posts/${post.id}`, { method: "DELETE" });
-    if (res.ok) onDelete(post.id);
   };
 
   return (
@@ -94,26 +104,16 @@ const UserReviewCard = ({ post, onDelete, onEdit, onLikeToggle }: UserReviewCard
             </span>
           </div>
 
-          {/* 본인 글 수정/삭제 + 좋아요 */}
+          {/* 신고 + 좋아요 */}
           <div className="flex items-center gap-2">
-            {post.isOwner && (
-              <div className="flex gap-1">
-                <button
-                  type="button"
-                  onClick={() => { setEditing(true); setEditValue(post.content); }}
-                  className="text-xs text-primary-200 hover:text-primary-100 px-1.5 py-0.5 rounded bg-primary-450"
-                >
-                  수정
-                </button>
-                <button
-                  type="button"
-                  onClick={handleDelete}
-                  className="text-xs text-red-400 hover:text-red-300 px-1.5 py-0.5 rounded bg-primary-450"
-                >
-                  삭제
-                </button>
-              </div>
-            )}
+            <button
+              type="button"
+              onClick={handleReport}
+              disabled={reporting}
+              className="flex font-pretendard items-center leading-none text-xs sm:text-sm text-primary-200 hover:text-red-300 px-2 py-1.5 rounded bg-primary-450 disabled:opacity-50"
+            >
+              신고
+            </button>
             <button
               type="button"
               onClick={handleLike}
@@ -134,38 +134,10 @@ const UserReviewCard = ({ post, onDelete, onEdit, onLikeToggle }: UserReviewCard
           </div>
         </div>
 
-        {/* 리뷰 내용 또는 인라인 수정 폼 */}
-        {editing ? (
-          <div className="flex gap-2">
-            <input
-              type="text"
-              value={editValue}
-              onChange={(e) => setEditValue(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && handleSave()}
-              className="flex-1 min-w-0 bg-primary-450 text-white text-sm rounded px-2 py-1 outline-none border border-primary-300"
-              autoFocus
-            />
-            <button
-              type="button"
-              onClick={handleSave}
-              disabled={saving}
-              className="text-xs px-2 py-1 bg-primary-300 text-primary-100 rounded disabled:opacity-50"
-            >
-              저장
-            </button>
-            <button
-              type="button"
-              onClick={() => setEditing(false)}
-              className="text-xs px-2 py-1 bg-primary-450 text-primary-200 rounded"
-            >
-              취소
-            </button>
-          </div>
-        ) : (
-          <p className="font-roboto font-normal text-white text-sm sm:text-base leading-[17px] sm:leading-[19px] line-clamp-2">
-            {post.content}
-          </p>
-        )}
+        {/* 리뷰 내용 */}
+        <p className="font-roboto font-normal text-white text-sm sm:text-base leading-[17px] sm:leading-[19px] line-clamp-2">
+          {formatContent(post.content)}
+        </p>
 
         {/* 하단 행 */}
         <div className="flex justify-end">
