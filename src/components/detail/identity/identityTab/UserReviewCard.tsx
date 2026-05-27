@@ -2,10 +2,15 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { FaThumbsUp, FaRegThumbsUp } from "react-icons/fa";
+import { FaThumbsUp, FaRegThumbsUp, FaCheck, FaTimes } from "react-icons/fa";
 import { toast } from "react-toastify";
 import type { Post } from "@/types/index";
 import profanityWords from "@/constants/profanity.json";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+} from "@/ui/dialog";
 
 interface UserReviewCardProps {
   post: Post;
@@ -41,6 +46,7 @@ const formatDate = (date: string) =>
 const UserReviewCard = ({ post, onLikeToggle }: UserReviewCardProps) => {
   const [liking, setLiking] = useState(false);
   const [reporting, setReporting] = useState(false);
+  const [reportDialogOpen, setReportDialogOpen] = useState(false);
 
   const handleLike = async () => {
     if (liking) return;
@@ -56,13 +62,13 @@ const UserReviewCard = ({ post, onLikeToggle }: UserReviewCardProps) => {
     }
   };
 
-  const handleReport = async () => {
+  const confirmReport = async () => {
     if (reporting) return;
     setReporting(true);
     try {
       const res = await fetch(`/api/posts/${post.id}/report`, { method: "POST" });
       if (res.ok) {
-        toast.success("신고가 접수되었습니다.");
+        toast.success("해당 댓글이 신고 되었습니다.");
       } else {
         toast.error("신고 처리에 실패했습니다.");
       }
@@ -70,6 +76,7 @@ const UserReviewCard = ({ post, onLikeToggle }: UserReviewCardProps) => {
       toast.error("신고 처리에 실패했습니다.");
     } finally {
       setReporting(false);
+      setReportDialogOpen(false);
     }
   };
 
@@ -82,7 +89,7 @@ const UserReviewCard = ({ post, onLikeToggle }: UserReviewCardProps) => {
       <div className="relative z-10 h-full flex flex-col justify-between px-2.5 sm:px-5 py-5 sm:py-[30px]">
         {/* 상단 행 */}
         <div className="flex justify-between items-center">
-          {/* 프로필 + 유저명 */}
+          {/* 프로필 + 신고 */}
           <div className="flex items-center gap-[5px] sm:gap-[15px]">
             <div className="w-9 h-9 rounded-full bg-primary-450 overflow-hidden flex-shrink-0">
               {post.author.avatar_url ? (
@@ -99,21 +106,46 @@ const UserReviewCard = ({ post, onLikeToggle }: UserReviewCardProps) => {
                 </div>
               )}
             </div>
-            <span className="font-roboto text-primary-300 text-sm sm:text-[19px] leading-[22px] whitespace-nowrap">
-              {post.author.username}
-            </span>
-          </div>
-
-          {/* 신고 + 좋아요 */}
-          <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={handleReport}
-              disabled={reporting}
-              className="flex font-pretendard items-center leading-none text-xs sm:text-sm text-primary-200 hover:text-red-300 px-2 py-1.5 rounded bg-primary-450 disabled:opacity-50"
+              onClick={() => setReportDialogOpen(true)}
+              className="flex font-roboto items-center leading-none text-xs sm:text-sm text-primary-200 hover:bg-primary-500 px-2 py-1 rounded bg-primary-450 disabled:opacity-50"
             >
               신고
             </button>
+            <Dialog open={reportDialogOpen} onOpenChange={setReportDialogOpen}>
+              <DialogContent className="w-[355px] h-[90px] bg-primary-500 p-[15px] border-none rounded-[3px]">
+                <DialogTitle className="sr-only">댓글 신고 확인</DialogTitle>
+                <div className="flex flex-col h-full">
+                  <p className="text-center font-roboto text-primary-200 text-lx font-bold">
+                    해당 댓글을 신고하겠습니까?
+                  </p>
+                  <div className="mt-auto self-end flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={confirmReport}
+                      disabled={reporting}
+                      aria-label="확인"
+                      className="text-primary-100 hover:text-res-green disabled:opacity-50"
+                    >
+                      <FaCheck className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setReportDialogOpen(false)}
+                      aria-label="취소"
+                      className="text-primary-100 hover:text-res-red"
+                    >
+                      <FaTimes className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              </DialogContent>
+            </Dialog>
+          </div>
+
+          {/* 좋아요 */}
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={handleLike}

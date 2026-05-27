@@ -33,10 +33,69 @@ import { normalizeKeyword } from "@/utils/keywordHighlight";
 
 const STALE_MS = 24 * 60 * 60 * 1000; // 24시간
 
+const EXAMPLE_POSTS: Post[] = [
+  {
+    id: "example-1",
+    content:
+      "3티어 광기 인격 중에서는 정말 손에 꼽을 정도로 좋습니다. 광기 누적이 빠르고 패시브 발동 조건도 까다롭지 않아서 초보자에게도 추천해요. 다만 후반 시너지가 살짝 아쉬운 편.",
+    likes: 142,
+    isLiked: false,
+    created_at: "2026-05-20T09:30:00Z",
+    author: {
+      id: "user-1",
+      username: "단테헤어샵",
+      avatar_url: null,
+    },
+    isOwner: false,
+  },
+  {
+    id: "example-2",
+    content:
+      "출혈 덱에 넣어보니 미친 듯이 강해요. 2스킬 코인 보정 덕분에 합 싸움도 안정적이고, 패시브로 동료 출혈까지 챙겨주니 파티 기여도가 높습니다. 시즌 6 인격 중 최고 가성비.",
+    likes: 87,
+    isLiked: true,
+    created_at: "2026-05-15T14:12:00Z",
+    author: {
+      id: "user-2",
+      username: "히스클리프광신도",
+      avatar_url: null,
+    },
+    isOwner: false,
+  },
+  {
+    id: "example-3",
+    content:
+      "그림은 예쁜데 성능은 평범합니다. 동일 키워드의 다른 인격이 너무 강해서 자리잡기가 애매해요. 컬렉션용으로는 추천, 실전용으로는 비추.",
+    likes: 34,
+    isLiked: false,
+    created_at: "2026-05-10T20:45:00Z",
+    author: {
+      id: "user-3",
+      username: "이상_지망생",
+      avatar_url: null,
+    },
+    isOwner: false,
+  },
+  {
+    id: "example-4",
+    content:
+      "거울던전 4층에서 정말 잘 써먹었습니다. 광역 공격이 강력해서 군중 정리에 최적이고, 방어 스킬 회피율도 높아요. 다만 단일 보스전에서는 다른 인격을 쓰는 게 나을 듯합니다.",
+    likes: 56,
+    isLiked: false,
+    created_at: "2026-05-05T11:00:00Z",
+    author: {
+      id: "user-4",
+      username: "거울장인",
+      avatar_url: null,
+    },
+    isOwner: true,
+  },
+];
+
 const IdentityTabs = () => {
   const setSynchronization = useStore((state) => state.setSynchronizationState);
   const [sortOrder, setSortOrder] = useState<SortOrder>("인기순");
-  const [posts, setPosts] = useState<Post[]>([]);
+  const [posts, setPosts] = useState<Post[]>(EXAMPLE_POSTS);
 
   useEffect(() => {
     return () => {
