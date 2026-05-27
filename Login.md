@@ -79,13 +79,13 @@
 | `src/app/layout.tsx` | `AuthSessionProvider`로 트리 감싸기 |
 | `src/components/main/layout_components/Header.tsx` | 로그인/로그아웃 버튼, 아바타·이름 표시 |
 
-### 제거 대상 (사용처 확인 후)
+### 제거 완료
 
-NextAuth 전환으로 더 이상 쓰지 않는 백엔드 OAuth 잔재:
-- `src/zustand/authStore.ts`
-- `src/api/auth.api.ts`
-- `src/utils/jwt.ts`
-- `src/app/oauth2/` (백엔드 콜백 처리 페이지)
+NextAuth 전환으로 다음 백엔드 OAuth 잔재 파일들을 제거함:
+- `src/zustand/authStore.ts` — Zustand로 토큰·유저 관리하던 store
+- `src/api/auth.api.ts` — `DISCORD_LOGIN_URL` 상수
+- `src/utils/jwt.ts` — access token 페이로드 디코더
+- `src/app/oauth2/callback/page.tsx` — 백엔드 리다이렉트 수신 페이지
 
 ## 6. 환경변수 (`.env.local`)
 
