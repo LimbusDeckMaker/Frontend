@@ -10,13 +10,13 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import NavList from "./NavList";
 import NavListMobile from "./NavListMobile";
-import useAuthStore from "@/zustand/authStore";
-import { DISCORD_LOGIN_URL } from "@/api/auth.api";
+import { signIn, signOut, useSession } from "next-auth/react";
 
 const Header = () => {
   const [openNav, setOpenNav] = useState(false);
   const location = useRouter();
-  const { user, logout } = useAuthStore();
+  const { data: session } = useSession();
+  const user = session?.user;
 
   // 데스크탑으로 리사이즈 시 자동 닫기
   useEffect(() => {
@@ -61,26 +61,26 @@ const Header = () => {
 
             {user ? (
               <div className="flex items-center gap-2">
-                {user.avatarUrl ? (
+                {user.image ? (
                   <Image
-                    src={user.avatarUrl}
-                    alt={user.username}
+                    src={user.image}
+                    alt={user.name ?? ""}
                     width={28}
                     height={28}
                     className="rounded-full"
                   />
                 ) : (
                   <div className="w-7 h-7 rounded-full bg-primary-300 flex items-center justify-center text-xs text-primary-100 font-bold">
-                    {user.username?.[0]?.toUpperCase() ?? "?"}
+                    {user.name?.[0]?.toUpperCase() ?? "?"}
                   </div>
                 )}
                 <span className="text-primary-200 text-sm hidden sm:block">
-                  {user.username}
+                  {user.name}
                 </span>
                 <Button
                   size="mb-small"
                   className="bg-primary-450 text-primary-300 font-bold"
-                  onClick={logout}
+                  onClick={() => signOut()}
                 >
                   로그아웃
                 </Button>
@@ -90,9 +90,7 @@ const Header = () => {
                 size="mb-small"
                 className="bg-primary-450 text-primary-300 font-bold"
                 leftIcon={<FaDiscord />}
-                onClick={() => {
-                  window.location.href = DISCORD_LOGIN_URL;
-                }}
+                onClick={() => signIn("discord")}
               >
                 로그인
               </Button>

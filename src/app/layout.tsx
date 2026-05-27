@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import Header from "@/components/main/layout_components/Header";
 import Footer from "@/components/main/layout_components/Footer";
 import QueryProvider from "@/components/main/layout_components/QueryProvider";
+import AuthSessionProvider from "@/components/main/layout_components/AuthSessionProvider";
 
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -72,14 +73,15 @@ export default function RootLayout({
         />
       </head>
       <body className={` bg-primary-450`}>
-        <Header />
+        <AuthSessionProvider>
+          <Header />
 
-        <Layout>
-          <QueryProvider>{children}</QueryProvider>
-        </Layout>
-        <Footer />
-        <ToastContainer position="top-center" autoClose={2000} theme="dark" />
-
+          <Layout>
+            <QueryProvider>{children}</QueryProvider>
+          </Layout>
+          <Footer />
+          <ToastContainer position="top-center" autoClose={2000} theme="dark" />
+        </AuthSessionProvider>
       </body>
       <GoogleAdSense />
       <GoogleAnalytics />

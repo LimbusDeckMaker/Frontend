@@ -23,7 +23,6 @@ const TierCard = ({ data, isSync }: { data: TierData; isSync: boolean }) => {
     if (isPreviousSeason) return "bg-yellow-700";
     return "";
   };
-  console.log("TierCard Rendered: ", data);
   return (
     <Link key={data.id} href={`/identity/${data.id}`}>
       <li className="relative w-full aspect-[5/3]">
