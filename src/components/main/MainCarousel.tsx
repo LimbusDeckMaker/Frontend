@@ -28,11 +28,11 @@ const MainCarousel = () => {
     ] as const)
     : ([
       {
-        imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Ryoshu/Identities/Blade_of_the_House_of_Spiders/10415_gacksung.webp`,
+        imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Outis/Identities/The_House_of_Spiders_The_Middle_Nursefather/11115_gacksung.webp`,
         spanText: "",
-        headingText: "자유로워질 수 없어. 이[거미줄](을)를 끊어내지 않고서는…",
-        realeasedText: "거미집의 검 료슈 추가",
-        linkPath: "/identity/191",
+        headingText: "딸램! 엄마가 말했지? 마음에 안 드는 거 있음! 언제든 말하라고!",
+        realeasedText: "거미집 중지 아비 오티스 추가",
+        linkPath: "/identity/192",
         linkText: "인격 정보 바로가기",
       },
     ] as const);
