@@ -153,8 +153,7 @@ const TopTitleAndThumnailList = () => {
           ? result
           : result.list ?? [];
 
-        // API 규칙: last === false이면 마지막 페이지, 빈 리스트도 마지막으로 간주
-        const isLast = result.last === false || list.length === 0;
+        const isLast = list.length < PAGE_SIZE;
         setIsLastPage(isLast);
 
         if (page === 0) {
@@ -289,4 +288,3 @@ const TopTitleAndThumnailList = () => {
 };
 
 export default TopTitleAndThumnailList;
-

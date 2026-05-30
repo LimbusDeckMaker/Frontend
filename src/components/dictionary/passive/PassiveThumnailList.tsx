@@ -13,6 +13,8 @@ import { ApiError } from "@/interfaces/apiError";
 import PassiveThumbnailCard from "./PassiveThumnailCard";
 import { Input } from "@/ui/Input/Input";
 
+const PAGE_SIZE = 8;
+
 interface FilterModalProps {
   openFilter: boolean;
   setOpenFilter: React.Dispatch<React.SetStateAction<boolean>>;
@@ -114,21 +116,17 @@ const PassiveThumbnailList: React.FC = () => {
     const fetchPage = async () => {
       setIsLoading(true);
       try {
-        // size=15, page는 0부터 시작
         const result = await getPassivePaginated({
           ...options,
-          size: 8,
+          size: PAGE_SIZE,
           page,
         });
         const list: PassiveData[] = Array.isArray(result)
           ? result
           : (result.list ?? []);
 
-        if (result.last === false) {
-          setIsLastPage(true);
-        } else {
-          setIsLastPage(false);
-        }
+        const isLast = list.length < PAGE_SIZE;
+        setIsLastPage(isLast);
 
         if (page === 0) {
           setData(list);
