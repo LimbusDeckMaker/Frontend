@@ -11,8 +11,9 @@ import {
 import MyIdentityCard from "./MyIdentityCard";
 import { Button, Tooltip } from "@material-tailwind/react";
 import { Identity } from "@/interfaces/identity";
-import { useState } from "react";
-import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
+import { useRef, useState } from "react";
+import html2canvas from "html2canvas";
+import { FaCheckCircle, FaDownload, FaRegCircle } from "react-icons/fa";
 import sinnersData from "@/constants/sinners.json";
 
 interface ShowIdentityProps {
@@ -22,9 +23,12 @@ interface ShowIdentityProps {
 }
 
 const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
+  const captureRef = useRef<HTMLDivElement | null>(null);
+  const visibleResultRef = useRef<HTMLDivElement | null>(null);
   const [isLargeView, setIsLargeView] = useState(true);
   const [groupBySinner, setGroupBySinner] = useState(false);
   const [showOnlyThreeStar, setShowOnlyThreeStar] = useState(false);
+  const [isCapturing, setIsCapturing] = useState(false);
 
   const myRed = red.filter((item) => mine.includes(item));
   const myOrange = orange.filter((item) => mine.includes(item));
@@ -88,20 +92,195 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
   const filteredPurple = getFilteredIdentities(myPurple, purple);
   const filteredEtc = getFilteredIdentities(myEtc, etc);
 
+  const waitForImages = async (container: HTMLElement) => {
+    const images = Array.from(container.querySelectorAll("img"));
+
+    await Promise.all(
+      images.map((image) => {
+        image.loading = "eager";
+
+        if (image.complete && image.naturalWidth > 0) return Promise.resolve();
+
+        return new Promise<void>((resolve) => {
+          const timeoutId = window.setTimeout(resolve, 5000);
+          const finish = () => {
+            window.clearTimeout(timeoutId);
+            resolve();
+          };
+
+          image.onload = finish;
+          image.onerror = finish;
+        });
+      })
+    );
+  };
+
+  const downloadScreenshot = async () => {
+    if (!captureRef.current) return;
+
+    setIsCapturing(true);
+
+    try {
+      if (visibleResultRef.current) {
+        captureRef.current.style.width = `${visibleResultRef.current.offsetWidth}px`;
+      }
+
+      await document.fonts?.ready;
+      await waitForImages(captureRef.current);
+
+      const canvas = await html2canvas(captureRef.current, {
+        allowTaint: false,
+        backgroundColor: "#170C0A",
+        imageTimeout: 15000,
+        logging: false,
+        scale: Math.min(window.devicePixelRatio || 1, 2),
+        useCORS: true,
+      });
+
+      const blob = await new Promise<Blob | null>((resolve) => {
+        canvas.toBlob(resolve, "image/png");
+      });
+
+      if (!blob) {
+        throw new Error("이미지 생성에 실패했습니다.");
+      }
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `limbus-deck-${new Date().toISOString().slice(0, 10)}.png`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error("스크린샷 저장 실패:", error);
+      alert("스크린샷 저장에 실패했습니다. 잠시 후 다시 시도해주세요.");
+    } finally {
+      setIsCapturing(false);
+    }
+  };
+
+  const renderIdentitySections = (
+    sectionIsLargeView: boolean,
+    captureMode = false
+  ) =>
+    !groupBySinner ? (
+      <>
+        {filteredRed.length > 0 && (
+          <MyIdentityCard
+            identities={filteredRed}
+            title="화상"
+            color="border-res-red"
+            isLargeView={sectionIsLargeView}
+            groupingType="keyword"
+            sinnerImagePosition="top-right"
+            captureMode={captureMode}
+          />
+        )}
+        {filteredOrange.length > 0 && (
+          <MyIdentityCard
+            identities={filteredOrange}
+            title="출혈"
+            color="border-res-orange"
+            isLargeView={sectionIsLargeView}
+            groupingType="keyword"
+            sinnerImagePosition="top-right"
+            captureMode={captureMode}
+          />
+        )}
+        {filteredYellow.length > 0 && (
+          <MyIdentityCard
+            identities={filteredYellow}
+            title="진동"
+            color="border-res-yellow"
+            isLargeView={sectionIsLargeView}
+            groupingType="keyword"
+            sinnerImagePosition="top-right"
+            captureMode={captureMode}
+          />
+        )}
+        {filteredGreen.length > 0 && (
+          <MyIdentityCard
+            identities={filteredGreen}
+            title="파열"
+            color="border-res-green"
+            isLargeView={sectionIsLargeView}
+            groupingType="keyword"
+            sinnerImagePosition="top-right"
+            captureMode={captureMode}
+          />
+        )}
+        {filteredBlue.length > 0 && (
+          <MyIdentityCard
+            identities={filteredBlue}
+            title="침잠"
+            color="border-res-blue"
+            isLargeView={sectionIsLargeView}
+            groupingType="keyword"
+            sinnerImagePosition="top-right"
+            captureMode={captureMode}
+          />
+        )}
+        {filteredNavy.length > 0 && (
+          <MyIdentityCard
+            identities={filteredNavy}
+            title="호흡"
+            color="border-res-navy"
+            isLargeView={sectionIsLargeView}
+            groupingType="keyword"
+            sinnerImagePosition="top-right"
+            captureMode={captureMode}
+          />
+        )}
+        {filteredPurple.length > 0 && (
+          <MyIdentityCard
+            identities={filteredPurple}
+            title="충전"
+            color="border-res-purple"
+            isLargeView={sectionIsLargeView}
+            groupingType="keyword"
+            sinnerImagePosition="top-right"
+            captureMode={captureMode}
+          />
+        )}
+        {filteredEtc.length > 0 && (
+          <MyIdentityCard
+            identities={filteredEtc}
+            title="기타"
+            color="border-black"
+            isLargeView={sectionIsLargeView}
+            groupingType="keyword"
+            sinnerImagePosition="top-right"
+            captureMode={captureMode}
+          />
+        )}
+      </>
+    ) : (
+      <>
+        {sinnersData.map((sinner) => {
+          const sinnerIdentities = getSinnerIdentities(sinner.name);
+          if (sinnerIdentities.length === 0) return null;
+          return (
+            <MyIdentityCard
+              key={sinner.name}
+              identities={sinnerIdentities}
+              title={sinner.name}
+              color=""
+              isLargeView={sectionIsLargeView}
+              groupingType="sinner"
+              sinnerImagePosition="none"
+              captureMode={captureMode}
+            />
+          );
+        })}
+      </>
+    );
+
   return (
     <div>
       <p className="font-sans text-primary-200 text-xs md:text-sm mb-10 ">
-        ※데스크탑 스크린샷 적용 법: F12 (개발자 모드) -&gt; Ctrl + Shift + P
-        -&gt; <span className="font-bold">Capture full size screenshot</span>{" "}
-        선택
-        <br />
-        ※갤럭시 스크린샷 적용 법: 볼륨 버튼 + 전원 버튼 동시 클릭 -&gt;{" "}
-        <span className="font-bold">아래 화살표 모양 버튼 클릭</span>
-        <br />
-        ※아이폰 스크린샷 적용 법: 사파리 -&gt; 볼륨(홈) 버튼 + 전원 버튼 동시
-        클릭 -&gt; 미리보기 선택 -&gt;{" "}
-        <span className="font-bold">전체 페이지 선택</span>
-        <br />
+        ※스크린샷 버튼을 누르면 현재 분류 결과가 PNG 이미지로 저장됩니다.
       </p>
 
       <div className="flex justify-end items-center md:hidden">
@@ -129,6 +308,17 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
         </Tooltip>
       </div>
       <div className="flex flex-wrap justify-end items-center mt-3 mb-6 gap-3">
+        <Button
+          className="min-w-[96px] flex gap-2 items-center justify-center bg-primary-300 px-1 md:px-2 py-1 font-sansLight text-sm md:text-base text-primary-100 hover:bg-primary-200 rounded disabled:opacity-60"
+          placeholder={undefined}
+          disabled={isCapturing}
+          onClick={downloadScreenshot}
+        >
+          <FaDownload className="text-primary-100" />
+          <p className="font-sansLight text-primary-100 text-sm text-center">
+            <span>{isCapturing ? "저장 중" : "스크린샷"}</span>
+          </p>
+        </Button>
         <Button
           className="min-w-[80px] flex gap-2 items-center justify-center bg-primary-300 px-1 md:px-2 py-1 font-sansLight text-sm md:text-base text-primary-100 hover:bg-primary-200 rounded"
           placeholder={undefined}
@@ -209,108 +399,16 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
         </div>
       </div>
 
-      {!groupBySinner ? (
-        <>
-          {filteredRed.length > 0 && (
-            <MyIdentityCard
-              identities={filteredRed}
-              title="화상"
-              color="border-res-red"
-              isLargeView={isLargeView}
-              groupingType="keyword"
-              sinnerImagePosition="top-right"
-            />
-          )}
-          {filteredOrange.length > 0 && (
-            <MyIdentityCard
-              identities={filteredOrange}
-              title="출혈"
-              color="border-res-orange"
-              isLargeView={isLargeView}
-              groupingType="keyword"
-              sinnerImagePosition="top-right"
-            />
-          )}
-          {filteredYellow.length > 0 && (
-            <MyIdentityCard
-              identities={filteredYellow}
-              title="진동"
-              color="border-res-yellow"
-              isLargeView={isLargeView}
-              groupingType="keyword"
-              sinnerImagePosition="top-right"
-            />
-          )}
-          {filteredGreen.length > 0 && (
-            <MyIdentityCard
-              identities={filteredGreen}
-              title="파열"
-              color="border-res-green"
-              isLargeView={isLargeView}
-              groupingType="keyword"
-              sinnerImagePosition="top-right"
-            />
-          )}
-          {filteredBlue.length > 0 && (
-            <MyIdentityCard
-              identities={filteredBlue}
-              title="침잠"
-              color="border-res-blue"
-              isLargeView={isLargeView}
-              groupingType="keyword"
-              sinnerImagePosition="top-right"
-            />
-          )}
-          {filteredNavy.length > 0 && (
-            <MyIdentityCard
-              identities={filteredNavy}
-              title="호흡"
-              color="border-res-navy"
-              isLargeView={isLargeView}
-              groupingType="keyword"
-              sinnerImagePosition="top-right"
-            />
-          )}
-          {filteredPurple.length > 0 && (
-            <MyIdentityCard
-              identities={filteredPurple}
-              title="충전"
-              color="border-res-purple"
-              isLargeView={isLargeView}
-              groupingType="keyword"
-              sinnerImagePosition="top-right"
-            />
-          )}
-          {filteredEtc.length > 0 && (
-            <MyIdentityCard
-              identities={filteredEtc}
-              title="기타"
-              color="border-black"
-              isLargeView={isLargeView}
-              groupingType="keyword"
-              sinnerImagePosition="top-right"
-            />
-          )}
-        </>
-      ) : (
-        <>
-          {sinnersData.map((sinner) => {
-            const sinnerIdentities = getSinnerIdentities(sinner.name);
-            if (sinnerIdentities.length === 0) return null;
-            return (
-              <MyIdentityCard
-                key={sinner.name}
-                identities={sinnerIdentities}
-                title={sinner.name}
-                color=""
-                isLargeView={isLargeView}
-                groupingType="sinner"
-                sinnerImagePosition="none"
-              />
-            );
-          })}
-        </>
-      )}
+      <div ref={visibleResultRef} className="bg-primary-500 p-1">
+        {renderIdentitySections(isLargeView)}
+      </div>
+      <div
+        ref={captureRef}
+        className="fixed left-[-10000px] top-0 bg-primary-500 p-1 pointer-events-none"
+        aria-hidden="true"
+      >
+        {renderIdentitySections(false, true)}
+      </div>
       <div className="text-right mt-4 mb-2 mr-2">
         <span
           className="text-primary-300 underline cursor-pointer"

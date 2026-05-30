@@ -11,6 +11,7 @@ interface MyIdentityCardProps {
   isLargeView?: boolean;
   groupingType: "keyword" | "sinner"; // Add new prop
   sinnerImagePosition?: "top-right" | "bottom-right" | "none";
+  captureMode?: boolean;
 }
 
 const MyIdentityCard = ({
@@ -19,6 +20,7 @@ const MyIdentityCard = ({
   isLargeView,
   groupingType,
   sinnerImagePosition,
+  captureMode,
 }: MyIdentityCardProps) => {
   let imageSrc = "";
   if (groupingType === "keyword" && title !== "기타") {
@@ -60,6 +62,7 @@ const MyIdentityCard = ({
               identity={identity}
               groupingType={groupingType}
               sinnerImagePosition={sinnerImagePosition}
+              captureMode={captureMode}
             />
           )
         )}
