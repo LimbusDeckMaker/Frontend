@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Identity } from "@/interfaces/identity";
 import sinnersData from "@/constants/sinners.json";
+import { toImageProxyUrl } from "@/utils/imageProxy";
 import {
   red,
   orange,
@@ -18,6 +19,7 @@ interface IdentityCardProps {
   groupingType?: "keyword" | "sinner";
   forceBorder?: boolean;
   sinnerImagePosition?: "top-right" | "bottom-right" | "none";
+  captureMode?: boolean;
 }
 
 const keywordCategories = {
@@ -37,6 +39,7 @@ const IdentityCard = ({
   groupingType = "keyword",
   forceBorder = false,
   sinnerImagePosition,
+  captureMode = false,
 }: IdentityCardProps) => {
   const gradeBorderColor: { [key: string]: string } = {
     "2": "border-red-700",
@@ -114,17 +117,15 @@ const IdentityCard = ({
 
         return (
           <div
-            className={`relative w-full h-full rounded-xl overflow-hidden group ${
-              isSelected ? "" : "opacity-50"
-            } ${borderClass} transition-all duration-300`}
+            className={`relative w-full h-full rounded-xl overflow-hidden group ${isSelected ? "" : "opacity-50"
+              } ${borderClass} transition-all duration-300`}
           >
             <Image
-              src={identity.beforeImage.trimEnd()}
+              src={toImageProxyUrl(identity.beforeImage)}
               alt={identity.name}
               fill
-              className={`object-contain scale-150 ${
-                isSelected ? "" : "grayscale"
-              }`}
+              className={`object-contain scale-150 ${isSelected ? "" : "grayscale"
+                }`}
               sizes="130px"
               priority={false}
             />
@@ -164,28 +165,32 @@ const IdentityCard = ({
       })()
     ) : (
       <div
-        className={`relative w-full h-full rounded-xl overflow-hidden ${
-          isSelected ? "" : "opacity-50"
-        } ${borderClass}`}
+        className={`relative w-full h-full rounded-xl overflow-hidden ${isSelected ? "" : "opacity-50"
+          } ${borderClass}`}
       >
         <Image
-          src={identity.beforeImage.trimEnd()}
+          src={toImageProxyUrl(identity.beforeImage)}
           alt={identity.name}
           fill
-          className={`object-contain scale-150 ${
-            isSelected ? "" : "grayscale"
-          }`}
+          className={`object-contain scale-150 ${isSelected ? "" : "grayscale"
+            }`}
           sizes="130px"
           priority={false}
         />
         {sinnerImageElement}
         <div className="absolute inset-0 bg-black/10" />
 
-        <div className="absolute bottom-0 left-0 right-0 z-10 bg-primary-400 px-[1px] py-[2px]">
+        <div
+          className={
+            captureMode
+              ? "absolute bottom-0 left-0 right-0 z-10 bg-primary-400 px-[2px] py-[2px]"
+              : "absolute bottom-0 left-0 right-0 z-10 bg-primary-400 px-[1px] py-[2px]"
+          }
+        >
           <span
-            className={`block text-sm leading-tight tracking-tight break-keep text-center font-sans ${
-              isSelected ? "text-primary-100" : "text-primary-200"
-            }`}
+            className={`block ${captureMode ? " -translate-y-2 text-xs leading-[1.35]" : "text-sm leading-tight"
+              } tracking-tight break-keep text-center font-sans ${isSelected ? "text-primary-100" : "text-primary-200"
+              }`}
           >
             {identity.name}
           </span>
