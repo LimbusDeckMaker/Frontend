@@ -15,7 +15,7 @@ import { signIn, signOut, useSession } from "next-auth/react";
 const Header = () => {
   const [openNav, setOpenNav] = useState(false);
   const location = useRouter();
-  const { data: session } = useSession();
+  const { data: session, status } = useSession();
   const user = session?.user;
 
   // 데스크탑으로 리사이즈 시 자동 닫기
@@ -59,8 +59,10 @@ const Header = () => {
               단테의 빵과 수프
             </Typography>
 
-            {user ? (
-              <div className="flex items-center gap-[7px] bg-primary-450 rounded-[5px] px-2 py-1">
+            {status === "loading" ? (
+              <div className="h-9 w-[120px]" aria-hidden />
+            ) : user ? (
+              <div className="flex items-center gap-[7px] bg-primary-450 rounded-[5px] px-2 h-9">
                 <div className="flex items-center justify-center rounded-full">
                   {user.image ? (
                     <Image
@@ -78,7 +80,7 @@ const Header = () => {
                 </div>
                 <Button
                   size="sm"
-                  className="bg-primary-450 text-primary-300 font-sansBold text-xl"
+                  className="bg-primary-450 text-primary-300 font-sansBold text-base md:text-xl"
                   onClick={() => signOut()}
                 >
                   <span className="mt-1">로그아웃</span>
@@ -87,7 +89,7 @@ const Header = () => {
             ) : (
               <Button
                 size="sm"
-                className="bg-primary-450 text-primary-300 font-sansBold text-xl  [&_svg]:size-6 px-3"
+                className="bg-primary-450 text-primary-300 font-sansBold text-base md:text-xl [&_svg]:size-6 px-3"
                 onClick={() => signIn("discord")}
               >
                 <FaDiscord />
