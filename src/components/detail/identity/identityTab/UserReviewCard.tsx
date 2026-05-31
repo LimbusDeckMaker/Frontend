@@ -24,7 +24,7 @@ const filterProfanity = (text: string): string => {
   for (const word of profanityWords) {
     const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const regex = new RegExp(escaped, "gi");
-    result = result.replace(regex, (match) => "♥" + match.slice(1));
+    result = result.replace(regex, (match) => "!@#" + match.slice(1));
   }
   return result;
 };
@@ -109,7 +109,7 @@ const UserReviewCard = ({ post, onLikeToggle }: UserReviewCardProps) => {
             <button
               type="button"
               onClick={() => setReportDialogOpen(true)}
-              className="flex font-roboto items-center leading-none text-xs sm:text-sm text-primary-200 hover:bg-primary-500 px-2 py-1 rounded bg-primary-450 disabled:opacity-50"
+              className="flex font-roboto items-center leading-none text-xs sm:text-sm text-primary-200 hover:bg-primary-300 hover:text-primary-100 px-2 py-1 rounded bg-primary-450 disabled:opacity-50"
             >
               신고
             </button>

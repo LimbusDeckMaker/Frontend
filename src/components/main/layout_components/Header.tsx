@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { Navbar, Typography, IconButton } from "@material-tailwind/react";
-import { Button } from "@/ui/Button/Button";
+import { Button } from "@/ui/button";
 import { FaDiscord } from "react-icons/fa";
 import { HiMenuAlt3, HiOutlineX } from "react-icons/hi";
 import Link from "next/link";
@@ -60,39 +60,39 @@ const Header = () => {
             </Typography>
 
             {user ? (
-              <div className="flex items-center gap-2">
-                {user.image ? (
-                  <Image
-                    src={user.image}
-                    alt={user.name ?? ""}
-                    width={28}
-                    height={28}
-                    className="rounded-full"
-                  />
-                ) : (
-                  <div className="w-7 h-7 rounded-full bg-primary-300 flex items-center justify-center text-xs text-primary-100 font-bold">
-                    {user.name?.[0]?.toUpperCase() ?? "?"}
-                  </div>
-                )}
-                <span className="text-primary-200 text-sm hidden sm:block">
-                  {user.name}
-                </span>
+              <div className="flex items-center gap-[7px] bg-primary-450 rounded-[5px] px-2 py-1">
+                <div className="flex items-center justify-center rounded-full">
+                  {user.image ? (
+                    <Image
+                      src={user.image}
+                      alt={user.name ?? ""}
+                      width={28}
+                      height={28}
+                      className="rounded-full"
+                    />
+                  ) : (
+                    <div className="w-7 h-7  bg-primary-300 flex items-center justify-center text-xs text-primary-100 font-bold">
+                      {user.name?.[0]?.toUpperCase() ?? "?"}
+                    </div>
+                  )}
+                </div>
                 <Button
-                  size="mb-small"
-                  className="bg-primary-450 text-primary-300 font-bold"
+                  size="sm"
+                  className="bg-primary-450 text-primary-300 font-sansBold text-xl"
                   onClick={() => signOut()}
                 >
-                  로그아웃
+                  <span className="mt-1">로그아웃</span>
                 </Button>
               </div>
             ) : (
               <Button
-                size="mb-small"
-                className="bg-primary-450 text-primary-300 font-bold"
-                leftIcon={<FaDiscord />}
+                size="sm"
+                className="bg-primary-450 text-primary-300 font-sansBold text-xl  [&_svg]:size-6 px-3"
                 onClick={() => signIn("discord")}
               >
-                로그인
+                <FaDiscord />
+                <span className="mt-1">로그인</span>
+
               </Button>
             )}
           </div>
