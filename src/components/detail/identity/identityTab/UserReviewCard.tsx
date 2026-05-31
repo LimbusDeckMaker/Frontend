@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { useSession, signIn } from "next-auth/react";
 import { FaThumbsUp, FaRegThumbsUp, FaCheck, FaTimes } from "react-icons/fa";
 import { toast } from "react-toastify";
 import type { Post } from "@/types/index";
@@ -44,22 +45,44 @@ const formatDate = (date: string) =>
     .replace(/\.$/, "");
 
 const UserReviewCard = ({ post, onLikeToggle }: UserReviewCardProps) => {
+  const { status } = useSession();
   const [liking, setLiking] = useState(false);
   const [reporting, setReporting] = useState(false);
   const [reportDialogOpen, setReportDialogOpen] = useState(false);
 
+  const promptLogin = () => {
+    toast.info("로그인 후 이용할 수 있어요.");
+    signIn("discord");
+  };
+
   const handleLike = async () => {
     if (liking) return;
+    // 미로그인 가드
+    if (status !== "authenticated") {
+      promptLogin();
+      return;
+    }
     setLiking(true);
     try {
       const res = await fetch(`/api/posts/${post.id}/like`, { method: "POST" });
       if (res.ok) {
         const { likes, isLiked } = await res.json();
         onLikeToggle?.(post.id, likes, isLiked);
+      } else if (res.status === 401) {
+        promptLogin();
       }
     } finally {
       setLiking(false);
     }
+  };
+
+  const handleReportClick = () => {
+    // 미로그인 가드: 신고 다이얼로그를 열기 전에 로그인 유도
+    if (status !== "authenticated") {
+      promptLogin();
+      return;
+    }
+    setReportDialogOpen(true);
   };
 
   const confirmReport = async () => {
@@ -69,6 +92,8 @@ const UserReviewCard = ({ post, onLikeToggle }: UserReviewCardProps) => {
       const res = await fetch(`/api/posts/${post.id}/report`, { method: "POST" });
       if (res.ok) {
         toast.success("해당 댓글이 신고 되었습니다.");
+      } else if (res.status === 401) {
+        promptLogin();
       } else {
         toast.error("신고 처리에 실패했습니다.");
       }
@@ -108,7 +133,7 @@ const UserReviewCard = ({ post, onLikeToggle }: UserReviewCardProps) => {
             </div>
             <button
               type="button"
-              onClick={() => setReportDialogOpen(true)}
+              onClick={handleReportClick}
               className="flex font-roboto items-center leading-none text-xs sm:text-sm text-primary-200 hover:bg-primary-300 hover:text-primary-100 px-2 py-1 rounded bg-primary-450 disabled:opacity-50"
             >
               신고

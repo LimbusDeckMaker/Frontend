@@ -227,7 +227,12 @@ const IdentityTabs = () => {
                       ))}
                     {value === "유저 평가" && (
                       <div className="flex flex-col gap-2.5 sm:gap-[15px] px-2 sm:px-3 py-2">
-                        <ReviewInput identityId={numericId} onPosted={fetchPosts} />
+                        <ReviewInput
+                          identityId={numericId}
+                          onPosted={(post) =>
+                            setPosts((prev) => [post, ...prev])
+                          }
+                        />
                         {posts.length === 0 ? (
                           <p className="text-primary-200 text-center text-sm py-4">
                             아직 리뷰가 없습니다. 첫 번째 리뷰를 남겨보세요!
@@ -269,7 +274,10 @@ const IdentityTabs = () => {
 
 const menu = ["스킬", "패시브", "키워드", "유저 평가"]; // 인격사용법 - 일단 숨김
 
-/** TabsBody에 key를 주입해 탭 전환 시 애니메이션 상태를 초기화 (빠른 탭 전환 시 꼬임 방지) */
+/**
+ * TabsBody에 key(=활성 탭)를 주입해 탭 전환마다 깔끔하게 리마운트한다.
+ * 0.5초 전환 애니메이션 중 패널이 겹치며 생기는 "빠른 탭 전환 꼬임"을 방지한다.
+ */
 const TabsBodyWithKey = ({
   children,
   ...props

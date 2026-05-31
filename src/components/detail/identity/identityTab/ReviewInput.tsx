@@ -1,17 +1,32 @@
 "use client";
 
 import { useState } from "react";
+import { useSession, signIn } from "next-auth/react";
+import { toast } from "react-toastify";
+import type { Post } from "@/types/index";
 
 interface ReviewInputProps {
   identityId: number;
-  onPosted: () => void;
+  onPosted: (post: Post) => void;
 }
 
 const ReviewInput = ({ identityId, onPosted }: ReviewInputProps) => {
+  const { status } = useSession();
   const [value, setValue] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
+  const promptLogin = () => {
+    toast.info("로그인 후 이용할 수 있어요.");
+    signIn("discord");
+  };
+
   const handleSubmit = async () => {
+    // 미로그인 가드: API 호출 없이 로그인 유도
+    if (status !== "authenticated") {
+      promptLogin();
+      return;
+    }
+
     if (!value.trim()) return;
 
     setSubmitting(true);
@@ -22,8 +37,16 @@ const ReviewInput = ({ identityId, onPosted }: ReviewInputProps) => {
         body: JSON.stringify({ content: value.trim(), identity_id: identityId }),
       });
       if (res.ok) {
+        // 서버 목록 캐시는 stale-while-revalidate 라 즉시 최신이 아니므로,
+        // 생성 응답(Post)을 그대로 목록에 반영해 작성자에게 바로 보이게 한다.
+        const post: Post = await res.json();
         setValue("");
-        onPosted();
+        onPosted(post);
+      } else if (res.status === 401) {
+        // 세션 만료 등으로 클라 가드를 통과한 경우의 2차 방어
+        promptLogin();
+      } else {
+        toast.error("게시에 실패했습니다.");
       }
     } finally {
       setSubmitting(false);
