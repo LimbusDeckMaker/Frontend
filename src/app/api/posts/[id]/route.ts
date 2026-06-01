@@ -3,6 +3,7 @@ import { revalidateTag } from "next/cache";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
 import { identityBoardTag } from "@/lib/board-cache";
+import { isAdmin } from "@/constants/adminIds";
 
 const MAX_CONTENT_LENGTH = 300;
 
@@ -84,12 +85,20 @@ export async function DELETE(_req: NextRequest, { params }: Params) {
   }
 
   try {
+    // 관리자는 모든 리뷰를, 일반 사용자는 본인 리뷰만 삭제할 수 있다.
     // 좋아요/신고는 ON DELETE CASCADE 로 함께 삭제됨
-    const { rows } = await db.query<{ identity_id: string }>(
-      `DELETE FROM identity_board WHERE id = $1 AND discord_id = $2
-       RETURNING identity_id`,
-      [boardId, session.user.id]
-    );
+    const admin = isAdmin(session.user.id);
+    const { rows } = admin
+      ? await db.query<{ identity_id: string }>(
+          `DELETE FROM identity_board WHERE id = $1
+           RETURNING identity_id`,
+          [boardId]
+        )
+      : await db.query<{ identity_id: string }>(
+          `DELETE FROM identity_board WHERE id = $1 AND discord_id = $2
+           RETURNING identity_id`,
+          [boardId, session.user.id]
+        );
 
     if (rows.length === 0) {
       const exists = await db.query(

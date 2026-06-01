@@ -11,7 +11,7 @@ import {
 } from "@material-tailwind/react";
 import Image from "next/image";
 import { useParams } from "next/navigation";
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useMemo } from "react";
 import useStore from "@/zustand/store";
 import SyncButton from "./syncButton";
 import SortOrderButton, { type SortOrder } from "./sortOrderButton";
@@ -63,6 +63,18 @@ const IdentityTabs = () => {
   useEffect(() => {
     fetchPosts();
   }, [fetchPosts]);
+
+  // 인기순: like 수 내림차순(동률이면 최신순) / 최신순: 작성일 내림차순
+  const sortedPosts = useMemo(() => {
+    return [...posts].sort((a, b) => {
+      if (sortOrder === "인기순" && b.likes !== a.likes) {
+        return b.likes - a.likes;
+      }
+      return (
+        new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+      );
+    });
+  }, [posts, sortOrder]);
 
   const {
     data: identityData,
@@ -238,19 +250,26 @@ const IdentityTabs = () => {
                             아직 리뷰가 없습니다. 첫 번째 리뷰를 남겨보세요!
                           </p>
                         ) : (
-                          posts.map((post) => (
-                            <UserReviewCard
-                              key={post.id}
-                              post={post}
-                              onLikeToggle={(toggledId, likes, isLiked) =>
-                                setPosts((prev) =>
-                                  prev.map((p) =>
-                                    p.id === toggledId ? { ...p, likes, isLiked } : p
+                          <div className="flex flex-col gap-2.5 sm:gap-[15px] max-h-[630px] overflow-y-auto pr-1 scrollbar-primary">
+                            {sortedPosts.map((post) => (
+                              <UserReviewCard
+                                key={post.id}
+                                post={post}
+                                onLikeToggle={(toggledId, likes, isLiked) =>
+                                  setPosts((prev) =>
+                                    prev.map((p) =>
+                                      p.id === toggledId ? { ...p, likes, isLiked } : p
+                                    )
                                   )
-                                )
-                              }
-                            />
-                          ))
+                                }
+                                onDeleted={(deletedId) =>
+                                  setPosts((prev) =>
+                                    prev.filter((p) => p.id !== deletedId)
+                                  )
+                                }
+                              />
+                            ))}
+                          </div>
                         )}
                       </div>
                     )}

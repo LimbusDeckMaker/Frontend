@@ -4,18 +4,20 @@ import Image from "next/image";
 import { useState } from "react";
 import { useSession, signIn } from "next-auth/react";
 import { FaThumbsUp, FaRegThumbsUp, FaCheck, FaTimes } from "react-icons/fa";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import type { Post } from "@/types/index";
 import profanityWords from "@/constants/profanity.json";
+import { isAdmin } from "@/constants/adminIds";
 import {
   Dialog,
   DialogContent,
   DialogTitle,
-} from "@/ui/dialog";
+} from "@/ui/Dialog";
 
 interface UserReviewCardProps {
   post: Post;
   onLikeToggle?: (id: string, likes: number, isLiked: boolean) => void;
+  onDeleted?: (id: string) => void;
 }
 
 const MAX_CONTENT_LENGTH = 300;
@@ -44,11 +46,14 @@ const formatDate = (date: string) =>
     .replace(/\. /g, ".")
     .replace(/\.$/, "");
 
-const UserReviewCard = ({ post, onLikeToggle }: UserReviewCardProps) => {
-  const { status } = useSession();
+const UserReviewCard = ({ post, onLikeToggle, onDeleted }: UserReviewCardProps) => {
+  const { data: session, status } = useSession();
+  const admin = isAdmin(session?.user?.id);
   const [liking, setLiking] = useState(false);
   const [reporting, setReporting] = useState(false);
   const [reportDialogOpen, setReportDialogOpen] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
 
   const promptLogin = () => {
     toast.info("로그인 후 이용할 수 있어요.");
@@ -68,6 +73,7 @@ const UserReviewCard = ({ post, onLikeToggle }: UserReviewCardProps) => {
       if (res.ok) {
         const { likes, isLiked } = await res.json();
         onLikeToggle?.(post.id, likes, isLiked);
+        toast.success(isLiked ? "추천했어요!" : "추천을 취소했어요.");
       } else if (res.status === 401) {
         promptLogin();
       }
@@ -105,8 +111,29 @@ const UserReviewCard = ({ post, onLikeToggle }: UserReviewCardProps) => {
     }
   };
 
+  const confirmDelete = async () => {
+    if (deleting) return;
+    setDeleting(true);
+    try {
+      const res = await fetch(`/api/posts/${post.id}`, { method: "DELETE" });
+      if (res.ok) {
+        toast.success("리뷰가 삭제되었습니다.");
+        onDeleted?.(post.id);
+      } else if (res.status === 401) {
+        promptLogin();
+      } else {
+        toast.error("삭제 처리에 실패했습니다.");
+      }
+    } catch {
+      toast.error("삭제 처리에 실패했습니다.");
+    } finally {
+      setDeleting(false);
+      setDeleteDialogOpen(false);
+    }
+  };
+
   return (
-    <div className="relative w-full h-[200px] rounded-[5px] overflow-hidden flex-shrink-0">
+    <div className="relative w-full min-h-[200px] rounded-[5px] overflow-hidden flex-shrink-0">
       {/* 그라디언트 오버레이 */}
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(58,39,22,1)_0%,rgba(58,39,22,0)_100%)]" />
 
@@ -167,6 +194,46 @@ const UserReviewCard = ({ post, onLikeToggle }: UserReviewCardProps) => {
                 </div>
               </DialogContent>
             </Dialog>
+            {admin && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setDeleteDialogOpen(true)}
+                  className="flex font-roboto items-center leading-none text-xs sm:text-sm text-primary-200 hover:bg-res-red hover:text-primary-100 px-2 py-1 rounded bg-primary-450 disabled:opacity-50"
+                >
+                  삭제
+                </button>
+                <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+                  <DialogContent className="w-[355px] h-[90px] bg-primary-500 p-[15px] border-none rounded-[3px]">
+                    <DialogTitle className="sr-only">댓글 삭제 확인</DialogTitle>
+                    <div className="flex flex-col h-full">
+                      <p className="text-center font-roboto text-primary-200 text-lx font-bold">
+                        해당 댓글을 삭제하겠습니까?
+                      </p>
+                      <div className="mt-auto self-end flex items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={confirmDelete}
+                          disabled={deleting}
+                          aria-label="확인"
+                          className="text-primary-100 hover:text-res-green disabled:opacity-50"
+                        >
+                          <FaCheck className="w-4 h-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setDeleteDialogOpen(false)}
+                          aria-label="취소"
+                          className="text-primary-100 hover:text-res-red"
+                        >
+                          <FaTimes className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  </DialogContent>
+                </Dialog>
+              </>
+            )}
           </div>
 
           {/* 좋아요 */}
@@ -192,7 +259,7 @@ const UserReviewCard = ({ post, onLikeToggle }: UserReviewCardProps) => {
         </div>
 
         {/* 리뷰 내용 */}
-        <p className="font-roboto font-normal text-white text-sm sm:text-base leading-[17px] sm:leading-[19px] line-clamp-2">
+        <p className="font-roboto font-normal text-white text-sm sm:text-base leading-[17px] sm:leading-[19px] whitespace-pre-wrap break-words py-2">
           {formatContent(post.content)}
         </p>
 

@@ -5,8 +5,7 @@ import Footer from "@/components/main/layout_components/Footer";
 import QueryProvider from "@/components/main/layout_components/QueryProvider";
 import AuthSessionProvider from "@/components/main/layout_components/AuthSessionProvider";
 
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { Toaster } from "@/ui/Sonner";
 import "./globals.css";
 import { GoogleAdSense } from "@/components/main/GoogleAdSense";
 import { GoogleAnalytics } from "@/components/main/GoogleAnalytics";
@@ -80,7 +79,7 @@ export default function RootLayout({
             <QueryProvider>{children}</QueryProvider>
           </Layout>
           <Footer />
-          <ToastContainer position="top-center" autoClose={2000} theme="dark" />
+          <Toaster />
         </AuthSessionProvider>
       </body>
       <GoogleAdSense />

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useSession, signIn } from "next-auth/react";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import type { Post } from "@/types/index";
 
 interface ReviewInputProps {
@@ -61,6 +61,7 @@ const ReviewInput = ({ identityId, onPosted }: ReviewInputProps) => {
           value={value}
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
+          maxLength={300}
           placeholder="리뷰를 입력하세요"
           className="w-full text-primary-200 font-sans text-sm sm:text-base leading-[21.8px] bg-transparent border-none outline-none placeholder-primary-200"
           disabled={submitting}

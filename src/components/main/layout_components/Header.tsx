@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { Navbar, Typography, IconButton } from "@material-tailwind/react";
-import { Button } from "@/ui/button";
+import { Button } from "@/ui/Button";
 import { FaDiscord } from "react-icons/fa";
 import { HiMenuAlt3, HiOutlineX } from "react-icons/hi";
 import Link from "next/link";
