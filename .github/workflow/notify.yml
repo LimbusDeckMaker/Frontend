@@ -1,0 +1,19 @@
+name: 디스코드 알림
+
+on:
+  schedule:
+    - cron: "0 0 * * 2" # 매주 화요일 UTC 00:00 = KST 09:00
+  workflow_dispatch: # 수동 테스트 버튼
+
+jobs:
+  send-message:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 이번 주 토요일 날짜 계산 후 전송
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: |
+          SATURDAY=$(date -d "next saturday" "+%m월 %d일" | sed 's/^0//;s/월 0/월 /')
+          curl -X POST "$DISCORD_WEBHOOK" \
+            -H "Content-Type: application/json" \
+            -d "{\"content\": \"${SATURDAY}(토요일) 8 p.m\"}"
