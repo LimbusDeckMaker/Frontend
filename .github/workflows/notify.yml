@@ -16,4 +16,4 @@ jobs:
           SATURDAY=$(date -d "next saturday" "+%m월 %d일" | sed 's/^0//;s/월 0/월 /')
           curl -X POST "$DISCORD_WEBHOOK" \
             -H "Content-Type: application/json" \
-            -d "{\"content\": \"${SATURDAY}(토요일) 8 p.m\"}"
+            -d "{\"content\": \"@everyone ${SATURDAY}(토요일) 8 p.m\"}"
