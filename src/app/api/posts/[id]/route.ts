@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
-import { identityBoardTag } from "@/lib/board-cache";
+import { reviewBoardTag } from "@/lib/board-cache";
 import { isAdmin } from "@/constants/adminIds";
 
 const MAX_CONTENT_LENGTH = 300;
@@ -37,17 +37,17 @@ export async function PATCH(req: NextRequest, { params }: Params) {
   try {
     // 본인 글만 수정 — 매칭 행이 없으면 존재하지 않거나 권한 없음
     const { rows } = await db.query(
-      `UPDATE identity_board
+      `UPDATE review_board
           SET content = $1, updated_dt = now()
         WHERE id = $2 AND discord_id = $3
-      RETURNING id, content, updated_dt, identity_id`,
+      RETURNING id, content, identity_id, target_type`,
       [content, boardId, session.user.id]
     );
 
     if (rows.length === 0) {
       // 글 존재 여부로 404/403 구분
       const exists = await db.query(
-        `SELECT 1 FROM identity_board WHERE id = $1`,
+        `SELECT 1 FROM review_board WHERE id = $1`,
         [boardId]
       );
       return NextResponse.json(
@@ -57,7 +57,7 @@ export async function PATCH(req: NextRequest, { params }: Params) {
     }
 
     // 수정된 본문이 목록에 반영되도록 캐시 무효화
-    revalidateTag(identityBoardTag(rows[0].identity_id), "max");
+    revalidateTag(reviewBoardTag(rows[0].target_type, rows[0].identity_id), "max");
 
     return NextResponse.json(
       { id: String(rows[0].id), content: rows[0].content },
@@ -71,7 +71,7 @@ export async function PATCH(req: NextRequest, { params }: Params) {
   }
 }
 
-// DELETE /api/posts/{id} — 리뷰 삭제 (작성자 본인만)
+// DELETE /api/posts/{id} — 리뷰 삭제 (작성자 본인 또는 관리자)
 export async function DELETE(_req: NextRequest, { params }: Params) {
   const session = await auth();
   if (!session?.user?.id) {
@@ -86,23 +86,23 @@ export async function DELETE(_req: NextRequest, { params }: Params) {
 
   try {
     // 관리자는 모든 리뷰를, 일반 사용자는 본인 리뷰만 삭제할 수 있다.
-    // 좋아요/신고는 ON DELETE CASCADE 로 함께 삭제됨
+    // 신고는 ON DELETE CASCADE 로 함께 삭제됨
     const admin = isAdmin(session.user.id);
     const { rows } = admin
-      ? await db.query<{ identity_id: string }>(
-          `DELETE FROM identity_board WHERE id = $1
-           RETURNING identity_id`,
+      ? await db.query<{ identity_id: string; target_type: string }>(
+          `DELETE FROM review_board WHERE id = $1
+           RETURNING identity_id, target_type`,
           [boardId]
         )
-      : await db.query<{ identity_id: string }>(
-          `DELETE FROM identity_board WHERE id = $1 AND discord_id = $2
-           RETURNING identity_id`,
+      : await db.query<{ identity_id: string; target_type: string }>(
+          `DELETE FROM review_board WHERE id = $1 AND discord_id = $2
+           RETURNING identity_id, target_type`,
           [boardId, session.user.id]
         );
 
     if (rows.length === 0) {
       const exists = await db.query(
-        `SELECT 1 FROM identity_board WHERE id = $1`,
+        `SELECT 1 FROM review_board WHERE id = $1`,
         [boardId]
       );
       return NextResponse.json(
@@ -112,7 +112,7 @@ export async function DELETE(_req: NextRequest, { params }: Params) {
     }
 
     // 삭제된 글이 목록에서 빠지도록 캐시 무효화
-    revalidateTag(identityBoardTag(rows[0].identity_id), "max");
+    revalidateTag(reviewBoardTag(rows[0].target_type, rows[0].identity_id), "max");
 
     return new NextResponse(null, { status: 204 });
   } catch (error) {

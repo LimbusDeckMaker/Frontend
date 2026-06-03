@@ -1,13 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useSession, signIn } from "next-auth/react";
 import { FaThumbsUp, FaRegThumbsUp, FaCheck, FaTimes } from "react-icons/fa";
 import { toast } from "sonner";
 import type { Post } from "@/types/index";
 import profanityWords from "@/constants/profanity.json";
 import { isAdmin } from "@/constants/adminIds";
+import { isReviewLiked, setReviewLiked } from "@/lib/reviewLikes";
 import {
   Dialog,
   DialogContent,
@@ -55,6 +56,19 @@ const UserReviewCard = ({ post, onLikeToggle, onDeleted }: UserReviewCardProps) 
   const [deleting, setDeleting] = useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
 
+  // 좋아요 여부는 서버가 모르므로 localStorage 로 판단(마운트 후 보정).
+  // 좋아요 수는 부모(post.likes)가 소스 — 토글 시 부모에 갱신을 알린다.
+  const [liked, setLiked] = useState(false);
+  const [likes, setLikes] = useState(post.likes);
+
+  useEffect(() => {
+    setLiked(isReviewLiked(post.id));
+  }, [post.id]);
+
+  useEffect(() => {
+    setLikes(post.likes);
+  }, [post.likes]);
+
   const promptLogin = () => {
     toast.info("로그인 후 이용할 수 있어요.");
     signIn("discord");
@@ -67,13 +81,21 @@ const UserReviewCard = ({ post, onLikeToggle, onDeleted }: UserReviewCardProps) 
       promptLogin();
       return;
     }
+    const next = !liked;
     setLiking(true);
     try {
-      const res = await fetch(`/api/posts/${post.id}/like`, { method: "POST" });
+      const res = await fetch(`/api/posts/${post.id}/like`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ like: next }),
+      });
       if (res.ok) {
-        const { likes, isLiked } = await res.json();
-        onLikeToggle?.(post.id, likes, isLiked);
-        toast.success(isLiked ? "추천했어요!" : "추천을 취소했어요.");
+        const { likes: newLikes } = await res.json();
+        setReviewLiked(post.id, next);
+        setLiked(next);
+        setLikes(newLikes);
+        onLikeToggle?.(post.id, newLikes, next);
+        toast.success(next ? "추천했어요!" : "추천을 취소했어요.");
       } else if (res.status === 401) {
         promptLogin();
       }
@@ -242,14 +264,14 @@ const UserReviewCard = ({ post, onLikeToggle, onDeleted }: UserReviewCardProps) 
               type="button"
               onClick={handleLike}
               disabled={liking}
-              aria-pressed={post.isLiked}
+              aria-pressed={liked}
               aria-label="좋아요"
               className="flex items-center gap-1.5 sm:gap-2.5 disabled:opacity-50"
             >
               <span className="font-roboto text-primary-200 text-sm sm:text-[19px] text-right leading-[21px] whitespace-nowrap">
-                {post.likes}
+                {likes}
               </span>
-              {post.isLiked ? (
+              {liked ? (
                 <FaThumbsUp className="text-primary-200 text-xl sm:text-2xl flex-shrink-0" />
               ) : (
                 <FaRegThumbsUp className="text-primary-200 text-xl sm:text-2xl flex-shrink-0" />

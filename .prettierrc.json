@@ -9,5 +9,6 @@
   "arrowParens": "always",
   "endOfLine": "lf",
   "proseWrap": "preserve",
-  "htmlWhitespaceSensitivity": "css"
+  "htmlWhitespaceSensitivity": "css",
+  "plugins": ["prettier-plugin-tailwindcss"]
 }

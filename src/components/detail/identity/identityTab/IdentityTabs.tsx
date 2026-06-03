@@ -11,15 +11,13 @@ import {
 } from "@material-tailwind/react";
 import Image from "next/image";
 import { useParams } from "next/navigation";
-import { useEffect, useState, useCallback, useMemo } from "react";
+import { useEffect, useState } from "react";
 import useStore from "@/zustand/store";
 import SyncButton from "./syncButton";
 import SortOrderButton, { type SortOrder } from "./sortOrderButton";
-import UserReviewCard from "./UserReviewCard";
-import ReviewInput from "./ReviewInput";
+import UserReviewSection from "@/components/detail/review/UserReviewSection";
 import { useQuery } from "@tanstack/react-query";
 import { getIdentityDetail } from "@/api/detailAPI";
-import type { Post } from "@/types/index";
 import IdentityInfoBox from "@/components/detail/identity/IdentityBox/IdentityInfoBox";
 import IdentitySkills from "@/components/detail/identity/IdentitySkills";
 import IdentityPassive from "@/components/detail/identity/IdentityPassive";
@@ -36,7 +34,6 @@ const STALE_MS = 24 * 60 * 60 * 1000; // 24시간
 const IdentityTabs = () => {
   const setSynchronization = useStore((state) => state.setSynchronizationState);
   const [sortOrder, setSortOrder] = useState<SortOrder>("인기순");
-  const [posts, setPosts] = useState<Post[]>([]);
 
   useEffect(() => {
     return () => {
@@ -53,28 +50,6 @@ const IdentityTabs = () => {
         : undefined;
   const numericId = idParam != null ? Number(idParam) : NaN;
   const idValid = Number.isFinite(numericId);
-
-  const fetchPosts = useCallback(async () => {
-    if (!idValid) return;
-    const res = await fetch(`/api/posts?identity_id=${numericId}`);
-    if (res.ok) setPosts(await res.json());
-  }, [numericId, idValid]);
-
-  useEffect(() => {
-    fetchPosts();
-  }, [fetchPosts]);
-
-  // 인기순: like 수 내림차순(동률이면 최신순) / 최신순: 작성일 내림차순
-  const sortedPosts = useMemo(() => {
-    return [...posts].sort((a, b) => {
-      if (sortOrder === "인기순" && b.likes !== a.likes) {
-        return b.likes - a.likes;
-      }
-      return (
-        new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
-      );
-    });
-  }, [posts, sortOrder]);
 
   const {
     data: identityData,
@@ -238,40 +213,11 @@ const IdentityTabs = () => {
                         </div>
                       ))}
                     {value === "유저 평가" && (
-                      <div className="flex flex-col gap-2.5 sm:gap-[15px] px-2 sm:px-3 py-2">
-                        <ReviewInput
-                          identityId={numericId}
-                          onPosted={(post) =>
-                            setPosts((prev) => [post, ...prev])
-                          }
-                        />
-                        {posts.length === 0 ? (
-                          <p className="text-primary-200 text-center text-sm py-4">
-                            아직 리뷰가 없습니다. 첫 번째 리뷰를 남겨보세요!
-                          </p>
-                        ) : (
-                          <div className="flex flex-col gap-2.5 sm:gap-[15px] max-h-[630px] overflow-y-auto pr-1 scrollbar-primary">
-                            {sortedPosts.map((post) => (
-                              <UserReviewCard
-                                key={post.id}
-                                post={post}
-                                onLikeToggle={(toggledId, likes, isLiked) =>
-                                  setPosts((prev) =>
-                                    prev.map((p) =>
-                                      p.id === toggledId ? { ...p, likes, isLiked } : p
-                                    )
-                                  )
-                                }
-                                onDeleted={(deletedId) =>
-                                  setPosts((prev) =>
-                                    prev.filter((p) => p.id !== deletedId)
-                                  )
-                                }
-                              />
-                            ))}
-                          </div>
-                        )}
-                      </div>
+                      <UserReviewSection
+                        targetType="identity"
+                        targetId={numericId}
+                        sortOrder={sortOrder}
+                      />
                     )}
                     {/* {value === "이미지" && (
                   <DetailImage

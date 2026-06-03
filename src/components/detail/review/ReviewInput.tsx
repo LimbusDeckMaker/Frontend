@@ -4,13 +4,15 @@ import { useState } from "react";
 import { useSession, signIn } from "next-auth/react";
 import { toast } from "sonner";
 import type { Post } from "@/types/index";
+import type { ReviewTargetType } from "@/lib/board-cache";
 
 interface ReviewInputProps {
-  identityId: number;
+  targetType: ReviewTargetType;
+  targetId: number;
   onPosted: (post: Post) => void;
 }
 
-const ReviewInput = ({ identityId, onPosted }: ReviewInputProps) => {
+const ReviewInput = ({ targetType, targetId, onPosted }: ReviewInputProps) => {
   const { status } = useSession();
   const [value, setValue] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -34,7 +36,11 @@ const ReviewInput = ({ identityId, onPosted }: ReviewInputProps) => {
       const res = await fetch("/api/posts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ content: value.trim(), identity_id: identityId }),
+        body: JSON.stringify({
+          content: value.trim(),
+          identity_id: targetId,
+          target_type: targetType,
+        }),
       });
       if (res.ok) {
         // 서버 목록 캐시는 stale-while-revalidate 라 즉시 최신이 아니므로,

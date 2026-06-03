@@ -1,3 +1,8 @@
+> ⚠️ **이 문서는 초기(인격 전용 `identity_board`) 설계 기록입니다.**
+> 현재는 인격·에고 통합 구조 **`review_board` / `review_board_report`** 로 마이그레이션되었습니다.
+> (좋아요는 별도 테이블 없이 `review_board.like_count` 컬럼으로 관리, 대상 구분은 `target_type`+`identity_id`)
+> 최신 스키마는 `docs/migrations/review_board.sql`, API 는 `src/app/api/posts/*` 를 참고하세요.
+
 # 인격 유저 평가 게시판 (`identity_board`) 설계 문서
 
 `src/components/detail/identity/identityTab/IdentityTabs.tsx` 의 **유저 평가** 탭에서

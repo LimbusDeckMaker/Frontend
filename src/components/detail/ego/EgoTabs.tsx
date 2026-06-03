@@ -11,7 +11,7 @@ import {
 } from "@material-tailwind/react";
 import Image from "next/image";
 import { useParams } from "next/navigation";
-import { useEffect, type CSSProperties, type ComponentProps } from "react";
+import { useEffect, useState, type CSSProperties, type ComponentProps } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getEgoDetail } from "@/api/detailAPI";
 import EgoInfoBox from "@/components/detail/ego/EgoInfoBox";
@@ -24,14 +24,19 @@ import keyword_data from "@/constants/keyword.json";
 import sinnersData from "@/constants/sinners.json";
 import { cn } from "@/lib/utils";
 import SyncButton from "@/components/detail/identity/identityTab/syncButton";
+import SortOrderButton, {
+  type SortOrder,
+} from "@/components/detail/identity/identityTab/sortOrderButton";
+import UserReviewSection from "@/components/detail/review/UserReviewSection";
 import { normalizeKeyword } from "@/utils/keywordHighlight";
 
 const STALE_MS = 5 * 60 * 1000;
 
-const menu = ["스킬", "패시브", "키워드"] as const;
+const menu = ["스킬", "패시브", "키워드", "유저 평가"] as const;
 
 const EgoTabs = () => {
   const setSynchronization = useStore((state) => state.setSynchronizationState);
+  const [sortOrder, setSortOrder] = useState<SortOrder>("인기순");
 
   useEffect(() => {
     return () => {
@@ -124,7 +129,11 @@ const EgoTabs = () => {
                 <LeftColumnLogo character={egoData.character} />
               )}
               <div className="w-full mt-1 sm:mt-0 sm:w-[144px] flex flex-col-reverse sm:flex-1 sm:flex sm:flex-col sm:min-h-0 sm:gap-1 sm:bg-primary-450 sm:items-start">
-                <EgoTabsHeaderRow character={egoData.character} />
+                <EgoTabsHeaderRow
+                  character={egoData.character}
+                  sortOrder={sortOrder}
+                  setSortOrder={setSortOrder}
+                />
                 <div
                   className="sm:flex-1 sm:min-h-0 sm:w-full sm:flex [&>nav]:sm:flex-1 [&>nav]:sm:min-h-0 [&>nav]:sm:w-full [&>nav]:sm:h-full bg-no-repeat bg-left-bottom bg-[length:120px_auto] identity-tab-logo-bg"
                   style={
@@ -193,6 +202,13 @@ const EgoTabs = () => {
                           키워드가 없습니다.
                         </div>
                       ))}
+                    {value === menu[3] && (
+                      <UserReviewSection
+                        targetType="ego"
+                        targetId={numericId}
+                        sortOrder={sortOrder}
+                      />
+                    )}
                   </div>
                 </TabPanel>
               ))}
@@ -236,21 +252,34 @@ const LeftColumnLogo = ({ character }: { character: string }) => {
 
 const EgoTabsHeaderRow = ({
   character,
+  sortOrder,
+  setSortOrder,
 }: {
   character?: string;
+  sortOrder: SortOrder;
+  setSortOrder: (order: SortOrder) => void;
 }) => {
   const { state } = useTabs();
   const active = state.active as string;
 
-  const showSync =
-    active === menu[0] || active === menu[1] || active === menu[2];
+  const showSort = active === menu[3];
+  const showSync = !showSort;
+  const showRow = showSync || showSort;
 
   return (
-    <div className={cn("flex flex-col w-full min-w-0 sm:bg-primary-450 shrink-0", showSync && "sm:h-[56px]")}>
+    <div className={cn("flex flex-col w-full min-w-0 sm:bg-primary-450 shrink-0", showRow && "sm:h-[56px]")}>
       {showSync && (
         <>
           <div className="flex justify-end w-full min-w-0">
             <SyncButton character={character} />
+          </div>
+          <div className="h-0 sm:h-[4px] w-[10px] sm:bg-primary-500 self-end" />
+        </>
+      )}
+      {showSort && (
+        <>
+          <div className="flex justify-end w-full min-w-0">
+            <SortOrderButton sortOrder={sortOrder} setSortOrder={setSortOrder} />
           </div>
           <div className="h-0 sm:h-[4px] w-[10px] sm:bg-primary-500 self-end" />
         </>
