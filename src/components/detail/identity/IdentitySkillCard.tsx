@@ -45,6 +45,7 @@ interface Skill {
   coin7Effect?: string | null;
   coin8Effect?: string | null;
   coin9Effect?: string | null;
+  playableDescription?: string;
 }
 
 const IdentitySkillCard = ({
@@ -286,6 +287,12 @@ const IdentitySkillCard = ({
             })}
           </div>
         </div>
+
+        {currentSkill.playableDescription && (
+          <div className="mt-2 font-pretendard text-xs text-primary-200 sm:text-sm">
+            {currentSkill.playableDescription}
+          </div>
+        )}
       </div>
     </div>
   );

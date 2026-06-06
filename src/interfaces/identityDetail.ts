@@ -51,6 +51,7 @@ export interface Skill {
   coin3Effect: string;
   coin4Effect: string;
   coin5Effect: string;
+  playableDescription?: string;
 }
 
 export interface Passives {
