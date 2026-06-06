@@ -101,29 +101,29 @@ const TierTable = () => {
   return (
     <div className="w-full min-w-0">
       {/* 범례 */}
-      <div className="flex flex-col md:flex-row gap-2 items-start md:items-center justify-start my-2 text-xs md:text-sm font-sans">
+      <div className="my-2 flex flex-col items-start justify-start gap-2 font-sans text-xs md:flex-row md:items-center md:text-sm">
         <div className="flex items-center gap-2">
-          <div className="bg-green-900 w-5 h-5 md:w-6 md:h-6 rounded-sm"></div>
+          <div className="h-5 w-5 rounded-sm bg-green-900 md:h-6 md:w-6"></div>
           <span className="text-primary-100">발푸르기스의 밤 </span>
           <span className="text-primary-200">(특정기간 획득가능)</span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="bg-orange-400 w-5 h-5 md:w-6 md:h-6 rounded-sm"></div>
+          <div className="h-5 w-5 rounded-sm bg-orange-400 md:h-6 md:w-6"></div>
           <span className="text-primary-100">자판기 교환불가 </span>
           <span className="text-primary-200">(추출가능)</span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="bg-red-900 w-5 h-5 md:w-6 md:h-6 rounded-sm"></div>
+          <div className="h-5 w-5 rounded-sm bg-red-900 md:h-6 md:w-6"></div>
           <span className="text-primary-100">이번 시즌 획득불가</span>
         </div>
       </div>
 
       {loading ? (
-        <div className="flex justify-center items-center h-screen">
-          <Spinner className="w-8 h-8 text-primary-200" />
+        <div className="flex h-screen items-center justify-center">
+          <Spinner className="h-8 w-8 text-primary-200" />
         </div>
       ) : (
-        <div className="flex flex-col gap-2 rounded-lg overflow-hidden my-8">
+        <div className="my-8 flex flex-col gap-2 overflow-hidden rounded-lg">
           {aprilFool && (
             <TierLine
               title="S++"

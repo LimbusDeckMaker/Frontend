@@ -11,9 +11,11 @@ import {
 } from "@material-tailwind/react";
 import Image from "next/image";
 import { useParams } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import useStore from "@/zustand/store";
 import SyncButton from "./syncButton";
+import SortOrderButton, { type SortOrder } from "./sortOrderButton";
+import UserReviewSection from "@/components/detail/review/UserReviewSection";
 import { useQuery } from "@tanstack/react-query";
 import { getIdentityDetail } from "@/api/detailAPI";
 import IdentityInfoBox from "@/components/detail/identity/IdentityBox/IdentityInfoBox";
@@ -31,6 +33,7 @@ const STALE_MS = 24 * 60 * 60 * 1000; // 24시간
 
 const IdentityTabs = () => {
   const setSynchronization = useStore((state) => state.setSynchronizationState);
+  const [sortOrder, setSortOrder] = useState<SortOrder>("인기순");
 
   useEffect(() => {
     return () => {
@@ -134,7 +137,11 @@ const IdentityTabs = () => {
                 <LeftColumnLogo character={identityData.character} />
               )}
               <div className="w-full mt-1 sm:mt-0 sm:w-[144px] flex flex-col-reverse sm:flex-1 sm:flex sm:flex-col sm:min-h-0 sm:gap-1 sm:bg-primary-450 sm:items-start">
-                <TabsHeaderRow character={identityData?.character} />
+                <TabsHeaderRow
+                  character={identityData?.character}
+                  sortOrder={sortOrder}
+                  setSortOrder={setSortOrder}
+                />
                 <div
                   className="sm:flex-1 sm:min-h-0 sm:w-full sm:flex [&>nav]:sm:flex-1 [&>nav]:sm:min-h-0 [&>nav]:sm:w-full [&>nav]:sm:h-full bg-no-repeat bg-left-bottom bg-[length:120px_auto] identity-tab-logo-bg"
                   style={
@@ -205,6 +212,13 @@ const IdentityTabs = () => {
                           키워드가 없습니다.
                         </div>
                       ))}
+                    {value === "유저 평가" && (
+                      <UserReviewSection
+                        targetType="identity"
+                        targetId={numericId}
+                        sortOrder={sortOrder}
+                      />
+                    )}
                     {/* {value === "이미지" && (
                   <DetailImage
                     type="identity"
@@ -223,9 +237,12 @@ const IdentityTabs = () => {
   );
 };
 
-const menu = ["스킬", "패시브", "키워드"]; // 인격사용법, 유저평가 - 일단 숨김
+const menu = ["스킬", "패시브", "키워드", "유저 평가"]; // 인격사용법 - 일단 숨김
 
-/** TabsBody에 key를 주입해 탭 전환 시 애니메이션 상태를 초기화 (빠른 탭 전환 시 꼬임 방지) */
+/**
+ * TabsBody에 key(=활성 탭)를 주입해 탭 전환마다 깔끔하게 리마운트한다.
+ * 0.5초 전환 애니메이션 중 패널이 겹치며 생기는 "빠른 탭 전환 꼬임"을 방지한다.
+ */
 const TabsBodyWithKey = ({
   children,
   ...props
@@ -258,21 +275,35 @@ const LeftColumnLogo = ({ character }: { character: string }) => {
 
 const TabsHeaderRow = ({
   character,
+  sortOrder,
+  setSortOrder,
 }: {
   character?: string;
+  sortOrder: SortOrder;
+  setSortOrder: (order: SortOrder) => void;
 }) => {
   const { state } = useTabs();
   const active = state.active as string;
 
   const showSync =
     active === "스킬" || active === "패시브" || active === "키워드";
+  const showSort = active === "유저 평가";
+  const showRow = showSync || showSort;
 
   return (
-    <div className={cn("flex flex-col w-full min-w-0 sm:bg-primary-450 shrink-0", showSync && "sm:h-[56px]")}>
+    <div className={cn("flex flex-col w-full min-w-0 sm:bg-primary-450 shrink-0", showRow && "sm:h-[56px]")}>
       {showSync && (
         <>
           <div className="flex justify-end w-full min-w-0">
             <SyncButton character={character} />
+          </div>
+          <div className="h-0 sm:h-[4px] w-[10px] sm:bg-primary-500 self-end" />
+        </>
+      )}
+      {showSort && (
+        <>
+          <div className="flex justify-end w-full min-w-0">
+            <SortOrderButton sortOrder={sortOrder} setSortOrder={setSortOrder} />
           </div>
           <div className="h-0 sm:h-[4px] w-[10px] sm:bg-primary-500 self-end" />
         </>

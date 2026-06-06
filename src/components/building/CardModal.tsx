@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { toast } from "sonner";
 import {
   SearchResponse,
   IdentityListInfoDto,
@@ -205,7 +204,6 @@ export default function CardModal({
       onClose={confirm}
       className="!max-w-[980px] md:!max-w-[980px]"
     >
-      <ToastContainer />
       <div className="rounded-lg overflow-y-auto">
         {searchData ? (
           <div className="flex flex-col gap-3">

@@ -13,7 +13,7 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "@/ui/tooltip";
+} from "@/ui/Tooltip";
 
 interface KeywordHighlightedFilteredProps {
   text: string;

@@ -2,16 +2,21 @@
 
 import React, { useState, useEffect } from "react";
 import { Navbar, Typography, IconButton } from "@material-tailwind/react";
+import { Button } from "@/ui/Button";
+import { FaDiscord } from "react-icons/fa";
 import { HiMenuAlt3, HiOutlineX } from "react-icons/hi";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import NavList from "./NavList";
 import NavListMobile from "./NavListMobile";
+import { signIn, signOut, useSession } from "next-auth/react";
 
 const Header = () => {
   const [openNav, setOpenNav] = useState(false);
   const location = useRouter();
+  const { data: session, status } = useSession();
+  const user = session?.user;
 
   // 데스크탑으로 리사이즈 시 자동 닫기
   useEffect(() => {
@@ -44,14 +49,55 @@ const Header = () => {
               height={1024}
             />
           </Link>
-          <Typography
-            as="a"
-            href="/"
-            variant="h4"
-            className="mr-4 cursor-pointer py-1.5 font-semibold text-lg md:text-2xl text-primary-100"
-          >
-            단테의 빵과 수프
-          </Typography>
+          <div className="flex items-center gap-[20px] mr-4">
+            <Typography
+              as="a"
+              href="/"
+              variant="h4"
+              className="cursor-pointer py-1.5 font-semibold text-lg md:text-2xl text-primary-100"
+            >
+              단테의 빵과 수프
+            </Typography>
+
+            {status === "loading" ? (
+              <div className="h-9 w-[120px]" aria-hidden />
+            ) : user ? (
+              <div className="flex items-center gap-[7px] bg-primary-450 rounded-[5px] px-2 h-9">
+                <div className="flex items-center justify-center rounded-full">
+                  {user.image ? (
+                    <Image
+                      src={user.image}
+                      alt={user.name ?? ""}
+                      width={28}
+                      height={28}
+                      className="rounded-full"
+                    />
+                  ) : (
+                    <div className="w-7 h-7  bg-primary-300 flex items-center justify-center text-xs text-primary-100 font-bold">
+                      {user.name?.[0]?.toUpperCase() ?? "?"}
+                    </div>
+                  )}
+                </div>
+                <Button
+                  size="sm"
+                  className="bg-primary-450 text-primary-300 font-sansBold text-base md:text-xl"
+                  onClick={() => signOut()}
+                >
+                  <span className="mt-1">로그아웃</span>
+                </Button>
+              </div>
+            ) : (
+              <Button
+                size="sm"
+                className="bg-primary-450 text-primary-300 font-sansBold text-base md:text-xl [&_svg]:size-6 px-3"
+                onClick={() => signIn("discord")}
+              >
+                <FaDiscord />
+                <span className="mt-1">로그인</span>
+
+              </Button>
+            )}
+          </div>
         </div>
         {/* 데스크탑 네비 */}
         <div className="hidden md:block">

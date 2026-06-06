@@ -28,6 +28,16 @@ const nextConfig: NextConfig = {
         port: "",
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "cdn.discordapp.com",
+      },
+      {
+        protocol: "https",
+        hostname: "image.baslimbus.info",
+        port: "",
+        pathname: "/**",
+      },
     ],
   },
 

@@ -83,7 +83,7 @@ export default function ModalLayout({
         </button>
 
         {/* 콘텐츠 영역: 내부만 세로 스크롤 */}
-        <div className="p-4 overflow-y-auto flex-1 min-h-0 scrollbar-hide">
+        <div className="p-4 overflow-y-auto flex-1 min-h-0 scrollbar-hide    ">
           {children}
         </div>
       </div>
