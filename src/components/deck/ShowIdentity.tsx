@@ -13,7 +13,7 @@ import { Button, Tooltip } from "@material-tailwind/react";
 import { Identity } from "@/interfaces/identity";
 import { useRef, useState } from "react";
 import html2canvas from "html2canvas";
-import { FaCheckCircle, FaDownload, FaRegCircle } from "react-icons/fa";
+import { FaCamera, FaCheckCircle, FaRegCircle } from "react-icons/fa";
 import sinnersData from "@/constants/sinners.json";
 
 interface ShowIdentityProps {
@@ -21,6 +21,10 @@ interface ShowIdentityProps {
   mine: number[];
   setIsResult: (isResult: boolean) => void;
 }
+
+const SCREENSHOT_CONTENT_WIDTH = 1152;
+const SCREENSHOT_WINDOW_WIDTH = 1280;
+const SCREENSHOT_SCALE = 2;
 
 const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
   const captureRef = useRef<HTMLDivElement | null>(null);
@@ -121,9 +125,7 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
     setIsCapturing(true);
 
     try {
-      if (visibleResultRef.current) {
-        captureRef.current.style.width = `${visibleResultRef.current.offsetWidth}px`;
-      }
+      captureRef.current.style.width = `${SCREENSHOT_CONTENT_WIDTH}px`;
 
       await document.fonts?.ready;
       await waitForImages(captureRef.current);
@@ -133,8 +135,9 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
         backgroundColor: "#170C0A",
         imageTimeout: 15000,
         logging: false,
-        scale: Math.min(window.devicePixelRatio || 1, 2),
+        scale: SCREENSHOT_SCALE,
         useCORS: true,
+        windowWidth: SCREENSHOT_WINDOW_WIDTH,
       });
 
       const blob = await new Promise<Blob | null>((resolve) => {
@@ -279,8 +282,8 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
 
   return (
     <div>
-      <p className="font-sans text-primary-200 text-xs md:text-sm mb-10 ">
-        ※스크린샷 버튼을 누르면 현재 분류 결과가 PNG 이미지로 저장됩니다.
+      <p className="font-sans text-primary-200 text-xs md:text-sm mt-2 mb-10 ">
+        ※스크린샷 버튼을 통해 현재 분류 결과를 이미지로 저장합니다.
       </p>
 
       <div className="flex justify-end items-center md:hidden">
@@ -309,13 +312,13 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
       </div>
       <div className="flex flex-wrap justify-end items-center mt-3 mb-6 gap-3">
         <Button
-          className="min-w-[96px] flex gap-2 items-center justify-center bg-primary-300 px-1 md:px-2 py-1 font-sansLight text-sm md:text-base text-primary-100 hover:bg-primary-200 rounded disabled:opacity-60"
+          className="min-w-[72px] flex gap-1.5 items-center justify-center bg-primary-200 px-3 py-1.5 font-sansBold text-primary-100 hover:bg-primary-300 rounded disabled:opacity-60"
           placeholder={undefined}
           disabled={isCapturing}
           onClick={downloadScreenshot}
         >
-          <FaDownload className="text-primary-100" />
-          <p className="font-sansLight text-primary-100 text-sm text-center">
+          <FaCamera className="text-primary-100 text-base" />
+          <p className="font-sansBold text-primary-100 text-base text-center leading-none">
             <span>{isCapturing ? "저장 중" : "스크린샷"}</span>
           </p>
         </Button>
@@ -405,6 +408,7 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
       <div
         ref={captureRef}
         className="fixed left-[-10000px] top-0 bg-primary-500 p-1 pointer-events-none"
+        style={{ width: SCREENSHOT_CONTENT_WIDTH }}
         aria-hidden="true"
       >
         {renderIdentitySections(false, true)}

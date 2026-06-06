@@ -122,20 +122,50 @@ export const getPassive = async (options: PasiveOptions) => {
 };
 
 export const getAllIdentity = async () => {
-  const uri = `${process.env.NEXT_PUBLIC_API_URL}/dictionary/my-identity`;
+  const myIdentityUri = `${process.env.NEXT_PUBLIC_API_URL}/dictionary/my-identity`;
+  const identityUri = `${process.env.NEXT_PUBLIC_API_URL}/dictionary/identity`;
 
-  const response = await fetch(uri, {
-    next: {
-      revalidate: CACHE_TIME.ALL,
-      tags: ["identities"],
-    },
-  });
+  const [myIdentityResponse, identityResponse] = await Promise.all([
+    fetch(myIdentityUri, {
+      next: {
+        revalidate: CACHE_TIME.ALL,
+        tags: ["identities"],
+      },
+    }),
+    fetch(identityUri, {
+      next: {
+        revalidate: CACHE_TIME.ALL,
+        tags: ["identities"],
+      },
+    }),
+  ]);
 
-  if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
+  if (!myIdentityResponse.ok) {
+    throw new Error(`HTTP error! status: ${myIdentityResponse.status}`);
   }
 
-  const result = await response.json();
+  if (!identityResponse.ok) {
+    throw new Error(`HTTP error! status: ${identityResponse.status}`);
+  }
+
+  const myIdentityResult = await myIdentityResponse.json();
+  const identityResult = await identityResponse.json();
   // 배열 보장 로직 추가
-  return Array.isArray(result) ? result : (result.list ?? []);
+  const myIdentityList = Array.isArray(myIdentityResult)
+    ? myIdentityResult
+    : (myIdentityResult.list ?? []);
+  const identityList = Array.isArray(identityResult)
+    ? identityResult
+    : (identityResult.list ?? []);
+  const gradeById = new Map(
+    identityList.map((identity: { id: number; grade?: number }) => [
+      identity.id,
+      identity.grade,
+    ])
+  );
+
+  return myIdentityList.map((identity: { id: number }) => ({
+    ...identity,
+    grade: gradeById.get(identity.id),
+  }));
 };
