@@ -17,7 +17,6 @@ interface IdentityCardProps {
   isSelected?: boolean;
   handleSelect?: (identity: Identity) => void;
   groupingType?: "keyword" | "sinner";
-  forceBorder?: boolean;
   sinnerImagePosition?: "top-right" | "bottom-right" | "none";
   captureMode?: boolean;
 }
@@ -37,23 +36,9 @@ const IdentityCard = ({
   isSelected = true,
   handleSelect,
   groupingType = "keyword",
-  forceBorder = false,
   sinnerImagePosition,
   captureMode = false,
 }: IdentityCardProps) => {
-  const gradeBorderColor: { [key: string]: string } = {
-    "2": "border-red-700",
-    "3": "border-amber-500",
-  };
-
-  let borderClass = "";
-  if (forceBorder || groupingType === "sinner") {
-    const colorClass = gradeBorderColor[identity.grade];
-    if (colorClass) {
-      borderClass = `border-2 ${colorClass} group-hover:border-2`;
-    }
-  }
-
   const sinnerImageElement = (() => {
     type Pos = "top-right" | "bottom-right" | "none";
 
@@ -117,15 +102,17 @@ const IdentityCard = ({
 
         return (
           <div
-            className={`relative w-full h-full rounded-xl overflow-hidden group ${isSelected ? "" : "opacity-50"
-              } ${borderClass} transition-all duration-300`}
+            className={`relative w-full h-full rounded-xl overflow-hidden group ${
+              isSelected ? "" : "opacity-50"
+            } transition-all duration-300`}
           >
             <Image
               src={toImageProxyUrl(identity.beforeImage)}
               alt={identity.name}
               fill
-              className={`object-contain scale-150 ${isSelected ? "" : "grayscale"
-                }`}
+              className={`object-contain scale-150 ${
+                isSelected ? "" : "grayscale"
+              }`}
               sizes="130px"
               priority={false}
             />
@@ -165,15 +152,17 @@ const IdentityCard = ({
       })()
     ) : (
       <div
-        className={`relative w-full h-full rounded-xl overflow-hidden ${isSelected ? "" : "opacity-50"
-          } ${borderClass}`}
+        className={`relative w-full h-full rounded-xl overflow-hidden ${
+          isSelected ? "" : "opacity-50"
+        }`}
       >
         <Image
           src={toImageProxyUrl(identity.beforeImage)}
           alt={identity.name}
           fill
-          className={`object-contain scale-150 ${isSelected ? "" : "grayscale"
-            }`}
+          className={`object-contain scale-150 ${
+            isSelected ? "" : "grayscale"
+          }`}
           sizes="130px"
           priority={false}
         />
@@ -188,9 +177,13 @@ const IdentityCard = ({
           }
         >
           <span
-            className={`block ${captureMode ? " -translate-y-2 text-xs leading-[1.35]" : "text-sm leading-tight"
-              } tracking-tight break-keep text-center font-sans ${isSelected ? "text-primary-100" : "text-primary-200"
-              }`}
+            className={`block ${
+              captureMode
+                ? " -translate-y-2 text-xs leading-[1.35]"
+                : "text-sm leading-tight"
+            } tracking-tight break-keep text-center font-sans ${
+              isSelected ? "text-primary-100" : "text-primary-200"
+            }`}
           >
             {identity.name}
           </span>
