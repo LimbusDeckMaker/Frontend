@@ -17,25 +17,27 @@ const MainCarousel = () => {
   const aprilFool = moment.tz("Asia/Seoul").format("MM-DD") === "04-01";
   const banners = aprilFool
     ? ([
-      {
-        imageUrl: "/assets/event/배길수말.webp",
-        spanText: "",
-        headingText: "길이 보이지 않을 때, 어디로 어떻게 나아가야 할지 모를 때. 그래서 길잡이가 있는 겁니다.",
-        realeasedText: "길잡이 베르길리우스 추가?",
-        linkPath: "/aprilFool",
-        linkText: "??? 확인하기",
-      },
-    ] as const)
+        {
+          imageUrl: "/assets/event/배길수말.webp",
+          spanText: "",
+          headingText:
+            "길이 보이지 않을 때, 어디로 어떻게 나아가야 할지 모를 때. 그래서 길잡이가 있는 겁니다.",
+          realeasedText: "길잡이 베르길리우스 추가?",
+          linkPath: "/aprilFool",
+          linkText: "??? 확인하기",
+        },
+      ] as const)
     : ([
-      {
-        imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Outis/Identities/The_House_of_Spiders_The_Middle_Nursefather/11115_gacksung.webp`,
-        spanText: "",
-        headingText: "딸램! 엄마가 말했지? 마음에 안 드는 거 있음! 언제든 말하라고!",
-        realeasedText: "거미집 중지 아비 오티스 추가",
-        linkPath: "/identity/192",
-        linkText: "인격 정보 바로가기",
-      },
-    ] as const);
+        {
+          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Faust/Identities/MultiCrack_Office_Rep/10210_normal.webp`,
+          spanText: "",
+          headingText:
+            "인격과 에고에 직접 남기는 유저 평가\n개성있는 댓글을 남겨주세요!",
+          realeasedText: "유저 평가 기능 오픈",
+          linkPath: "/identity",
+          linkText: "유저 평가 남기러 가기",
+        },
+      ] as const);
 
   useEffect(() => {
     const updateButtonVisibility = () =>
@@ -71,13 +73,13 @@ const MainCarousel = () => {
   );
 
   return (
-    <div className="relative w-full h-full min-w-0 max-w-full overflow-hidden">
+    <div className="relative h-full w-full min-w-0 max-w-full overflow-hidden">
       <Flicking
         onReady={(e: ReadyEvent) => {
           setFlicking(e.currentTarget); // Flicking Core 인스턴스
         }}
         onChanged={(e: ChangedEvent) => setActiveIndex(e.index)}
-        className="w-full h-full"
+        className="h-full w-full"
         circular
         autoResize
         duration={500}
@@ -104,12 +106,13 @@ const MainCarousel = () => {
       </Flicking>
 
       {/* 네비게이션 도트 */}
-      <div className="absolute bottom-4 left-2/4 flex -translate-x-2/4 gap-2 z-0">
+      <div className="absolute bottom-4 left-2/4 z-0 flex -translate-x-2/4 gap-2">
         {banners.map((_, i) => (
           <span
             key={i}
-            className={`block h-[2px] cursor-pointer rounded-2xl transition-all ${activeIndex === i ? "w-8 bg-white" : "w-4 bg-white/50"
-              }`}
+            className={`block h-[2px] cursor-pointer rounded-2xl transition-all ${
+              activeIndex === i ? "w-8 bg-white" : "w-4 bg-white/50"
+            }`}
             onClick={() => handleDotClick(i)}
           />
         ))}
@@ -120,14 +123,14 @@ const MainCarousel = () => {
         <>
           <button
             onClick={handlePrev}
-            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-white/30 hover:bg-white rounded-full p-3 w-12 h-12 flex items-center justify-center transition-all duration-200 group"
+            className="group absolute left-4 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/30 p-3 transition-all duration-200 hover:bg-white"
             style={{ zIndex: 20 }}
           >
             <Arrow handlePrev={handlePrev} />
           </button>
           <button
             onClick={handleNext}
-            className="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-white/30 hover:bg-white rounded-full p-3 w-12 h-12 flex items-center justify-center transition-all duration-200 group"
+            className="group absolute right-4 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/30 p-3 transition-all duration-200 hover:bg-white"
             style={{ zIndex: 20 }}
           >
             <Arrow />
@@ -151,7 +154,7 @@ const Arrow = ({ handlePrev }: ArrowProps) => {
       viewBox={isLeftArrow ? "3 0 24 32" : "-3 0 24 32"}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="text-white group-hover:text-primary-300 transition-colors duration-200"
+      className="text-white transition-colors duration-200 group-hover:text-primary-300"
     >
       <path
         d={isLeftArrow ? "M18 26L8 16L18 6" : "M6 26L16 16L6 6"}

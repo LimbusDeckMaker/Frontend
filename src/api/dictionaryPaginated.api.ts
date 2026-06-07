@@ -7,8 +7,8 @@ export const getIdentityPaginated = async (options: IdentityOptions) => {
   const query = buildDictionaryQuery(options);
 
   const uri = query
-    ? `/api/dictionary/paginated/new/identity?${query}`
-    : `/api/dictionary/paginated/new/identity`;
+    ? `/api/dictionary/paginated/new/identity?${query}&type=and`
+    : `/api/dictionary/paginated/new/identity?type=and`;
 
   const response = await fetch(uri);
 
@@ -23,8 +23,8 @@ export const getEgoPaginated = async (options: EgoOptions) => {
   const query = buildDictionaryQuery(options);
 
   const uri = query
-    ? `/api/dictionary/paginated/new/ego?${query}`
-    : `/api/dictionary/paginated/new/ego`;
+    ? `/api/dictionary/paginated/new/ego?${query}&type=and`
+    : `/api/dictionary/paginated/new/ego?type=and`;
 
   const response = await fetch(uri);
 

@@ -36,10 +36,10 @@ const Header = () => {
   }, [openNav]);
 
   return (
-    <Navbar className="mx-auto max-w-full px-4 md:px-16 py-3 rounded-none border-none bg-primary-400 overflow-visible relative z-50">
-      <div className="w-full max-w-7xl mx-auto md:h-14 flex items-center justify-between text-blue-gray-900">
+    <Navbar className="relative z-50 mx-auto max-w-full overflow-visible rounded-none border-none bg-primary-400 px-4 py-3 md:px-16">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between text-blue-gray-900 md:h-14">
         {" "}
-        <div className="flex gap-2 items-center">
+        <div className="flex items-center gap-2">
           <Link href="/">
             <Image
               src="/assets/logo.webp"
@@ -49,52 +49,47 @@ const Header = () => {
               height={1024}
             />
           </Link>
-          <div className="flex items-center gap-[20px] mr-4">
+          <div className="mr-4 flex items-center gap-[20px]">
             <Typography
               as="a"
               href="/"
               variant="h4"
-              className="cursor-pointer py-1.5 font-semibold text-lg md:text-2xl text-primary-100"
+              className="cursor-pointer py-1.5 text-lg font-semibold text-primary-100 md:text-2xl"
             >
               단테의 빵과 수프
             </Typography>
 
             {status === "loading" ? (
-              <div className="h-9 w-[120px]" aria-hidden />
+              <div className="h-7 w-[90px]" aria-hidden />
             ) : user ? (
-              <div className="flex items-center gap-[7px] bg-primary-450 rounded-[5px] px-2 h-9">
-                <div className="flex items-center justify-center rounded-full">
-                  {user.image ? (
-                    <Image
-                      src={user.image}
-                      alt={user.name ?? ""}
-                      width={28}
-                      height={28}
-                      className="rounded-full"
-                    />
-                  ) : (
-                    <div className="w-7 h-7  bg-primary-300 flex items-center justify-center text-xs text-primary-100 font-bold">
-                      {user.name?.[0]?.toUpperCase() ?? "?"}
-                    </div>
-                  )}
-                </div>
-                <Button
-                  size="sm"
-                  className="bg-primary-450 text-primary-300 font-sansBold text-base md:text-xl"
-                  onClick={() => signOut()}
-                >
-                  <span className="mt-1">로그아웃</span>
-                </Button>
-              </div>
+              <Button
+                size="sm"
+                className="bg-primary-450 px-2 font-sansBold text-base text-primary-300 [&_svg]:size-5"
+                onClick={() => signOut()}
+              >
+                {user.image ? (
+                  <Image
+                    src={user.image}
+                    alt=""
+                    width={20}
+                    height={20}
+                    className="h-5 w-5 rounded-full object-cover"
+                  />
+                ) : (
+                  <div className="flex h-5 w-5 items-center justify-center rounded-full bg-primary-300 text-[10px] font-bold text-primary-100">
+                    {user.name?.[0]?.toUpperCase() ?? "?"}
+                  </div>
+                )}
+                <span className="mt-1">로그아웃</span>
+              </Button>
             ) : (
               <Button
                 size="sm"
-                className="bg-primary-450 text-primary-300 font-sansBold text-base md:text-xl [&_svg]:size-6 px-3"
+                className="bg-primary-450 px-2 font-sansBold text-base text-primary-300 [&_svg]:size-5"
                 onClick={() => signIn("discord")}
               >
                 <FaDiscord />
                 <span className="mt-1">로그인</span>
-
               </Button>
             )}
           </div>
@@ -106,7 +101,7 @@ const Header = () => {
         {/* 모바일 햄버거 버튼 */}
         <IconButton
           variant="text"
-          className="md:hidden h-6 w-6 text-primary-100 hover:bg-transparent"
+          className="h-6 w-6 text-primary-100 hover:bg-transparent md:hidden"
           ripple={false}
           onClick={() => setOpenNav((prev) => !prev)}
         >
@@ -116,12 +111,7 @@ const Header = () => {
 
       {/* 모바일 사이드 메뉴 */}
       {openNav && (
-        <div
-          className="
-       fixed inset-y-0 right-0 w-64
-       shadow-lg z-50 md:hidden
-     "
-        >
+        <div className="fixed inset-y-0 right-0 z-50 w-64 shadow-lg md:hidden">
           <NavListMobile onClose={() => setOpenNav(false)} />
         </div>
       )}

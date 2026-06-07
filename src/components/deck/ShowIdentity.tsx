@@ -282,11 +282,11 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
 
   return (
     <div>
-      <p className="font-sans text-primary-200 text-xs md:text-sm mt-2 mb-10 ">
+      <p className="mb-10 mt-2 font-sans text-xs text-primary-200 md:text-sm">
         ※스크린샷 버튼을 통해 현재 분류 결과를 이미지로 저장합니다.
       </p>
 
-      <div className="flex justify-end items-center md:hidden">
+      <div className="flex items-center justify-end md:hidden">
         <Tooltip
           content={
             <div className="w-96">
@@ -296,7 +296,7 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
                 </p>
               </div>
 
-              <p className="font-body text-primary-100 text-xs md:text-sm p-4 pt-2 whitespace-pre-line">
+              <p className="whitespace-pre-line p-4 pt-2 font-body text-xs text-primary-100 md:text-sm">
                 {`※메인이 아닌 키워드는 별도로 표기 됩니다.
 ※특정 키워드가 없거나, 잘 사용되지않는 인격은 기타 키워드로 분류됩니다.
 ※분류상 앞에 있는 인격 사용을 권장하며, 키워드별 인격 분류표에 존재하지않는 경우 추천도가 낮은 인격입니다.
@@ -307,27 +307,27 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
           }
           className="bg-primary-400"
         >
-          <span className="text-primary-100 underline cursor-pointer">TIP</span>
+          <span className="cursor-pointer text-primary-100 underline">TIP</span>
         </Tooltip>
       </div>
-      <div className="flex flex-wrap justify-end items-center mt-3 mb-6 gap-3">
+      <div className="mb-6 mt-3 flex flex-wrap items-center justify-end gap-3">
         <Button
-          className="min-w-[72px] flex gap-1.5 items-center justify-center bg-primary-200 px-3 py-1.5 font-sansBold text-primary-100 hover:bg-primary-300 rounded disabled:opacity-60"
+          className="flex min-w-[80px] items-center justify-center gap-2 rounded bg-primary-200 px-1 py-1 font-sansLight text-sm text-primary-100 hover:bg-primary-300 disabled:opacity-60 md:px-2 md:text-base"
           placeholder={undefined}
           disabled={isCapturing}
           onClick={downloadScreenshot}
         >
-          <FaCamera className="text-primary-100 text-base" />
-          <p className="font-sansBold text-primary-100 text-base text-center leading-none">
+          <FaCamera className="text-primary-100" />
+          <p className="text-center font-sansLight text-sm text-primary-100">
             <span>{isCapturing ? "저장 중" : "스크린샷"}</span>
           </p>
         </Button>
         <Button
-          className="min-w-[80px] flex gap-2 items-center justify-center bg-primary-300 px-1 md:px-2 py-1 font-sansLight text-sm md:text-base text-primary-100 hover:bg-primary-200 rounded"
+          className="flex min-w-[80px] items-center justify-center gap-2 rounded bg-primary-300 px-1 py-1 font-sansLight text-sm text-primary-100 hover:bg-primary-200 md:px-2 md:text-base"
           placeholder={undefined}
           onClick={() => setShowOnlyThreeStar((cur) => !cur)}
         >
-          <p className="font-sansLight text-primary-100 text-sm text-center">
+          <p className="text-center font-sansLight text-sm text-primary-100">
             <span>3성만 보기</span>
           </p>
           {showOnlyThreeStar ? (
@@ -337,11 +337,11 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
           )}
         </Button>
         <Button
-          className="min-w-[80px] flex gap-2 items-center justify-center bg-primary-300 px-1 md:px-2 py-1 font-sansLight text-sm md:text-base text-primary-100 hover:bg-primary-200 rounded"
+          className="flex min-w-[80px] items-center justify-center gap-2 rounded bg-primary-300 px-1 py-1 font-sansLight text-sm text-primary-100 hover:bg-primary-200 md:px-2 md:text-base"
           placeholder={undefined}
           onClick={() => setGroupBySinner((cur) => !cur)}
         >
-          <p className="font-sansLight text-primary-100 text-sm text-center">
+          <p className="text-center font-sansLight text-sm text-primary-100">
             <span>수감자로 분류</span>
           </p>
           {groupBySinner ? (
@@ -351,11 +351,11 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
           )}
         </Button>
         <Button
-          className="min-w-[80px] flex gap-2 items-center justify-center bg-primary-300 px-1 md:px-2 py-1 font-sansLight text-sm md:text-base text-primary-100 hover:bg-primary-200 rounded"
+          className="flex min-w-[80px] items-center justify-center gap-2 rounded bg-primary-300 px-1 py-1 font-sansLight text-sm text-primary-100 hover:bg-primary-200 md:px-2 md:text-base"
           placeholder={undefined}
           onClick={() => setIsLargeView((cur) => !cur)}
         >
-          <p className="font-sansLight text-primary-100 text-sm text-center">
+          <p className="text-center font-sansLight text-sm text-primary-100">
             <span>크게 보기</span>
           </p>
 
@@ -368,9 +368,9 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
         <Button
           onClick={() => setIsResult(false)}
           placeholder={undefined}
-          className=" flex items-center justify-center bg-primary-300 px-1 md:px-2 py-1 font-sansLight text-sm md:text-base  hover:bg-primary-200 rounded"
+          className="flex items-center justify-center rounded bg-primary-300 px-1 py-1 font-sansLight text-sm hover:bg-primary-200 md:px-2 md:text-base"
         >
-          <p className="font-sansLight text-primary-100 text-sm text-center">
+          <p className="text-center font-sansLight text-sm text-primary-100">
             <span>다시하기</span>
           </p>
         </Button>
@@ -384,7 +384,7 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
                   </p>
                 </div>
 
-                <p className="font-body text-primary-100 text-xs md:text-sm p-4 pt-2 whitespace-pre-line">
+                <p className="whitespace-pre-line p-4 pt-2 font-body text-xs text-primary-100 md:text-sm">
                   {`※메인이 아닌 키워드는 별도로 표기 됩니다.
 ※특정 키워드가 없거나, 잘 사용되지않는 인격은 기타 키워드로 분류됩니다.
 ※분류상 앞에 있는 인격 사용을 권장하며, 키워드별 인격 분류표에 존재하지않는 경우 추천도가 낮은 인격입니다.
@@ -395,7 +395,7 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
             }
             className="bg-primary-400"
           >
-            <span className="text-primary-100 underline cursor-pointer">
+            <span className="cursor-pointer text-primary-100 underline">
               TIP
             </span>
           </Tooltip>
@@ -407,15 +407,15 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
       </div>
       <div
         ref={captureRef}
-        className="fixed left-[-10000px] top-0 bg-primary-500 p-1 pointer-events-none"
+        className="pointer-events-none fixed left-[-10000px] top-0 bg-primary-500 p-1"
         style={{ width: SCREENSHOT_CONTENT_WIDTH }}
         aria-hidden="true"
       >
         {renderIdentitySections(false, true)}
       </div>
-      <div className="text-right mt-4 mb-2 mr-2">
+      <div className="mb-2 mr-2 mt-4 text-right">
         <span
-          className="text-primary-300 underline cursor-pointer"
+          className="cursor-pointer text-primary-300 underline"
           onClick={() => window.scrollTo(0, 0)}
         >
           맨 위로

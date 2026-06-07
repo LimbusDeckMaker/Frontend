@@ -60,7 +60,7 @@ const IdentityCard = ({
         <div className={`absolute ${anchorClass} z-20 p-1`}>
           <div className="relative inline-block h-5 w-5">
             <div
-              className="absolute inset-[-6px] -z-10 rounded-full overflow-hidden"
+              className="absolute inset-[-6px] -z-10 overflow-hidden rounded-full"
               style={{
                 background:
                   "radial-gradient(circle at 65% 40%, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.7) 60%, transparent 85%)",
@@ -93,35 +93,21 @@ const IdentityCard = ({
     );
   })();
 
-  const cardContent =
-    groupingType === "sinner" ? (
-      (() => {
-        const belongingKeywords = Object.entries(keywordCategories)
-          .filter(([, ids]) => ids.includes(identity.id))
-          .map(([keywordName]) => keywordName);
+  const topRightElement =
+    groupingType === "sinner"
+      ? (() => {
+          const belongingKeywords = Object.entries(keywordCategories)
+            .filter(([, ids]) => ids.includes(identity.id))
+            .map(([keywordName]) => keywordName);
 
-        return (
-          <div
-            className={`relative w-full h-full rounded-xl overflow-hidden group ${
-              isSelected ? "" : "opacity-50"
-            } transition-all duration-300`}
-          >
-            <Image
-              src={toImageProxyUrl(identity.beforeImage)}
-              alt={identity.name}
-              fill
-              className={`object-contain scale-150 ${
-                isSelected ? "" : "grayscale"
-              }`}
-              sizes="130px"
-              priority={false}
-            />
+          if (belongingKeywords.length === 0) return null;
 
-            <div className="absolute top-0 left-0 z-20 flex flex-col p-1 gap-1">
+          return (
+            <div className="absolute right-0 top-0 z-20 flex flex-row gap-1 p-1">
               {belongingKeywords.map((kw) => (
                 <div key={kw} className="relative inline-block h-5 w-5">
                   <div
-                    className="absolute inset-[-6px] -z-10 rounded-full overflow-hidden"
+                    className="absolute inset-[-6px] -z-10 overflow-hidden rounded-full"
                     style={{
                       background:
                         "radial-gradient(circle at 65% 40%, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.7) 60%, transparent 85%)",
@@ -139,64 +125,55 @@ const IdentityCard = ({
                 </div>
               ))}
             </div>
-            {sinnerImageElement}
-            <div className="absolute inset-0 bg-black/10" />
+          );
+        })()
+      : sinnerImageElement;
 
-            <div className="absolute inset-0 z-30 flex items-center justify-center bg-primary-450 bg-opacity-90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none group-hover:pointer-events-auto">
-              <span className="text-primary-100 text-sm text-center break-keep">
-                {identity.name}
-              </span>
-            </div>
-          </div>
-        );
-      })()
-    ) : (
+  const cardContent = (
+    <div
+      className={`relative h-full w-full overflow-hidden rounded-xl ${
+        isSelected ? "" : "opacity-50"
+      }`}
+    >
+      <Image
+        src={toImageProxyUrl(identity.beforeImage)}
+        alt={identity.name}
+        fill
+        className={`scale-150 object-contain ${isSelected ? "" : "grayscale"}`}
+        sizes="130px"
+        priority={false}
+      />
+      {topRightElement}
+      <div className="absolute inset-0 bg-black/10" />
+
       <div
-        className={`relative w-full h-full rounded-xl overflow-hidden ${
-          isSelected ? "" : "opacity-50"
-        }`}
+        className={
+          captureMode
+            ? "absolute bottom-0 left-0 right-0 z-10 bg-primary-400 px-[2px] py-[2px]"
+            : "absolute bottom-0 left-0 right-0 z-10 bg-primary-400 px-[1px] py-[2px]"
+        }
       >
-        <Image
-          src={toImageProxyUrl(identity.beforeImage)}
-          alt={identity.name}
-          fill
-          className={`object-contain scale-150 ${
-            isSelected ? "" : "grayscale"
-          }`}
-          sizes="130px"
-          priority={false}
-        />
-        {sinnerImageElement}
-        <div className="absolute inset-0 bg-black/10" />
-
-        <div
-          className={
+        <span
+          className={`mt-0.5 block ${
             captureMode
-              ? "absolute bottom-0 left-0 right-0 z-10 bg-primary-400 px-[2px] py-[2px]"
-              : "absolute bottom-0 left-0 right-0 z-10 bg-primary-400 px-[1px] py-[2px]"
-          }
+              ? "-translate-y-2 text-xs leading-[1.35]"
+              : "text-sm leading-tight"
+          } break-keep text-center font-sans tracking-tight ${
+            isSelected ? "text-primary-100" : "text-primary-200"
+          }`}
         >
-          <span
-            className={`block ${
-              captureMode
-                ? " -translate-y-2 text-xs leading-[1.35]"
-                : "text-sm leading-tight"
-            } tracking-tight break-keep text-center font-sans ${
-              isSelected ? "text-primary-100" : "text-primary-200"
-            }`}
-          >
-            {identity.name}
-          </span>
-        </div>
+          {identity.name}
+        </span>
       </div>
-    );
+    </div>
+  );
 
   return (
-    <li className="w-[130px] h-[90px]">
+    <li className="h-[90px] w-[130px]">
       {handleSelect ? (
         <button
           type="button"
-          className="w-full h-full"
+          className="h-full w-full"
           onClick={() => handleSelect(identity)}
         >
           {cardContent}
