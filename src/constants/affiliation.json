@@ -48,8 +48,12 @@
     "label": "섕크 협회"
   },
   {
-    "value": "U사, 중지",
-    "label": "U사, 중지"
+    "value": "U사",
+    "label": "U사"
+  },
+  {
+    "value": "중지",
+    "label": "중지"
   },
   {
     "value": "LCCB",
