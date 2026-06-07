@@ -3,7 +3,7 @@
 export const adminIds: string[] = [
   "251723895516823553", // 박지호
   "725347095250337823", // 명자
-  "251723895516823553", // 표정문
+  "413217460196605982", // 표정문
 ];
 
 export const isAdmin = (discordId?: string | null): boolean =>
