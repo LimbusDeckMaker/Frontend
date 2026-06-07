@@ -33,7 +33,6 @@ const Notice = () => {
     setIsModalOpen(false);
     setSelectedNotice(null);
   };
-  console.log(notices);
   return (
     <div className="bg-transparent rounded-lg text-white mb-4">
       {/* 헤더 */}

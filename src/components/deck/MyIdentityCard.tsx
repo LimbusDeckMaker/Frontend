@@ -11,6 +11,7 @@ interface MyIdentityCardProps {
   isLargeView?: boolean;
   groupingType: "keyword" | "sinner"; // Add new prop
   sinnerImagePosition?: "top-right" | "bottom-right" | "none";
+  captureMode?: boolean;
 }
 
 const MyIdentityCard = ({
@@ -19,6 +20,7 @@ const MyIdentityCard = ({
   isLargeView,
   groupingType,
   sinnerImagePosition,
+  captureMode,
 }: MyIdentityCardProps) => {
   let imageSrc = "";
   if (groupingType === "keyword" && title !== "기타") {
@@ -49,17 +51,23 @@ const MyIdentityCard = ({
         </div>
       </span>
       <div className="h-[2px] mx-3 bg-primary-450"></div>
-      <ul className="p-3 flex gap-4 flex-wrap justify-center md:justify-start">
+      <ul
+        className={
+          captureMode
+            ? "p-3 flex gap-4 flex-wrap justify-start"
+            : "p-3 flex gap-4 flex-wrap justify-center md:justify-start"
+        }
+      >
         {identities.map((identity) =>
           isLargeView ? (
             <SortIdentityCard key={identity.id} identity={identity} />
           ) : (
             <IdentityCard
-              forceBorder={true}
               key={identity.id}
               identity={identity}
               groupingType={groupingType}
               sinnerImagePosition={sinnerImagePosition}
+              captureMode={captureMode}
             />
           )
         )}

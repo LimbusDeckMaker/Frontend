@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import useToggleButtons from "@/hooks/useToggleButtons";
 import useStore from "@/zustand/store";
 import FilterEtcButton from "./FilterEtcButton";
@@ -23,6 +23,7 @@ const FilterEtcButtonGroup = ({
   const [buttons, toggleButton] = useToggleButtons(
     content.map((item) => item.name)
   );
+  const didInitializeRef = useRef(false);
 
   const setOptions = useStore((state) => state.setOptionsState);
   const setEgoOptions = useStore((state) => state.setEgoOptionsState);
@@ -31,7 +32,25 @@ const FilterEtcButtonGroup = ({
   const passiveOptions = useStore((state) => state.passiveOptionsState);
   const setpassiveOptions = useStore((state) => state.setPassiveOptionState);
 
+  const getCurrentOptions = () => {
+    if (PageType === "Identity") return options;
+    if (PageType === "Ego") return egoOptions;
+    return passiveOptions;
+  };
+
+  const isSameSelection = (currentValue: unknown, selectedButtons: string[]) =>
+    Array.isArray(currentValue) &&
+    currentValue.length === selectedButtons.length &&
+    currentValue.every((value, index) => value === selectedButtons[index]);
+
   const savePropertyToOptions = (selectedButtons: string[]) => {
+    const currentOptions = getCurrentOptions();
+    const currentValue = currentOptions[propertyToSaveTo];
+
+    if (isSameSelection(currentValue, selectedButtons)) {
+      return;
+    }
+
     if (PageType === "Identity") {
       setOptions({
         ...options,
@@ -51,6 +70,11 @@ const FilterEtcButtonGroup = ({
   };
 
   useEffect(() => {
+    if (!didInitializeRef.current) {
+      didInitializeRef.current = true;
+      return;
+    }
+
     savePropertyToOptions(
       buttons.filter((button) => button.isSelected).map((button) => button.name)
     );

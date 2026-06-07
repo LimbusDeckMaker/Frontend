@@ -62,6 +62,7 @@ module.exports = withMT({
         number: ["HSSaemaul-Regular", "sans-serif"],
         eng: ["SEBANG Gothic", "sans-serif"],
         content: ["SCDream5", "sans-serif"],
+        roboto: ["Roboto", "sans-serif"],
       },
 
       /**

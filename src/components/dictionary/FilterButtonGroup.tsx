@@ -1,6 +1,6 @@
 import useToggleButtons from "@/hooks/useToggleButtons";
 import FilterButton from "./FilterButton";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Tooltip } from "@material-tailwind/react";
 import useStore from "@/zustand/store";
 import useGetEngName from "@/hooks/useGetEngName";
@@ -29,6 +29,7 @@ const FilterButtonGroup = ({
   const [buttons, toggleButton] = useToggleButtons(
     content.map((item) => item.name)
   );
+  const didInitializeRef = useRef(false);
 
   const NAME_TO_INDEX: Record<string, number> = {
     이상: 1,
@@ -54,7 +55,26 @@ const FilterButtonGroup = ({
   const passiveOptions = useStore((state) => state.passiveOptionsState);
   const setpassiveOptions = useStore((state) => state.setPassiveOptionState);
 
+  const getCurrentOptions = () => {
+    if (PageType === "Identity") return options;
+    if (PageType === "Ego") return egoOptions;
+    return passiveOptions;
+  };
+
+  const isSameSelection = (currentValue: unknown, selectedButtons: string[]) =>
+    Array.isArray(currentValue) &&
+    currentValue.length === selectedButtons.length &&
+    currentValue.every((value, index) => value === selectedButtons[index]);
+
   const savePropertyToOptions = (selectedButtons: string[]) => {
+    const currentOptions = getCurrentOptions();
+    const currentValue =
+      currentOptions[propertyToSaveTo as keyof typeof currentOptions];
+
+    if (isSameSelection(currentValue, selectedButtons)) {
+      return;
+    }
+
     if (PageType === "Identity") {
       setOptions({
         ...options,
@@ -74,9 +94,9 @@ const FilterButtonGroup = ({
   };
 
   useEffect(() => {
-    const initialSelectedButtons: string[] | number | undefined = PageType
-      ? options[propertyToSaveTo as keyof typeof options]
-      : egoOptions[propertyToSaveTo as keyof typeof egoOptions];
+    const initialOptions = getCurrentOptions();
+    const initialSelectedButtons =
+      initialOptions[propertyToSaveTo as keyof typeof initialOptions];
 
     if (initialSelectedButtons && Array.isArray(initialSelectedButtons)) {
       initialSelectedButtons.forEach((buttonName) => {
@@ -91,6 +111,11 @@ const FilterButtonGroup = ({
   }, []);
 
   useEffect(() => {
+    if (!didInitializeRef.current) {
+      didInitializeRef.current = true;
+      return;
+    }
+
     savePropertyToOptions(
       buttons.filter((button) => button.isSelected).map((button) => button.name)
     );

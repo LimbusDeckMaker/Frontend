@@ -11,7 +11,7 @@
 - **Frontend**: React, TypeScript, zustand
 - **Styling**: material-tailwind
 - **Deployment**: Vercel
-- **Backend**:Spring, AWS EC2, AWS RDS, mysql
+- **Backend**: Spring, Render, Supabase (PostgreSQL), Cloudflare R2
 
 ## 📬 팀원 소개
 

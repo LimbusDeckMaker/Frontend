@@ -10,13 +10,11 @@ const Donation = ({ type }: DonationProps) => {
     <div
       onClick={() => {
         if (type === "Bread") {
-          console.log("빵 많이 사주기");
           window.open("https://buymeacoffee.com/breadandsoup", "_blank");
         }
       }}
-      className={`relative w-full h-full bg-[#FFDFA7] text-primary-400 font-sansBold text-sm md:text-base lg:text-lg rounded-md p-1 md:p-2 lg:p-3 flex justify-center items-center group ${
-        type === "Bread" && "cursor-pointer"
-      }`}
+      className={`relative w-full h-full bg-[#FFDFA7] text-primary-400 font-sansBold text-sm md:text-base lg:text-lg rounded-md p-1 md:p-2 lg:p-3 flex justify-center items-center group ${type === "Bread" && "cursor-pointer"
+        }`}
     >
       <Image
         src={

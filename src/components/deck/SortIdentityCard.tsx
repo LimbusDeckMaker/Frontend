@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Identity } from "@/interfaces/identity";
 import sinnersData from "@/constants/sinners.json";
+import { toImageProxyUrl } from "@/utils/imageProxy";
 
 interface SortIdentityCardProps {
   identity: Identity;
@@ -15,7 +16,7 @@ const SortIdentityCard = ({ identity }: SortIdentityCardProps) => {
       <div className="absolute left-0 top-0 bottom-0 rounded-l-xl overflow-hidden">
         {identity.afterProfileImage && (
           <Image
-            src={identity.afterProfileImage.trimEnd()}
+            src={toImageProxyUrl(identity.afterProfileImage)}
             alt={identity.name}
             width={40}
             height={40}
