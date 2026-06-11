@@ -29,13 +29,21 @@ const MainCarousel = () => {
       ] as const)
     : ([
         {
-          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Faust/Identities/MultiCrack_Office_Rep/10210_normal.webp`,
+          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Ishmael/Identities/LCD_OSIR_Team/10815_gacksung.webp`,
           spanText: "",
           headingText:
-            "인격과 에고에 직접 남기는 유저 평가\n개성있는 댓글을 남겨주세요!",
-          realeasedText: "유저 평가 기능 오픈",
-          linkPath: "/identity",
-          linkText: "유저 평가 남기러 가기",
+            "집단적으로 발생한 뒤틀림은 공통된… 공통된… 씁… 분명 매뉴얼에서 본 내용이었는데… 공통된… 아… 까먹었다.",
+          realeasedText: "LCD 현장추리팀 이스마엘 추가",
+          linkPath: "/identity/194",
+          linkText: "인격 정보 바로가기",
+        },
+        {
+          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Hong_Lu/Identities/S_Corp._Ch'unokkun/10615_gacksung.webp`,
+          spanText: "",
+          headingText: "하핫. 제가 분명 말했죠? 뛰어봤자 벼룩이라니까요~",
+          realeasedText: "S사 추노꾼 홍루 추가",
+          linkPath: "/identity/193",
+          linkText: "인격 정보 바로가기",
         },
       ] as const);
 
