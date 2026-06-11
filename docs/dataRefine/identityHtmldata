@@ -1,0 +1,278 @@
+====# LCD 현장추리팀 #==== [include(틀:Limbus Company/인격/추가스킬, 이스마엘=,
+수감자=이스마엘, 인격=LCD 현장추리팀, 체력=263, 속도=4 - 6, 방어력=63,
+참격=내성, 관통=보통, 타격=취약, 획득대사=집단적으로 발생한 뒤틀림은 공통된…
+공통된… 씁… 분명 매뉴얼에서 본 내용이었는데… 공통된… 아… 까먹었다., 3성=, 시즌=7
+[이벤트], 출시시기=2026.06.11, 티켓인사말="[]", 티켓인사말틀높이=25,
+획득방법=이벤트 추출 (시즌 7) / 이스마엘 특정 추출 (시즌 8 이후) / 자아 파편 400
+교환 (시즌 7 (2026.06.18 이후)\, 시즌 9 이후), 획득방법틀높이=65,
+특성키워드=림버스 컴퍼니\, LCD\, 검계\, 조직, 2동기화틀높이=95, 스킬1이름=세법,
+스킬1공격레벨=62(+2), 스킬1코인2=, 스킬1공격유형=참격, 스킬1죄악속성=분노,
+스킬1분노=, 스킬1스킬위력=3, 스킬1코인위력=+4, 스킬1코인효과=<span
+  style="color: SkyBlue"
+  >[사용시]</span
+>
+자신의 <span style="color: yellow">호흡</span>이 5 이상이면\, 코인 위력 +1
+<br /><span style="color: SkyBlue">[사용시]</span> 대상의
+<span style="color: Red">출혈</span> 5당\, 합 위력 +1 (최대 2) <br /><span
+  style="color: SkyBlue"
+  >[사용시]</span
+>
+자신의 <span style="color: yellow">신속</span>이 3 이상이면\, 합 위력 +1
+<br /><span style="color: SkyBlue">[사용시]</span> 자신의
+<span style="color: yellow">호흡</span> 횟수 2 증가 <br /><span
+  style="color: LightGreen"
+  >[공격 종료시]</span
+>
+자신에게 <span style="color: yellow">신속</span>이 있다면\,
+<span style="color: yellow">묵 공방 - 예[銳] 2식 발도 / 추력:도깨비불</span> 1
+얻음 (턴당 1회), 스킬1코인1효과=<span style="color: LightGreen">[적중시]</span>
+<span style="color: yellow">호흡</span> 2 얻음, 스킬1코인2효과=<span
+  style="color: LightGreen"
+  >[적중시]</span
+>
+<span style="color: yellow">호흡</span> 1 얻음 <br /><span
+  style="color: LightGreen"
+  >[적중시]</span
+>
+<span style="color: Red">출혈</span> 1 부여 <br /><span
+  style="color: LightGreen"
+  >[적중시]</span
+>
+<span style="color: yellow">도깨비팔</span>을 보유한 상태로 자신의
+<span style="color: yellow">신속</span>이 3 이상이면\, 이 코인 재사용 (턴당
+1회), 스킬2이름=자법, 스킬2공격레벨=63(+3), 스킬2코인3=, 스킬2공격유형=참격,
+스킬2죄악속성=우울, 스킬2우울=, 스킬2스킬위력=3, 스킬2코인위력=+4,
+스킬2코인효과=<span style="color: SkyBlue">[사용시]</span> 자신의
+<span style="color: yellow">호흡</span>이 5 이상이면\, 코인 위력 +1 <br /><span
+  style="color: SkyBlue"
+  >[사용시]</span
+>
+대상의 <span style="color: Red">출혈</span> 5당\, 합 위력 +1 (최대 2)
+<br /><span style="color: SkyBlue">[사용시]</span> 자신의
+<span style="color: yellow">신속</span>이 3 이상이면\, 합 위력 +2 <br /><span
+  style="color: SkyBlue"
+  >[사용시]</span
+>
+자신의 <span style="color: yellow">호흡</span> 횟수 3 증가 <br /><span
+  style="color: LightGreen"
+  >[공격 종료시]</span
+>
+자신의 <span style="color: yellow">신속</span> 1당\,
+<span style="color: yellow">묵 공방 - 예[銳] 2식 발도 / 추력:도깨비불</span> 1
+얻음 (최대 2\, 턴당 1회), 스킬2코인1효과=<span style="color: LightGreen"
+  >[적중시]</span
+>
+<span style="color: yellow">호흡</span> 2 얻음 <br /><span
+  style="color: LightGreen"
+  >[적중시]</span
+>
+<span style="color: Red">출혈</span> 1 부여, 스킬2코인2효과=<span
+  style="color: LightGreen"
+  >[적중시]</span
+>
+<span style="color: yellow">호흡</span> 2 얻음 <br /><span
+  style="color: LightGreen"
+  >[적중시]</span
+>
+<span style="color: Red">출혈</span> 1 부여, 스킬2코인3효과=<span
+  style="color: LightGreen"
+  >[적중시]</span
+>
+<span style="color: Red">출혈</span> 횟수 1 증가 <br /><span
+  style="color: LightGreen"
+  >[적중시]</span
+>
+<span style="color: yellow">도깨비팔</span>을 보유한 상태로 자신의
+<span style="color: yellow">신속</span>이 3 이상이면\, 이 코인 재사용 (턴당 1회)
+<br /><span style="color: LightGreen">[크리티컬 적중 시]</span> 다음 턴에
+<span style="color: yellow">신속</span> 2 얻음 (턴당 1회), 스킬3이름=청린화,
+스킬3공격레벨=64(+4), 스킬3코인3=, 스킬3공격유형=참격, 스킬3죄악속성=오만,
+스킬3오만=, 스킬3스킬위력=5, 스킬3코인위력=+4, 스킬3코인효과=자신의
+<span style="color: yellow">호흡</span> 1당\, 크리티컬 피해량 +1.5% (최대 30%)
+<br /><span style="color: SkyBlue">[사용시]</span> 자신의
+<span style="color: yellow">신속</span> 2당\, 최종 위력 +1 (최대 2) <br /><span
+  style="color: SkyBlue"
+  >[사용시]</span
+>
+자신의 <span style="color: yellow">호흡</span>과 대상의
+<span style="color: Red">출혈</span>의 합 6당\, 코인 위력 +1 (최대 2)
+<br /><span style="color: SkyBlue">[사용시]</span> 자신의
+<span style="color: yellow">묵 공방 - 예[銳] 2식 발도 / 추력:도깨비불</span>
+수치가 10 이상이면\, 모든 코인이
+<span style="colorbrown">파괴 불가 코인</span>으로 변경됨 <br /><span
+  style="color: SkyBlue"
+  >[사용시]</span
+>
+<span style="color: yellow">호흡</span> 3 얻음 <br /><span
+  style="color: SkyBlue"
+  >[사용시]</span
+>
+다음 턴에 <span style="color: yellow">신속</span> 2 얻음 (턴당 1회) <br /><span
+  style="color: LightGreen"
+  >[공격 종료시]</span
+>
+자신의 <span style="color: yellow">신속</span> 1당\,
+<span style="color: yellow">묵 공방 - 예[銳] 2식 발도 / 추력:도깨비불</span> 1
+얻음 (최대 3\, 턴당 1회), 스킬3코인1효과=<span style="color: LightGreen"
+  >[적중시]</span
+>
+자신의 <span style="color: yellow">호흡</span> 횟수 3 증가 <br /><span
+  style="color: LightGreen"
+  >[크리티컬 적중 시]</span
+>
+<span style="color: yellow">묵 공방 - 예[銳] 2식 발도 / 추력:도깨비불</span> 1
+얻음, 스킬3코인2효과=<span style="color: LightGreen">[적중시]</span>
+<span style="color: yellow">호흡</span> 2 얻음 <br /><span
+  style="color: LightGreen"
+  >[크리티컬 적중 시]</span
+>
+<span style="color: yellow">묵 공방 - 예[銳] 2식 발도 / 추력:도깨비불</span> 1
+얻음, 스킬3코인3효과=자신의
+<span style="color: yellow">묵 공방 - 예[銳] 2식 발도 / 추력:도깨비불</span>
+수치 1당\, 크리티컬 피해량 +2% (최대 20%) <br /><span style="color: LightGreen"
+  >[적중시]</span
+>
+<span style="color: Red">출혈</span> 1 부여 <br /><span
+  style="color: LightGreen"
+  >[적중시]</span
+>
+<span style="color: Red">참격 취약</span> 1 부여 (턴당 1회) <br /><span
+  style="color: LightGreen"
+  >[크리티컬 적중 시]</span
+>
+<span style="color: yellow">묵 공방 - 예[銳] 2식 발도 / 추력:도깨비불</span> 1
+얻음, 추가스킬1=, 추가스킬1등급=2, 추가스킬1이름=골단, 추가스킬1공수여부=공격,
+추가스킬1유형공격=, 추가스킬1공격유형=참격, 추가스킬1공격레벨=63(+3),
+추가스킬1죄악속성=오만, 추가스킬1오만=, 추가스킬1스킬수량=패시브 참조,
+추가스킬1코인2=, 추가스킬1스킬위력=5, 추가스킬1코인위력=+4,
+추가스킬1코인효과=<span style="color: red">[합 불가능]</span> <br />이 스킬은
+수비 스킬을 발동시키지 않음 <br />자신의 잃은 체력 1당\, 피해량 +0.5% (최대 20%)
+<br />자신의 <span style="color: yellow">신속</span> 1당\, 크리티컬 피해량 +3%
+(최대 15%) <br /><span style="color: SkyBlue">[사용시]</span> 자신의
+<span style="color: yellow">묵 공방 - 예[銳] 2식 발도 / 추력:도깨비불</span>
+1당\, 피해량 +1% (최대 15%) <br /><span style="color: SkyBlue">[사용시]</span>
+자신의 <span style="color: yellow">호흡</span> 1당\, 크리티컬 피해량 +1.5% (최대
+30%), 추가스킬1코인1효과=<span style="color: LightGreen">[적중시]</span>
+<span style="color: yellow">호흡</span> 3 얻음 <br /><span
+  style="color: LightGreen"
+  >[적중시]</span
+>
+<span style="color: Red">참격 취약</span> 1 부여 (턴당 1회),
+추가스킬1코인2효과=<span style="color: LightGreen">[적중시]</span>
+<span style="color: Red">출혈</span> 2 부여 <br /><span
+  style="color: LightGreen"
+  >[적중시]</span
+>
+다음 턴에 <span style="color: Red">마비</span> 1 부여, 추가스킬2=,
+추가스킬2이름=상전 청린화, 추가스킬2공수여부=공격, 추가스킬2유형공격=,
+추가스킬2공격유형=참격, 추가스킬2공격레벨=64(+4), 추가스킬2죄악속성=분노,
+추가스킬2분노=, 추가스킬2스킬수량=패시브 참조, 추가스킬2코인4=,
+추가스킬2스킬위력=5, 추가스킬2코인위력=+3, 추가스킬2코인효과=<span
+  style="color: red"
+  >[합 불가능]</span
+>
+<br />이 스킬은 수비 스킬을 발동시키지 않음 <br />자신의
+<span style="color: yellow">호흡</span> 1당\, 크리티컬 피해량 +1.5% (최대 30%)
+<br />자신의 <span style="color: yellow">신속</span> 1당\, 크리티컬 피해량 +5%
+(최대 25%) <br /><span style="color: SkyBlue">[사용시]</span>
+<span style="color: yellow">호흡</span> 횟수 3 증가 <br /><span
+  style="color: LightGreen"
+  >[공격 종료시]</span
+>
+자신의
+<span style="color: yellow">묵 공방 - 예[銳] 2식 발도 / 추력:도깨비불</span>
+모두 소모, 추가스킬2코인1효과=<span style="color: LightGreen">[적중시]</span>
+<span style="color: yellow">호흡</span> 3 얻음 <br /><span
+  style="color: LightGreen"
+  >[크리티컬 적중 시]</span
+>
+<span style="color: yellow">묵 공방 - 예[銳] 2식 발도 / 추력:도깨비불</span> 1
+얻음, 추가스킬2코인2효과=<span style="color: LightGreen">[적중시]</span>
+<span style="color: Red">출혈</span> 1 부여 <br /><span
+  style="color: LightGreen"
+  >[크리티컬 적중 시]</span
+>
+<span style="color: yellow">묵 공방 - 예[銳] 2식 발도 / 추력:도깨비불</span> 1
+얻음, 추가스킬2코인3효과=<span style="color: LightGreen">[적중시]</span>
+<span style="color: Red">출혈</span> 1 부여 <br /><span
+  style="color: LightGreen"
+  >[크리티컬 적중 시]</span
+>
+<span style="color: yellow">묵 공방 - 예[銳] 2식 발도 / 추력:도깨비불</span> 1
+얻음, 추가스킬2코인4효과=자신의
+<span style="color: yellow">묵 공방 - 예[銳] 2식 발도 / 추력:도깨비불</span>
+수치가 15를 초과했으면\, 초과된 수치 1당\, 크리티컬 피해량 +5% (최대 25%)
+<br /><span style="color: LightGreen">[적중시]</span>
+<span style="color: Red">출혈</span> 1 부여 <br /><span
+  style="color: LightGreen"
+  >[크리티컬 적중 시]</span
+>
+자신의 <span style="color: yellow">신속</span>이 5 이상이면\, 이 코인 재사용
+(스킬당 1회), 수비스킬이름=앞길을 밝힐게요, 수비스킬방어레벨=62(+2),
+수비스킬죄악속성=오만, 수비스킬오만=, 수비유형=강화 수비,
+수비스킬파괴불가코인1=, 수비스킬스킬위력=5, 수비스킬코인위력=+8,
+수비스킬공격가중치=1, 수비스킬코인효과=<span style="color: brown"
+  >[합 가능 가드]</span
+>
+<br /><span style="color: LightGreen">[전투 시작시]</span>
+<span style="color: brown">원호 방어</span> 1 얻음 (턴당 1회) <br /><span
+  style="color: SkyBlue"
+  >[사용시]</span
+>
+다음 턴에 <span style="color: yellow">신속</span> 2 얻음 (턴당 1회) <br /><span
+  style="color: SkyBlue"
+  >[사용시]</span
+>
+자신의 <span style="color: yellow">호흡</span> 횟수 2 증가 (턴당 1회)
+<br /><span style="color: orange">[합 승리시]</span>
+<span style="color: yellow">호흡</span> 3 얻음 <br /><span
+  style="color: LightGreen"
+  >[스킬 종료시]</span
+>
+자신에게 <span style="color: yellow">신속</span>이 있다면\,
+<span style="color: yellow">묵 공방 - 예[銳] 2식 발도 / 추력:도깨비불</span> 2
+얻음 (턴당 1회), 수비스킬코인1효과=<span style="color: brown"
+  >파괴 불가 코인</span
+>, 추가스킬3=, 추가스킬3등급=1, 추가스킬3이름=형세 읽기, 추가스킬3공수여부=수비,
+추가스킬3수비유형=강화 수비, 추가스킬3공격레벨=62(+2), 추가스킬3죄악속성=우울,
+추가스킬3우울=, 추가스킬3스킬수량=원호 방어 참조, 추가스킬3파괴불가코인1=,
+추가스킬3스킬위력=4, 추가스킬3코인위력=+9, 추가스킬3코인효과=<span
+  style="color: brown"
+  >[합 가능 가드]</span
+>
+<br /><span style="color: brown">원호 방어</span> 전용 스킬 <br /><span
+  style="color: SkyBlue"
+  >[사용시]</span
+>
+<span style="color: brown">원호 방어</span>로 보호한 대상의 정신력 5 회복
+<br /><span style="color: SkyBlue">[사용시]</span>
+<span style="color: yellow">호흡</span> 3 얻음, 추가스킬3코인1효과=<span
+  style="color: brown"
+  >파괴 불가 코인</span
+>, 패시브스킬이름=림버스 컴퍼니 제작 특수 의체 시제품 mk5 - 도깨비팔,
+패시브죄악=오만, 패시브자원=3 공명, 패시브설명=전투 시작 시
+<span style="color: yellow">도깨비팔</span>을 얻으며\, 자신을 제외한 검계 소속
+아군 인격의 정신력을 (오만 공명 수)만큼 회복 <br />전투 시작 시 자신을 제외한
+현재 체력이 최대 체력의 50% 미만인 아군이 있으면\,
+<span style="color: brown">원호 방어</span> 1 얻음 (턴당 1회) <br />스킬 종료시
+자신의 <span style="color: yellow">호흡</span> 위력 3당\,
+<span style="color: yellow">묵 공방 - 예[銳] 2식 발도 / 추력:도깨비불</span> 1
+얻음 (최대 5\, 턴당 2회), 추가패시브1=, 추가패시브1스킬이름=귀화요격,
+추가패시브1설명=기본 공격 스킬 종료 시 자신의
+<span style="color: yellow">묵 공방 - 예[銳] 2식 발도 / 추력:도깨비불</span>이
+15 이상이면\, '상전 청린화' 발동 (턴당 1회) <br />수비 스킬 합 패배 시
+<span style="color: yellow">신속</span>이 3 이상이면\, 수비 스킬 종료 시까지
+피해로 인해 흐트러짐 상태가 되지 않고\, 피격 후 '골단' 발동 (턴당 2회\, 강제
+흐트러짐 제외), 추가패시브2=, 추가패시브2스킬이름=돌아가야 할 곳,
+추가패시브2설명=스테이지 시작 시 자신을 제외한 전장에 있는 검계 소속 아군 인격의
+수 1명당\, <span style="color: yellow">살수본위</span> 얻음 (최대 3)
+<br /><br />이번 전투에서 자신을 제외한 검계 소속 인격이 3명 이상 사망한 경우
+<br />- 스킬 사용 전 자신에게 <span style="color: yellow">본국검술</span>이
+없다면\, <span style="color: yellow">본국검술</span> 얻음 <br />- 자신의 스킬\,
+코인 효과로 <span style="color: yellow">호흡</span> 위력\, 횟수를 얻을 때\,
+<span style="color: yellow">호흡</span> 위력\, 횟수 1 추가 증가 <br />- 검계
+소속 인격이 5명 이상 사망한 경우\, 대신 2 증가, 서포트패시브스킬이름=베고\, 죽일
+뿐, 서포트패시브죄악=오만, 서포트패시브자원=3 공명, 서포트패시브설명=속도가 가장
+빠른 아군이 가하는 참격 스킬 피해량 +10% <br />-
+<span style="color: yellow">신속</span>이 있다면\, 대신 참격 스킬 피해량 +15%,
+)]

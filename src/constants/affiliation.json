@@ -202,5 +202,13 @@
   {
     "value": "소지",
     "label": "소지"
+  },
+  {
+    "value": "S사",
+    "label": "S사"
+  },
+  {
+    "value": "LCD",
+    "label": "LCD"
   }
 ]
