@@ -53,7 +53,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         `INSERT INTO "user" (discord_id, avatar, role, created_dt)
               VALUES ($1, $2, 'ROLE_USER', CURRENT_DATE)
          ON CONFLICT (discord_id)
-         DO UPDATE SET avatar = EXCLUDED.avatar`,
+         DO UPDATE SET avatar = EXCLUDED.avatar
+         WHERE "user".avatar IS DISTINCT FROM EXCLUDED.avatar`,
         [discord.id, avatarUrl],
       );
 

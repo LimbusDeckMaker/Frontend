@@ -69,26 +69,37 @@ const PassiveThumbnailList: React.FC = () => {
   // zustand에서 패시브 필터 옵션 가져오기
   const options = useStore((state) => state.passiveOptionsState);
 
-  // 무한 스크롤 옵저버 콜백
+  // Ref로 최신 상태를 추적하여 Observer 콜백이 항상 최신 값을 참조
+  const isLoadingRef = useRef(false);
+  const isLastPageRef = useRef(false);
+  const errorRef = useRef<ApiError | null>(null);
 
+  isLoadingRef.current = isLoading;
+  isLastPageRef.current = isLastPage;
+  errorRef.current = error;
+
+  // 무한 스크롤 옵저버 콜백: ref로 최신 상태를 읽으므로 의존성 없음
   const handleObserver = useCallback(
     (entries: IntersectionObserverEntry[]) => {
       const target = entries[0];
       if (
         target.isIntersecting &&
-        !isLoading &&
-        !isLastPage &&
-        error === null
+        !isLoadingRef.current &&
+        !isLastPageRef.current &&
+        errorRef.current === null
       ) {
         setPage((prev) => prev + 1);
       }
     },
-    [isLoading, isLastPage, error]
+    [] // 의존성 없음 — ref를 통해 항상 최신 값 참조
   );
 
+  // 옵션 변경 시 전체 초기화 (isLastPage / error 도 함께 리셋해야 다음 페이지를 다시 불러옴)
   useEffect(() => {
     setPage(0);
     setData([]);
+    setIsLastPage(false);
+    setError(null);
   }, [options]);
 
   useEffect(() => {
@@ -125,7 +136,11 @@ const PassiveThumbnailList: React.FC = () => {
           ? result
           : (result.list ?? []);
 
-        const isLast = list.length < PAGE_SIZE;
+        // 서버가 내려주는 last 플래그를 신뢰 (없을 때만 길이로 폴백)
+        const isLast =
+          !Array.isArray(result) && typeof result.last === "boolean"
+            ? result.last
+            : list.length < PAGE_SIZE;
         setIsLastPage(isLast);
 
         if (page === 0) {
@@ -167,9 +182,8 @@ const PassiveThumbnailList: React.FC = () => {
       return matchSinner || matchIdentity || matchKeyword;
     });
 
-    const paginated = filtered.slice(0, (page + 1) * 15);
-    setFilteredData(paginated);
-  }, [data, searchTerm, page]);
+    setFilteredData(filtered);
+  }, [data, searchTerm]);
 
   return (
     <>

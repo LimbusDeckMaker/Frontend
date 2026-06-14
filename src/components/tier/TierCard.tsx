@@ -9,9 +9,9 @@ const TierCard = ({ data, isSync }: { data: TierData; isSync: boolean }) => {
 
   const isWalpurgis = item.type === "발푸르기스의 밤";
 
-  // '이벤트' 이면서 season이 SEASON 또는 SEASON-1일 때만 true
+  // '이벤트' 이면서 season이 SEASON-1일 때만 true
   const isRecentEvent =
-    item.type === "이벤트" && [SEASON, SEASON - 1].includes(item.season);
+    item.type === "이벤트" && [SEASON - 1].includes(item.season);
 
   const isPreviousSeason = item.beforeSeason === true;
   const isNormal = item.type === "상시";
@@ -25,14 +25,14 @@ const TierCard = ({ data, isSync }: { data: TierData; isSync: boolean }) => {
   };
   return (
     <Link key={data.id} href={`/identity/${data.id}`}>
-      <li className="relative w-full aspect-[5/3]">
+      <li className="relative aspect-[5/3] w-full">
         {getBottomStripClass() && (
           <div
             className={`absolute bottom-0 left-0 right-0 h-1.5 ${getBottomStripClass()} z-20`}
           />
         )}
 
-        <div className="h-full w-full overflow-hidden flex items-center justify-center">
+        <div className="flex h-full w-full items-center justify-center overflow-hidden">
           <Image
             src={data.beforeImage?.trimEnd() ?? ""}
             alt={data.name}
@@ -48,8 +48,8 @@ const TierCard = ({ data, isSync }: { data: TierData; isSync: boolean }) => {
         </div>
 
         <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-black/0 via-black/40 to-black/80" />
-        <div className="absolute inset-y-0 right-0 z-30 w-1/2 flex flex-col items-end justify-center text-primary-100 text-right text-lg leading-tight tracking-tighter md:text-xs font-sans ">
-          <span className="w-full pr-1 whitespace-normal break-words text-xs md:text-[14px] font-sansBold">
+        <div className="absolute inset-y-0 right-0 z-30 flex w-1/2 flex-col items-end justify-center text-right font-sans text-lg leading-tight tracking-tighter text-primary-100 md:text-xs">
+          <span className="w-full whitespace-normal break-words pr-1 font-sansBold text-xs md:text-[14px]">
             {data.name}
           </span>
         </div>

@@ -1,0 +1,117 @@
+# AGENTS.md
+
+AI 에이전트가 이 저장소에서 작업할 때 참고하는 가이드입니다. 사람용 소개는 [`README.md`](README.md)를 참고하세요.
+
+## 프로젝트 개요
+
+**단빵숲(BasLimbus)** — 게임 *림버스 컴퍼니* 정보 제공 웹 플랫폼입니다. 인격/에고 도감, 상세 정보, 티어표, 키워드 분류, 덱빌딩, 커뮤니티 게시판 등을 제공합니다.
+
+- 서비스: https://baslimbus.info
+- 이 저장소는 **프론트엔드**(Next.js)입니다. 별도 백엔드(Spring on Render)와 함께 동작하며, 일부 기능은 Next.js API Route로 직접 처리합니다.
+
+## 기술 스택
+
+| 영역 | 사용 기술 |
+| --- | --- |
+| 프레임워크 | Next.js 16 (App Router, Turbopack), React 19, TypeScript 5 |
+| 상태 관리 | Zustand(전역 필터/동기화 상태), TanStack Query v5 + SWR(서버 데이터) |
+| 스타일링 | Tailwind CSS 3, material-tailwind, shadcn/ui(new-york 스타일), framer-motion |
+| 인증 | next-auth v5 (beta) |
+| 데이터/DB | `pg`로 PostgreSQL(Supabase) 직접 접근, 백엔드 API(axios) |
+| 이미지/CDN | Cloudflare R2 (`image.baslimbus.info`), CloudFront |
+| 테스트/문서 | Vitest, Jest, Playwright, Storybook 10 |
+| 배포 | Vercel |
+
+## 명령어
+
+```bash
+npm run dev        # 개발 서버 (Turbopack)
+npm run build      # 프로덕션 빌드
+npm run start      # 프로덕션 서버
+npm run lint       # ESLint (next/core-web-vitals + typescript + prettier)
+npm run storybook  # Storybook (포트 6006)
+```
+
+데이터 수집/가공 스크립트 (자세한 내용은 [`docs/crawling/README.md`](docs/crawling/README.md)):
+
+```bash
+npm run crawling              # 나무위키 크롤링
+npm run google-drive-crawler  # Google Drive 크롤링
+npm run google-drive-sync     # Google Drive 동기화
+npm run parse-identity-ai     # 인격 데이터 AI 파싱 (@anthropic-ai/sdk)
+npm run parse-ego-ai          # 에고 데이터 AI 파싱
+```
+
+## 디렉터리 구조
+
+```
+src/
+├── app/            # Next.js App Router (라우트 = 페이지)
+│   ├── api/        # Next.js API Routes (auth, posts, dictionary 페이지네이션, image-proxy)
+│   ├── identity/   # 인격 도감(목록 + [id] 상세)
+│   ├── ego/        # 에고 도감(목록 + [id] 상세)
+│   ├── tier/       # 리세 티어표
+│   ├── keyword/    # 키워드별 인격표
+│   ├── deck/       # 덱빌딩
+│   ├── building/   # 인격 분류
+│   ├── passive/    # 패시브 도감
+│   ├── admin/      # 관리자 페이지
+│   └── layout.tsx  # 루트 레이아웃(Header/Footer/Provider/메타데이터)
+├── api/            # 서버 데이터 호출 모듈(axios) + queryClient
+├── components/     # 도메인별 컴포넌트 (dictionary, detail, deck, tier, building, main, admin, event)
+├── ui/             # 재사용 UI 프리미티브(Button, Card, Input, Dialog, ...)
+├── zustand/        # 전역 상태(store.ts)
+├── hooks/          # 커스텀 훅
+├── lib/            # db, 캐시, 쿼리 빌더, 유틸
+├── constants/      # 정적 데이터(JSON: 인격/에고/키워드/소속 등) 및 상수
+├── interfaces/     # 도메인 타입(ego, identity, passive, search, ...)
+├── types/          # 전역 타입, next-auth 확장
+└── scripts/        # 크롤링/AI 파싱 스크립트(Node)
+```
+
+경로 별칭: `@/*` → `src/*` (예: `@/components`, `@/ui`, `@/lib/utils`).
+
+## 핵심 아키텍처 패턴
+
+- **데이터 페칭**: `src/api/*.api.ts` 모듈이 axios로 호출을 캡슐화하고, 컴포넌트는 TanStack Query(또는 SWR)로 소비합니다. QueryClient는 `src/components/main/layout_components/QueryProvider`로 주입됩니다.
+- **전역 상태(Zustand)**: `src/zustand/store.ts`에 인격/에고/패시브 **필터 옵션**과 **동기화(synchronization) 상태**가 있습니다. 도감의 필터 UI와 카드 일러스트 동기화 토글이 이 store를 공유합니다.
+- **DB 직접 접근**: `src/lib/db.ts`의 `pg` Pool을 사용. PostgreSQL `search_path`는 `baslimbus,public`. 개발 환경에서는 전역 싱글턴으로 재사용됩니다. 주로 게시판(`/api/posts`) 등 Next API Route에서 사용.
+- **인증**: next-auth v5. 세션은 `AuthSessionProvider`로 감싸고, 핸들러는 `src/app/api/auth/[...nextauth]/route.ts`. 관리자 식별은 `src/constants/adminIds.ts`. 로그인 관련 상세는 [`Login.md`](Login.md).
+- **정적 게임 데이터**: 다수의 게임 데이터가 `src/constants/*.json`(인격/에고/키워드/소속/수감자 등)에 빌드타임 데이터로 존재합니다.
+- **이미지**: `next.config.ts`의 `remotePatterns`에 허용된 호스트만 사용. `images.unoptimized: true`이며 CDN 캐싱 헤더가 설정되어 있습니다.
+
+## 코드 컨벤션
+
+- **Prettier**(`.prettierrc.json`): 큰따옴표, 세미콜론 사용, `printWidth` 80, 들여쓰기 2칸, `trailingComma: es5`, 항상 화살표 함수 괄호. `prettier-plugin-tailwindcss`로 클래스 정렬.
+- **ESLint**: `next/core-web-vitals`, `next/typescript`, `prettier`, storybook 규칙. 커밋 전 `npm run lint` 통과 확인.
+- **TypeScript**: `strict: true`. 도메인 타입은 `src/interfaces`에 정의해 재사용.
+- 컴포넌트는 도메인 폴더(`src/components/<도메인>`)에, 범용 프리미티브는 `src/ui`에 배치.
+- 커밋 메시지는 한국어 + Conventional 접두사(`feat:`, `docs:`, `fix:` 등) 관례를 따릅니다.
+
+## 환경 변수
+
+`.env.local.example` 참고:
+
+```
+NEXT_PUBLIC_CDN_URL="https://image.baslimbus.info"
+NEXT_PUBLIC_API_URL="https://baslimbus.onrender.com"
+```
+
+추가로 DB 접근(`DATABASE_URL`), next-auth, AI 파싱(Anthropic API key), Google Drive 스크립트용 자격 증명 등이 필요할 수 있습니다. 자세한 내용은 [`docs/crawling/environment.md`](docs/crawling/environment.md) 참고.
+
+## 데이터 파이프라인
+
+게임 데이터는 외부 소스에서 수집 → 가공 → `src/constants` 반영 흐름을 거칩니다. 단계별 문서:
+
+- 크롤링/동기화/AI 파싱: [`docs/crawling/`](docs/crawling/README.md)
+- 데이터 정제 워크플로우: [`docs/dataRefine/`](docs/dataRefine/)
+- DB 마이그레이션 SQL: [`docs/migrations/`](docs/migrations/)
+- 게시판 설계: [`docs/identity-board.md`](docs/identity-board.md)
+
+## 작업 시 주의사항
+
+- **게임 데이터/저작권**: 모든 게임 데이터의 권리는 프로젝트 문 및 저작권자 소유입니다. 데이터를 임의로 변경/공개하지 마세요.
+- **이미지 호스트 추가** 시 `next.config.ts`의 `remotePatterns`에도 등록해야 로드됩니다.
+- 새 라우트는 App Router 규칙(`src/app/<경로>/page.tsx`)을 따릅니다.
+- 새 서버 데이터 호출은 기존 패턴대로 `src/api/*.api.ts`에 추가하고 TanStack Query로 소비하세요.
+- 전역 필터/동기화 동작을 건드릴 때는 `src/zustand/store.ts` 인터페이스를 깨지 않도록 주의하세요.
