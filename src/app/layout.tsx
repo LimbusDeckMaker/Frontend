@@ -15,11 +15,14 @@ export const metadata: Metadata = {
   description: "최신 티어표 · 인격 · 에고 · 도감 · 필터링",
   keywords: ["림버스 컴퍼니", "인격", "에고", "도감", "필터링"],
   authors: [{ name: "단빵숲" }],
-  metadataBase: new URL("https://bas-limbus.info/"),
+  metadataBase: new URL("https://baslimbus.info/"),
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "림버스 컴퍼니 정보 사이트 단빵숲",
     description: "최신 티어표 · 인격 · 에고 · 도감 · 필터링",
-    url: "https://bas-limbus.info/",
+    url: "https://baslimbus.info/",
     siteName: "단빵숲",
     images: "/logo.webp",
     locale: "ko_KR",
@@ -40,9 +43,11 @@ export const metadata: Metadata = {
     icon: "/favicon.ico",
   },
   verification: {
-    google: "G-SZT3Y0FH40",
     other: {
-      "naver-site-verification": "dc7096e8902186b63c161c36249b62c3768f75f8",
+      "naver-site-verification": [
+        "dc7096e8902186b63c161c36249b62c3768f75f8",
+        "7b3cd3678a44f4544fe00c8528369f8068301d64",
+      ],
     },
   },
 };
@@ -65,12 +70,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko">
-      <head>
-        <meta
-          name="naver-site-verification"
-          content="7b3cd3678a44f4544fe00c8528369f8068301d64"
-        />
-      </head>
       <body className={` bg-primary-450`}>
         <AuthSessionProvider>
           <Header />

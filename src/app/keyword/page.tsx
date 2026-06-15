@@ -1,4 +1,17 @@
+import type { Metadata } from "next";
 import KeywordTierTable from "@/components/tier/KeywordTierTable";
+
+export const metadata: Metadata = {
+  title: "키워드별 인격 분류표 - 단빵숲",
+  description: "주력 키워드를 기준으로 분류한 림버스 컴퍼니 인격표.",
+  alternates: { canonical: "/keyword" },
+  openGraph: {
+    title: "키워드별 인격 분류표 - 단빵숲",
+    description: "주력 키워드를 기준으로 분류한 림버스 컴퍼니 인격표.",
+    url: "/keyword",
+    type: "website",
+  },
+};
 
 const KeywordTierListPage = () => {
   return (

@@ -31,19 +31,19 @@ const FilterModal: React.FC<FilterModalProps> = ({
   return (
     <div
       className={`fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 transition-opacity duration-300 ${
-        openFilter ? "opacity-100" : "opacity-0 pointer-events-none"
+        openFilter ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
       onClick={handleBackgroundClick}
     >
       <div
-        className={`bg-primary-500 rounded-lg w-11/12 max-w-sm h-5/6 max-h-screen overflow-y-auto transition-transform duration-300 ${
+        className={`h-5/6 max-h-screen w-11/12 max-w-sm overflow-y-auto rounded-lg bg-primary-500 transition-transform duration-300 ${
           openFilter ? "translate-y-0" : "translate-y-full"
         }`}
       >
         <div className="flex justify-end p-2">
           <button
             onClick={() => setOpenFilter(false)}
-            className="text-primary-100 hover:text-primary-200 text-2xl"
+            className="text-2xl text-primary-100 hover:text-primary-200"
           >
             &times;
           </button>
@@ -69,37 +69,26 @@ const PassiveThumbnailList: React.FC = () => {
   // zustand에서 패시브 필터 옵션 가져오기
   const options = useStore((state) => state.passiveOptionsState);
 
-  // Ref로 최신 상태를 추적하여 Observer 콜백이 항상 최신 값을 참조
-  const isLoadingRef = useRef(false);
-  const isLastPageRef = useRef(false);
-  const errorRef = useRef<ApiError | null>(null);
+  // 무한 스크롤 옵저버 콜백
 
-  isLoadingRef.current = isLoading;
-  isLastPageRef.current = isLastPage;
-  errorRef.current = error;
-
-  // 무한 스크롤 옵저버 콜백: ref로 최신 상태를 읽으므로 의존성 없음
   const handleObserver = useCallback(
     (entries: IntersectionObserverEntry[]) => {
       const target = entries[0];
       if (
         target.isIntersecting &&
-        !isLoadingRef.current &&
-        !isLastPageRef.current &&
-        errorRef.current === null
+        !isLoading &&
+        !isLastPage &&
+        error === null
       ) {
         setPage((prev) => prev + 1);
       }
     },
-    [] // 의존성 없음 — ref를 통해 항상 최신 값 참조
+    [isLoading, isLastPage, error]
   );
 
-  // 옵션 변경 시 전체 초기화 (isLastPage / error 도 함께 리셋해야 다음 페이지를 다시 불러옴)
   useEffect(() => {
     setPage(0);
     setData([]);
-    setIsLastPage(false);
-    setError(null);
   }, [options]);
 
   useEffect(() => {
@@ -136,11 +125,7 @@ const PassiveThumbnailList: React.FC = () => {
           ? result
           : (result.list ?? []);
 
-        // 서버가 내려주는 last 플래그를 신뢰 (없을 때만 길이로 폴백)
-        const isLast =
-          !Array.isArray(result) && typeof result.last === "boolean"
-            ? result.last
-            : list.length < PAGE_SIZE;
+        const isLast = list.length < PAGE_SIZE;
         setIsLastPage(isLast);
 
         if (page === 0) {
@@ -182,40 +167,41 @@ const PassiveThumbnailList: React.FC = () => {
       return matchSinner || matchIdentity || matchKeyword;
     });
 
-    setFilteredData(filtered);
-  }, [data, searchTerm]);
+    const paginated = filtered.slice(0, (page + 1) * 15);
+    setFilteredData(paginated);
+  }, [data, searchTerm, page]);
 
   return (
     <>
       {/* 헤더, 동기화, 검색 */}
-      <div className="flex justify-between items-center">
-        <span className="text-3xl lg:text-4xl whitespace-nowrap hidden lg:block pr-2">
+      <div className="flex items-center justify-between">
+        <span className="hidden whitespace-nowrap pr-2 text-3xl lg:block lg:text-4xl">
           패시브
         </span>
 
-        <div className="my-2 grid grid-cols-1 sm:flex sm:justify-between w-full lg:w-fit gap-2 h-fit md:h-10">
+        <div className="my-2 grid h-fit w-full grid-cols-1 gap-2 sm:flex sm:justify-between md:h-10 lg:w-fit">
           <Button
-            className="h-8 lg:hidden bg-primary-400 lg:h-8 py-0.5 px-4 text-lg lg:text-sm text-primary-100 hover:bg-primary-300 rounded"
+            className="h-8 rounded bg-primary-400 px-4 py-0.5 text-lg text-primary-100 hover:bg-primary-300 lg:hidden lg:h-8 lg:text-sm"
             onClick={() => setOpenFilter(true)}
             placeholder={undefined}
           >
             <span className="whitespace-nowrap">필터</span>
           </Button>
-          <span className="items-center flex gap-2"></span>
+          <span className="flex items-center gap-2"></span>
 
           <div className="flex gap-2">
             <Tooltip
-              className="bg-primary-500 text-primary-100 text-xs"
+              className="bg-primary-500 text-xs text-primary-100"
               content={
                 <span>체크 시 3 동기화 후 이미지를 확인할 수 있습니다.</span>
               }
             >
               <Button
-                className="min-w-[80px] flex gap-2 items-center bg-primary-400 px-2 md:px-4 py-0 md:py-1 font-sansLight text-sm md:text-base text-white hover:bg-primary-300 rounded"
+                className="flex min-w-[80px] items-center gap-2 rounded bg-primary-400 px-2 py-0 font-sansLight text-sm text-white hover:bg-primary-300 md:px-4 md:py-1 md:text-base"
                 placeholder={undefined}
                 onClick={() => setIsSync((prev) => !prev)}
               >
-                <span className="pt-1 whitespace-nowrap">동기화</span>
+                <span className="whitespace-nowrap pt-1">동기화</span>
                 {isSync ? (
                   <FaCheckCircle className="text-primary-200" />
                 ) : (
@@ -232,7 +218,7 @@ const PassiveThumbnailList: React.FC = () => {
                 radius="round"
                 leftIcon={<LuSearch />}
                 bgColor="light"
-                className="!h-8 md:!h-10 w-full min-w-[100px] md:min-w-[200px] text-base"
+                className="!h-8 w-full min-w-[100px] text-base md:!h-10 md:min-w-[200px]"
               />
             </div>
           </div>
@@ -244,11 +230,11 @@ const PassiveThumbnailList: React.FC = () => {
 
       {/* 로딩 / 에러 / 그리드 */}
       {isLoading && data.length === 0 ? (
-        <div className="flex justify-center items-center h-64">
-          <Spinner className="w-8 h-8 text-primary-200" />
+        <div className="flex h-64 items-center justify-center">
+          <Spinner className="h-8 w-8 text-primary-200" />
         </div>
       ) : error ? (
-        <div className="text-center my-8">
+        <div className="my-8 text-center">
           {error.message.includes("404") ? (
             <p className="text-primary-200">해당하는 패시브이 없습니다.</p>
           ) : (
@@ -256,7 +242,7 @@ const PassiveThumbnailList: React.FC = () => {
           )}
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 my-8">
+        <div className="my-8 grid grid-cols-1 gap-4">
           {filteredData.length > 0 ? (
             filteredData.map((item: PassiveData, index: number) => (
               <PassiveThumbnailCard
@@ -272,7 +258,7 @@ const PassiveThumbnailList: React.FC = () => {
               />
             ))
           ) : (
-            <p className="text-center text-primary-200 w-full">
+            <p className="w-full text-center text-primary-200">
               검색 결과가 없습니다.
             </p>
           )}

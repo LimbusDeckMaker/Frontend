@@ -1,4 +1,17 @@
+import type { Metadata } from "next";
 import TierTable from "@/components/tier/TierTable";
+
+export const metadata: Metadata = {
+  title: "리세마라 티어표 - 단빵숲",
+  description: "신규 관리자 기준 림버스 컴퍼니 인격 리세마라 티어표. 초반 컨텐츠 활용도 중심 분류.",
+  alternates: { canonical: "/tier" },
+  openGraph: {
+    title: "리세마라 티어표 - 단빵숲",
+    description: "신규 관리자 기준 림버스 컴퍼니 인격 리세마라 티어표.",
+    url: "/tier",
+    type: "website",
+  },
+};
 
 const TierListPage = () => {
   return (
