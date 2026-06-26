@@ -11,7 +11,12 @@ import {
 } from "@material-tailwind/react";
 import Image from "next/image";
 import { useParams } from "next/navigation";
-import { useEffect, useState, type CSSProperties, type ComponentProps } from "react";
+import {
+  useEffect,
+  useState,
+  type CSSProperties,
+  type ComponentProps,
+} from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getEgoDetail } from "@/api/detailAPI";
 import EgoInfoBox from "@/components/detail/ego/EgoInfoBox";
@@ -67,23 +72,26 @@ const EgoTabs = () => {
 
   if (!idValid) {
     return (
-      <div className="text-primary-200 text-center w-full my-8">
-        <ErrorMessage title="잘못된 주소예요." message="에고 ID를 확인해 주세요." />
+      <div className="my-8 w-full text-center text-primary-200">
+        <ErrorMessage
+          title="잘못된 주소예요."
+          message="에고 ID를 확인해 주세요."
+        />
       </div>
     );
   }
 
   if (isLoading) {
     return (
-      <div className="flex justify-center items-center h-96">
-        <Spinner className="w-8 h-8 text-primary-200" />
+      <div className="flex h-96 items-center justify-center">
+        <Spinner className="h-8 w-8 text-primary-200" />
       </div>
     );
   }
 
   if (isError || !egoData) {
     return (
-      <div className="text-primary-200 text-center w-full my-8">
+      <div className="my-8 w-full text-center text-primary-200">
         <ErrorMessage />
       </div>
     );
@@ -101,14 +109,20 @@ const EgoTabs = () => {
     : -1;
   const logoNumber = sinnerIdx >= 0 ? sinnerIdx + 1 : 1;
 
+  // 동기화 단계 수 (각 스킬 배열의 객체 수). 3개면 sync5(V)까지 노출.
+  const syncCount = Math.max(
+    egoData.egoskills?.length ?? 0,
+    egoData.egoCorSkills?.length ?? 0
+  );
+
   return (
     <div className="mb-8 overflow-visible">
       <Tabs
         value={menu[0]}
         orientation="horizontal"
-        className="flex flex-col w-full gap-2 sm:gap-4 overflow-visible"
+        className="flex w-full flex-col gap-2 overflow-visible sm:gap-4"
       >
-        <div className="flex flex-col lg:items-start items-center gap-2 mt-4">
+        <div className="mt-4 flex flex-col items-center gap-2 lg:items-start">
           <EgoInfoBox
             character={egoData.character}
             name={egoData.name}
@@ -123,19 +137,20 @@ const EgoTabs = () => {
           />
         </div>
         <div className="w-full overflow-visible">
-          <div className="flex flex-col sm:flex-row sm:items-stretch sm:gap-0 sm:rounded-lg overflow-visible">
-            <div className="relative w-full sm:w-[144px] sm:flex-shrink-0 sm:min-h-0 flex flex-col gap-1 order-1 sm:flex-col-reverse min-w-0 sm:rounded-l-lg overflow-hidden sm:bg-primary-500">
+          <div className="flex flex-col overflow-visible sm:flex-row sm:items-stretch sm:gap-0 sm:rounded-lg">
+            <div className="relative order-1 flex w-full min-w-0 flex-col gap-1 overflow-hidden sm:min-h-0 sm:w-[144px] sm:flex-shrink-0 sm:flex-col-reverse sm:rounded-l-lg sm:bg-primary-500">
               {egoData.character && (
                 <LeftColumnLogo character={egoData.character} />
               )}
-              <div className="w-full mt-1 sm:mt-0 sm:w-[144px] flex flex-col-reverse sm:flex-1 sm:flex sm:flex-col sm:min-h-0 sm:gap-1 sm:bg-primary-450 sm:items-start">
+              <div className="mt-1 flex w-full flex-col-reverse sm:mt-0 sm:flex sm:min-h-0 sm:w-[144px] sm:flex-1 sm:flex-col sm:items-start sm:gap-1 sm:bg-primary-450">
                 <EgoTabsHeaderRow
                   character={egoData.character}
                   sortOrder={sortOrder}
                   setSortOrder={setSortOrder}
+                  syncCount={syncCount}
                 />
                 <div
-                  className="sm:flex-1 sm:min-h-0 sm:w-full sm:flex [&>nav]:sm:flex-1 [&>nav]:sm:min-h-0 [&>nav]:sm:w-full [&>nav]:sm:h-full bg-no-repeat bg-left-bottom bg-[length:120px_auto] identity-tab-logo-bg"
+                  className="identity-tab-logo-bg bg-[length:120px_auto] bg-left-bottom bg-no-repeat sm:flex sm:min-h-0 sm:w-full sm:flex-1 [&>nav]:sm:h-full [&>nav]:sm:min-h-0 [&>nav]:sm:w-full [&>nav]:sm:flex-1"
                   style={
                     {
                       "--identity-logo-bg": `url(/assets/profile/logo/${logoNumber}.webp)`,
@@ -143,7 +158,7 @@ const EgoTabs = () => {
                   }
                 >
                   <TabsHeader
-                    className="bg-primary-500 bg-opacity-100 mb-4 sm:mb-0 sm:flex-col sm:h-full sm:w-full sm:rounded-tl-lg sm:rounded-bl-lg sm:rounded-tr-none sm:rounded-br-none [&_li]:h-[30px] p-1 px-2"
+                    className="mb-4 bg-primary-500 bg-opacity-100 p-1 px-2 sm:mb-0 sm:h-full sm:w-full sm:flex-col sm:rounded-bl-lg sm:rounded-br-none sm:rounded-tl-lg sm:rounded-tr-none [&_li]:h-[30px]"
                     placeholder={"TabsHeader"}
                     indicatorProps={{
                       className: "bg-primary-300 shadow-none rounded-md",
@@ -154,7 +169,7 @@ const EgoTabs = () => {
                         key={value}
                         value={value}
                         placeholder={"Tab"}
-                        className="text-primary-100 sm:mt-1 font-sans font-bold text-[14px] p-0 md:p-1"
+                        className="p-0 font-sans text-[14px] font-bold text-primary-100 sm:mt-1 md:p-1"
                       >
                         {value}
                       </Tab>
@@ -165,7 +180,7 @@ const EgoTabs = () => {
             </div>
             <TabsBodyWithKey
               placeholder={"TabsBody"}
-              className="w-full min-w-0 flex-1 order-2 sm:rounded-r-lg bg-primary-500 overflow-hidden pt-[10px] pr-2 pb-[10px] pl-0"
+              className="order-2 w-full min-w-0 flex-1 overflow-hidden bg-primary-500 pb-[10px] pl-0 pr-2 pt-[10px] sm:rounded-r-lg"
               animate={{
                 initial: { y: 0, x: 0 },
                 mount: { y: 0, x: 0 },
@@ -176,7 +191,7 @@ const EgoTabs = () => {
                 <TabPanel
                   key={value}
                   value={value}
-                  className="text-white font-bold p-0 w-full min-w-0 flex flex-col gap-0"
+                  className="flex w-full min-w-0 flex-col gap-0 p-0 font-bold text-white"
                 >
                   <div className="">
                     {value === menu[0] &&
@@ -192,13 +207,16 @@ const EgoTabs = () => {
                         />
                       )}
                     {value === menu[1] && egoData.passive && (
-                      <EgoPassive Egodata={egoData.passive} keywords={egoData.keyword} />
+                      <EgoPassive
+                        Egodata={egoData.passive}
+                        keywords={egoData.keyword}
+                      />
                     )}
                     {value === menu[2] &&
                       (keywordInfo ? (
                         <Keyword keywords={egoData.keyword} />
                       ) : (
-                        <div className="text-primary-200 text-center w-full my-8">
+                        <div className="my-8 w-full text-center text-primary-200">
                           키워드가 없습니다.
                         </div>
                       ))}
@@ -254,10 +272,12 @@ const EgoTabsHeaderRow = ({
   character,
   sortOrder,
   setSortOrder,
+  syncCount,
 }: {
   character?: string;
   sortOrder: SortOrder;
   setSortOrder: (order: SortOrder) => void;
+  syncCount: number;
 }) => {
   const { state } = useTabs();
   const active = state.active as string;
@@ -267,21 +287,29 @@ const EgoTabsHeaderRow = ({
   const showRow = showSync || showSort;
 
   return (
-    <div className={cn("flex flex-col w-full min-w-0 sm:bg-primary-450 shrink-0", showRow && "sm:h-[56px]")}>
+    <div
+      className={cn(
+        "flex w-full min-w-0 shrink-0 flex-col sm:bg-primary-450",
+        showRow && "sm:h-[56px]"
+      )}
+    >
       {showSync && (
         <>
-          <div className="flex justify-end w-full min-w-0">
-            <SyncButton character={character} />
+          <div className="flex w-full min-w-0 justify-end">
+            <SyncButton character={character} syncCount={syncCount} />
           </div>
-          <div className="h-0 sm:h-[4px] w-[10px] sm:bg-primary-500 self-end" />
+          <div className="h-0 w-[10px] self-end sm:h-[4px] sm:bg-primary-500" />
         </>
       )}
       {showSort && (
         <>
-          <div className="flex justify-end w-full min-w-0">
-            <SortOrderButton sortOrder={sortOrder} setSortOrder={setSortOrder} />
+          <div className="flex w-full min-w-0 justify-end">
+            <SortOrderButton
+              sortOrder={sortOrder}
+              setSortOrder={setSortOrder}
+            />
           </div>
-          <div className="h-0 sm:h-[4px] w-[10px] sm:bg-primary-500 self-end" />
+          <div className="h-0 w-[10px] self-end sm:h-[4px] sm:bg-primary-500" />
         </>
       )}
     </div>
@@ -289,4 +317,3 @@ const EgoTabsHeaderRow = ({
 };
 
 export default EgoTabs;
-

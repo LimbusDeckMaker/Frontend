@@ -42,11 +42,12 @@ const EgoSkillCard = ({
   profileBaseImageUrl,
 }: SkillCardProps) => {
   const getEngName = useGetEngName();
-  const currentSkill = skill[synchronization];
 
   if (!skill || skill.length === 0) {
     return null;
   }
+
+  const currentSkill = skill[Math.min(synchronization, skill.length - 1)];
 
   const profileBgUrl = useMemo(
     () =>
