@@ -1,7 +1,9 @@
 # Limbus 인격 데이터 추가 워크플로 (CLI 지침)
 
-이 문서는 **나무위키 틀 형식의 인격 HTML 코드**를 받아 프론트엔드 레포의 상수 파일에 반영하고,
-관련 에셋을 내려받아 저장하기까지의 전 과정을 정의한다. CLI 에이전트(예: Claude Code)에 그대로 전달해 사용한다.
+이 문서는 **나무위키 틀 형식의 인격 HTML 코드**를 받아 프론트엔드 레포의 상수 파일에 반영하는 과정을 정의한다.
+CLI 에이전트(예: Claude Code)에 그대로 전달해 사용한다.
+
+> `keyword.json`(키워드 사전) 관리는 별도 문서 [`keyword.workflow.md`](./keyword.workflow.md)를 따른다. 에셋 다운로드/변환/저장은 이 워크플로에서 다루지 않는다.
 
 대상 파일: `C:\Users\Jiho Park\Github\Frontend\docs\dataRefine\identityHtmldata`
 
@@ -9,19 +11,15 @@
 
 ## 0. 입력과 트리거
 
-| 트리거(사용자가 주는 것)                              | 동작                                                                          |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------- |
-| 나무위키 틀 형식 인격 HTML + Enhancement 매핑         | §1 `identityData.json` 추가 → §2 `identityKeyword.ts` → §3 `affiliation.json` |
-| "keyword 추가 내용" + 키워드 정의 텍스트              | §4 `keyword.json` 추가                                                        |
-| 인격 영문 문자열(+수감자 영문명) + Drive 폴더 URL 2개 | §5 에셋 다운로드/변환/저장                                                    |
+| 트리거(사용자가 주는 것)              | 동작                                                                          |
+| ------------------------------------- | ----------------------------------------------------------------------------- |
+| 나무위키 틀 형식 인격 HTML + Enhancement 매핑 | §1 `identityData.json` 추가 → §2 `identityKeyword.ts` → §3 `affiliation.json` |
 
 갱신 대상 파일·경로
 
 - `src/constants/identityData.json`
 - `src/constants/identityKeyword.ts`
 - `src/constants/affiliation.json`
-- `src/constants/keyword.json`
-- `public/assets/drive/sinners/<Sinner>/<IdentityName>/`
 
 전제: `sync3 == sync4`(차이 없으면 동일 복제), `coinpower`는 숫자형 저장.
 
@@ -130,7 +128,7 @@
 
 - HTML 본문에서 `color: yellow` 또는 `color: Red`(대소문자 무시) span 내용을 모두 수집해 중복 제거.
 - **`keyword.json`에 `name`으로 등재된 항목만 유지**한다. 미등재 키워드(예: `포박` 단독 — 실제 키워드는 `포박 [홍루]`)는 배열에 추가하지 않는다.
-- 미등재 키워드가 새로 필요하면 먼저 §4 `keyword.json`에 정의를 추가한 뒤 이 배열에 포함한다.
+- 미등재 키워드가 새로 필요하면 먼저 [`keyword.workflow.md`](./keyword.workflow.md)에 따라 `keyword.json`에 정의를 추가한 뒤 이 배열에 포함한다.
 
 ### 1-7. 삽입 방법
 
@@ -161,40 +159,8 @@
 
 ---
 
-## 4. `keyword.json` 추가 — 트리거 "keyword 추가 내용"
-
-`{ "name", "content" }` 객체 배열.
-
-- 사용자가 키워드 정의 텍스트를 주면 `name`/`content`로 파싱한다.
-- **`name` 기준 중복 검사**: 이미 있는 이름은 제외하고, 없는 항목만 배열 끝에 추가.
-- `content`는 §1-1 평문 변환 규칙을 따른다(불릿 `-`, 하위 `·` 유지, 줄바꿈 `\n`).
-
----
-
-## 5. 에셋 다운로드 / 변환 / 저장
-
-입력: 인격 영문 문자열(예: `The House of Spiders The Middle Nursefather`), 수감자 영문명(예: `Outis`), Drive 폴더 URL 2개.
-
-대상 저장 폴더: `public/assets/drive/sinners/<Sinner>/<문자열>/` (없으면 생성)
-
-1. **폴더 1 = Identities 폴더**
-   - 안에서 입력 문자열과 같은 이름의 하위 폴더로 진입.
-   - 그 폴더의 **PNG 전부 다운로드 → webp로 변환 → 위 대상 폴더에 저장** (파일명 동일, 확장자만 `.webp`).
-2. **폴더 2 = `<Sinner>` 폴더 (영문, 예: `Outis`)**
-   - 안에서 같은 문자열 하위 폴더로 진입.
-   - 그 폴더의 **PNG 전부를 변환 없이 그대로** 위 대상 폴더에 저장.
-
-CLI 구현 메모
-
-- Drive 다운로드: 인증된 환경에서 폴더 내 파일 ID로 직접 받거나(`gdown`, Drive API) 폴더째 받아 사용.
-- webp 변환: `cwebp input.png -o output.webp` 또는 Pillow `Image.open(p).save(q, "WEBP")`.
-- 참고(오티스 실제 값): 폴더1 PNG 24개(`11115_*` 9, `middlefinger_father_outis_*` 15) → webp / 폴더2 PNG 20개(`1111501`~`1111509` 계열) → png 그대로.
-
----
-
 ## 부록 — 오티스(거미집 중지 아비) 워크 예시 요약
 
 - `identityData.json`: `name:"거미집 중지 아비"`, `character:"오티스"`, `position:"중지"`, `resistance:["보통","취약","내성"]`, `season:"7"`, `birth:"2026/05/28"`, sync3=sync4.
 - `identityKeyword.ts`: `193`을 `red`(화상), `orange`(출혈)에 추가.
 - `affiliation.json`: `중지` 추가.
-- `keyword.json`: 관련 13개 항목은 이미 존재 → 추가 없음(중복 제외 동작 확인).
