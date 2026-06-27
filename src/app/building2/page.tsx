@@ -1,10 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { getDeck, postDeck } from "@/api/deckBuilding.api";
 import defaultUrl from "@/components/building/defaultUrl";
 import type { EgoInfoDto, IdentityListInfoDto } from "@/interfaces/search";
+import egoGiftManifest from "../../../public/assets/egoGift/manifest.json";
+import themePackGiftManifest from "../../../public/assets/themePack/egoGiftManifest.json";
+import themePackManifest from "../../../public/assets/themePack/manifest.json";
 
 const resourceItems = [
   { name: "분노", icon: "/assets/resource/Wrath.webp" },
@@ -137,23 +140,61 @@ const blessingSource = [
 ];
 
 const keywordIcons = [
-  "/assets/resource/Wrath.webp",
-  "/assets/resource/Lust.webp",
-  "/assets/resource/Sloth.webp",
-  "/assets/resource/Gluttony.webp",
-  "/assets/resource/Gloom.webp",
-  "/assets/resource/Pride.webp",
-  "/assets/resource/Envy.webp",
+  "/assets/keyword/화상.webp",
+  "/assets/keyword/출혈.webp",
+  "/assets/keyword/진동.webp",
+  "/assets/keyword/파열.webp",
+  "/assets/keyword/침잠.webp",
+  "/assets/keyword/호흡.webp",
+  "/assets/keyword/충전.webp",
+  "/assets/attackType/infoAttackType/slash_small.webp",
+  "/assets/attackType/infoAttackType/pierce_small.webp",
+  "/assets/attackType/infoAttackType/blunt_small.webp",
 ];
 
 const giftIcon = "/assets/keyword/가호.webp";
-const filledPack = "/assets/drive/sinners/Gregor/Lobotomy E.G.O Lamp/1121404.png";
-const emptyPack = "/assets/drive/sinners/Gregor/LCB Sinner/1120104.png";
 const cardKeywordIcons = [
   "/assets/keyword/출혈.webp",
   "/assets/keyword/출혈.webp",
   "/assets/keyword/출혈.webp",
 ];
+
+type ThemePackOption = {
+  koreanName: string;
+  englishName: string;
+  path: string;
+};
+
+type ThemePackGift = {
+  koreanName: string | null;
+  englishName: string;
+  image: string | null;
+};
+
+type ThemePackGiftManifestItem = {
+  koreanName: string;
+  englishName: string;
+  themeImage: string;
+  gifts: ThemePackGift[];
+};
+
+const themePackOptions = themePackManifest as ThemePackOption[];
+type EgoGiftOption = {
+  name: string;
+  koreanName?: string;
+  category: string;
+  path: string;
+};
+
+const egoGiftOptions = egoGiftManifest as EgoGiftOption[];
+const themePackGiftByName = new Map(
+  (themePackGiftManifest as ThemePackGiftManifestItem[]).map((pack) => [
+    pack.koreanName,
+    pack.gifts,
+  ])
+);
+const themePackDragStep = 118;
+const themePackDragThreshold = 62;
 
 type DeckSlot = {
   id: number;
@@ -205,6 +246,11 @@ export default function Build2Page() {
   const [isPostingDeck, setIsPostingDeck] = useState(false);
   const [isLoadingDeck, setIsLoadingDeck] = useState(false);
   const [showBlessingDetails, setShowBlessingDetails] = useState(false);
+  const [selectedKeywordIndex, setSelectedKeywordIndex] = useState<number | null>(null);
+  const [selectedThemePacks, setSelectedThemePacks] = useState<(ThemePackOption | null)[]>(
+    () => Array.from({ length: 15 }, () => null)
+  );
+  const [editingThemePackFloor, setEditingThemePackFloor] = useState<number | null>(null);
   const [blessingLevels, setBlessingLevels] = useState<BlessingState[]>(
     () => blessingSource.map((): BlessingState => "inactive")
   );
@@ -393,8 +439,33 @@ export default function Build2Page() {
         onSetLevel={setBlessing}
         onSetAll={setAllBlessings}
       />
-      <GiftRows />
-      <PackGrid />
+      <GiftRows
+        selectedKeywordIndex={selectedKeywordIndex}
+        onSelectKeyword={(index) =>
+          setSelectedKeywordIndex((current) => (current === index ? null : index))
+        }
+        onResetKeyword={() => setSelectedKeywordIndex(null)}
+      />
+      <PackGrid
+        selectedPacks={selectedThemePacks}
+        onOpenPack={(floorIndex) => setEditingThemePackFloor(floorIndex)}
+      />
+      {editingThemePackFloor !== null && (
+        <ThemePackSelectModal
+          floorIndex={editingThemePackFloor}
+          packs={themePackOptions}
+          selectedPack={selectedThemePacks[editingThemePackFloor]}
+          onClose={() => setEditingThemePackFloor(null)}
+          onSelect={(pack) => {
+            setSelectedThemePacks((current) => {
+              const next = [...current];
+              next[editingThemePackFloor] = pack;
+              return next;
+            });
+            setEditingThemePackFloor(null);
+          }}
+        />
+      )}
     </main>
   );
 }
@@ -649,7 +720,7 @@ function BlessingSection({
           가호 설명
         </button>
       </div>
-      <div className="mt-[24px] grid grid-cols-[1014px_122px] gap-[16px]">
+      <div className="mt-[24px] grid w-full grid-cols-[1fr_131px] gap-[16px]">
         <div className="grid grid-cols-5 gap-x-[7px] gap-y-[12px]">
           {blessingSource.map((blessing, index) => (
             <BlessingCard
@@ -690,6 +761,7 @@ function BlessingCard({
 }) {
   const reverse = level === "selected";
   const expanded = showDetails;
+  const visibleCost = blessing.cost * Math.max(1, blessingStateWeight(level));
   return (
     <article
       className={`relative overflow-hidden rounded-[1px] ${
@@ -703,11 +775,11 @@ function BlessingCard({
         className="absolute inset-0 z-0"
       />
       <div
-        className={`pointer-events-none absolute right-[12px] top-[-9px] text-6xl font-bold leading-none opacity-10 ${
+        className={`pointer-events-none absolute right-0 top-[-9px] w-[96px] text-right text-[55px] font-bold leading-[66px] opacity-10 ${
           reverse ? "text-[#170c0a]" : "text-[#ffd7ac]"
         }`}
       >
-        {blessing.cost}
+        {visibleCost}
       </div>
       <div
         className={`pointer-events-none absolute left-[13px] top-[9px] text-2xl font-bold leading-[29px] ${
@@ -816,114 +888,720 @@ function BlessingActionButton({
   );
 }
 
-function GiftRows() {
+function GiftRows({
+  selectedKeywordIndex,
+  onSelectKeyword,
+  onResetKeyword,
+}: {
+  selectedKeywordIndex: number | null;
+  onSelectKeyword: (index: number) => void;
+  onResetKeyword: () => void;
+}) {
+  const [selectedStartGifts, setSelectedStartGifts] = useState<(EgoGiftOption | null)[]>(
+    () => Array.from({ length: 6 }, () => null)
+  );
+  const [selectedBuildGifts, setSelectedBuildGifts] = useState<(EgoGiftOption | null)[]>(
+    () => Array.from({ length: 10 }, () => null)
+  );
+  const [editingGiftSlot, setEditingGiftSlot] = useState<{
+    group: "start" | "build";
+    index: number;
+  } | null>(null);
+
+  const setGiftSlot = (gift: EgoGiftOption) => {
+    if (!editingGiftSlot) return;
+    if (editingGiftSlot.group === "start") {
+      setSelectedStartGifts((current) => {
+        const next = [...current];
+        next[editingGiftSlot.index] = gift;
+        return next;
+      });
+    } else {
+      setSelectedBuildGifts((current) => {
+        const next = [...current];
+        next[editingGiftSlot.index] = gift;
+        return next;
+      });
+    }
+    setEditingGiftSlot(null);
+  };
+
   return (
-    <section className="mt-[37px] space-y-[40px]">
-      <div className="grid h-[120px] grid-cols-[1014px_122px] gap-[16px]">
+    <section className="mt-[37px] w-full space-y-[40px]">
+      <div className="grid h-[120px] grid-cols-[1fr_131px] gap-[16px]">
         <div className="grid grid-cols-[260px_1fr] bg-[#170c0a]">
           <SectionTitle>시작 키워드<br />&기프트</SectionTitle>
-          <div className="flex items-center gap-[24px] pr-[16px]">
-            <div className="grid grid-cols-5 gap-[8px]">
-              {Array.from({ length: 10 }).map((_, index) => (
-                <Image key={index} src={keywordIcons[index % keywordIcons.length]} alt="" width={31} height={31} />
+          <div className="flex items-center pl-[19px] pr-[32px]">
+            <div className="grid grid-cols-5 gap-x-[10px] gap-y-[6px]">
+              {keywordIcons.map((icon, index) => (
+                <KeywordIcon
+                  key={icon}
+                  src={icon}
+                  selected={selectedKeywordIndex === index}
+                  onClick={() => onSelectKeyword(index)}
+                />
               ))}
             </div>
-            <div className="flex gap-[10px]">
-              <GiftIcon />
-              <GiftIcon />
-              <GiftIcon selected />
+            <div className="ml-[32px] flex gap-[10px]">
+              {selectedStartGifts.slice(0, 3).map((gift, index) => (
+                <GiftSlotButton
+                  key={`start-a-${index}`}
+                  gift={gift}
+                  selected={index === 2}
+                  onClick={() => setEditingGiftSlot({ group: "start", index })}
+                />
+              ))}
             </div>
-            <div className="flex gap-[12px]">
-              <GiftIcon />
-              <EmptyGift />
-              <EmptyGift />
+            <div className="ml-[71px] flex gap-[12px]">
+              {selectedStartGifts.slice(3, 6).map((gift, index) => (
+                <GiftSlotButton
+                  key={`start-b-${index}`}
+                  gift={gift}
+                  selected={index === 0}
+                  onClick={() => setEditingGiftSlot({ group: "start", index: index + 3 })}
+                />
+              ))}
             </div>
           </div>
         </div>
-        <div className="grid grid-rows-2 gap-[20px]">
-          <ActionButton>키워드 리셋</ActionButton>
+        <div className="grid grid-rows-[50px_50px] gap-[20px]">
+          <ActionButton onClick={onResetKeyword}>키워드 리셋</ActionButton>
           <ActionButton>기프트 리셋</ActionButton>
         </div>
       </div>
 
-      <div className="grid h-[120px] grid-cols-[1014px_122px] gap-[16px]">
+      <div className="grid h-[120px] grid-cols-[1fr_131px] gap-[16px]">
         <div className="grid grid-cols-[260px_1fr] bg-[#170c0a]">
           <SectionTitle>기프트 빌드</SectionTitle>
-          <div className="flex items-center gap-[8px] pr-[16px]">
-            <GiftIcon />
-            <GiftIcon />
-            <GiftIcon />
-            {Array.from({ length: 5 }).map((_, index) => (
-              <EmptyGift key={index} />
+          <div className="flex items-center gap-[8px] pl-[19px] pr-[20px]">
+            {selectedBuildGifts.map((gift, index) => (
+              <GiftSlotButton
+                key={`build-${index}`}
+                gift={gift}
+                selected={index < 3}
+                onClick={() => setEditingGiftSlot({ group: "build", index })}
+              />
             ))}
-            <button type="button" className="ml-auto flex h-[68px] w-[68px] items-center justify-center border border-[#3a2716] bg-[#281910] text-[45px] text-[#ffd7ac]">+</button>
           </div>
         </div>
         <ActionButton>에고 기프트<br />초기화</ActionButton>
       </div>
+      {editingGiftSlot && (
+        <EgoGiftSelectModal
+          slotLabel={`${editingGiftSlot.group === "start" ? "시작" : "빌드"} 기프트 ${editingGiftSlot.index + 1}`}
+          gifts={egoGiftOptions}
+          onClose={() => setEditingGiftSlot(null)}
+          onSelect={setGiftSlot}
+        />
+      )}
     </section>
   );
 }
 
-function PackGrid() {
-  const filled = new Set([1, 2, 3, 4, 6, 8, 10]);
+function PackGrid({
+  selectedPacks,
+  onOpenPack,
+}: {
+  selectedPacks: (ThemePackOption | null)[];
+  onOpenPack: (floorIndex: number) => void;
+}) {
+  const [showPackGifts, setShowPackGifts] = useState(true);
 
   return (
     <section className="mt-[70px]">
       <div className="mb-[9px] flex justify-end">
-        <button type="button" className="flex items-center gap-[10px] text-[19px] text-[#996633]">
-          <span className="flex h-[24px] w-[24px] items-center justify-center rounded-full border border-[#996633] bg-[#996633] text-[#281910]">✓</span>
+        <button
+          type="button"
+          onClick={() => setShowPackGifts((value) => !value)}
+          className="flex items-center gap-[10px] text-[19px] text-[#996633]"
+        >
+          <span
+            className={`flex h-[24px] w-[24px] items-center justify-center rounded-full border border-[#996633] ${
+              showPackGifts ? "bg-[#996633] text-[#281910]" : "bg-transparent text-transparent"
+            }`}
+          >
+            ✓
+          </span>
           팩에깊 표기
         </button>
       </div>
-      <div className="grid grid-cols-[repeat(5,224px)] gap-x-[8px] gap-y-[35px]">
-        {Array.from({ length: 15 }).map((_, index) => (
-          <PackCard key={index} index={index + 1} filled={filled.has(index + 1)} />
+      <div className="grid w-full grid-cols-5 gap-x-[8px] gap-y-[35px]">
+        {selectedPacks.map((pack, index) => (
+          <PackCard
+            key={index}
+            index={index + 1}
+            pack={pack}
+            showGifts={showPackGifts}
+            onClick={() => onOpenPack(index)}
+          />
         ))}
       </div>
     </section>
   );
 }
 
-function PackCard({ index, filled }: { index: number; filled: boolean }) {
+function GiftSlotButton({
+  gift,
+  selected = false,
+  onClick,
+}: {
+  gift: EgoGiftOption | null;
+  selected?: boolean;
+  onClick: () => void;
+}) {
   return (
-    <article className="relative h-[386px] w-[224px] overflow-hidden bg-[#170c0a]">
-      <div className="absolute -top-[54px] left-0 z-20 font-number text-[115px] leading-none text-[#6d421a]">{index}</div>
-      <Image
-        src={filled ? filledPack : emptyPack}
-        alt={`테마팩 ${index}`}
-        fill
-        sizes="240px"
-        className={`object-cover ${filled ? "" : "grayscale opacity-55"}`}
-        style={{ objectPosition: "center top" }}
-      />
-      {filled && (
-        <div className="absolute left-[7px] top-[7px] z-10 grid grid-cols-3 gap-[5px]">
-          {Array.from({ length: index % 3 === 0 ? 10 : 12 }).map((_, gift) => (
-            <GiftIcon key={gift} compact />
-          ))}
+    <button type="button" onClick={onClick} className="shrink-0">
+      {gift ? (
+        <div
+          className={`relative h-[70px] w-[70px] border-[5px] bg-[#3a2716] ${
+            selected ? "border-[#996633] bg-[#6d421a]" : "border-[#281910]"
+          }`}
+        >
+          <Image
+            src={gift.path}
+            alt={gift.koreanName ?? gift.name}
+            fill
+            sizes="70px"
+            className="object-contain p-[6px]"
+          />
         </div>
+      ) : (
+        <EmptyGift />
       )}
-    </article>
+    </button>
   );
+}
+
+function EgoGiftSelectModal({
+  slotLabel,
+  gifts,
+  onClose,
+  onSelect,
+}: {
+  slotLabel: string;
+  gifts: EgoGiftOption[];
+  onClose: () => void;
+  onSelect: (gift: EgoGiftOption) => void;
+}) {
+  const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, []);
+
+  const filteredGifts = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+    if (!normalizedQuery) return gifts;
+    return gifts.filter(
+      (gift) =>
+        gift.name.toLowerCase().includes(normalizedQuery) ||
+        (gift.koreanName?.toLowerCase().includes(normalizedQuery) ?? false) ||
+        gift.category.toLowerCase().includes(normalizedQuery)
+    );
+  }, [gifts, query]);
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-[46px]"
+      onClick={onClose}
+      onWheel={(event) => event.stopPropagation()}
+    >
+      <div
+        className="flex h-[760px] w-[1040px] flex-col bg-[#170c0a] p-[28px] shadow-[0_0_0_1px_#6d421a]"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <div className="flex h-[48px] items-center justify-between">
+          <div>
+            <p className="text-[16px] leading-[20px] text-[#996633]">{slotLabel}</p>
+            <h2 className="text-[30px] font-bold leading-[36px] text-[#ffd7ac]">E.G.O 기프트 선택</h2>
+          </div>
+          <button type="button" onClick={onClose} className="text-[30px] leading-none text-[#996633]">
+            ×
+          </button>
+        </div>
+        <input
+          value={query}
+          onChange={(event) => setQuery(event.currentTarget.value)}
+          placeholder="기프트 이름 또는 분류 검색"
+          className="mt-[24px] h-[36px] w-full bg-[#281910] px-[12px] text-[16px] text-[#ffd7ac] outline-none shadow-[inset_0_0_0_1px_#6d421a] placeholder:text-[#6d421a]"
+        />
+        <div className="mt-[18px] min-h-0 flex-1 overflow-y-auto pr-[8px] [scrollbar-color:#6d421a_#281910] [scrollbar-width:thin]">
+          <div className="grid grid-cols-6 gap-[10px]">
+            {filteredGifts.map((gift) => (
+              <button
+                key={`${gift.category}-${gift.name}`}
+                type="button"
+                onClick={() => onSelect(gift)}
+                className="group bg-[#281910] p-[8px] text-left shadow-[inset_0_0_0_1px_#3a2716] hover:bg-[#6d421a] hover:shadow-[inset_0_0_0_1px_#996633]"
+              >
+                <span className="relative block aspect-square w-full bg-[#170c0a]">
+                  <Image
+                    src={gift.path}
+                    alt={gift.koreanName ?? gift.name}
+                    fill
+                    sizes="128px"
+                    className="object-contain p-[8px]"
+                  />
+                </span>
+                <span className="mt-[8px] block truncate text-[14px] font-bold leading-[18px] text-[#ffd7ac]">
+                  {gift.koreanName ?? gift.name}
+                </span>
+                <span className="mt-[2px] block truncate text-[11px] leading-[14px] text-[#996633] group-hover:text-[#ffd7ac]/75">
+                  {gift.koreanName ? gift.name : gift.category}
+                </span>
+              </button>
+            ))}
+          </div>
+          {filteredGifts.length === 0 && (
+            <div className="py-[80px] text-center text-[16px] text-[#6d421a]">
+              검색 결과가 없습니다.
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PackCard({
+  index,
+  pack,
+  showGifts,
+  onClick,
+}: {
+  index: number;
+  pack: ThemePackOption | null;
+  showGifts: boolean;
+  onClick: () => void;
+}) {
+  const packGifts = pack ? themePackGiftByName.get(pack.koreanName) ?? [] : [];
+
+  return (
+    <button
+      type="button"
+      aria-label={`${index}층 테마팩 선택`}
+      onClick={onClick}
+      className="relative h-[386px] w-full overflow-visible bg-transparent pt-[34px] text-left"
+    >
+      <div className="absolute left-0 top-[-48px] z-30 font-number text-[115px] leading-none text-[#6d421a] opacity-30">{index}</div>
+      <div
+        className={`relative h-full w-full overflow-hidden bg-[#170c0a] ${
+          pack ? "" : "border border-dashed border-[#6d421a]"
+        }`}
+      >
+        {pack ? (
+          <>
+            <Image
+              src={pack.path}
+              alt={pack.koreanName}
+              fill
+              sizes="245px"
+              className="object-cover"
+              style={{ objectPosition: "center top" }}
+            />
+            <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-[#170c0a] via-[#170c0a]/85 to-transparent px-[10px] pb-[12px] pt-[70px]">
+              <p className="text-[20px] font-bold leading-[24px] text-[#ffd7ac]">{pack.koreanName}</p>
+              <p className="mt-[2px] text-[12px] leading-[15px] text-[#996633]">{pack.englishName}</p>
+            </div>
+          </>
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <span className="text-[72px] font-normal leading-none text-[#996633]">+</span>
+          </div>
+        )}
+        {pack && showGifts && packGifts.length > 0 && (
+          <div className="absolute left-[7px] right-[7px] top-[7px] z-10 grid grid-cols-4 gap-[5px]">
+            {packGifts.map((gift) => (
+              <PackGiftIcon key={gift.englishName} gift={gift} />
+            ))}
+          </div>
+        )}
+      </div>
+    </button>
+  );
+}
+
+function PackGiftIcon({ gift }: { gift: ThemePackGift }) {
+  return (
+    <div className="relative aspect-square w-full shrink-0 border-[4px] border-[#281910] bg-[#3a2716]">
+      {gift.image ? (
+        <Image
+          src={gift.image}
+          alt={gift.koreanName ?? gift.englishName}
+          fill
+          sizes="48px"
+          className="object-contain p-[3px]"
+        />
+      ) : (
+        <Image src={giftIcon} alt="" fill sizes="48px" className="p-[9px] opacity-35 grayscale" />
+      )}
+    </div>
+  );
+}
+
+function ThemePackSelectModal({
+  floorIndex,
+  packs,
+  selectedPack,
+  onClose,
+  onSelect,
+}: {
+  floorIndex: number;
+  packs: ThemePackOption[];
+  selectedPack: ThemePackOption | null;
+  onClose: () => void;
+  onSelect: (pack: ThemePackOption) => void;
+}) {
+  const selectedIndex = selectedPack
+    ? Math.max(0, packs.findIndex((pack) => pack.koreanName === selectedPack.koreanName))
+    : 0;
+  const [activeIndex, setActiveIndex] = useState(selectedIndex);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [searchQuery, setSearchQuery] = useState("");
+  const listRef = useRef<HTMLDivElement | null>(null);
+  const carouselRef = useRef<HTMLDivElement | null>(null);
+  const listItemRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const scrollSyncRef = useRef(false);
+  const dragRef = useRef({
+    active: false,
+    startX: 0,
+    currentX: 0,
+    moved: false,
+    pressIndex: null as number | null,
+  });
+
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, []);
+
+  useEffect(() => {
+    const item = listItemRefs.current[activeIndex];
+    if (!item) return;
+    scrollSyncRef.current = true;
+    item.scrollIntoView({ block: activeIndex === 0 ? "start" : "center" });
+    window.setTimeout(() => {
+      scrollSyncRef.current = false;
+    }, 160);
+  }, [activeIndex]);
+
+  const move = (delta: number) => {
+    setActiveIndex((current) => modulo(current + delta, packs.length));
+  };
+
+  const startDrag = (clientX: number, pressIndex: number | null) => {
+    dragRef.current = {
+      active: true,
+      startX: clientX,
+      currentX: clientX,
+      moved: false,
+      pressIndex,
+    };
+    setDragOffset(0);
+  };
+
+  const updateDrag = (clientX: number) => {
+    const drag = dragRef.current;
+    if (!drag.active) return;
+    drag.currentX = clientX;
+    let delta = clientX - drag.startX;
+    if (Math.abs(delta) > 8) drag.moved = true;
+    if (Math.abs(delta) >= themePackDragStep) {
+      const steps = Math.trunc(delta / themePackDragStep);
+      setActiveIndex((current) => modulo(current - steps, packs.length));
+      drag.startX += steps * themePackDragStep;
+      delta = clientX - drag.startX;
+    }
+    setDragOffset(delta);
+  };
+
+  const endDrag = () => {
+    const drag = dragRef.current;
+    const delta = drag.currentX - drag.startX;
+    if (!drag.moved) {
+      const rect = carouselRef.current?.getBoundingClientRect();
+      const clickOffset = rect
+        ? Math.max(-3, Math.min(3, Math.round((drag.currentX - (rect.left + rect.width / 2)) / themePackDragStep)))
+        : 0;
+      setActiveIndex((current) => modulo(current + clickOffset, packs.length));
+    } else if (Math.abs(delta) >= themePackDragThreshold) {
+      setActiveIndex((current) => modulo(current + (delta < 0 ? 1 : -1), packs.length));
+    }
+    setDragOffset(0);
+    window.setTimeout(() => {
+      dragRef.current = {
+        active: false,
+        startX: 0,
+        currentX: 0,
+        moved: false,
+        pressIndex: null,
+      };
+    }, 0);
+  };
+
+  const handleListScroll = () => {
+    if (scrollSyncRef.current) return;
+    const container = listRef.current;
+    if (!container) return;
+    const center = container.getBoundingClientRect().top + container.clientHeight / 2;
+    let closestIndex = activeIndex;
+    let closestDistance = Number.POSITIVE_INFINITY;
+    listItemRefs.current.forEach((item, index) => {
+      if (!item) return;
+      const rect = item.getBoundingClientRect();
+      const distance = Math.abs(rect.top + rect.height / 2 - center);
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    });
+    if (closestIndex !== activeIndex) setActiveIndex(closestIndex);
+  };
+
+  const visibleItems = [-3, -2, -1, 0, 1, 2, 3].map((offset) => {
+    const index = modulo(activeIndex + offset, packs.length);
+    return { pack: packs[index], index, offset };
+  });
+
+  const filteredPacks = useMemo(() => packs
+    .map((pack, index) => ({ pack, index }))
+    .filter(({ pack }) => {
+      const query = searchQuery.trim().toLowerCase();
+      if (!query) return true;
+      return (
+        pack.koreanName.toLowerCase().includes(query) ||
+        pack.englishName.toLowerCase().includes(query)
+      );
+    }), [packs, searchQuery]);
+
+  useEffect(() => {
+    if (!filteredPacks.length) return;
+    if (!filteredPacks.some(({ index }) => index === activeIndex)) {
+      setActiveIndex(filteredPacks[0].index);
+    }
+  }, [activeIndex, filteredPacks]);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-[46px]"
+      role="dialog"
+      aria-modal="true"
+      onClick={onClose}
+      onWheel={(event) => event.stopPropagation()}
+    >
+      <div
+        className="grid h-[760px] w-[1240px] grid-cols-[1fr_318px] gap-[24px] bg-[#170c0a] p-[28px] shadow-[0_0_0_1px_#6d421a]"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <div className="relative overflow-hidden bg-[#0f0807]">
+          <div className="absolute left-[26px] top-[21px] z-20">
+            <p className="text-[20px] leading-[24px] text-[#996633]">{floorIndex + 1}층 테마팩</p>
+            <h2 className="mt-[4px] text-[42px] font-bold leading-[48px] text-[#ffd7ac]">
+              {packs[activeIndex]?.koreanName}
+            </h2>
+          </div>
+          <button
+            type="button"
+            aria-label="이전 테마팩"
+            onClick={() => move(-1)}
+            className="absolute left-[24px] top-1/2 z-30 flex h-[58px] w-[40px] -translate-y-1/2 items-center justify-center bg-[#3a2716] text-[38px] leading-none text-[#996633] hover:bg-[#996633] hover:text-[#170c0a]"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            aria-label="다음 테마팩"
+            onClick={() => move(1)}
+            className="absolute right-[24px] top-1/2 z-30 flex h-[58px] w-[40px] -translate-y-1/2 items-center justify-center bg-[#3a2716] text-[38px] leading-none text-[#996633] hover:bg-[#996633] hover:text-[#170c0a]"
+          >
+            ›
+          </button>
+          <div
+            className="absolute inset-x-0 bottom-[46px] top-[108px] overflow-hidden"
+            onPointerDown={(event) => {
+              event.currentTarget.setPointerCapture(event.pointerId);
+              const target = event.target as HTMLElement;
+              const poster = target.closest<HTMLElement>("[data-theme-pack-index]");
+              const pressIndex = poster ? Number(poster.dataset.themePackIndex) : null;
+              startDrag(event.clientX, Number.isFinite(pressIndex) ? pressIndex : null);
+            }}
+            onPointerMove={(event) => {
+              event.preventDefault();
+              updateDrag(event.clientX);
+            }}
+            onPointerUp={(event) => {
+              event.currentTarget.releasePointerCapture(event.pointerId);
+              endDrag();
+            }}
+            onPointerCancel={endDrag}
+            onDragStart={(event) => event.preventDefault()}
+            onWheel={(event) => {
+              event.stopPropagation();
+            }}
+          >
+            <div ref={carouselRef} className="relative mx-auto h-full w-[760px] cursor-grab select-none [perspective:1100px] active:cursor-grabbing">
+              {visibleItems.map(({ pack, index, offset }) => {
+                const active = offset === 0;
+                const easedOffset = offset + dragOffset / 190;
+                const distance = Math.abs(easedOffset);
+                return (
+                  <button
+                    key={`${pack.koreanName}-${index}-${offset}`}
+                    type="button"
+                    data-theme-pack-index={index}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      event.stopPropagation();
+                    }}
+                    className={`absolute left-1/2 top-1/2 h-[520px] w-[286px] origin-center overflow-hidden bg-[#281910] shadow-[0_16px_36px_rgba(0,0,0,0.55)] ${
+                      dragRef.current.active ? "" : "transition-all duration-300 ease-out"
+                    }`}
+                    style={{
+                      transform: `translate(-50%, -50%) translateX(${easedOffset * 118}px) translateZ(${active ? 90 : -distance * 86}px) rotateY(${easedOffset * -18}deg) scale(${active ? 1 : 0.82 - distance * 0.05})`,
+                      zIndex: 20 - Math.round(distance),
+                      opacity: distance > 2 ? 0.28 : active ? 1 : 0.62,
+                    }}
+                  >
+                    <Image
+                      src={pack.path}
+                      alt={pack.koreanName}
+                      fill
+                      sizes="286px"
+                      draggable={false}
+                      className="pointer-events-none object-cover"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#170c0a] via-[#170c0a]/90 to-transparent px-[14px] pb-[18px] pt-[96px]">
+                      <p className="text-[25px] font-bold leading-[30px] text-[#ffd7ac]">{pack.koreanName}</p>
+                      <p className="mt-[4px] text-[13px] leading-[16px] text-[#996633]">{pack.englishName}</p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          <div className="absolute bottom-[22px] left-0 right-0 z-20 text-center text-[16px] text-[#996633]">
+            포스터를 클릭하면 중앙으로 이동하고, 선택 버튼을 누르면 {floorIndex + 1}층에 적용됩니다.
+          </div>
+        </div>
+
+        <div className="flex min-h-0 flex-col">
+          <div className="flex h-[48px] items-center justify-between">
+            <span className="text-[24px] font-bold text-[#6d421a]">테마팩 목록</span>
+            <button type="button" onClick={onClose} className="text-[30px] leading-none text-[#996633]">
+              ×
+            </button>
+          </div>
+          <input
+            value={searchQuery}
+            onChange={(event) => setSearchQuery(event.currentTarget.value)}
+            placeholder="한글 이름 검색"
+            className="mt-[10px] h-[32px] w-full bg-[#281910] px-[10px] text-[15px] text-[#ffd7ac] outline-none shadow-[inset_0_0_0_1px_#6d421a] placeholder:text-[#6d421a]"
+          />
+          <div
+            ref={listRef}
+            onScroll={handleListScroll}
+            className="mt-[10px] min-h-0 flex-1 overflow-y-auto pr-[8px] [scrollbar-color:#6d421a_#281910] [scrollbar-width:thin]"
+          >
+            <div className="space-y-[8px] pb-[260px]">
+              {filteredPacks.map(({ pack, index }) => (
+                <button
+                  key={pack.koreanName}
+                  type="button"
+                  ref={(node) => {
+                    listItemRefs.current[index] = node;
+                  }}
+                  onClick={() => setActiveIndex(index)}
+                  onDoubleClick={() => onSelect(pack)}
+                  className={`grid w-full grid-cols-[44px_1fr] items-center gap-[10px] px-[8px] py-[8px] text-left ${
+                    index === activeIndex
+                      ? "bg-[#6d421a] text-[#ffd7ac]"
+                      : "bg-[#281910] text-[#996633]"
+                  }`}
+                >
+                  <span className="relative h-[64px] w-[40px] overflow-hidden bg-[#170c0a]">
+                    <Image src={pack.path} alt="" fill sizes="40px" draggable={false} className="object-cover" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-[17px] font-bold leading-[21px]">{pack.koreanName}</span>
+                    <span className="mt-[2px] block truncate text-[12px] leading-[15px] opacity-75">{pack.englishName}</span>
+                  </span>
+                </button>
+              ))}
+              {filteredPacks.length === 0 && (
+                <div className="px-[10px] py-[18px] text-center text-[15px] text-[#6d421a]">
+                  검색 결과가 없습니다.
+                </div>
+              )}
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => onSelect(packs[activeIndex])}
+            className="mt-[16px] h-[46px] bg-[#996633] text-[20px] font-bold text-[#170c0a]"
+          >
+            선택
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function modulo(value: number, length: number) {
+  return ((value % length) + length) % length;
 }
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex items-center pl-[22px] font-title text-[45px] leading-[45px] text-[#6d421a]">
+    <div className="flex items-center justify-end pr-[33px] font-pretendard text-[45px] font-bold leading-[45px] text-[#6d421a]">
       {children}
     </div>
   );
 }
 
+function KeywordIcon({
+  src,
+  selected = false,
+  onClick,
+}: {
+  src: string;
+  selected?: boolean;
+  onClick?: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`relative h-[31px] w-[31px] overflow-hidden border-[3px] ${
+        selected
+          ? "border-[#996633] bg-[#6d421a]"
+          : "border-[#281910] bg-[#3a2716]"
+      }`}
+    >
+      <Image src={src} alt="" fill sizes="31px" className="object-cover p-[1px]" />
+    </button>
+  );
+}
+
 function GiftIcon({ compact = false, selected = false }: { compact?: boolean; selected?: boolean }) {
-  const size = compact ? 45 : 70;
+  const size = compact ? 45 : 68;
   return (
     <div
-      className={`relative shrink-0 border bg-[#281910] ${selected ? "border-[#996633]" : "border-[#3a2716]"}`}
-      style={{ width: size, height: size }}
+      className={`relative shrink-0 border-[5px] border-[#281910] bg-[#3a2716] ${
+        selected ? "border-[#996633] bg-[#6d421a]" : ""
+      }`}
+      style={{ width: size, height: compact ? size : 70 }}
     >
-      <span className="absolute -top-[10px] left-0 z-10 text-[18px] font-bold leading-none text-[#ffd7ac]">IV</span>
+      <span className="absolute -top-[4px] left-0 z-10 text-[24px] font-bold leading-none text-[#ffd7ac]">IV</span>
       <Image src={giftIcon} alt="기프트" fill sizes={`${size}px`} className="p-[7px]" />
     </div>
   );
@@ -931,8 +1609,8 @@ function GiftIcon({ compact = false, selected = false }: { compact?: boolean; se
 
 function EmptyGift() {
   return (
-    <div className="relative h-[70px] w-[70px] shrink-0 border border-[#3a2716] bg-[#281910] opacity-55">
-      <Image src="/assets/menu/disabled.png" alt="" fill sizes="70px" className="p-[10px] opacity-35" />
+    <div className="relative h-[70px] w-[70px] shrink-0 border-[5px] border-[#281910] bg-[#3a2716]">
+      <Image src="/assets/keyword/가호.webp" alt="" fill sizes="70px" className="p-[16px] opacity-30 grayscale" />
     </div>
   );
 }
@@ -948,7 +1626,7 @@ function ActionButton({
     <button
       type="button"
       onClick={onClick}
-      className="border border-[#6d421a] bg-[#281910] px-[10px] text-center text-[19px] leading-[23px] text-[#996633] hover:bg-[#996633] hover:text-[#281910]"
+      className="bg-[#170c0a] px-[10px] text-center text-[19px] leading-[23px] text-[#996633] shadow-[inset_0_0_0_1px_#996633] hover:bg-[#996633] hover:text-[#281910]"
     >
       {children}
     </button>

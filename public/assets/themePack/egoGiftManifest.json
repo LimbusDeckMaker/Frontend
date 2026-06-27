@@ -1,0 +1,542 @@
+[
+  {
+    "koreanName": "어느 세계",
+    "englishName": "A Certain World",
+    "themeImage": "/assets/themePack/어느 세계.webp",
+    "gifts": [
+      {
+        "englishName": "Chief Butler's Secret Arts",
+        "image": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Chief Butler_s Secret Arts.png",
+        "koreanName": "치프 버틀러의 비급서"
+      }
+    ]
+  },
+  {
+    "koreanName": "이상진역",
+    "englishName": "Abnormal Seismic Zone",
+    "themeImage": "/assets/themePack/이상진역.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "빠져드는 색욕",
+    "englishName": "Addicting Lust",
+    "themeImage": "/assets/themePack/빠져드는 색욕.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "공장 자동화",
+    "englishName": "Automated Factory",
+    "themeImage": "/assets/themePack/공장 자동화.webp",
+    "gifts": [
+      {
+        "englishName": "Made-to-Order",
+        "image": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Made-to-Order.png",
+        "koreanName": "오더메이드"
+      },
+      {
+        "englishName": "Haunted Shoes",
+        "image": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Haunted Shoes.png",
+        "koreanName": "귀신 들린 신발"
+      }
+    ]
+  },
+  {
+    "koreanName": "타오르는 일렁임",
+    "englishName": "Burning Haze",
+    "themeImage": "/assets/themePack/타오르는 일렁임.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "기어오는 심연",
+    "englishName": "Crawling Abyss",
+    "themeImage": "/assets/themePack/기어오는 심연.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "부수고 깨뜨릴 이들",
+    "englishName": "Crushers & Breakers",
+    "themeImage": "/assets/themePack/부수고 깨뜨릴 이들.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "부서뜨리는 외력",
+    "englishName": "Crushing External Force",
+    "themeImage": "/assets/themePack/부서뜨리는 외력.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "내쉬어진 한숨",
+    "englishName": "Deep Sigh",
+    "themeImage": "/assets/themePack/내쉬어진 한숨.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "전락하는 우울",
+    "englishName": "Degraded Gloom",
+    "themeImage": "/assets/themePack/전락하는 우울.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "먹어치운 탐식",
+    "englishName": "Devoured Gluttony",
+    "themeImage": "/assets/themePack/먹어치운 탐식.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "어지러운 파동",
+    "englishName": "Dizzying Waves",
+    "themeImage": "/assets/themePack/어지러운 파동.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "저택의 부산물",
+    "englishName": "Dregs of the Manor",
+    "themeImage": "/assets/themePack/저택의 부산물.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "감정에 굶주린 것",
+    "englishName": "Emotional Craving",
+    "themeImage": "/assets/themePack/감정에 굶주린 것.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "감정에 침수된 것",
+    "englishName": "Emotional Flood",
+    "themeImage": "/assets/themePack/감정에 침수된 것.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "감정 앞에 게으른 것",
+    "englishName": "Emotional Indolence",
+    "themeImage": "/assets/themePack/감정 앞에 게으른 것.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "감정으로 평가된 것",
+    "englishName": "Emotional Judgment",
+    "themeImage": "/assets/themePack/감정으로 평가된 것.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "감정에 짓눌리는 것",
+    "englishName": "Emotional Repression",
+    "themeImage": "/assets/themePack/감정에 짓눌리는 것.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "감정에 홀리는 것",
+    "englishName": "Emotional Seduction",
+    "themeImage": "/assets/themePack/감정에 홀리는 것.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "감정에 복종한 것",
+    "englishName": "Emotional Subservience",
+    "themeImage": "/assets/themePack/감정에 복종한 것.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "넘쳐흐른 탐식",
+    "englishName": "Excessive Gluttony",
+    "themeImage": "/assets/themePack/넘쳐흐른 탐식.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "신앙과 침식",
+    "englishName": "Faith & Erosion",
+    "themeImage": "/assets/themePack/신앙과 침식.webp",
+    "gifts": [
+      {
+        "englishName": "Nagel und Hammer Scriptures",
+        "image": "/assets/egoGift/Main Story/Canto III Dungeon/Nagel und Hammer Scriptures.png",
+        "koreanName": "못과 망치의 책"
+      },
+      {
+        "englishName": "Blood-red Mane",
+        "image": "/assets/egoGift/Main Story/Canto III Dungeon/Blood-red Mane.png",
+        "koreanName": "핏빛 갈기"
+      }
+    ]
+  },
+  {
+    "koreanName": "낙화",
+    "englishName": "Falling Flowers",
+    "themeImage": "/assets/themePack/낙화.webp",
+    "gifts": [
+      {
+        "englishName": "Spicebush Branch",
+        "image": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Spicebush Branch.png",
+        "koreanName": "생강꽃 가지"
+      },
+      {
+        "englishName": "Kaleidoscope",
+        "image": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Kaleidoscope.png",
+        "koreanName": "만화경"
+      }
+    ]
+  },
+  {
+    "koreanName": "카지노 푸어",
+    "englishName": "Flat-broke Gamblers",
+    "themeImage": "/assets/themePack/카지노 푸어.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "헬스 치킨",
+    "englishName": "Hell's Chicken",
+    "themeImage": "/assets/themePack/헬스 치킨.webp",
+    "gifts": [
+      {
+        "englishName": "Hot ‘n Juicy Drumstick",
+        "image": "/assets/egoGift/Detour Tales/Intervallo I/Hot ‘n Juicy Drumstick.png",
+        "koreanName": "뜨거운 육즙 다리살"
+      },
+      {
+        "englishName": "Dry-to-the-Bone Breast",
+        "image": "/assets/egoGift/Detour Tales/Intervallo I/Dry-to-the-Bone Breast.png",
+        "koreanName": "목이 뻑뻑 가슴살"
+      },
+      {
+        "englishName": "Tango Marinade",
+        "image": "/assets/egoGift/Detour Tales/Intervallo I/Tango Marinade.png",
+        "koreanName": "탱고 닭양념장"
+      },
+      {
+        "englishName": "Contaminated Needle & Thread",
+        "image": "/assets/egoGift/Detour Tales/Intervallo I/Contaminated Needle & Thread.png",
+        "koreanName": "오염된 실과 바늘"
+      },
+      {
+        "englishName": "Sharp Needle & Thread",
+        "image": "/assets/egoGift/Detour Tales/Intervallo I/Sharp Needle & Thread.png",
+        "koreanName": "날카로운 실과 바늘"
+      }
+    ]
+  },
+  {
+    "koreanName": "헛도는 나태",
+    "englishName": "Inert Sloth",
+    "themeImage": "/assets/themePack/헛도는 나태.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "초라한 질투",
+    "englishName": "Insignificant Envy",
+    "themeImage": "/assets/themePack/초라한 질투.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "레이크 월드",
+    "englishName": "Lake World",
+    "themeImage": "/assets/themePack/레이크 월드.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "20번구의 기적",
+    "englishName": "Miracle in District 20",
+    "themeImage": "/assets/themePack/20번구의 기적.webp",
+    "gifts": [
+      {
+        "englishName": "Pom-pom Hat",
+        "image": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Pom-pom Hat.png",
+        "koreanName": "털방울 모자"
+      },
+      {
+        "englishName": "Huge Gift Sack",
+        "image": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Huge Gift Sack.png",
+        "koreanName": "거대한 선물 보따리"
+      },
+      {
+        "englishName": "Sad Plushie",
+        "image": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Sad Plushie.png",
+        "koreanName": "슬픈 봉제인형"
+      }
+    ]
+  },
+  {
+    "koreanName": "시산혈해",
+    "englishName": "Mountain of Corpses, Sea of Blood",
+    "themeImage": "/assets/themePack/시산혈해.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "못과 망치",
+    "englishName": "Nagel und Hammer",
+    "themeImage": "/assets/themePack/못과 망치.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "둥지, 공방, 기술",
+    "englishName": "Nest, Workshop, and Technology",
+    "themeImage": "/assets/themePack/둥지, 공방, 기술.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "꿰고 뚫는 이들",
+    "englishName": "Piercers & Penetrators",
+    "themeImage": "/assets/themePack/꿰고 뚫는 이들.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "처량한 질투",
+    "englishName": "Pitiful Envy",
+    "themeImage": "/assets/themePack/처량한 질투.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "순환호흡",
+    "englishName": "Poised Breathing",
+    "themeImage": "/assets/themePack/순환호흡.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "억눌린 분노",
+    "englishName": "Repressed Wrath",
+    "themeImage": "/assets/themePack/억눌린 분노.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "차오르는 동력",
+    "englishName": "Rising Power Supply",
+    "themeImage": "/assets/themePack/차오르는 동력.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "우.미.다",
+    "englishName": "S.E.A.",
+    "themeImage": "/assets/themePack/우.미.다.webp",
+    "gifts": [
+      {
+        "englishName": "Oil-gunked Spanner",
+        "image": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Oil-gunked Spanner.png",
+        "koreanName": "기름때 찌든 스패너"
+      },
+      {
+        "englishName": "Twinkling Scrap",
+        "image": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Twinkling Scrap.png",
+        "koreanName": "반짝이는 폐품"
+      },
+      {
+        "englishName": "Trash Crab Brain Wine",
+        "image": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Trash Crab Brain Wine.png",
+        "koreanName": "크랲게 뇌수 담금주"
+      }
+    ]
+  },
+  {
+    "koreanName": "화왕지절",
+    "englishName": "Season of the Flame",
+    "themeImage": "/assets/themePack/화왕지절.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "침잠쇄도",
+    "englishName": "Sinking Deluge",
+    "themeImage": "/assets/themePack/침잠쇄도.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "잠겨드는 아림",
+    "englishName": "Sinking Pang",
+    "themeImage": "/assets/themePack/잠겨드는 아림.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "가르고 베는 이들",
+    "englishName": "Slicers & Dicers",
+    "themeImage": "/assets/themePack/가르고 베는 이들.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "가라앉은 우울",
+    "englishName": "Sunk Gloom",
+    "themeImage": "/assets/themePack/가라앉은 우울.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "옭아매는 색욕",
+    "englishName": "Tangling Lust",
+    "themeImage": "/assets/themePack/옭아매는 색욕.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "흘리는 것들",
+    "englishName": "Tearful Things",
+    "themeImage": "/assets/themePack/흘리는 것들.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "악으로 규정되는",
+    "englishName": "The Evil Defining",
+    "themeImage": "/assets/themePack/악으로 규정되는.webp",
+    "gifts": [
+      {
+        "englishName": "Harpoon Prosthetic Leg",
+        "image": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Harpoon Prosthetic Leg.png",
+        "koreanName": "작살 의족"
+      }
+    ]
+  },
+  {
+    "koreanName": "잊혀진 자들",
+    "englishName": "The Forgotten",
+    "themeImage": "/assets/themePack/잊혀진 자들.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "속하지 못하는",
+    "englishName": "The Outcast",
+    "themeImage": "/assets/themePack/속하지 못하는.webp",
+    "gifts": [
+      {
+        "englishName": "Ebony Brooch",
+        "image": "/assets/egoGift/Main Story/Canto I Dungeon/Ebony Brooch.png",
+        "koreanName": "흑단 브로치"
+      },
+      {
+        "englishName": "Contained Maggots",
+        "image": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Contained Maggots.png",
+        "koreanName": "갇힌 구더기"
+      }
+    ]
+  },
+  {
+    "koreanName": "변하지 않는",
+    "englishName": "The Unchanging",
+    "themeImage": "/assets/themePack/변하지 않는.webp",
+    "gifts": [
+      {
+        "englishName": "Broken Glasses",
+        "image": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Broken Glasses.png",
+        "koreanName": "깨진 안경"
+      }
+    ]
+  },
+  {
+    "koreanName": "마주하지 않는",
+    "englishName": "The Unconfronting",
+    "themeImage": "/assets/themePack/마주하지 않는.webp",
+    "gifts": [
+      {
+        "englishName": "Squalidity",
+        "image": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Squalidity.png",
+        "koreanName": "불결함"
+      }
+    ]
+  },
+  {
+    "koreanName": "사랑할 수 없는",
+    "englishName": "The Unloving",
+    "themeImage": "/assets/themePack/사랑할 수 없는.webp",
+    "gifts": [
+      {
+        "englishName": "Frozen Cries",
+        "image": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Frozen Cries.png",
+        "koreanName": "얼어붙은 아우성"
+      }
+    ]
+  },
+  {
+    "koreanName": "벽력섬전",
+    "englishName": "Thunder and Lightning",
+    "themeImage": "/assets/themePack/벽력섬전.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "베어낼 것",
+    "englishName": "To be Cleaved",
+    "themeImage": "/assets/themePack/베어낼 것.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "바스라질 것",
+    "englishName": "To be Crushed",
+    "themeImage": "/assets/themePack/바스라질 것.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "꿰뚫을 것",
+    "englishName": "To be Pierced",
+    "themeImage": "/assets/themePack/꿰뚫을 것.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "멎어버린 나태",
+    "englishName": "Treadwheel Sloth",
+    "themeImage": "/assets/themePack/멎어버린 나태.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "새어나온 적혈",
+    "englishName": "Trickled Sanguine Blood",
+    "themeImage": "/assets/themePack/새어나온 적혈.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "독선적인 오만",
+    "englishName": "Tyrannical Pride",
+    "themeImage": "/assets/themePack/독선적인 오만.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "해방된 분노",
+    "englishName": "Unbound Wrath",
+    "themeImage": "/assets/themePack/해방된 분노.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "파죽지세",
+    "englishName": "Unrelenting Might",
+    "themeImage": "/assets/themePack/파죽지세.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "허세짙은 오만",
+    "englishName": "Vain Pride",
+    "themeImage": "/assets/themePack/허세짙은 오만.webp",
+    "gifts": []
+  },
+  {
+    "koreanName": "육참골단",
+    "englishName": "Yield My Flesh to Claim Their Bones",
+    "themeImage": "/assets/themePack/육참골단.webp",
+    "gifts": [
+      {
+        "englishName": "Black Ledger",
+        "image": "/assets/egoGift/Detour Tales/Intervallo III-2/Black Ledger.png",
+        "koreanName": "검은 장부"
+      },
+      {
+        "englishName": "Rusted Hilt",
+        "image": "/assets/egoGift/Detour Tales/Intervallo III-2/Rusted Hilt.png",
+        "koreanName": "녹슨 칼자루"
+      },
+      {
+        "englishName": "Fractured Blade",
+        "image": "/assets/egoGift/Detour Tales/Intervallo III-2/Fractured Blade.png",
+        "koreanName": "조각난 칼날"
+      },
+      {
+        "englishName": "Broken Blade",
+        "image": "/assets/egoGift/Detour Tales/Intervallo III-2/Broken Blade.png",
+        "koreanName": "부서진 칼날"
+      },
+      {
+        "englishName": "Red Tassel",
+        "image": "/assets/egoGift/Detour Tales/Intervallo III-2/Red Tassel.png",
+        "koreanName": "붉은 색술"
+      },
+      {
+        "englishName": "Ragged Bamboo Hat",
+        "image": "/assets/egoGift/Detour Tales/Intervallo III-2/Ragged Bamboo Hat.png",
+        "koreanName": "해진 삿갓"
+      },
+      {
+        "englishName": "Old Dopo Robe",
+        "image": "/assets/egoGift/Detour Tales/Intervallo III-2/Old Dopo Robe.png",
+        "koreanName": "낡은 도포"
+      }
+    ]
+  }
+]

@@ -1,0 +1,2872 @@
+[
+  {
+    "name": "Contaminated Needle & Thread",
+    "category": "Detour Tales / Intervallo I",
+    "path": "/assets/egoGift/Detour Tales/Intervallo I/Contaminated Needle & Thread.png",
+    "koreanName": "오염된 실과 바늘"
+  },
+  {
+    "name": "Dry-to-the-Bone Breast",
+    "category": "Detour Tales / Intervallo I",
+    "path": "/assets/egoGift/Detour Tales/Intervallo I/Dry-to-the-Bone Breast.png",
+    "koreanName": "목이 뻑뻑 가슴살"
+  },
+  {
+    "name": "Hot ‘n Juicy Drumstick",
+    "category": "Detour Tales / Intervallo I",
+    "path": "/assets/egoGift/Detour Tales/Intervallo I/Hot ‘n Juicy Drumstick.png",
+    "koreanName": "뜨거운 육즙 다리살"
+  },
+  {
+    "name": "Sharp Needle & Thread",
+    "category": "Detour Tales / Intervallo I",
+    "path": "/assets/egoGift/Detour Tales/Intervallo I/Sharp Needle & Thread.png",
+    "koreanName": "날카로운 실과 바늘"
+  },
+  {
+    "name": "Tango Marinade",
+    "category": "Detour Tales / Intervallo I",
+    "path": "/assets/egoGift/Detour Tales/Intervallo I/Tango Marinade.png",
+    "koreanName": "탱고 닭양념장"
+  },
+  {
+    "name": "Gift",
+    "category": "Detour Tales / Intervallo III-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo III-1/Gift.png"
+  },
+  {
+    "name": "Jolly Plushie",
+    "category": "Detour Tales / Intervallo III-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo III-1/Jolly Plushie.png"
+  },
+  {
+    "name": "Packaging Box",
+    "category": "Detour Tales / Intervallo III-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo III-1/Packaging Box.png",
+    "koreanName": "포장용 상자"
+  },
+  {
+    "name": "Packaging Ribbon",
+    "category": "Detour Tales / Intervallo III-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo III-1/Packaging Ribbon.png",
+    "koreanName": "포장용 끈"
+  },
+  {
+    "name": "Shadow Monster",
+    "category": "Detour Tales / Intervallo III-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo III-1/Shadow Monster.png"
+  },
+  {
+    "name": "Snuffed Candlestick",
+    "category": "Detour Tales / Intervallo III-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo III-1/Snuffed Candlestick.png",
+    "koreanName": "불 꺼진 촛대"
+  },
+  {
+    "name": "Snuffed Lantern",
+    "category": "Detour Tales / Intervallo III-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo III-1/Snuffed Lantern.png",
+    "koreanName": "불 꺼진 랜턴"
+  },
+  {
+    "name": "Black Ledger",
+    "category": "Detour Tales / Intervallo III-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo III-2/Black Ledger.png",
+    "koreanName": "검은 장부"
+  },
+  {
+    "name": "Broken Blade",
+    "category": "Detour Tales / Intervallo III-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo III-2/Broken Blade.png",
+    "koreanName": "부서진 칼날"
+  },
+  {
+    "name": "Cultivation",
+    "category": "Detour Tales / Intervallo III-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo III-2/Cultivation.png"
+  },
+  {
+    "name": "Fractured Blade",
+    "category": "Detour Tales / Intervallo III-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo III-2/Fractured Blade.png",
+    "koreanName": "조각난 칼날"
+  },
+  {
+    "name": "Hardwood Liquor Cup",
+    "category": "Detour Tales / Intervallo III-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo III-2/Hardwood Liquor Cup.png",
+    "koreanName": "원목 술잔"
+  },
+  {
+    "name": "Old Dopo Robe",
+    "category": "Detour Tales / Intervallo III-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo III-2/Old Dopo Robe.png",
+    "koreanName": "낡은 도포"
+  },
+  {
+    "name": "Ragged Bamboo Hat",
+    "category": "Detour Tales / Intervallo III-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo III-2/Ragged Bamboo Hat.png",
+    "koreanName": "해진 삿갓"
+  },
+  {
+    "name": "Red Tassel",
+    "category": "Detour Tales / Intervallo III-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo III-2/Red Tassel.png",
+    "koreanName": "붉은 색술"
+  },
+  {
+    "name": "Resplendence",
+    "category": "Detour Tales / Intervallo III-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo III-2/Resplendence.png"
+  },
+  {
+    "name": "Rusted Hilt",
+    "category": "Detour Tales / Intervallo III-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo III-2/Rusted Hilt.png",
+    "koreanName": "녹슨 칼자루"
+  },
+  {
+    "name": "Sublimity",
+    "category": "Detour Tales / Intervallo III-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo III-2/Sublimity.png"
+  },
+  {
+    "name": "Swarmcloud",
+    "category": "Detour Tales / Intervallo III-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo III-2/Swarmcloud.png",
+    "koreanName": "떼구름"
+  },
+  {
+    "name": "Unbending",
+    "category": "Detour Tales / Intervallo III-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo III-2/Unbending.png"
+  },
+  {
+    "name": "Worn Hilt",
+    "category": "Detour Tales / Intervallo III-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo III-2/Worn Hilt.png",
+    "koreanName": "낡은 칼자루"
+  },
+  {
+    "name": "9815",
+    "category": "Detour Tales / Intervallo IV-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-1/9815.png"
+  },
+  {
+    "name": "Chalice of Trickle-down",
+    "category": "Detour Tales / Intervallo IV-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-1/Chalice of Trickle-down.png",
+    "koreanName": "낙수의 잔"
+  },
+  {
+    "name": "Emergency Investigator Badge",
+    "category": "Detour Tales / Intervallo IV-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-1/Emergency Investigator Badge.png",
+    "koreanName": "긴급 부여형 수사관 배지"
+  },
+  {
+    "name": "Entanglement Override Sequencer",
+    "category": "Detour Tales / Intervallo IV-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-1/Entanglement Override Sequencer.png",
+    "koreanName": "강제 얽힘 시퀀스 장치"
+  },
+  {
+    "name": "Etched Clock Hands",
+    "category": "Detour Tales / Intervallo IV-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-1/Etched Clock Hands.png",
+    "koreanName": "에칭 시계침"
+  },
+  {
+    "name": "Faded Watch Case",
+    "category": "Detour Tales / Intervallo IV-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-1/Faded Watch Case.png",
+    "koreanName": "빛바랜 시계 케이스"
+  },
+  {
+    "name": "Interlinked Time",
+    "category": "Detour Tales / Intervallo IV-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-1/Interlinked Time.png",
+    "koreanName": "엇낀 시간"
+  },
+  {
+    "name": "Microprecision Time Accelerator",
+    "category": "Detour Tales / Intervallo IV-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-1/Microprecision Time Accelerator.png",
+    "koreanName": "초정밀 시간 가속 장치"
+  },
+  {
+    "name": "Pocket Watch Type E",
+    "category": "Detour Tales / Intervallo IV-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-1/Pocket Watch Type E.png"
+  },
+  {
+    "name": "Pocket Watch Type L",
+    "category": "Detour Tales / Intervallo IV-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-1/Pocket Watch Type L.png"
+  },
+  {
+    "name": "Pocket Watch Type P",
+    "category": "Detour Tales / Intervallo IV-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-1/Pocket Watch Type P.png"
+  },
+  {
+    "name": "Pocket Watch Type Y",
+    "category": "Detour Tales / Intervallo IV-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-1/Pocket Watch Type Y.png"
+  },
+  {
+    "name": "Prepaid Time Receipt",
+    "category": "Detour Tales / Intervallo IV-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-1/Prepaid Time Receipt.png",
+    "koreanName": "선불 시간 영수증"
+  },
+  {
+    "name": "Rusted Clock Hands",
+    "category": "Detour Tales / Intervallo IV-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-1/Rusted Clock Hands.png",
+    "koreanName": "녹슨 시계침"
+  },
+  {
+    "name": "Silver Watch Case",
+    "category": "Detour Tales / Intervallo IV-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-1/Silver Watch Case.png",
+    "koreanName": "은빛 시계 케이스"
+  },
+  {
+    "name": "Warning Notice",
+    "category": "Detour Tales / Intervallo IV-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-1/Warning Notice.png",
+    "koreanName": "경고장"
+  },
+  {
+    "name": "Automated Joints",
+    "category": "Detour Tales / Intervallo IV-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-2/Automated Joints.png"
+  },
+  {
+    "name": "Biogenerative Battery",
+    "category": "Detour Tales / Intervallo IV-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-2/Biogenerative Battery.png",
+    "koreanName": "생체 발전형 배터리"
+  },
+  {
+    "name": "Bloody Flesh, Fleshy Blood",
+    "category": "Detour Tales / Intervallo IV-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-2/Bloody Flesh, Fleshy Blood.png",
+    "koreanName": "피로 된 살점, 살점으로 된 피"
+  },
+  {
+    "name": "Canned Ice Cream",
+    "category": "Detour Tales / Intervallo IV-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-2/Canned Ice Cream.png",
+    "koreanName": "아이스크림 통조림"
+  },
+  {
+    "name": "Cardiovascular Reactive Module",
+    "category": "Detour Tales / Intervallo IV-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-2/Cardiovascular Reactive Module.png",
+    "koreanName": "심장 리액트 모듈"
+  },
+  {
+    "name": "Cleanup Agent Gear Set C",
+    "category": "Detour Tales / Intervallo IV-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-2/Cleanup Agent Gear Set C.png"
+  },
+  {
+    "name": "Crystallized Blood",
+    "category": "Detour Tales / Intervallo IV-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-2/Crystallized Blood.png",
+    "koreanName": "결정화된 혈액"
+  },
+  {
+    "name": "Discarded Dimensional Gauntlet",
+    "category": "Detour Tales / Intervallo IV-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-2/Discarded Dimensional Gauntlet.png",
+    "koreanName": "남겨진 차원 건틀릿"
+  },
+  {
+    "name": "E-Type Dimensional Dagger",
+    "category": "Detour Tales / Intervallo IV-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-2/E-Type Dimensional Dagger.png",
+    "koreanName": "E식 차원 단검"
+  },
+  {
+    "name": "Economy Class Discount Voucher",
+    "category": "Detour Tales / Intervallo IV-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-2/Economy Class Discount Voucher.png",
+    "koreanName": "일반석 할인 바우처"
+  },
+  {
+    "name": "Hardblood Glaive",
+    "category": "Detour Tales / Intervallo IV-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-2/Hardblood Glaive.png",
+    "koreanName": "경혈식 글레이브"
+  },
+  {
+    "name": "Hearts-powered Jewel",
+    "category": "Detour Tales / Intervallo IV-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-2/Hearts-powered Jewel.png"
+  },
+  {
+    "name": "Overcharged Battery",
+    "category": "Detour Tales / Intervallo IV-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-2/Overcharged Battery.png"
+  },
+  {
+    "name": "Perpetual Generator Servos",
+    "category": "Detour Tales / Intervallo IV-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-2/Perpetual Generator Servos.png",
+    "koreanName": "의체관절 서보모터"
+  },
+  {
+    "name": "Portable Barrier Battery",
+    "category": "Detour Tales / Intervallo IV-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-2/Portable Barrier Battery.png",
+    "koreanName": "휴대용 역장 배터리"
+  },
+  {
+    "name": "Prosthetic Join Servos",
+    "category": "Detour Tales / Intervallo IV-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-2/Prosthetic Join Servos.png",
+    "koreanName": "의체관절 서보모터"
+  },
+  {
+    "name": "Sanguine Fragrance Descends",
+    "category": "Detour Tales / Intervallo IV-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-2/Sanguine Fragrance Descends.png",
+    "koreanName": "혈향도래"
+  },
+  {
+    "name": "W Corp. Standard Issue Cap",
+    "category": "Detour Tales / Intervallo IV-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-2/W Corp. Standard Issue Cap.png",
+    "koreanName": "W사 보급 모자"
+  },
+  {
+    "name": "WB Flask",
+    "category": "Detour Tales / Intervallo IV-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo IV-2/WB Flask.png",
+    "koreanName": "전혈 플라스크"
+  },
+  {
+    "name": "Combustion Gloves",
+    "category": "Detour Tales / Intervallo V-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo V-1/Combustion Gloves.png",
+    "koreanName": "점화 장갑"
+  },
+  {
+    "name": "Embers",
+    "category": "Detour Tales / Intervallo V-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo V-1/Embers.png",
+    "koreanName": "잔불"
+  },
+  {
+    "name": "Enhancer Mk.4",
+    "category": "Detour Tales / Intervallo V-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo V-1/Enhancer Mk.4.png",
+    "koreanName": "강화제 Mk.4"
+  },
+  {
+    "name": "High-risk Operational Gear",
+    "category": "Detour Tales / Intervallo V-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo V-1/High-risk Operational Gear.png"
+  },
+  {
+    "name": "Operation Authorization Card",
+    "category": "Detour Tales / Intervallo V-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo V-1/Operation Authorization Card.png",
+    "koreanName": "작전 승인 카드"
+  },
+  {
+    "name": "Re-ignition Plug",
+    "category": "Detour Tales / Intervallo V-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo V-1/Re-ignition Plug.png",
+    "koreanName": "재점화 플러그"
+  },
+  {
+    "name": "Regular Operational Gear",
+    "category": "Detour Tales / Intervallo V-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo V-1/Regular Operational Gear.png",
+    "koreanName": "통상 작전용 장비"
+  },
+  {
+    "name": "Spiked Combat Boots",
+    "category": "Detour Tales / Intervallo V-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo V-1/Spiked Combat Boots.png",
+    "koreanName": "가시 전투화"
+  },
+  {
+    "name": "Twigs",
+    "category": "Detour Tales / Intervallo V-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo V-1/Twigs.png",
+    "koreanName": "잔가지"
+  },
+  {
+    "name": "Chains of Loyalty",
+    "category": "Detour Tales / Intervallo V-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo V-2/Chains of Loyalty.png",
+    "koreanName": "의리 사슬"
+  },
+  {
+    "name": "Enh. Tattoos - The Middle",
+    "category": "Detour Tales / Intervallo V-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo V-2/Enh. Tattoos - The Middle.png",
+    "koreanName": "강화 문신 - 중지"
+  },
+  {
+    "name": "Everlasting Chains of Bond",
+    "category": "Detour Tales / Intervallo V-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo V-2/Everlasting Chains of Bond.png"
+  },
+  {
+    "name": "Glyph of Glass Shards",
+    "category": "Detour Tales / Intervallo V-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo V-2/Glyph of Glass Shards.png"
+  },
+  {
+    "name": "Harestride",
+    "category": "Detour Tales / Intervallo V-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo V-2/Harestride.png",
+    "koreanName": "묘각"
+  },
+  {
+    "name": "Shadow Bamboo Hat",
+    "category": "Detour Tales / Intervallo V-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo V-2/Shadow Bamboo Hat.png",
+    "koreanName": "그림자 삿갓"
+  },
+  {
+    "name": "Strange Glyph Inscriptions",
+    "category": "Detour Tales / Intervallo V-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo V-2/Strange Glyph Inscriptions.png",
+    "koreanName": "새겨넣어진 괴문자"
+  },
+  {
+    "name": "Strange Glyph Talisman",
+    "category": "Detour Tales / Intervallo V-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo V-2/Strange Glyph Talisman.png",
+    "koreanName": "괴문자 부적"
+  },
+  {
+    "name": "Swishing Fuel Tank",
+    "category": "Detour Tales / Intervallo V-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo V-2/Swishing Fuel Tank.png",
+    "koreanName": "찰랑이는 연료통"
+  },
+  {
+    "name": "Blackiron Barding",
+    "category": "Detour Tales / Intervallo VI-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo VI-1/Blackiron Barding.png",
+    "koreanName": "흑철마갑"
+  },
+  {
+    "name": "Bloodflame Sword",
+    "category": "Detour Tales / Intervallo VI-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo VI-1/Bloodflame Sword.png",
+    "koreanName": "혈염도"
+  },
+  {
+    "name": "Cultivation  Cut, File, Carve, Polish",
+    "category": "Detour Tales / Intervallo VI-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo VI-1/Cultivation  Cut, File, Carve, Polish.png"
+  },
+  {
+    "name": "Red Cloth that Closes the Heart",
+    "category": "Detour Tales / Intervallo VI-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo VI-1/Red Cloth that Closes the Heart.png",
+    "koreanName": "마음을 닫는 붉은 천"
+  },
+  {
+    "name": "Shaoxing Wine",
+    "category": "Detour Tales / Intervallo VI-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo VI-1/Shaoxing Wine.png",
+    "koreanName": "소흥주"
+  },
+  {
+    "name": "Virtue - Ren (仁)",
+    "category": "Detour Tales / Intervallo VI-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo VI-1/Virtue - Ren (仁).png",
+    "koreanName": "덕목 - 인"
+  },
+  {
+    "name": "Virtue - Yong (勇)",
+    "category": "Detour Tales / Intervallo VI-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo VI-1/Virtue - Yong (勇).png",
+    "koreanName": "덕목 - 용"
+  },
+  {
+    "name": "Virtue - Zhi (智)",
+    "category": "Detour Tales / Intervallo VI-1",
+    "path": "/assets/egoGift/Detour Tales/Intervallo VI-1/Virtue - Zhi (智).png",
+    "koreanName": "덕목 - 지"
+  },
+  {
+    "name": "Aged Sheet Music",
+    "category": "Detour Tales / Intervallo VI-EX",
+    "path": "/assets/egoGift/Detour Tales/Intervallo VI-EX/Aged Sheet Music.png"
+  },
+  {
+    "name": "Brilliant Lamplight",
+    "category": "Detour Tales / Intervallo VI-EX",
+    "path": "/assets/egoGift/Detour Tales/Intervallo VI-EX/Brilliant Lamplight.png"
+  },
+  {
+    "name": "Classical-design Letter Opener",
+    "category": "Detour Tales / Intervallo VI-EX",
+    "path": "/assets/egoGift/Detour Tales/Intervallo VI-EX/Classical-design Letter Opener.png"
+  },
+  {
+    "name": "Goldforged Compass",
+    "category": "Detour Tales / Intervallo VI-EX",
+    "path": "/assets/egoGift/Detour Tales/Intervallo VI-EX/Goldforged Compass.png"
+  },
+  {
+    "name": "Metal Construct",
+    "category": "Detour Tales / Intervallo VI-EX",
+    "path": "/assets/egoGift/Detour Tales/Intervallo VI-EX/Metal Construct.png"
+  },
+  {
+    "name": "Moonmirror Wine Cup",
+    "category": "Detour Tales / Intervallo VI-EX",
+    "path": "/assets/egoGift/Detour Tales/Intervallo VI-EX/Moonmirror Wine Cup.png"
+  },
+  {
+    "name": "Sea Terror Jerky",
+    "category": "Detour Tales / Intervallo VI-EX",
+    "path": "/assets/egoGift/Detour Tales/Intervallo VI-EX/Sea Terror Jerky.png"
+  },
+  {
+    "name": "Sea Terror Notes",
+    "category": "Detour Tales / Intervallo VI-EX",
+    "path": "/assets/egoGift/Detour Tales/Intervallo VI-EX/Sea Terror Notes.png"
+  },
+  {
+    "name": "Silver Key Bundle",
+    "category": "Detour Tales / Intervallo VI-EX",
+    "path": "/assets/egoGift/Detour Tales/Intervallo VI-EX/Silver Key Bundle.png"
+  },
+  {
+    "name": "Baekja Water Dropper",
+    "category": "Detour Tales / Intervallo VII-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo VII-2/Baekja Water Dropper.png",
+    "koreanName": "백자연적"
+  },
+  {
+    "name": "Crushed Wooden Manacle",
+    "category": "Detour Tales / Intervallo VII-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo VII-2/Crushed Wooden Manacle.png",
+    "koreanName": "바스라진 목제 형구"
+  },
+  {
+    "name": "Flagroot Cane Sword",
+    "category": "Detour Tales / Intervallo VII-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo VII-2/Flagroot Cane Sword.png",
+    "koreanName": "창포검"
+  },
+  {
+    "name": "N Corp. Service des Clous Briefcase",
+    "category": "Detour Tales / Intervallo VII-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo VII-2/N Corp. Service des Clous Briefcase.png",
+    "koreanName": "N사 고정팀 가방"
+  },
+  {
+    "name": "Ohra Bond",
+    "category": "Detour Tales / Intervallo VII-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo VII-2/Ohra Bond.png",
+    "koreanName": "오랏줄"
+  },
+  {
+    "name": "The Book of the Homeland Swordplay [本國劍譜]",
+    "category": "Detour Tales / Intervallo VII-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo VII-2/The Book of the Homeland Swordplay [本國劍譜].png"
+  },
+  {
+    "name": "Unadorned Sword-guard",
+    "category": "Detour Tales / Intervallo VII-2",
+    "path": "/assets/egoGift/Detour Tales/Intervallo VII-2/Unadorned Sword-guard.png",
+    "koreanName": "민무늬 코등이"
+  },
+  {
+    "name": "Crown of Thorns",
+    "category": "Detour Tales / The 4th Walpurgis Night",
+    "path": "/assets/egoGift/Detour Tales/The 4th Walpurgis Night/Crown of Thorns.png",
+    "koreanName": "가시나무 관"
+  },
+  {
+    "name": "Filial Love",
+    "category": "Detour Tales / The 4th Walpurgis Night",
+    "path": "/assets/egoGift/Detour Tales/The 4th Walpurgis Night/Filial Love.png",
+    "koreanName": "치사랑"
+  },
+  {
+    "name": "Hardship",
+    "category": "Detour Tales / The 4th Walpurgis Night",
+    "path": "/assets/egoGift/Detour Tales/The 4th Walpurgis Night/Hardship.png",
+    "koreanName": "고초"
+  },
+  {
+    "name": "Leaked Enkephalin",
+    "category": "Detour Tales / The 4th Walpurgis Night",
+    "path": "/assets/egoGift/Detour Tales/The 4th Walpurgis Night/Leaked Enkephalin.png",
+    "koreanName": "흘러내린 엔케팔린"
+  },
+  {
+    "name": "Mental Corruption Boosting Gas",
+    "category": "Detour Tales / The 4th Walpurgis Night",
+    "path": "/assets/egoGift/Detour Tales/The 4th Walpurgis Night/Mental Corruption Boosting Gas.png",
+    "koreanName": "정신 오염 가속 가스"
+  },
+  {
+    "name": "Misaligned Transistor",
+    "category": "Detour Tales / The 4th Walpurgis Night",
+    "path": "/assets/egoGift/Detour Tales/The 4th Walpurgis Night/Misaligned Transistor.png",
+    "koreanName": "어긋난 트랜지스터"
+  },
+  {
+    "name": "Rest",
+    "category": "Detour Tales / The 4th Walpurgis Night",
+    "path": "/assets/egoGift/Detour Tales/The 4th Walpurgis Night/Rest.png",
+    "koreanName": "안식"
+  },
+  {
+    "name": "CQC Manual",
+    "category": "Detour Tales / The 5th Walpurgis Night",
+    "path": "/assets/egoGift/Detour Tales/The 5th Walpurgis Night/CQC Manual.png",
+    "koreanName": "근접 전술 교본"
+  },
+  {
+    "name": "Darkflame Smoking Pipe",
+    "category": "Detour Tales / The 5th Walpurgis Night",
+    "path": "/assets/egoGift/Detour Tales/The 5th Walpurgis Night/Darkflame Smoking Pipe.png",
+    "koreanName": "흑염 파이프"
+  },
+  {
+    "name": "Equalizer",
+    "category": "Detour Tales / The 5th Walpurgis Night",
+    "path": "/assets/egoGift/Detour Tales/The 5th Walpurgis Night/Equalizer.png",
+    "koreanName": "평등"
+  },
+  {
+    "name": "Gear Shrapnel",
+    "category": "Detour Tales / The 5th Walpurgis Night",
+    "path": "/assets/egoGift/Detour Tales/The 5th Walpurgis Night/Gear Shrapnel.png",
+    "koreanName": "톱니 파편"
+  },
+  {
+    "name": "Implicit Contract Renewal",
+    "category": "Detour Tales / The 5th Walpurgis Night",
+    "path": "/assets/egoGift/Detour Tales/The 5th Walpurgis Night/Implicit Contract Renewal.png",
+    "koreanName": "묵시적 계약 갱신"
+  },
+  {
+    "name": "Swift Command",
+    "category": "Detour Tales / The 5th Walpurgis Night",
+    "path": "/assets/egoGift/Detour Tales/The 5th Walpurgis Night/Swift Command.png",
+    "koreanName": "신속한 지휘"
+  },
+  {
+    "name": "Ashen Constellation_s Blessing",
+    "category": "Detour Tales / The 6th Walpurgis Night",
+    "path": "/assets/egoGift/Detour Tales/The 6th Walpurgis Night/Ashen Constellation_s Blessing.png",
+    "koreanName": "잿빛 별자리의 가호"
+  },
+  {
+    "name": "Magical Girl_s Lovely Gift",
+    "category": "Detour Tales / The 6th Walpurgis Night",
+    "path": "/assets/egoGift/Detour Tales/The 6th Walpurgis Night/Magical Girl_s Lovely Gift.png",
+    "koreanName": "마법소녀의 애정 어린 선물"
+  },
+  {
+    "name": "Spent Use, Forming Hate",
+    "category": "Detour Tales / The 6th Walpurgis Night",
+    "path": "/assets/egoGift/Detour Tales/The 6th Walpurgis Night/Spent Use, Forming Hate.png",
+    "koreanName": "다한 쓸모, 맺힌 증오"
+  },
+  {
+    "name": "Sword Sharpened with Tears",
+    "category": "Detour Tales / The 6th Walpurgis Night",
+    "path": "/assets/egoGift/Detour Tales/The 6th Walpurgis Night/Sword Sharpened with Tears.png",
+    "koreanName": "눈물로 벼려낸 검"
+  },
+  {
+    "name": "The Unchosen",
+    "category": "Detour Tales / The 6th Walpurgis Night",
+    "path": "/assets/egoGift/Detour Tales/The 6th Walpurgis Night/The Unchosen.png"
+  },
+  {
+    "name": "Trauma Shield",
+    "category": "Detour Tales / The 6th Walpurgis Night",
+    "path": "/assets/egoGift/Detour Tales/The 6th Walpurgis Night/Trauma Shield.png"
+  },
+  {
+    "name": "Value Disposal",
+    "category": "Detour Tales / The 6th Walpurgis Night",
+    "path": "/assets/egoGift/Detour Tales/The 6th Walpurgis Night/Value Disposal.png"
+  },
+  {
+    "name": "Bloodied Mask of a Devotee",
+    "category": "Main Story / Canto I Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto I Dungeon/Bloodied Mask of a Devotee.png"
+  },
+  {
+    "name": "Ebony Brooch",
+    "category": "Main Story / Canto I Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto I Dungeon/Ebony Brooch.png",
+    "koreanName": "흑단 브로치"
+  },
+  {
+    "name": "Etched Doomsday",
+    "category": "Main Story / Canto I Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto I Dungeon/Etched Doomsday.png"
+  },
+  {
+    "name": "Festered Fragment",
+    "category": "Main Story / Canto I Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto I Dungeon/Festered Fragment.png"
+  },
+  {
+    "name": "Mask of a Devotee",
+    "category": "Main Story / Canto I Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto I Dungeon/Mask of a Devotee.png"
+  },
+  {
+    "name": "Shoddy Dressing",
+    "category": "Main Story / Canto I Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto I Dungeon/Shoddy Dressing.png"
+  },
+  {
+    "name": "Emergency Surgical Kit",
+    "category": "Main Story / Canto II Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto II Dungeon/Emergency Surgical Kit.png"
+  },
+  {
+    "name": "Hopeful Eye",
+    "category": "Main Story / Canto II Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto II Dungeon/Hopeful Eye.png"
+  },
+  {
+    "name": "Rainbow Mainspring",
+    "category": "Main Story / Canto II Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto II Dungeon/Rainbow Mainspring.png"
+  },
+  {
+    "name": "Rusty Mainspring",
+    "category": "Main Story / Canto II Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto II Dungeon/Rusty Mainspring.png"
+  },
+  {
+    "name": "Toy Fist",
+    "category": "Main Story / Canto II Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto II Dungeon/Toy Fist.png"
+  },
+  {
+    "name": "Toy Foot",
+    "category": "Main Story / Canto II Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto II Dungeon/Toy Foot.png"
+  },
+  {
+    "name": "Toy Screw",
+    "category": "Main Story / Canto II Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto II Dungeon/Toy Screw.png"
+  },
+  {
+    "name": "Writhing Ribbon",
+    "category": "Main Story / Canto II Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto II Dungeon/Writhing Ribbon.png"
+  },
+  {
+    "name": "A Sign 1",
+    "category": "Main Story / Canto III Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto III Dungeon/A Sign 1.png"
+  },
+  {
+    "name": "A Sign 1 231233",
+    "category": "Main Story / Canto III Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto III Dungeon/A Sign 1 231233.png"
+  },
+  {
+    "name": "A Sign 2",
+    "category": "Main Story / Canto III Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto III Dungeon/A Sign 2.png"
+  },
+  {
+    "name": "A Sign 2 231233",
+    "category": "Main Story / Canto III Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto III Dungeon/A Sign 2 231233.png"
+  },
+  {
+    "name": "A Sign 3",
+    "category": "Main Story / Canto III Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto III Dungeon/A Sign 3.png"
+  },
+  {
+    "name": "A Sign 3 231233",
+    "category": "Main Story / Canto III Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto III Dungeon/A Sign 3 231233.png"
+  },
+  {
+    "name": "Blood-red Mane",
+    "category": "Main Story / Canto III Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto III Dungeon/Blood-red Mane.png",
+    "koreanName": "핏빛 갈기"
+  },
+  {
+    "name": "Cured Flesh",
+    "category": "Main Story / Canto III Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto III Dungeon/Cured Flesh.png"
+  },
+  {
+    "name": "Digging Scales",
+    "category": "Main Story / Canto III Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto III Dungeon/Digging Scales.png"
+  },
+  {
+    "name": "Green Skin",
+    "category": "Main Story / Canto III Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto III Dungeon/Green Skin.png"
+  },
+  {
+    "name": "Hammer",
+    "category": "Main Story / Canto III Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto III Dungeon/Hammer.png"
+  },
+  {
+    "name": "Hemorrhagic Hand",
+    "category": "Main Story / Canto III Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto III Dungeon/Hemorrhagic Hand.png"
+  },
+  {
+    "name": "N Corp. Seal",
+    "category": "Main Story / Canto III Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto III Dungeon/N Corp. Seal.png"
+  },
+  {
+    "name": "Nagel",
+    "category": "Main Story / Canto III Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto III Dungeon/Nagel.png"
+  },
+  {
+    "name": "Nagel und Hammer Scriptures",
+    "category": "Main Story / Canto III Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto III Dungeon/Nagel und Hammer Scriptures.png",
+    "koreanName": "못과 망치의 책"
+  },
+  {
+    "name": "Old Warehouse’s Key",
+    "category": "Main Story / Canto III Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto III Dungeon/Old Warehouse’s Key.png"
+  },
+  {
+    "name": "Ritualist’s Right",
+    "category": "Main Story / Canto III Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto III Dungeon/Ritualist’s Right.png"
+  },
+  {
+    "name": "Severed Snake Head",
+    "category": "Main Story / Canto III Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto III Dungeon/Severed Snake Head.png"
+  },
+  {
+    "name": "Sniggering Tongue",
+    "category": "Main Story / Canto III Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto III Dungeon/Sniggering Tongue.png"
+  },
+  {
+    "name": "Sparkling Skull",
+    "category": "Main Story / Canto III Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto III Dungeon/Sparkling Skull.png"
+  },
+  {
+    "name": "Token of Atonement",
+    "category": "Main Story / Canto III Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto III Dungeon/Token of Atonement.png"
+  },
+  {
+    "name": "Token of Innocence",
+    "category": "Main Story / Canto III Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto III Dungeon/Token of Innocence.png"
+  },
+  {
+    "name": "Token of Tears",
+    "category": "Main Story / Canto III Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto III Dungeon/Token of Tears.png"
+  },
+  {
+    "name": "Topfhelm",
+    "category": "Main Story / Canto III Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto III Dungeon/Topfhelm.png"
+  },
+  {
+    "name": "Torch Stack",
+    "category": "Main Story / Canto III Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto III Dungeon/Torch Stack.png"
+  },
+  {
+    "name": "Watchful Eye",
+    "category": "Main Story / Canto III Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto III Dungeon/Watchful Eye.png"
+  },
+  {
+    "name": "Cold Illusion",
+    "category": "Main Story / Canto IV Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto IV Dungeon/Cold Illusion.png"
+  },
+  {
+    "name": "Cooled Tear",
+    "category": "Main Story / Canto IV Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto IV Dungeon/Cooled Tear.png"
+  },
+  {
+    "name": "Fragrant Illusion",
+    "category": "Main Story / Canto IV Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto IV Dungeon/Fragrant Illusion.png"
+  },
+  {
+    "name": "Hot Tears",
+    "category": "Main Story / Canto IV Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto IV Dungeon/Hot Tears.png"
+  },
+  {
+    "name": "Memories of Fragments",
+    "category": "Main Story / Canto IV Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto IV Dungeon/Memories of Fragments.png"
+  },
+  {
+    "name": "Piece of a Broken Bond",
+    "category": "Main Story / Canto IV Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto IV Dungeon/Piece of a Broken Bond.png"
+  },
+  {
+    "name": "Piece of a Reversing Memories",
+    "category": "Main Story / Canto IV Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto IV Dungeon/Piece of a Reversing Memories.png"
+  },
+  {
+    "name": "Piece of a Torn Autumn",
+    "category": "Main Story / Canto IV Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto IV Dungeon/Piece of a Torn Autumn.png"
+  },
+  {
+    "name": "Piece of a Torn Spring",
+    "category": "Main Story / Canto IV Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto IV Dungeon/Piece of a Torn Spring.png"
+  },
+  {
+    "name": "Piece of a Torn Summer",
+    "category": "Main Story / Canto IV Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto IV Dungeon/Piece of a Torn Summer.png"
+  },
+  {
+    "name": "Piece of a Torn Winter",
+    "category": "Main Story / Canto IV Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto IV Dungeon/Piece of a Torn Winter.png"
+  },
+  {
+    "name": "Pierce of Crumbled Egg",
+    "category": "Main Story / Canto IV Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto IV Dungeon/Pierce of Crumbled Egg.png"
+  },
+  {
+    "name": "Pungent Bud",
+    "category": "Main Story / Canto IV Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto IV Dungeon/Pungent Bud.png"
+  },
+  {
+    "name": "Sharp Illusion",
+    "category": "Main Story / Canto IV Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto IV Dungeon/Sharp Illusion.png"
+  },
+  {
+    "name": "Small Ampule",
+    "category": "Main Story / Canto IV Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto IV Dungeon/Small Ampule.png"
+  },
+  {
+    "name": "Trace of Stars",
+    "category": "Main Story / Canto IV Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto IV Dungeon/Trace of Stars.png"
+  },
+  {
+    "name": "Compulsive_s Knot",
+    "category": "Main Story / Canto V Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto V Dungeon/Compulsive_s Knot.png"
+  },
+  {
+    "name": "Crossed Knot",
+    "category": "Main Story / Canto V Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto V Dungeon/Crossed Knot.png"
+  },
+  {
+    "name": "Desperate_s Knot",
+    "category": "Main Story / Canto V Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto V Dungeon/Desperate_s Knot.png"
+  },
+  {
+    "name": "Melted LCCB Employee Badge",
+    "category": "Main Story / Canto V Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto V Dungeon/Melted LCCB Employee Badge.png"
+  },
+  {
+    "name": "Mermaid Oil",
+    "category": "Main Story / Canto V Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto V Dungeon/Mermaid Oil.png"
+  },
+  {
+    "name": "Noose",
+    "category": "Main Story / Canto V Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto V Dungeon/Noose.png"
+  },
+  {
+    "name": "Reverse Knot",
+    "category": "Main Story / Canto V Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto V Dungeon/Reverse Knot.png"
+  },
+  {
+    "name": "Rusted Hook",
+    "category": "Main Story / Canto V Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto V Dungeon/Rusted Hook.png"
+  },
+  {
+    "name": "Standard Issue Mag",
+    "category": "Main Story / Canto V Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto V Dungeon/Standard Issue Mag.png"
+  },
+  {
+    "name": "Unbreakable Knot",
+    "category": "Main Story / Canto V Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto V Dungeon/Unbreakable Knot.png"
+  },
+  {
+    "name": "A Broken Dream",
+    "category": "Main Story / Canto VII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VII Dungeon/A Broken Dream.png"
+  },
+  {
+    "name": "A Hollow Dream",
+    "category": "Main Story / Canto VII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VII Dungeon/A Hollow Dream.png"
+  },
+  {
+    "name": "A Little Dream",
+    "category": "Main Story / Canto VII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VII Dungeon/A Little Dream.png"
+  },
+  {
+    "name": "Devouring Cube",
+    "category": "Main Story / Canto VII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VII Dungeon/Devouring Cube.png",
+    "koreanName": "먹어치우는 큐브"
+  },
+  {
+    "name": "Endless Hunger",
+    "category": "Main Story / Canto VII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VII Dungeon/Endless Hunger.png"
+  },
+  {
+    "name": "La Manchaland All-day Pass",
+    "category": "Main Story / Canto VII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VII Dungeon/La Manchaland All-day Pass.png",
+    "koreanName": "라만차랜드 자유이용권"
+  },
+  {
+    "name": "La Manchaland Standard Pass",
+    "category": "Main Story / Canto VII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VII Dungeon/La Manchaland Standard Pass.png"
+  },
+  {
+    "name": "Mask of the Parade",
+    "category": "Main Story / Canto VII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VII Dungeon/Mask of the Parade.png",
+    "koreanName": "퍼레이드의 가면"
+  },
+  {
+    "name": "Self-flagellation Whip",
+    "category": "Main Story / Canto VII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VII Dungeon/Self-flagellation Whip.png"
+  },
+  {
+    "name": "The Dream Begins Anew",
+    "category": "Main Story / Canto VII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VII Dungeon/The Dream Begins Anew.png"
+  },
+  {
+    "name": "Token of Victory",
+    "category": "Main Story / Canto VII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VII Dungeon/Token of Victory.png",
+    "koreanName": "승리의 증표"
+  },
+  {
+    "name": "Accursed Codex",
+    "category": "Main Story / Canto VIII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VIII Dungeon/Accursed Codex.png"
+  },
+  {
+    "name": "Bloodsevering Blade",
+    "category": "Main Story / Canto VIII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VIII Dungeon/Bloodsevering Blade.png"
+  },
+  {
+    "name": "Coin",
+    "category": "Main Story / Canto VIII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VIII Dungeon/Coin.png"
+  },
+  {
+    "name": "Deep Claw Marks",
+    "category": "Main Story / Canto VIII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VIII Dungeon/Deep Claw Marks.png"
+  },
+  {
+    "name": "Faded Poster",
+    "category": "Main Story / Canto VIII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VIII Dungeon/Faded Poster.png"
+  },
+  {
+    "name": "Flower in the Mirror",
+    "category": "Main Story / Canto VIII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VIII Dungeon/Flower in the Mirror.png"
+  },
+  {
+    "name": "Flower Mound",
+    "category": "Main Story / Canto VIII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VIII Dungeon/Flower Mound.png"
+  },
+  {
+    "name": "Heartrender Talisman",
+    "category": "Main Story / Canto VIII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VIII Dungeon/Heartrender Talisman.png"
+  },
+  {
+    "name": "Heavenly King_s Heartmending Pill",
+    "category": "Main Story / Canto VIII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VIII Dungeon/Heavenly King_s Heartmending Pill.png"
+  },
+  {
+    "name": "Jin Gang Bolus",
+    "category": "Main Story / Canto VIII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VIII Dungeon/Jin Gang Bolus.png"
+  },
+  {
+    "name": "Lightening Axe",
+    "category": "Main Story / Canto VIII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VIII Dungeon/Lightening Axe.png"
+  },
+  {
+    "name": "Madness-inscribed Codex",
+    "category": "Main Story / Canto VIII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VIII Dungeon/Madness-inscribed Codex.png"
+  },
+  {
+    "name": "Moon in the Water",
+    "category": "Main Story / Canto VIII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VIII Dungeon/Moon in the Water.png"
+  },
+  {
+    "name": "Red Entry Card",
+    "category": "Main Story / Canto VIII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VIII Dungeon/Red Entry Card.png"
+  },
+  {
+    "name": "Sanguine Blossom Bolus",
+    "category": "Main Story / Canto VIII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VIII Dungeon/Sanguine Blossom Bolus.png"
+  },
+  {
+    "name": "Tenacity Bolus",
+    "category": "Main Story / Canto VIII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VIII Dungeon/Tenacity Bolus.png"
+  },
+  {
+    "name": "The Memory of Kong Family Annihilation",
+    "category": "Main Story / Canto VIII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VIII Dungeon/The Memory of Kong Family Annihilation.png"
+  },
+  {
+    "name": "Tranquil Lotus Bolus",
+    "category": "Main Story / Canto VIII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VIII Dungeon/Tranquil Lotus Bolus.png"
+  },
+  {
+    "name": "Worn Entry Card",
+    "category": "Main Story / Canto VIII Dungeon",
+    "path": "/assets/egoGift/Main Story/Canto VIII Dungeon/Worn Entry Card.png"
+  },
+  {
+    "name": "9817",
+    "category": "Mirror Dungeon / Mirror of Immortality",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Immortality/9817.png"
+  },
+  {
+    "name": "9818",
+    "category": "Mirror Dungeon / Mirror of Immortality",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Immortality/9818.png"
+  },
+  {
+    "name": "A Certain Philosophy",
+    "category": "Mirror Dungeon / Mirror of Immortality",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Immortality/A Certain Philosophy.png"
+  },
+  {
+    "name": "A Drop",
+    "category": "Mirror Dungeon / Mirror of Immortality",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Immortality/A Drop.png",
+    "koreanName": "떨어진 한 방울"
+  },
+  {
+    "name": "Coveting Thorn",
+    "category": "Mirror Dungeon / Mirror of Immortality",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Immortality/Coveting Thorn.png",
+    "koreanName": "탐하는 가시"
+  },
+  {
+    "name": "For the Capo",
+    "category": "Mirror Dungeon / Mirror of Immortality",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Immortality/For the Capo.png"
+  },
+  {
+    "name": "Kkomi_s Mini-Gift",
+    "category": "Mirror Dungeon / Mirror of Immortality",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Immortality/Kkomi_s Mini-Gift.png"
+  },
+  {
+    "name": "Rules of the Middle",
+    "category": "Mirror Dungeon / Mirror of Immortality",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Immortality/Rules of the Middle.png"
+  },
+  {
+    "name": "Shatterbound Cannon",
+    "category": "Mirror Dungeon / Mirror of Immortality",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Immortality/Shatterbound Cannon.png",
+    "koreanName": "깨어질 화포"
+  },
+  {
+    "name": "Sorrowful Exhale",
+    "category": "Mirror Dungeon / Mirror of Immortality",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Immortality/Sorrowful Exhale.png",
+    "koreanName": "애달픈 날숨"
+  },
+  {
+    "name": "The Family_s Resentment",
+    "category": "Mirror Dungeon / Mirror of Immortality",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Immortality/The Family_s Resentment.png"
+  },
+  {
+    "name": "Wealth",
+    "category": "Mirror Dungeon / Mirror of Immortality",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Immortality/Wealth.png"
+  },
+  {
+    "name": "Artistic Sense",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Artistic Sense.png"
+  },
+  {
+    "name": "Barbed Snare",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Barbed Snare.png"
+  },
+  {
+    "name": "Broken Revolver",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Broken Revolver.png"
+  },
+  {
+    "name": "Charge-type Gloves",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Charge-type Gloves.png"
+  },
+  {
+    "name": "Charred Disk",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Charred Disk.png"
+  },
+  {
+    "name": "Cigarette Holder",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Cigarette Holder.png"
+  },
+  {
+    "name": "Clear Mirror, Calm Water",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Clear Mirror, Calm Water.png"
+  },
+  {
+    "name": "Curriculum Vitae",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Curriculum Vitae.png"
+  },
+  {
+    "name": "Disk Fragment",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Disk Fragment.png"
+  },
+  {
+    "name": "Downpour",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Downpour.png"
+  },
+  {
+    "name": "Dust to Dust",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Dust to Dust.png"
+  },
+  {
+    "name": "Employee Card",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Employee Card.png"
+  },
+  {
+    "name": "Endorphin Kit",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Endorphin Kit.png"
+  },
+  {
+    "name": "Entry Ticket",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Entry Ticket.png"
+  },
+  {
+    "name": "Faith",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Faith.png"
+  },
+  {
+    "name": "First-aid Kit",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/First-aid Kit.png"
+  },
+  {
+    "name": "Four-leaf Clover",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Four-leaf Clover.png"
+  },
+  {
+    "name": "Glimpse of Flames",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Glimpse of Flames.png"
+  },
+  {
+    "name": "Golden Entry Ticket",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Golden Entry Ticket.png"
+  },
+  {
+    "name": "Golden Urn",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Golden Urn.png"
+  },
+  {
+    "name": "Grand Welcome",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Grand Welcome.png"
+  },
+  {
+    "name": "Headless Portrait",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Headless Portrait.png"
+  },
+  {
+    "name": "Lightning Rod",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Lightning Rod.png"
+  },
+  {
+    "name": "Lunar Memory",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Lunar Memory.png"
+  },
+  {
+    "name": "Melted Spring",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Melted Spring.png"
+  },
+  {
+    "name": "Midwinter Nightmare",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Midwinter Nightmare.png"
+  },
+  {
+    "name": "Milepost of Survival",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Milepost of Survival.png"
+  },
+  {
+    "name": "Nebulizer",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Nebulizer.png"
+  },
+  {
+    "name": "Nightvision Goggles",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Nightvision Goggles.png"
+  },
+  {
+    "name": "Oscillating Bracelet",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Oscillating Bracelet.png"
+  },
+  {
+    "name": "Painkiller",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Painkiller.png"
+  },
+  {
+    "name": "Pendant of Nostalgia",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Pendant of Nostalgia.png"
+  },
+  {
+    "name": "Piece of Relationship",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Piece of Relationship.png"
+  },
+  {
+    "name": "Portable Battery Socket",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Portable Battery Socket.png"
+  },
+  {
+    "name": "Red Order",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Red Order.png"
+  },
+  {
+    "name": "Red-stained Gossypium",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Red-stained Gossypium.png"
+  },
+  {
+    "name": "Rusted Cutting Knife",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Rusted Cutting Knife.png"
+  },
+  {
+    "name": "Skeletal Crumbs",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Skeletal Crumbs.png"
+  },
+  {
+    "name": "Smokes and Wires",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Smokes and Wires.png"
+  },
+  {
+    "name": "Special Contract",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Special Contract.png"
+  },
+  {
+    "name": "Stone Tomb",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Stone Tomb.png"
+  },
+  {
+    "name": "Thorny Path",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Thorny Path.png"
+  },
+  {
+    "name": "Thrill",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Thrill.png"
+  },
+  {
+    "name": "Voracious Hammer",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Voracious Hammer.png"
+  },
+  {
+    "name": "Wrist Guards",
+    "category": "Mirror Dungeon / Mirror of Mirrors",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Mirrors/Wrist Guards.png"
+  },
+  {
+    "name": "9207",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/9207.png"
+  },
+  {
+    "name": "9208",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/9208.png"
+  },
+  {
+    "name": "9211",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/9211.png"
+  },
+  {
+    "name": "9212",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/9212.png"
+  },
+  {
+    "name": "9213",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/9213.png"
+  },
+  {
+    "name": "9214",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/9214.png"
+  },
+  {
+    "name": "9215",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/9215.png"
+  },
+  {
+    "name": "9216",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/9216.png"
+  },
+  {
+    "name": "9217",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/9217.png"
+  },
+  {
+    "name": "9218",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/9218.png"
+  },
+  {
+    "name": "9219",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/9219.png"
+  },
+  {
+    "name": "9222",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/9222.png"
+  },
+  {
+    "name": "9223",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/9223.png"
+  },
+  {
+    "name": "9224",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/9224.png"
+  },
+  {
+    "name": "9225",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/9225.png"
+  },
+  {
+    "name": "9226",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/9226.png"
+  },
+  {
+    "name": "9227",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/9227.png"
+  },
+  {
+    "name": "9228",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/9228.png"
+  },
+  {
+    "name": "9229",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/9229.png"
+  },
+  {
+    "name": "9230",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/9230.png"
+  },
+  {
+    "name": "9231",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/9231.png"
+  },
+  {
+    "name": "9232",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/9232.png"
+  },
+  {
+    "name": "A Maestro_s Ring-Turned-Artwork",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/A Maestro_s Ring-Turned-Artwork.png"
+  },
+  {
+    "name": "A Small, Lovely Violin",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/A Small, Lovely Violin.png"
+  },
+  {
+    "name": "Another Round!",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Another Round!.png"
+  },
+  {
+    "name": "Artwork  Evolving Pulsation",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Artwork  Evolving Pulsation.png"
+  },
+  {
+    "name": "Artwork  Ferity",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Artwork  Ferity.png"
+  },
+  {
+    "name": "Artwork  Pulsation",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Artwork  Pulsation.png"
+  },
+  {
+    "name": "Artwork  Taxidermied Ferity",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Artwork  Taxidermied Ferity.png"
+  },
+  {
+    "name": "Beak-shaped Necklace",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Beak-shaped Necklace.png",
+    "koreanName": "부리 모양 목걸이"
+  },
+  {
+    "name": "Bongy Plush",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Bongy Plush.png"
+  },
+  {
+    "name": "Boombox of Dramatic Entrances",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Boombox of Dramatic Entrances.png"
+  },
+  {
+    "name": "Burning Fate",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Burning Fate.png"
+  },
+  {
+    "name": "Carousel Figurine",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Carousel Figurine.png"
+  },
+  {
+    "name": "Clappity Clap!",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Clappity Clap!.png"
+  },
+  {
+    "name": "Desperado",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Desperado.png"
+  },
+  {
+    "name": "ENTER  The B.B.",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/ENTER  The B.B..png"
+  },
+  {
+    "name": "For You Who Love the City",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/For You Who Love the City.png",
+    "koreanName": "도시를 사랑하는 당신을 위한"
+  },
+  {
+    "name": "Harmonics",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Harmonics.png",
+    "koreanName": "하모닉스"
+  },
+  {
+    "name": "Heishou Bolus - Mao",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Heishou Bolus - Mao.png"
+  },
+  {
+    "name": "Imperfect Eye of Precognition",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Imperfect Eye of Precognition.png"
+  },
+  {
+    "name": "Meat Tenderizer",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Meat Tenderizer.png"
+  },
+  {
+    "name": "Mid-range K Corp. Ampule",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Mid-range K Corp. Ampule.png"
+  },
+  {
+    "name": "Modified Extraction   AEDD",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Modified Extraction   AEDD.png"
+  },
+  {
+    "name": "Nail and Hammer",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Nail and Hammer.png"
+  },
+  {
+    "name": "Pink Bouquet",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Pink Bouquet.png"
+  },
+  {
+    "name": "Pink Petals",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Pink Petals.png",
+    "koreanName": "분홍 꽃잎"
+  },
+  {
+    "name": "Royal Jelly Perfume",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Royal Jelly Perfume.png",
+    "koreanName": "로열 젤리 퍼퓸"
+  },
+  {
+    "name": "Searing Brass",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Searing Brass.png",
+    "koreanName": "달궈진 놋쇠"
+  },
+  {
+    "name": "Shadowlurking",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Shadowlurking.png"
+  },
+  {
+    "name": "Someone_s Dropped Employee Card",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Someone_s Dropped Employee Card.png"
+  },
+  {
+    "name": "Spicebush, Glasses, and Mailed Letter",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Spicebush, Glasses, and Mailed Letter.png"
+  },
+  {
+    "name": "Spiderweb Entangled in Red",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Spiderweb Entangled in Red.png"
+  },
+  {
+    "name": "Staticky Two-way Radio",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Staticky Two-way Radio.png",
+    "koreanName": "노이즈 섞인 무전기"
+  },
+  {
+    "name": "Still-warm Coffee",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Still-warm Coffee.png"
+  },
+  {
+    "name": "Stolen Fixer Magazine",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Stolen Fixer Magazine.png"
+  },
+  {
+    "name": "The Abandoned Oracle",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/The Abandoned Oracle.png"
+  },
+  {
+    "name": "The Book of Vengeance  Annex",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/The Book of Vengeance  Annex.png"
+  },
+  {
+    "name": "The Middle Styled Knuckle-dusters",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/The Middle Styled Knuckle-dusters.png"
+  },
+  {
+    "name": "Thermal Weapon",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Thermal Weapon.png"
+  },
+  {
+    "name": "Trial Extraction   A.B.S",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Trial Extraction   A.B.S.png"
+  },
+  {
+    "name": "Trial Extraction   Lantern",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Trial Extraction   Lantern.png"
+  },
+  {
+    "name": "Universal Instinct",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Universal Instinct.png"
+  },
+  {
+    "name": "Universal Skeleton",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Universal Skeleton.png"
+  },
+  {
+    "name": "Unoccupied Birdcage",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Unoccupied Birdcage.png"
+  },
+  {
+    "name": "Walking Bass",
+    "category": "Mirror Dungeon / Mirror of Names and Spiders",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of Names and Spiders/Walking Bass.png",
+    "koreanName": "워킹 베이스"
+  },
+  {
+    "name": "Ashes to Ashes",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Ashes to Ashes.png"
+  },
+  {
+    "name": "Blood, Sweat, and Tears",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Blood, Sweat, and Tears.png"
+  },
+  {
+    "name": "Bloody Gadget",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Bloody Gadget.png"
+  },
+  {
+    "name": "Blue Zippo Lighter",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Blue Zippo Lighter.png"
+  },
+  {
+    "name": "Carmilla",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Carmilla.png"
+  },
+  {
+    "name": "Child within a Flask",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Child within a Flask.png"
+  },
+  {
+    "name": "Coffee and Cranes",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Coffee and Cranes.png"
+  },
+  {
+    "name": "Crown of Roses",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Crown of Roses.png"
+  },
+  {
+    "name": "Dreaming Electric Sheep",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Dreaming Electric Sheep.png"
+  },
+  {
+    "name": "Eclipse of Scarlet Moths",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Eclipse of Scarlet Moths.png"
+  },
+  {
+    "name": "Fiery Down",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Fiery Down.png"
+  },
+  {
+    "name": "Gathering Skulls",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Gathering Skulls.png"
+  },
+  {
+    "name": "Green Spirit",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Green Spirit.png"
+  },
+  {
+    "name": "Grey Coat",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Grey Coat.png"
+  },
+  {
+    "name": "Grimy Iron Stake",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Grimy Iron Stake.png"
+  },
+  {
+    "name": "Hellterfly’s Dream",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Hellterfly’s Dream.png"
+  },
+  {
+    "name": "Homeward",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Homeward.png"
+  },
+  {
+    "name": "Illusory Hunt",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Illusory Hunt.png"
+  },
+  {
+    "name": "Late-bloomer’s Tattoo",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Late-bloomer’s Tattoo.png"
+  },
+  {
+    "name": "Lithograph",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Lithograph.png"
+  },
+  {
+    "name": "Little and To-be-Naughty Plushie",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Little and To-be-Naughty Plushie.png"
+  },
+  {
+    "name": "Lowest Star",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Lowest Star.png"
+  },
+  {
+    "name": "Melty Eyeball",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Melty Eyeball.png"
+  },
+  {
+    "name": "Nixie Divergence",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Nixie Divergence.png"
+  },
+  {
+    "name": "Perversion",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Perversion.png"
+  },
+  {
+    "name": "Phantom Pain",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Phantom Pain.png"
+  },
+  {
+    "name": "Phlebotomy Pack",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Phlebotomy Pack.png"
+  },
+  {
+    "name": "Pinpoint Logic Circuit",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Pinpoint Logic Circuit.png"
+  },
+  {
+    "name": "Prejudice",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Prejudice.png"
+  },
+  {
+    "name": "Rusty Commemorative Coin",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Rusty Commemorative Coin.png"
+  },
+  {
+    "name": "Standard-duty Battery",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Standard-duty Battery.png"
+  },
+  {
+    "name": "Sticky Resin",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Sticky Resin.png"
+  },
+  {
+    "name": "Sunshower",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Sunshower.png"
+  },
+  {
+    "name": "Talisman Bundle",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Talisman Bundle.png"
+  },
+  {
+    "name": "Thunderbranch",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Thunderbranch.png"
+  },
+  {
+    "name": "Today’s Expression",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Today’s Expression.png"
+  },
+  {
+    "name": "Tomorrow’s Fortune",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Tomorrow’s Fortune.png"
+  },
+  {
+    "name": "Voodoo Doll",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Voodoo Doll.png"
+  },
+  {
+    "name": "White Gossypium",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/White Gossypium.png"
+  },
+  {
+    "name": "Wound Clerid",
+    "category": "Mirror Dungeon / Mirror of the Beginning",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Beginning/Wound Clerid.png"
+  },
+  {
+    "name": "Angel_s Cut",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Angel_s Cut.png"
+  },
+  {
+    "name": "Anti-Ovine Grounding Plug",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Anti-Ovine Grounding Plug.png"
+  },
+  {
+    "name": "Bridle",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Bridle.png"
+  },
+  {
+    "name": "Brilliant Vestige",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Brilliant Vestige.png"
+  },
+  {
+    "name": "Broken Greatsword",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Broken Greatsword.png"
+  },
+  {
+    "name": "Broken Violin",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Broken Violin.png"
+  },
+  {
+    "name": "Butler Style Binding Arts",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Butler Style Binding Arts.png"
+  },
+  {
+    "name": "Cantabile",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Cantabile.png"
+  },
+  {
+    "name": "Cask Spirits",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Cask Spirits.png"
+  },
+  {
+    "name": "Cetacean Heart",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Cetacean Heart.png"
+  },
+  {
+    "name": "Cloudpattern Gourd Bottle",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Cloudpattern Gourd Bottle.png"
+  },
+  {
+    "name": "Contempt of the Gaze of Contempt",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Contempt of the Gaze of Contempt.png"
+  },
+  {
+    "name": "Dark Vestige",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Dark Vestige.png"
+  },
+  {
+    "name": "Decamillennial Hearthflame",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Decamillennial Hearthflame.png"
+  },
+  {
+    "name": "Decamillennial Stewpot",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Decamillennial Stewpot.png"
+  },
+  {
+    "name": "Devotion",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Devotion.png"
+  },
+  {
+    "name": "Devouring Cube",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Devouring Cube.png",
+    "koreanName": "먹어치우는 큐브"
+  },
+  {
+    "name": "Dimensional Perception Modifier",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Dimensional Perception Modifier.png"
+  },
+  {
+    "name": "Dimensional Recycle Bin",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Dimensional Recycle Bin.png"
+  },
+  {
+    "name": "Dueling Manual Book 3",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Dueling Manual Book 3.png"
+  },
+  {
+    "name": "Eerie Effigy",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Eerie Effigy.png"
+  },
+  {
+    "name": "Epicenter",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Epicenter.png"
+  },
+  {
+    "name": "Faded Overcoat",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Faded Overcoat.png"
+  },
+  {
+    "name": "Faint Vestige",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Faint Vestige.png"
+  },
+  {
+    "name": "False Halo",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/False Halo.png"
+  },
+  {
+    "name": "Gemstone Oscillator",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Gemstone Oscillator.png"
+  },
+  {
+    "name": "Hemorrhagic Shock",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Hemorrhagic Shock.png"
+  },
+  {
+    "name": "High-tensility Shoes",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/High-tensility Shoes.png"
+  },
+  {
+    "name": "Impending Wave",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Impending Wave.png"
+  },
+  {
+    "name": "Insulator",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Insulator.png"
+  },
+  {
+    "name": "Interlocked Cogs",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Interlocked Cogs.png"
+  },
+  {
+    "name": "La Manchaland All-day Pass",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/La Manchaland All-day Pass.png",
+    "koreanName": "라만차랜드 자유이용권"
+  },
+  {
+    "name": "Layered Bandages",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Layered Bandages.png"
+  },
+  {
+    "name": "Lunar Vestige",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Lunar Vestige.png"
+  },
+  {
+    "name": "Manor-shaped Music Box",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Manor-shaped Music Box.png"
+  },
+  {
+    "name": "Mask of the Parade",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Mask of the Parade.png",
+    "koreanName": "퍼레이드의 가면"
+  },
+  {
+    "name": "Metronome",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Metronome.png"
+  },
+  {
+    "name": "Millarca",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Millarca.png"
+  },
+  {
+    "name": "Miniature Telepole",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Miniature Telepole.png"
+  },
+  {
+    "name": "New Release Pamphlet",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/New Release Pamphlet.png"
+  },
+  {
+    "name": "Omnivibro-octovecti-bell",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Omnivibro-octovecti-bell.png"
+  },
+  {
+    "name": "Overused Whetstone",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Overused Whetstone.png"
+  },
+  {
+    "name": "Plume of Proof",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Plume of Proof.png"
+  },
+  {
+    "name": "Pocket Flashcards",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Pocket Flashcards.png"
+  },
+  {
+    "name": "Pre-order Discount",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Pre-order Discount.png"
+  },
+  {
+    "name": "Prestige Card",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Prestige Card.png"
+  },
+  {
+    "name": "Purloined Flame",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Purloined Flame.png"
+  },
+  {
+    "name": "Rebate Token",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Rebate Token.png"
+  },
+  {
+    "name": "Recollection of a Certain Day",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Recollection of a Certain Day.png"
+  },
+  {
+    "name": "Refraction Glass Pod",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Refraction Glass Pod.png"
+  },
+  {
+    "name": "Reminiscence",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Reminiscence.png"
+  },
+  {
+    "name": "Renewed Merch",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Renewed Merch.png"
+  },
+  {
+    "name": "Ruin",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Ruin.png"
+  },
+  {
+    "name": "Ruptured Blood Sac",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Ruptured Blood Sac.png"
+  },
+  {
+    "name": "Secret Cookbook",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Secret Cookbook.png"
+  },
+  {
+    "name": "Shard of Apocalypse",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Shard of Apocalypse.png"
+  },
+  {
+    "name": "Short Cane Sword",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Short Cane Sword.png"
+  },
+  {
+    "name": "Snake Slough",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Snake Slough.png"
+  },
+  {
+    "name": "Special Catalogue",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Special Catalogue.png"
+  },
+  {
+    "name": "Surging Globe",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Surging Globe.png"
+  },
+  {
+    "name": "T-1B Octagonal Bolt",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/T-1B Octagonal Bolt.png"
+  },
+  {
+    "name": "T-5 Perpetual Motion Machine",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/T-5 Perpetual Motion Machine.png"
+  },
+  {
+    "name": "Tangled Bones",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Tangled Bones.png"
+  },
+  {
+    "name": "The Book of Vengeance",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/The Book of Vengeance.png"
+  },
+  {
+    "name": "Thorny Rope Cuffs",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Thorny Rope Cuffs.png"
+  },
+  {
+    "name": "Token of Victory",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Token of Victory.png",
+    "koreanName": "승리의 증표"
+  },
+  {
+    "name": "Torn Hems",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Torn Hems.png"
+  },
+  {
+    "name": "Town-protecting Harpoon",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Town-protecting Harpoon.png"
+  },
+  {
+    "name": "Trial Plan Guide",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Trial Plan Guide.png"
+  },
+  {
+    "name": "Twinkling Vestige",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Twinkling Vestige.png"
+  },
+  {
+    "name": "Unhatched Embers",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Unhatched Embers.png"
+  },
+  {
+    "name": "Vestiges of the King",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Vestiges of the King.png"
+  },
+  {
+    "name": "Wobbling Keg",
+    "category": "Mirror Dungeon / Mirror of the Dreaming",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Dreaming/Wobbling Keg.png"
+  },
+  {
+    "name": "Ancient Effigy",
+    "category": "Mirror Dungeon / Mirror of the Lake",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Lake/Ancient Effigy.png"
+  },
+  {
+    "name": "Bell of Truth",
+    "category": "Mirror Dungeon / Mirror of the Lake",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Lake/Bell of Truth.png"
+  },
+  {
+    "name": "Black Sheet Music",
+    "category": "Mirror Dungeon / Mirror of the Lake",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Lake/Black Sheet Music.png"
+  },
+  {
+    "name": "Bloody Mist",
+    "category": "Mirror Dungeon / Mirror of the Lake",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Lake/Bloody Mist.png"
+  },
+  {
+    "name": "Broken Compass",
+    "category": "Mirror Dungeon / Mirror of the Lake",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Lake/Broken Compass.png"
+  },
+  {
+    "name": "Burning Intellect",
+    "category": "Mirror Dungeon / Mirror of the Lake",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Lake/Burning Intellect.png"
+  },
+  {
+    "name": "Coupled Oscillation",
+    "category": "Mirror Dungeon / Mirror of the Lake",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Lake/Coupled Oscillation.png"
+  },
+  {
+    "name": "Enrapturing Trance",
+    "category": "Mirror Dungeon / Mirror of the Lake",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Lake/Enrapturing Trance.png"
+  },
+  {
+    "name": "Fluorescent Lamp",
+    "category": "Mirror Dungeon / Mirror of the Lake",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Lake/Fluorescent Lamp.png"
+  },
+  {
+    "name": "Lucky Pouch",
+    "category": "Mirror Dungeon / Mirror of the Lake",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Lake/Lucky Pouch.png"
+  },
+  {
+    "name": "Material Interference Force Field",
+    "category": "Mirror Dungeon / Mirror of the Lake",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Lake/Material Interference Force Field.png"
+  },
+  {
+    "name": "Non-disclosure Agreement",
+    "category": "Mirror Dungeon / Mirror of the Lake",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Lake/Non-disclosure Agreement.png"
+  },
+  {
+    "name": "Ornamental Horseshoe",
+    "category": "Mirror Dungeon / Mirror of the Lake",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Lake/Ornamental Horseshoe.png"
+  },
+  {
+    "name": "Reverberation",
+    "category": "Mirror Dungeon / Mirror of the Lake",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Lake/Reverberation.png"
+  },
+  {
+    "name": "Rusted Muzzle",
+    "category": "Mirror Dungeon / Mirror of the Lake",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Lake/Rusted Muzzle.png"
+  },
+  {
+    "name": "Soothe the Dead",
+    "category": "Mirror Dungeon / Mirror of the Lake",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Lake/Soothe the Dead.png"
+  },
+  {
+    "name": "T-1 Perpetual Motion Machine",
+    "category": "Mirror Dungeon / Mirror of the Lake",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Lake/T-1 Perpetual Motion Machine.png"
+  },
+  {
+    "name": "Ardent Flower",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Ardent Flower.png"
+  },
+  {
+    "name": "Arrested Hymn",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Arrested Hymn.png"
+  },
+  {
+    "name": "Awe",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Awe.png"
+  },
+  {
+    "name": "Bio-venom Vial",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Bio-venom Vial.png"
+  },
+  {
+    "name": "Bone Stake",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Bone Stake.png"
+  },
+  {
+    "name": "Broken Glasses",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Broken Glasses.png",
+    "koreanName": "깨진 안경"
+  },
+  {
+    "name": "Burial Curse",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Burial Curse.png"
+  },
+  {
+    "name": "Carpenter_s Nail",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Carpenter_s Nail.png"
+  },
+  {
+    "name": "Chief Butler_s Secret Arts",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Chief Butler_s Secret Arts.png",
+    "koreanName": "치프 버틀러의 비급서"
+  },
+  {
+    "name": "Clasped Sculpture",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Clasped Sculpture.png"
+  },
+  {
+    "name": "Clockwork Spring",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Clockwork Spring.png"
+  },
+  {
+    "name": "Compression Bandage",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Compression Bandage.png"
+  },
+  {
+    "name": "Contained Maggots",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Contained Maggots.png",
+    "koreanName": "갇힌 구더기"
+  },
+  {
+    "name": "Crushed Memory",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Crushed Memory.png"
+  },
+  {
+    "name": "Deathseeker",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Deathseeker.png"
+  },
+  {
+    "name": "Deceptive Accord",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Deceptive Accord.png"
+  },
+  {
+    "name": "Devil_s Share",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Devil_s Share.png"
+  },
+  {
+    "name": "Distant Star",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Distant Star.png"
+  },
+  {
+    "name": "Eldtree Snare",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Eldtree Snare.png"
+  },
+  {
+    "name": "Emerald Elytra",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Emerald Elytra.png"
+  },
+  {
+    "name": "Finifugality",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Finifugality.png"
+  },
+  {
+    "name": "Fragment of Allurement",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Fragment of Allurement.png"
+  },
+  {
+    "name": "Fragment of Conceit",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Fragment of Conceit.png"
+  },
+  {
+    "name": "Fragment of Decay",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Fragment of Decay.png"
+  },
+  {
+    "name": "Fragment of Desire",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Fragment of Desire.png"
+  },
+  {
+    "name": "Fragment of Friction",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Fragment of Friction.png"
+  },
+  {
+    "name": "Fragment of Hellfire",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Fragment of Hellfire.png"
+  },
+  {
+    "name": "Fragment of Inertia",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Fragment of Inertia.png"
+  },
+  {
+    "name": "Frozen Cries",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Frozen Cries.png",
+    "koreanName": "얼어붙은 아우성"
+  },
+  {
+    "name": "Grandeur",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Grandeur.png"
+  },
+  {
+    "name": "Guiding Gas Lamp",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Guiding Gas Lamp.png"
+  },
+  {
+    "name": "Handheld Mirror",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Handheld Mirror.png"
+  },
+  {
+    "name": "Harpoon Prosthetic Leg",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Harpoon Prosthetic Leg.png",
+    "koreanName": "작살 의족"
+  },
+  {
+    "name": "Haunted Shoes",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Haunted Shoes.png",
+    "koreanName": "귀신 들린 신발"
+  },
+  {
+    "name": "Hoarfrost Footprint",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Hoarfrost Footprint.png"
+  },
+  {
+    "name": "Huge Gift Sack",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Huge Gift Sack.png",
+    "koreanName": "거대한 선물 보따리"
+  },
+  {
+    "name": "Imitative Generator",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Imitative Generator.png"
+  },
+  {
+    "name": "Imposed Weight",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Imposed Weight.png"
+  },
+  {
+    "name": "Kaleidoscope",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Kaleidoscope.png",
+    "koreanName": "만화경"
+  },
+  {
+    "name": "Keenbranch",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Keenbranch.png"
+  },
+  {
+    "name": "Made-to-Order",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Made-to-Order.png",
+    "koreanName": "오더메이드"
+  },
+  {
+    "name": "Melted Paraffin",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Melted Paraffin.png"
+  },
+  {
+    "name": "Mirror Tactile Synaesthesia",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Mirror Tactile Synaesthesia.png"
+  },
+  {
+    "name": "Moment of Sentencing",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Moment of Sentencing.png"
+  },
+  {
+    "name": "Nagel und Hammer Scriptures",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Nagel und Hammer Scriptures.png",
+    "koreanName": "못과 망치의 책"
+  },
+  {
+    "name": "Oil-gunked Spanner",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Oil-gunked Spanner.png",
+    "koreanName": "기름때 찌든 스패너"
+  },
+  {
+    "name": "Old Wooden Doll",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Old Wooden Doll.png"
+  },
+  {
+    "name": "Once, A Blessing",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Once, A Blessing.png"
+  },
+  {
+    "name": "Oracle",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Oracle.png"
+  },
+  {
+    "name": "Pain of Stifled Rage",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Pain of Stifled Rage.png"
+  },
+  {
+    "name": "Patrolling Flashlight",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Patrolling Flashlight.png"
+  },
+  {
+    "name": "Polarization",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Polarization.png"
+  },
+  {
+    "name": "Pom-pom Hat",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Pom-pom Hat.png",
+    "koreanName": "털방울 모자"
+  },
+  {
+    "name": "Punctured Memory",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Punctured Memory.png"
+  },
+  {
+    "name": "Ragged Umbrella",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Ragged Umbrella.png"
+  },
+  {
+    "name": "Rags",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Rags.png"
+  },
+  {
+    "name": "Resolution",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Resolution.png"
+  },
+  {
+    "name": "Respite",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Respite.png"
+  },
+  {
+    "name": "Sad Plushie",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Sad Plushie.png",
+    "koreanName": "슬픈 봉제인형"
+  },
+  {
+    "name": "Scalpel",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Scalpel.png"
+  },
+  {
+    "name": "Smoking Gunpowder",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Smoking Gunpowder.png"
+  },
+  {
+    "name": "Sour Liquor Aroma",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Sour Liquor Aroma.png"
+  },
+  {
+    "name": "Spicebush Branch",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Spicebush Branch.png",
+    "koreanName": "생강꽃 가지"
+  },
+  {
+    "name": "Squalidity",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Squalidity.png",
+    "koreanName": "불결함"
+  },
+  {
+    "name": "Sundered Memory",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Sundered Memory.png"
+  },
+  {
+    "name": "Tailor_s Scissors",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Tailor_s Scissors.png"
+  },
+  {
+    "name": "Tangled Bundle",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Tangled Bundle.png"
+  },
+  {
+    "name": "Temporal Bridle",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Temporal Bridle.png"
+  },
+  {
+    "name": "Torn Bandolier",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Torn Bandolier.png"
+  },
+  {
+    "name": "Trash Crab Brain Wine",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Trash Crab Brain Wine.png",
+    "koreanName": "크랲게 뇌수 담금주"
+  },
+  {
+    "name": "Twinkling Scrap",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Twinkling Scrap.png",
+    "koreanName": "반짝이는 폐품"
+  },
+  {
+    "name": "Uncapped Defibrilator",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Uncapped Defibrilator.png"
+  },
+  {
+    "name": "Unmailed Letter",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Unmailed Letter.png"
+  },
+  {
+    "name": "UPS System",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/UPS System.png"
+  },
+  {
+    "name": "Venomous Skin",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Venomous Skin.png"
+  },
+  {
+    "name": "Wholeness",
+    "category": "Mirror Dungeon / Mirror of the Wuthering",
+    "path": "/assets/egoGift/Mirror Dungeon/Mirror of the Wuthering/Wholeness.png"
+  }
+]
