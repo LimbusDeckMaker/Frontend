@@ -32,7 +32,7 @@ const MainCarousel = () => {
           imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Rodion/Identities/The%20House%20of%20Spiders%20The%20Thumb%20Nursefather/10916_gacksung.webp`,
           spanText: "",
           headingText:
-            "리적거리니까, 비켜. 쯧. 이래서 [전쟁]도 안 겪어본 것들은…",
+            "걸리적거리니까, 비켜. 쯧. 이래서 [전쟁]도 안 겪어본 것들은…",
           realeasedText: "거미집 검지 아비 로쟈 추가",
           linkPath: "/identity/196",
           linkText: "인격 정보 바로가기",
