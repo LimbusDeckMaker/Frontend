@@ -1,21 +1,8 @@
-// 캐시 시간 상수 (초 단위)
-const CACHE_TIME = {
-  ALL: 86400, // 24시간
-  FILTER: 3600, // 1시간
-  DETAIL: 86400, // 24시간
-};
+import { fetchClient } from "./fetchClient";
+import { CACHE_TIME } from "@/constants/cacheTime";
+import type { SearchResponse } from "@/interfaces/search";
 
-export const getSearch = async (sinneridx: number) => {
-  const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-
-  const uri = `${baseUrl}/dictionary/search/new/${sinneridx}`;
-
-  const response = await fetch(uri, {
-    next: { revalidate: CACHE_TIME.ALL },
+export const getSearch = (sinnerIdx: number): Promise<SearchResponse> =>
+  fetchClient.get<SearchResponse>(`/dictionary/search/new/${sinnerIdx}`, {
+    revalidate: CACHE_TIME.ALL,
   });
-
-  if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
-  }
-  return response.json();
-};

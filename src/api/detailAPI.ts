@@ -1,32 +1,14 @@
-// 캐시 시간 상수 (초 단위)
-const CACHE_TIME = {
-  ALL: 86400, // 24시간
-  FILTER: 3600, // 1시간
-  DETAIL: 86400, // 24시간
-};
+import { fetchClient } from "./fetchClient";
+import { CACHE_TIME } from "@/constants/cacheTime";
+import type { IdentityData } from "@/interfaces/identityDetail";
+import type { EgoDetail } from "@/interfaces/egoDetail";
 
-export const getIdentityDetail = async (id: number) => {
-  const identityURL = `${process.env.NEXT_PUBLIC_API_URL}/dictionary/identity/${id}`;
-
-  const response = await fetch(identityURL, {
-    next: { revalidate: CACHE_TIME.DETAIL },
+export const getIdentityDetail = (id: number): Promise<IdentityData> =>
+  fetchClient.get<IdentityData>(`/dictionary/identity/${id}`, {
+    revalidate: CACHE_TIME.DETAIL,
   });
-  if (!response.ok) {
-    throw new Error("Network response was not ok");
-  }
-  const result = await response.json();
-  return result;
-};
 
-export const getEgoDetail = async (id: number) => {
-  const identityURL = `${process.env.NEXT_PUBLIC_API_URL}/dictionary/ego/${id}`;
-
-  const response = await fetch(identityURL, {
-    next: { revalidate: CACHE_TIME.DETAIL },
+export const getEgoDetail = (id: number): Promise<EgoDetail> =>
+  fetchClient.get<EgoDetail>(`/dictionary/ego/${id}`, {
+    revalidate: CACHE_TIME.DETAIL,
   });
-  if (!response.ok) {
-    throw new Error("Network response was not ok");
-  }
-  const result = await response.json();
-  return result;
-};

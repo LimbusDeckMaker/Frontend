@@ -1,62 +1,38 @@
-import { IdentityOptions } from "@/interfaces/identity";
-import { EgoOptions } from "@/interfaces/ego";
-import { PasiveOptions } from "@/interfaces/passive";
+import { fetchInternal } from "./fetchClient";
 import { buildDictionaryQuery } from "@/lib/buildDictionaryQuery";
+import type { IdentityOptions, IdentityData } from "@/interfaces/identity";
+import type { EgoOptions, EgoData } from "@/interfaces/ego";
+import type { PasiveOptions, PassiveData } from "@/interfaces/passive";
 
-export const getIdentityPaginated = async (options: IdentityOptions) => {
+/** 페이지네이션 응답 — 백엔드가 배열 또는 { list } 형태로 반환 */
+export type PaginatedResult<T> = T[] | { list?: T[] };
+
+export const getIdentityPaginated = (
+  options: IdentityOptions
+): Promise<PaginatedResult<IdentityData>> => {
   const query = buildDictionaryQuery(options);
-
-  const uri = query
+  const path = query
     ? `/api/dictionary/paginated/new/identity?${query}&type=and`
     : `/api/dictionary/paginated/new/identity?type=and`;
-
-  const response = await fetch(uri);
-
-  if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
-  }
-
-  return response.json();
+  return fetchInternal.get<PaginatedResult<IdentityData>>(path);
 };
 
-export const getEgoPaginated = async (options: EgoOptions) => {
+export const getEgoPaginated = (
+  options: EgoOptions
+): Promise<PaginatedResult<EgoData>> => {
   const query = buildDictionaryQuery(options);
-
-  const uri = query
+  const path = query
     ? `/api/dictionary/paginated/new/ego?${query}&type=and`
     : `/api/dictionary/paginated/new/ego?type=and`;
-
-  const response = await fetch(uri);
-
-  if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
-  }
-
-  return response.json();
+  return fetchInternal.get<PaginatedResult<EgoData>>(path);
 };
 
-export const getPassivePaginated = async (options: PasiveOptions) => {
+export const getPassivePaginated = (
+  options: PasiveOptions
+): Promise<PaginatedResult<PassiveData>> => {
   const query = buildDictionaryQuery(options);
-  const uri = query
+  const path = query
     ? `/api/dictionary/paginated/new/passive?${query}`
     : `/api/dictionary/paginated/new/passive`;
-
-  const response = await fetch(uri);
-
-  if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
-  }
-  return response.json();
-};
-
-export const getAllIdentityPaginated = async () => {
-  const uri = `${process.env.NEXT_PUBLIC_API_URL}/dictionary/paginated/new/identity?minSpeed=1&maxSpeed=9&minWeight=1&maxWeight=9`;
-
-  const response = await fetch(uri, {
-    next: { revalidate: 86400 },
-  });
-  if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
-  }
-  return response.json();
+  return fetchInternal.get<PaginatedResult<PassiveData>>(path);
 };

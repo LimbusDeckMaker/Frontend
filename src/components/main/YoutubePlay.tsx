@@ -5,11 +5,9 @@ import { getYoutube } from "@/api/mainApi";
 import YouTube from "react-youtube";
 import { ErrorBoundary } from "react-error-boundary";
 import { useQuery } from "@tanstack/react-query";
-
-type YoutubeVideo = {
-  videoId: string;
-  // 추가 필드가 있을 경우 여기에 확장
-};
+import { MAIN_KEYS } from "@/constants/queryKeys";
+import { QUERY_STALE_TIME, QUERY_GC_TIME } from "@/constants/cacheTime";
+import type { YoutubeVideo } from "@/interfaces/main";
 
 const DEFAULT_VIDEO: YoutubeVideo = { videoId: "HTRQgFYCXHY" };
 
@@ -29,9 +27,11 @@ const selectVideo = (response: unknown): YoutubeVideo => {
 
 const YoutubePlayerContent = () => {
   const { data: videoData = DEFAULT_VIDEO } = useQuery({
-    queryKey: ["youtube"],
+    queryKey: MAIN_KEYS.youtube,
     queryFn: getYoutube,
     select: selectVideo,
+    staleTime: QUERY_STALE_TIME,
+    gcTime: QUERY_GC_TIME,
   });
 
   return (

@@ -114,7 +114,7 @@ const IdentityTabs = () => {
           {identityData && (
             <IdentityInfoBox
               character={identityData.character}
-              name={identityData.name || identityData.nameEn}
+              name={identityData.name || identityData.nameEn || ""}
               beforeImage={identityData.beforeImage}
               beforeZoomImage={identityData.beforeZoomImage}
               afterImage={identityData.afterImage}

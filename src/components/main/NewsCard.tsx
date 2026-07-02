@@ -2,18 +2,16 @@
 
 import { getNotice } from "@/api/mainApi";
 import { useQuery } from "@tanstack/react-query";
-
-interface News {
-  id: number;
-  title: string;
-  content: string;
-  date: string;
-}
+import { MAIN_KEYS } from "@/constants/queryKeys";
+import { QUERY_STALE_TIME, QUERY_GC_TIME } from "@/constants/cacheTime";
+import type { Notice } from "@/interfaces/main";
 
 const NewsCard = () => {
-  const { data = [] } = useQuery<News[]>({
-    queryKey: ["notice"],
+  const { data = [] } = useQuery<Notice[]>({
+    queryKey: MAIN_KEYS.notice,
     queryFn: getNotice,
+    staleTime: QUERY_STALE_TIME,
+    gcTime: QUERY_GC_TIME,
   });
 
   return (
@@ -22,7 +20,7 @@ const NewsCard = () => {
         최신 소식
       </h2>
       <div className="font-body mt-4 flex flex-col justify-between flex-grow">
-        {data?.map((news: News, index: number) => (
+        {data?.map((news: Notice, index: number) => (
           <div key={news.id}>
             <p className="text-xs text-primary-200">{news.date}</p>
             <div className="text-sm truncate block w-full">{news.title}</div>

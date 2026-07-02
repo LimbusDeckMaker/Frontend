@@ -1,32 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
-
-const CACHE_TIME = 60 * 60; // 1시간
+import { fetchClient, ApiError } from "@/api/fetchClient";
+import { CACHE_TIME } from "@/constants/cacheTime";
 
 export async function GET(request: NextRequest) {
   try {
-    const searchParams = request.nextUrl.searchParams;
-    const query = searchParams.toString();
+    const query = request.nextUrl.searchParams.toString();
+    const path = query
+      ? `/dictionary/paginated/new/identity?${query}`
+      : `/dictionary/paginated/new/identity`;
 
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-    const upstreamUrl = query
-      ? `${baseUrl}/dictionary/paginated/new/identity?${query}`
-      : `${baseUrl}/dictionary/paginated/new/identity`;
-
-    const upstreamResponse = await fetch(upstreamUrl, {
-      next: {
-        revalidate: CACHE_TIME,
-        tags: ["identity-paginated"],
-      },
+    const data = await fetchClient.get<unknown>(path, {
+      revalidate: CACHE_TIME.FILTER,
+      tags: ["identity-paginated"],
     });
-
-    if (!upstreamResponse.ok) {
-      return NextResponse.json(
-        { message: `Upstream error: ${upstreamResponse.status}` },
-        { status: upstreamResponse.status }
-      );
-    }
-
-    const data = await upstreamResponse.json();
 
     return NextResponse.json(data, {
       status: 200,
@@ -35,6 +21,12 @@ export async function GET(request: NextRequest) {
       },
     });
   } catch (error) {
+    if (error instanceof ApiError) {
+      return NextResponse.json(
+        { message: `Upstream error: ${error.status}` },
+        { status: error.status ?? 500 }
+      );
+    }
     return NextResponse.json(
       {
         message:

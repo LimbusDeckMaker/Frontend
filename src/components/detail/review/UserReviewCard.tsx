@@ -3,12 +3,15 @@
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import { useSession, signIn } from "next-auth/react";
+import { useMutation } from "@tanstack/react-query";
 import { FaThumbsUp, FaRegThumbsUp, FaCheck, FaTimes } from "react-icons/fa";
 import { toast } from "sonner";
 import type { Post } from "@/types/index";
 import profanityWords from "@/constants/profanity.json";
 import { isAdmin } from "@/constants/adminIds";
 import { isReviewLiked, setReviewLiked } from "@/lib/reviewLikes";
+import { toggleLikePost, reportPost, deletePost } from "@/api/postsApi";
+import { ApiError } from "@/api/fetchClient";
 import {
   Dialog,
   DialogContent,
@@ -50,10 +53,7 @@ const formatDate = (date: string) =>
 const UserReviewCard = ({ post, onLikeToggle, onDeleted }: UserReviewCardProps) => {
   const { data: session, status } = useSession();
   const admin = isAdmin(session?.user?.id);
-  const [liking, setLiking] = useState(false);
-  const [reporting, setReporting] = useState(false);
   const [reportDialogOpen, setReportDialogOpen] = useState(false);
-  const [deleting, setDeleting] = useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
 
   // 좋아요 여부는 서버가 모르므로 localStorage 로 판단(마운트 후 보정).
@@ -74,34 +74,53 @@ const UserReviewCard = ({ post, onLikeToggle, onDeleted }: UserReviewCardProps) 
     signIn("discord");
   };
 
-  const handleLike = async () => {
-    if (liking) return;
+  const handleMutationError = (error: unknown, fallbackMessage: string) => {
+    if (error instanceof ApiError && error.status === 401) {
+      promptLogin();
+      return;
+    }
+    toast.error(fallbackMessage);
+  };
+
+  const { mutate: mutateLike, isPending: isLiking } = useMutation({
+    mutationFn: (like: boolean) => toggleLikePost(post.id, like),
+    onSuccess: ({ likes: newLikes }, like) => {
+      setReviewLiked(post.id, like);
+      setLiked(like);
+      setLikes(newLikes);
+      onLikeToggle?.(post.id, newLikes, like);
+      toast.success(like ? "추천했어요!" : "추천을 취소했어요.");
+    },
+    onError: (error) => handleMutationError(error, "추천 처리에 실패했습니다."),
+  });
+
+  const { mutate: mutateReport, isPending: isReporting } = useMutation({
+    mutationFn: () => reportPost(post.id),
+    onSuccess: () => {
+      toast.success("해당 댓글이 신고 되었습니다.");
+    },
+    onError: (error) => handleMutationError(error, "신고 처리에 실패했습니다."),
+    onSettled: () => setReportDialogOpen(false),
+  });
+
+  const { mutate: mutateDelete, isPending: isDeleting } = useMutation({
+    mutationFn: () => deletePost(post.id),
+    onSuccess: () => {
+      toast.success("리뷰가 삭제되었습니다.");
+      onDeleted?.(post.id);
+    },
+    onError: (error) => handleMutationError(error, "삭제 처리에 실패했습니다."),
+    onSettled: () => setDeleteDialogOpen(false),
+  });
+
+  const handleLike = () => {
+    if (isLiking) return;
     // 미로그인 가드
     if (status !== "authenticated") {
       promptLogin();
       return;
     }
-    const next = !liked;
-    setLiking(true);
-    try {
-      const res = await fetch(`/api/posts/${post.id}/like`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ like: next }),
-      });
-      if (res.ok) {
-        const { likes: newLikes } = await res.json();
-        setReviewLiked(post.id, next);
-        setLiked(next);
-        setLikes(newLikes);
-        onLikeToggle?.(post.id, newLikes, next);
-        toast.success(next ? "추천했어요!" : "추천을 취소했어요.");
-      } else if (res.status === 401) {
-        promptLogin();
-      }
-    } finally {
-      setLiking(false);
-    }
+    mutateLike(!liked);
   };
 
   const handleReportClick = () => {
@@ -113,45 +132,14 @@ const UserReviewCard = ({ post, onLikeToggle, onDeleted }: UserReviewCardProps) 
     setReportDialogOpen(true);
   };
 
-  const confirmReport = async () => {
-    if (reporting) return;
-    setReporting(true);
-    try {
-      const res = await fetch(`/api/posts/${post.id}/report`, { method: "POST" });
-      if (res.ok) {
-        toast.success("해당 댓글이 신고 되었습니다.");
-      } else if (res.status === 401) {
-        promptLogin();
-      } else {
-        toast.error("신고 처리에 실패했습니다.");
-      }
-    } catch {
-      toast.error("신고 처리에 실패했습니다.");
-    } finally {
-      setReporting(false);
-      setReportDialogOpen(false);
-    }
+  const confirmReport = () => {
+    if (isReporting) return;
+    mutateReport();
   };
 
-  const confirmDelete = async () => {
-    if (deleting) return;
-    setDeleting(true);
-    try {
-      const res = await fetch(`/api/posts/${post.id}`, { method: "DELETE" });
-      if (res.ok) {
-        toast.success("리뷰가 삭제되었습니다.");
-        onDeleted?.(post.id);
-      } else if (res.status === 401) {
-        promptLogin();
-      } else {
-        toast.error("삭제 처리에 실패했습니다.");
-      }
-    } catch {
-      toast.error("삭제 처리에 실패했습니다.");
-    } finally {
-      setDeleting(false);
-      setDeleteDialogOpen(false);
-    }
+  const confirmDelete = () => {
+    if (isDeleting) return;
+    mutateDelete();
   };
 
   return (
@@ -198,7 +186,7 @@ const UserReviewCard = ({ post, onLikeToggle, onDeleted }: UserReviewCardProps) 
                     <button
                       type="button"
                       onClick={confirmReport}
-                      disabled={reporting}
+                      disabled={isReporting}
                       aria-label="확인"
                       className="text-primary-100 hover:text-res-green disabled:opacity-50"
                     >
@@ -236,7 +224,7 @@ const UserReviewCard = ({ post, onLikeToggle, onDeleted }: UserReviewCardProps) 
                         <button
                           type="button"
                           onClick={confirmDelete}
-                          disabled={deleting}
+                          disabled={isDeleting}
                           aria-label="확인"
                           className="text-primary-100 hover:text-res-green disabled:opacity-50"
                         >
@@ -263,7 +251,7 @@ const UserReviewCard = ({ post, onLikeToggle, onDeleted }: UserReviewCardProps) 
             <button
               type="button"
               onClick={handleLike}
-              disabled={liking}
+              disabled={isLiking}
               aria-pressed={liked}
               aria-label="좋아요"
               className="flex items-center gap-1.5 sm:gap-2.5 disabled:opacity-50"

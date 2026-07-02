@@ -1,7 +1,9 @@
 export interface EgoDetail {
   id: number;
   character: string;
+  characterEn?: string;
   name: string;
+  nameEn?: string;
   image: string;
   zoomImage: string;
   corImage: string;

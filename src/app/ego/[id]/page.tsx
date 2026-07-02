@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import EgoTabs from "@/components/detail/ego/EgoTabs";
 import { getEgoDetail } from "@/api/detailAPI";
-
-const BASE_URL = "https://baslimbus.info";
+import { SITE_URL, SITE_NAME } from "@/constants/siteConfig";
 
 export async function generateMetadata({
   params,
@@ -20,7 +19,7 @@ export async function generateMetadata({
     const detail = await getEgoDetail(numericId);
     const name: string = detail?.name ?? detail?.nameEn ?? `에고 ${id}`;
     const character: string = detail?.character ?? "";
-    const egorank = detail?.egorank;
+    const grade = detail?.grade;
     const season = detail?.season;
 
     const titleParts = [character && `[${character}]`, name].filter(Boolean);
@@ -29,17 +28,14 @@ export async function generateMetadata({
     const descParts = [
       character,
       name,
-      egorank ? `${egorank}등급 E.G.O` : "E.G.O",
+      grade ? `${grade}등급 E.G.O` : "E.G.O",
       season ? `시즌 ${season}` : null,
       "스킬 · 자원 · 침식 정보",
     ].filter(Boolean);
     const description = descParts.join(" · ");
 
     const image: string | undefined =
-      detail?.afterProfileImage ??
-      detail?.afterImage ??
-      detail?.beforeImage ??
-      undefined;
+      detail?.zoomImage ?? detail?.image ?? undefined;
 
     const canonical = `/ego/${id}`;
 
@@ -50,8 +46,8 @@ export async function generateMetadata({
       openGraph: {
         title,
         description,
-        url: `${BASE_URL}${canonical}`,
-        siteName: "단빵숲",
+        url: `${SITE_URL}${canonical}`,
+        siteName: SITE_NAME,
         images: image ? [image] : ["/logo.webp"],
         locale: "ko_KR",
         type: "article",

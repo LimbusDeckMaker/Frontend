@@ -1,34 +1,25 @@
 "use client";
 
 import { TierData } from "@/interfaces/identity";
+import type { KeywordTierItem } from "@/interfaces/tier";
 import { getKeywordTier } from "@/api/tier.api";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import TierLine from "./TierLine";
 import { Spinner } from "@material-tailwind/react";
+import { TIER_KEYS } from "@/constants/queryKeys";
+import { QUERY_STALE_TIME, QUERY_GC_TIME } from "@/constants/cacheTime";
 
-type KeywordTierItem = {
-  id: number;
-  name: string;
-  nameEn: string;
-  character: string;
-  characterEn: string;
-  beforeZoomImage: string;
-  keyword: string[];
-  type: "통상" | "이벤트" | "발푸르기스의 밤";
-  beforeSeason: boolean;
-  season: number;
-};
 const WALPURGIS_ON = false;
-const STALE_MS = 5 * 60 * 1000;
 
 const KeywordTierTable = () => {
   const [isSync] = useState(false);
 
   const { data: list, isLoading: loading } = useQuery<KeywordTierItem[]>({
-    queryKey: ["keywordTier"],
+    queryKey: TIER_KEYS.keyword,
     queryFn: getKeywordTier,
-    staleTime: STALE_MS,
+    staleTime: QUERY_STALE_TIME,
+    gcTime: QUERY_GC_TIME,
   });
 
   const processedData = useMemo(() => {

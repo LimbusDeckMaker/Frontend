@@ -1,38 +1,29 @@
 "use client";
 
 import { TierData } from "@/interfaces/identity";
+import type { RerollTierItem } from "@/interfaces/tier";
 import { getRerollTier } from "@/api/tier.api";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import TierLine from "./TierLine";
 import { Spinner } from "@material-tailwind/react";
-
-type RerollTierItem = {
-  id: number;
-  name: string;
-  character: string;
-  beforeZoomImage: string;
-  grade: "S" | "A" | "B";
-  type: "통상" | "이벤트" | "발푸르기스의 밤";
-  keywordType?: string[];
-  beforeSeason: boolean;
-  season: number;
-};
+import { TIER_KEYS } from "@/constants/queryKeys";
+import { QUERY_STALE_TIME, QUERY_GC_TIME } from "@/constants/cacheTime";
 
 import moment from "moment-timezone";
 import aprilFoolData from "@/constants/aprilFool.json";
 
 const WALPURGIS_ON = false; // 발푸밤 여부
 const aprilFool = moment.tz("Asia/Seoul").format("MM-DD") === "04-01";
-const STALE_MS = 5 * 60 * 1000;
 
 const TierTable = () => {
   const [isSync] = useState(false);
 
   const { data: list, isLoading: loading } = useQuery<RerollTierItem[]>({
-    queryKey: ["rerollTier"],
+    queryKey: TIER_KEYS.reroll,
     queryFn: getRerollTier,
-    staleTime: STALE_MS,
+    staleTime: QUERY_STALE_TIME,
+    gcTime: QUERY_GC_TIME,
   });
 
   const processedData = useMemo(() => {
