@@ -143,10 +143,11 @@ const IdentityInfoBox = ({
                   width={1024}
                   height={1024}
                   quality={1}
-                  loading="lazy"
+                  priority
                   placeholder="blur"
                   blurDataURL="/images/placeholder.jpg"
                   sizes="(max-width: 768px) 100vw, 512px"
+                  style={{ width: "100%", height: "auto" }}
                 />
               </button>
               <button
@@ -175,6 +176,7 @@ const IdentityInfoBox = ({
                   height={72}
                   quality={10}
                   loading="lazy"
+                  style={{ width: "auto" }}
                 />
                 <div className="mt-1 flex min-w-0 w-full flex-col gap-0">
                   <p className="w-full text-start break-words text-xl font-bold leading-tight font-sans text-primary-100 md:text-2xl lg:font-sansBold">
@@ -215,10 +217,11 @@ const IdentityInfoBox = ({
                   width={1024}
                   height={1024}
                   quality={1}
-                  loading="lazy"
+                  priority
                   placeholder="blur"
                   blurDataURL="/images/placeholder.jpg"
                   sizes="(max-width: 1024px) 100vw, 896px"
+                  style={{ width: "100%", height: "auto" }}
                 />
               </button>
               <div
@@ -258,6 +261,7 @@ const IdentityInfoBox = ({
                 height={72}
                 quality={10}
                 loading="lazy"
+                style={{ width: "auto" }}
               />
               <div className="mt-1 flex min-w-0 w-full flex-col gap-0">
                 <p className="w-full text-start break-words text-xl font-bold leading-tight font-sans text-primary-100 md:text-2xl lg:font-sansBold">

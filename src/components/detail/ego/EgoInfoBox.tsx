@@ -150,6 +150,7 @@ const EgoInfoBox = ({
                   height={72}
                   quality={10}
                   loading="lazy"
+                  style={{ width: "auto" }}
                 />
                 <div className="mt-1 flex min-w-0 w-full flex-col gap-0">
                   <p className="w-full text-start break-words text-xl font-bold leading-tight font-sans text-primary-100 md:text-2xl lg:font-sansBold">
@@ -227,6 +228,7 @@ const EgoInfoBox = ({
                 height={72}
                 quality={10}
                 loading="lazy"
+                style={{ width: "auto" }}
               />
               <div className="mt-1 flex min-w-0 w-full flex-col gap-0">
                 <p className="w-full text-start break-words text-xl font-bold leading-tight font-sans text-primary-100 md:text-2xl lg:font-sansBold">

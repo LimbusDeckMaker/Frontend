@@ -121,6 +121,7 @@ const IdentityCard = ({
                     height={20}
                     className="h-5 w-5"
                     priority={false}
+                    style={{ width: 20, height: 20 }}
                   />
                 </div>
               ))}

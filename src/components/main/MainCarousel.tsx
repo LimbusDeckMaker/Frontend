@@ -92,7 +92,6 @@ const MainCarousel = () => {
         autoResize
         duration={500}
         horizontal
-        bound
         renderOnlyVisible={false}
       >
         {banners.map((banner, index) => (

@@ -35,6 +35,7 @@ const Keyword = ({ keywords }: KeywordProps) => {
                 quality={10}
                 loading="lazy"
                 unoptimized
+                style={{ width: 18, height: 18 }}
               />
               <span>{keyword}</span>
               <br />

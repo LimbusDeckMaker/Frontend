@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
   // 이미지 최적화 설정
   images: {
     unoptimized: true,
+    qualities: [1, 10, 30, 50, 75, 80, 85, 100],
     remotePatterns: [
       {
         protocol: "https",

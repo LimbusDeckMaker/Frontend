@@ -34,10 +34,11 @@ const EgoThumbnailCard = ({
             <Image
               src={`/assets/common/${grade}.webp`}
               className="h-4 md:h-6 lg:h-4 xl:h-6 w-auto"
-              width={40} // 원본 비율 계산을 위한 값
+              width={40}
               height={40}
               alt="ego grade"
               loading="lazy"
+              style={{ width: "auto" }}
             />
           </div>
           <div
