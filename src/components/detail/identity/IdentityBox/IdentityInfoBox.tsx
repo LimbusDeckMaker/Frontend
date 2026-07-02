@@ -5,7 +5,6 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import {
   identityImageUrlWithInfoSuffix,
   resolveIdentityModalEnlargedImageUrl,
-  resolveIdentityProfileCropUrl,
 } from "@/utils/identityCdnImage";
 import IdentityDetail from "./IdentityDetail";
 
@@ -89,11 +88,8 @@ const IdentityInfoBox = ({
     afterImage,
   });
 
-  /** 모바일 박스: III → normal_profile, IV → gacksung_profile (+ `_info` 제거 정규화는 유틸 내부) */
-  const mobileProfileCropSrc = resolveIdentityProfileCropUrl({
-    synchronizationIsIV: infoImageSync === 1,
-    afterProfileImage,
-  });
+  /** 모바일 박스: dictionary/identity/{id} 응답의 afterProfileImage 그대로 사용 */
+  const mobileProfileCropSrc = afterProfileImage;
   /** 데스크톱 박스: 인포 동기화 상태 기준 줌 이미지, 없으면 프로필 크롭 폴백 */
   const desktopBoxImageSrc = infoBoxEnlargedSrc || mobileProfileCropSrc;
 

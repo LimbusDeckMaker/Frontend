@@ -16,7 +16,7 @@ const KeywordHighlightedComponent = ({ text }: KeywordHighlightedProps) => {
   const lines = text.split("\n");
 
   return (
-    <span className="font-pretendard text-brown-100 text-sm font-normal">
+    <span className="font-pretendard-regular text-brown-100 text-sm font-normal">
       {lines.map((line, lineIndex) => (
         <span key={lineIndex}>
           {line.split(regex).map((part, index) => {

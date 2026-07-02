@@ -24,7 +24,7 @@ const Keyword = ({ keywords }: KeywordProps) => {
           return (
             <div
               key={index}
-              className="mb-2 break-inside-avoid rounded-md bg-gradient-to-r from-primary-400 to-primary-450 px-4 py-4 font-pretendard sm:px-5"
+              className="mb-2 break-inside-avoid rounded-md bg-gradient-to-r from-primary-400 to-primary-450 px-4 py-4 font-pretendard-regular sm:px-5"
             >
               <Image
                 src={`/assets/keyword/${encoded}.webp`}

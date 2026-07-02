@@ -4,9 +4,11 @@ import Image from "next/image";
 import useGetEngName from "@/hooks/useGetEngName";
 import { getSkillImagePathCandidates } from "@/utils/getSkillImagePath";
 import {
-  amber600Gradient,
+  hexToGradient,
   resourceGradientMap,
 } from "@/utils/resourceSkillCardGradient";
+
+const gray700Gradient = hexToGradient("#374151");
 
 interface SkillCardProps {
   type: string;
@@ -61,17 +63,19 @@ const IdentitySkillCard = ({
 }: SkillCardProps) => {
   const targetLevel = synchronization + 3;
   const currentSkill =
-    skill.find((s) => s.level === targetLevel) ?? skill[synchronization] ?? skill[0];
+    skill.find((s) => s.level === targetLevel) ??
+    skill[synchronization] ??
+    skill[0];
 
   const getEngName = useGetEngName();
 
   if (!currentSkill) return null;
 
-  const resourceEngName = getEngName(currentSkill.resource);
   const typeEngName = getEngName(currentSkill.type);
 
-  const resourceGradient =
-    resourceGradientMap[currentSkill.resource] ?? amber600Gradient;
+  const mappedGradient = resourceGradientMap[currentSkill.resource];
+  const resourceGradient = mappedGradient ?? gray700Gradient;
+  const cardBgClass = mappedGradient ? "" : "bg-gray-700";
 
   const imageSkillSeq = currentSkill.skillSeq;
 
@@ -107,17 +111,21 @@ const IdentitySkillCard = ({
   }, [skillImageCandidates]);
 
   return (
-    <div className="relative overflow-hidden rounded-lg bg-primary-500 px-4 py-4 font-pretendard sm:px-5">
-      {/* 자원색 그라데이션 레이어 — 수비 포함 동일, 자원 없으면 amber-600 */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: resourceGradient,
-        }}
-      />
+    <div
+      className={`relative overflow-hidden rounded-lg ${cardBgClass} px-4 py-4 font-pretendard-regular sm:px-5`}
+    >
+      {/* 자원색 그라데이션 레이어 — resource 있을 때만 오버레이 */}
+      {resourceGradient && (
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background: resourceGradient,
+          }}
+        />
+      )}
       {skillImagePath && skillImageVisible ? (
         <div
-          className="absolute right-0 top-1/2 z-0 h-[208px] w-[208px] -translate-y-1/2 overflow-hidden rounded-lg opacity-50 pointer-events-none"
+          className="pointer-events-none absolute right-0 top-1/2 z-0 h-[208px] w-[208px] -translate-y-1/2 overflow-hidden rounded-lg opacity-50"
           style={{
             maskImage:
               "radial-gradient(circle, black 0%, rgba(0,0,0,0.5) 40%, transparent 70%)",
@@ -163,24 +171,27 @@ const IdentitySkillCard = ({
             )} */}
             <span className="pr-2 font-sansBold text-m-title">{type}</span>{" "}
             {/* 1 Skill, 2 Skill, 3 Skill, DEFENSE */}
-            <span className="pr-2 text-m-title font-sans">{currentSkill.name}</span>
+            <span className="pr-2 font-sans text-m-title">
+              {currentSkill.name}
+            </span>
             {/* 공격 타입 이미지 */}
             <span className="pr-2">
               <Image
                 src={`/assets/attackType/${typeEngName}.webp`}
                 alt="attackTypeImg"
-                className="inline-block w-auto h-8 ml-[1px] mb-1"
+                className="mb-1 ml-[1px] inline-block h-8 w-auto"
                 width={1024}
                 height={1024}
                 quality={10}
                 loading="lazy"
               />
             </span>
-            <span className="inline-flex items-center translate-y-[3px]">
+            <span className="inline-flex translate-y-[3px] items-center">
               {/* 코인 이미지 */}
               {[...Array(currentSkill.coinNum)].map((_, index) => {
                 const effectKey = `coin${index + 1}Effect`;
-                const effect = (currentSkill[effectKey as keyof Skill] as string) ?? "";
+                const effect =
+                  (currentSkill[effectKey as keyof Skill] as string) ?? "";
                 const effectParts = effect.split("\n");
                 let coinString = "normal_coin";
                 // 첫 문장이 '파괴 불가 코인'인 경우
@@ -194,7 +205,7 @@ const IdentitySkillCard = ({
                     key={index}
                     src={`/assets/coin/${coinString}.webp`}
                     alt="coinImg"
-                    className="w-auto h-[1em] mr-[2px]"
+                    className="mr-[2px] h-[1em] w-auto"
                     width={16}
                     height={16}
                     loading="lazy"
@@ -205,16 +216,15 @@ const IdentitySkillCard = ({
           </div>
 
           {/* 스킬 스펙 - 공격타입 오른쪽에 코인, 가중치 등 */}
-          <div className="items-center text-primary-100 text-[12px]">
+          <div className="items-center text-[12px] text-primary-100">
             {/* 윗단 */}
-            <div className="flex items-center pb-2 gap-1 md:gap-3">
-
+            <div className="flex items-center gap-1 pb-2 md:gap-3">
               <span className="flex items-center">
                 <span className="w-[3em]">가중치 </span>
                 {[...Array(currentSkill.atkWeight)].map((_, index) => (
                   <div
                     key={index}
-                    className="w-2 h-2 sm:w-3 sm:h-3 bg-yellow-600 ml-[3px] mb-0.5"
+                    className="mb-0.5 ml-[3px] h-2 w-2 bg-yellow-600 sm:h-3 sm:w-3"
                   ></div>
                 ))}
               </span>
@@ -235,27 +245,29 @@ const IdentitySkillCard = ({
                   quality={10}
                   loading="lazy"
                 /> */}
-                <span className="text-white pl-1">{currentSkill.power}</span>
+                <span className="pl-1 text-white">{currentSkill.power}</span>
               </span>
 
               <span className="">
-                기본 위력 : {" "}
-                <span className="">{currentSkill.skillPower}</span>
+                기본 위력 : <span className="">{currentSkill.skillPower}</span>
               </span>
               <span className="">
-                코인 위력{" "}
-                <span className="">{currentSkill.coinPower}</span>
+                코인 위력 <span className="">{currentSkill.coinPower}</span>
               </span>
             </div>
           </div>
         </div>
 
         <div className="text-xs sm:text-sm">
-          <KeywordHighlightedFiltered text={currentSkill.normalEffect} keywords={keywords} />
+          <KeywordHighlightedFiltered
+            text={currentSkill.normalEffect}
+            keywords={keywords}
+          />
           <div className="mt-1 font-normal">
             {[...Array(currentSkill.coinNum)].map((_, index) => {
               const effectKey = `coin${index + 1}Effect`;
-              const effect = (currentSkill[effectKey as keyof Skill] as string) ?? "";
+              const effect =
+                (currentSkill[effectKey as keyof Skill] as string) ?? "";
               if (effect.trim() !== "") {
                 const effectParts = effect.split("\n");
 
@@ -264,7 +276,7 @@ const IdentitySkillCard = ({
                     <Image
                       src={`/assets/coin/coin${index + 1}.webp`}
                       alt="coinImg"
-                      className="mr-1 mt-0.5 w-auto h-4"
+                      className="mr-1 mt-0.5 h-4 w-auto"
                       width={1024}
                       height={1024}
                       quality={10}
@@ -273,7 +285,10 @@ const IdentitySkillCard = ({
                     <div>
                       {effectParts.map((part: string, partIndex: number) => (
                         <React.Fragment key={partIndex}>
-                          <KeywordHighlightedFiltered text={part} keywords={keywords} />
+                          <KeywordHighlightedFiltered
+                            text={part}
+                            keywords={keywords}
+                          />
                           {partIndex !== effectParts.length - 1}
                         </React.Fragment>
                       ))}
@@ -289,7 +304,7 @@ const IdentitySkillCard = ({
         </div>
 
         {currentSkill.playableDescription && (
-          <div className="mt-2 font-pretendard text-xs text-primary-200 sm:text-sm">
+          <div className="mt-2 font-pretendard-regular text-xs text-primary-200 sm:text-sm">
             {currentSkill.playableDescription}
           </div>
         )}
@@ -297,6 +312,5 @@ const IdentitySkillCard = ({
     </div>
   );
 };
-
 
 export default IdentitySkillCard;

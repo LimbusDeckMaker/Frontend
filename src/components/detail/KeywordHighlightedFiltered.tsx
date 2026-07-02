@@ -53,7 +53,7 @@ const KeywordHighlightedFiltered = ({
             <TooltipTrigger asChild>
               <span className="text-yellow-500 cursor-help">{part}</span>
             </TooltipTrigger>
-            <TooltipContent className="max-w-xs whitespace-pre-line bg-primary-500 font-pretendard text-xs text-primary-100 p-4 border-2 border-primary-200">
+            <TooltipContent className="max-w-xs whitespace-pre-line bg-primary-500 font-pretendard-regular text-xs text-primary-100 p-4 border-2 border-primary-200">
               {renderTooltipContent(content)}
             </TooltipContent>
           </Tooltip>
@@ -96,7 +96,7 @@ const KeywordHighlightedFiltered = ({
 
   return (
     <TooltipProvider delayDuration={200}>
-      <span className="font-pretendard text-brown-100 text-sm font-normal">
+      <span className="font-pretendard-regular text-brown-100 text-sm font-normal">
         {segments.map((seg, segIndex) => {
           const segLines = seg.text.split("\n");
           const rendered = segLines.map((line, lineIndex) => (

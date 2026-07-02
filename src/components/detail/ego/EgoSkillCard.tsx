@@ -71,7 +71,7 @@ const EgoSkillCard = ({
     type === "Corrosion" ? "침식 스킬" : "각성 스킬";
 
   return (
-    <div className="relative overflow-hidden rounded-lg bg-primary-500 px-4 py-4 font-pretendard sm:px-5">
+    <div className="relative overflow-hidden rounded-lg bg-primary-500 px-4 py-4 font-pretendard-regular sm:px-5">
       <div
         className="absolute inset-0 z-0 pointer-events-none"
         style={{ background: resourceGradient }}
