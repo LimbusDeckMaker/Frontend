@@ -84,9 +84,52 @@ src/
 
 - **Prettier**(`.prettierrc.json`): 큰따옴표, 세미콜론 사용, `printWidth` 80, 들여쓰기 2칸, `trailingComma: es5`, 항상 화살표 함수 괄호. `prettier-plugin-tailwindcss`로 클래스 정렬.
 - **ESLint**: `next/core-web-vitals`, `next/typescript`, `prettier`, storybook 규칙. 커밋 전 `npm run lint` 통과 확인.
-- **TypeScript**: `strict: true`. 도메인 타입은 `src/interfaces`에 정의해 재사용.
+- **TypeScript**: `strict: true`. 도메인 타입은 `src/interfaces`에 정의해 재사용. `any` 사용 시 사유 주석 필수.
 - 컴포넌트는 도메인 폴더(`src/components/<도메인>`)에, 범용 프리미티브는 `src/ui`에 배치.
-- 커밋 메시지는 한국어 + Conventional 접두사(`feat:`, `docs:`, `fix:` 등) 관례를 따릅니다.
+
+### 네이밍
+
+| 대상 | 규칙 |
+|------|------|
+| 변수/함수 | `camelCase` |
+| boolean | `is/has/can` prefix |
+| 컴포넌트/타입/인터페이스 | `PascalCase` |
+| enum | `PascalCase` |
+| const object/primitive 상수 | `UPPER_SNAKE` |
+| pathname | `kebab-case` |
+| 파일명 tsx (컴포넌트) | `PascalCase.tsx` |
+| 파일명 ts (훅·유틸·store 등) | `camelCase.ts` |
+| 폴더명 | `kebab-case` |
+
+- 이벤트 핸들러 내부: `handleXxx` / props 콜백: `onXxx`
+- 배열: 복수형 (`users`) / Map: `xxxByYyy`
+
+## Git 컨벤션
+
+### 브랜치
+
+| 목적 | 이름 |
+|------|------|
+| 프로덕션 | `main` |
+| 개발 서버 | `dev` |
+| 기능 추가 | `feat-<이름>` |
+| 일반 수정/문서 | `docs-<이름>` |
+| 리팩토링 | `refactor-<이름>` |
+
+### 커밋 메시지
+
+```
+<type>: <요약>
+```
+
+| type | 용도 |
+|------|------|
+| `feat` | 새 기능 |
+| `fix` | 버그 수정 |
+| `docs` | 문서·텍스트 수정 |
+| `refactor` | 동작 변경 없는 코드 정리 |
+| `style` | 포맷·CSS 변경 |
+| `chore` | 빌드·설정·패키지 |
 
 ## 환경 변수
 

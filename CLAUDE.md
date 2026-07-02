@@ -1,0 +1,106 @@
+# CLAUDE.md — Frontend
+
+## Stack
+
+Next.js App Router · TypeScript · Tailwind CSS · Zustand · TanStack Query · shadcn/ui
+
+---
+
+## Git Convention
+
+### Branch
+
+| 목적 | 이름 |
+|------|------|
+| 프로덕션 | `main` |
+| 개발 서버 | `dev` |
+| 기능 추가 | `feat-<이름>` |
+| 일반 수정/문서 | `docs-<이름>` |
+| 리팩토링 | `refactor-<이름>` |
+
+### Commit Message
+
+```
+<type>: <요약>
+
+<본문 — 선택>
+```
+
+| type | 용도 |
+|------|------|
+| `feat` | 새 기능 |
+| `fix` | 버그 수정 |
+| `docs` | 문서·텍스트 수정 |
+| `refactor` | 동작 변경 없는 코드 정리 |
+| `style` | 포맷·CSS 변경 |
+| `chore` | 빌드·설정·패키지 |
+
+---
+
+## 폴더 구조
+
+```
+src/
+├─ app/           # Next.js App Router (라우팅 + Route Handler)
+├─ components/    # 도메인별 UI 컴포넌트
+├─ ui/            # 재사용 순수 UI 프리미티브 (도메인 비의존)
+├─ api/           # 백엔드 fetch 래퍼 + queryClient.ts
+├─ hooks/         # 커스텀 훅
+├─ zustand/       # 전역 상태 (store.ts)
+├─ interfaces/    # 도메인 타입
+├─ types/         # 비도메인 타입
+├─ constants/     # 정적 JSON + 상수
+├─ lib/           # 쿼리 빌더 등 유틸
+└─ utils/         # 이미지 경로 헬퍼, 이름 파서
+```
+
+---
+
+## 네이밍
+
+| 대상 | 규칙 |
+|------|------|
+| 변수/함수 | `camelCase` |
+| boolean | `is/has/can` prefix |
+| 컴포넌트/타입/인터페이스 | `PascalCase` |
+| enum | `PascalCase` |
+| const object/primitive 상수 | `UPPER_SNAKE` |
+| pathname | `kebab-case` |
+| 파일명 tsx (컴포넌트) | `PascalCase.tsx` |
+| 파일명 ts (훅·유틸·store 등) | `camelCase.ts` |
+| 폴더명 | `kebab-case` |
+
+- 이벤트 핸들러 내부 구현: `handleXxx` / props 콜백: `onXxx`
+- 배열: 복수형 (`users`) / Map: `xxxByYyy` 패턴
+
+---
+
+## TypeScript
+
+- `any` 사용 가능 — 사유 주석 필수
+- 미사용 변수 경고 유지
+- 타입: `interfaces/` (도메인) vs `types/` (비도메인) 구분
+
+---
+
+## 상태 관리
+
+- 서버 상태: TanStack Query (`queryKey` 배열, `staleTime`/`gcTime` 명시)
+- 클라이언트 상태: Zustand (전역 최소화, store 단일 책임)
+
+---
+
+## 이미지
+
+- CDN: `NEXT_PUBLIC_CDN_URL` (Cloudflare R2)
+- 경로 헬퍼: `src/utils/`
+- `next.config.ts` — `unoptimized: true`
+
+---
+
+## 환경 변수
+
+```
+NEXT_PUBLIC_CDN_URL   # Cloudflare R2 이미지 CDN
+NEXT_PUBLIC_API_URL   # Spring 백엔드 base URL
+```
