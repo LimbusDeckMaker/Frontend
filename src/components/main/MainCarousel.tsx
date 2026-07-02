@@ -29,20 +29,20 @@ const MainCarousel = () => {
       ] as const)
     : ([
         {
-          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Ishmael/Identities/LCD_OSIR_Team/10815_gacksung.webp`,
+          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Rodion/Identities/The%20House%20of%20Spiders%20The%20Thumb%20Nursefather/10916_gacksung.webp`,
           spanText: "",
           headingText:
-            "집단적으로 발생한 뒤틀림은 공통된… 공통된… 씁… 분명 매뉴얼에서 본 내용이었는데… 공통된… 아… 까먹었다.",
-          realeasedText: "LCD 현장추리팀 이스마엘 추가",
-          linkPath: "/identity/194",
+            "걸리적거리니까, 비켜. 쯧. 이래서 [전쟁]도 안 겪어본 것들은…",
+          realeasedText: "거미집 검지 아비 로쟈 추가",
+          linkPath: "/identity/196",
           linkText: "인격 정보 바로가기",
         },
         {
-          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Hong_Lu/Identities/S_Corp._Ch'unokkun/10615_gacksung.webp`,
+          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Heathcliff/Identities/The_House_of_Spiders_The_Thumb_Apprentice/10716_gacksung.webp`,
           spanText: "",
-          headingText: "하핫. 제가 분명 말했죠? 뛰어봤자 벼룩이라니까요~",
-          realeasedText: "S사 추노꾼 홍루 추가",
-          linkPath: "/identity/193",
+          headingText: "일대일 결투에선, [팔레르모]를 익힌 제가 유리합니다.",
+          realeasedText: "거미집 검지 제자 히스클리프 추가",
+          linkPath: "/identity/195",
           linkText: "인격 정보 바로가기",
         },
       ] as const);

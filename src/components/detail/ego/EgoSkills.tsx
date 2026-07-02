@@ -37,10 +37,11 @@ const EgoSkills = ({ EgoSkills, profileBaseImageUrl, keywords }: Props) => {
   return (
     <div className="relative flex flex-col gap-2 overflow-hidden rounded-lg pl-2">
       {EgoSkill1s.map((skills, idx) => {
-        // 2개씩 잘라서 chunk 배열 생성
+        // 한 스킬의 동기화 단계(2~3개)를 한 카드로 묶음
+        const chunkSize = skills.length || 1;
         const chunks: Skill[][] = [];
-        for (let i = 0; i < skills.length; i += 2) {
-          chunks.push(skills.slice(i, i + 2));
+        for (let i = 0; i < skills.length; i += chunkSize) {
+          chunks.push(skills.slice(i, i + chunkSize));
         }
         return chunks.map((chunk, chunkIdx) => (
           <EgoSkillCard
@@ -54,9 +55,10 @@ const EgoSkills = ({ EgoSkills, profileBaseImageUrl, keywords }: Props) => {
         ));
       })}
       {EgoSkill2s.map((skills, idx) => {
+        const chunkSize = skills.length || 1;
         const chunks: Skill[][] = [];
-        for (let i = 0; i < skills.length; i += 2) {
-          chunks.push(skills.slice(i, i + 2));
+        for (let i = 0; i < skills.length; i += chunkSize) {
+          chunks.push(skills.slice(i, i + chunkSize));
         }
         return chunks.map((chunk, chunkIdx) => (
           <EgoSkillCard
