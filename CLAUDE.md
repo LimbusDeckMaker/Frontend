@@ -1,5 +1,9 @@
 # CLAUDE.md — Frontend
 
+> **코드 작업 전 [`frontend-convention.md`](frontend-convention.md)를 반드시 참조하세요.**
+> 폴더 구조·네이밍·React/상태관리/API/타입 컨벤션의 SSOT입니다. 이 문서는 요약본이며, 충돌 시 `frontend-convention.md`가 우선합니다.
+> 리팩토링 진행 상황은 [`REFACTORING.md`](REFACTORING.md) 참고.
+
 ## Stack
 
 Next.js App Router · TypeScript · Tailwind CSS · Zustand · TanStack Query · shadcn/ui
@@ -46,7 +50,7 @@ src/
 ├─ ui/            # 재사용 순수 UI 프리미티브 (도메인 비의존)
 ├─ api/           # 백엔드 fetch 래퍼 + queryClient.ts
 ├─ hooks/         # 커스텀 훅
-├─ zustand/       # 전역 상태 (store.ts)
+├─ zustand/       # 전역 상태 (도메인별 store: useIdentityFilterStore, useEgoFilterStore, usePassiveFilterStore, useSyncStore)
 ├─ interfaces/    # 도메인 타입
 ├─ types/         # 비도메인 타입
 ├─ constants/     # 정적 JSON + 상수

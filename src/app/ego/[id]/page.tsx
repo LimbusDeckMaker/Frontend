@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import EgoTabs from "@/components/detail/ego/EgoTabs";
-import { getEgoDetail } from "@/api/detailAPI";
+import { getEgoDetail } from "@/api/detailApi";
 import { SITE_URL, SITE_NAME } from "@/constants/siteConfig";
 
 export async function generateMetadata({

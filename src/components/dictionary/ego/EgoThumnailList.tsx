@@ -3,14 +3,14 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { Button, Spinner } from "@material-tailwind/react";
 import { LuSearch } from "react-icons/lu";
-import { getEgoPaginated } from "@/api/dictionaryPaginated.api";
-import useStore from "@/zustand/store";
+import { getEgoPaginated } from "@/api/dictionaryPaginatedApi";
+import { useEgoFilterStore } from "@/zustand/useEgoFilterStore";
 import EgoThumbnailCard from "./EgoThumbnailCard";
 import ErrorMessage from "@/ui/ErrorMessage";
 import Filter from "./EgoFilter";
-import { EgoData, EgoOptions } from "@/interfaces/ego";
-import { ApiError } from "@/interfaces/apiError";
-import { Input } from "@/ui/Input/Input";
+import { EgoData } from "@/interfaces/ego";
+import { ApiError } from "@/api/fetchClient";
+import { Input } from "@/ui/input/Input";
 
 interface FilterModalProps {
   openFilter: boolean;
@@ -63,7 +63,7 @@ const TopTitleAndThumnailList = () => {
   const [error, setError] = useState<ApiError | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [openFilter, setOpenFilter] = useState(false);
-  const options = useStore((state) => state.egoOptionsState) as EgoOptions;
+  const options = useEgoFilterStore((state) => state.options);
 
   const [filteredData, setFilteredData] = useState<EgoData[]>([]);
   const [page, setPage] = useState(0);
@@ -145,10 +145,14 @@ const TopTitleAndThumnailList = () => {
         }
         setError(null);
       } catch (err) {
-        setError({
-          message: err instanceof Error ? err.message : "An error occurred",
-          status: 500,
-        });
+        setError(
+          err instanceof ApiError
+            ? err
+            : new ApiError(
+                err instanceof Error ? err.message : "An error occurred",
+                500
+              )
+        );
       } finally {
         setIsLoading(false);
       }

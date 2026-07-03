@@ -2,6 +2,10 @@
 
 AI 에이전트가 이 저장소에서 작업할 때 참고하는 가이드입니다. 사람용 소개는 [`README.md`](README.md)를 참고하세요.
 
+> **코드 작업 전 [`frontend-convention.md`](frontend-convention.md)를 반드시 참조하세요.**
+> 폴더 구조·네이밍·React/상태관리/API/타입 컨벤션의 SSOT입니다. 이 문서의 컨벤션 요약과 충돌 시 `frontend-convention.md`가 우선합니다.
+> 컨벤션 기반 리팩토링 진행 상황은 [`REFACTORING.md`](REFACTORING.md) 참고.
+
 ## 프로젝트 개요
 
 **단빵숲(BasLimbus)** — 게임 *림버스 컴퍼니* 정보 제공 웹 플랫폼입니다. 인격/에고 도감, 상세 정보, 티어표, 키워드 분류, 덱빌딩, 커뮤니티 게시판 등을 제공합니다.
@@ -60,7 +64,7 @@ src/
 ├── api/            # 서버 데이터 호출 모듈(axios) + queryClient
 ├── components/     # 도메인별 컴포넌트 (dictionary, detail, deck, tier, building, main, admin, event)
 ├── ui/             # 재사용 UI 프리미티브(Button, Card, Input, Dialog, ...)
-├── zustand/        # 전역 상태(store.ts)
+├── zustand/        # 전역 상태(도메인별 store: useIdentityFilterStore 등)
 ├── hooks/          # 커스텀 훅
 ├── lib/            # db, 캐시, 쿼리 빌더, 유틸
 ├── constants/      # 정적 데이터(JSON: 인격/에고/키워드/소속 등) 및 상수
@@ -74,7 +78,7 @@ src/
 ## 핵심 아키텍처 패턴
 
 - **데이터 페칭**: `src/api/*.api.ts` 모듈이 axios로 호출을 캡슐화하고, 컴포넌트는 TanStack Query(또는 SWR)로 소비합니다. QueryClient는 `src/components/main/layout_components/QueryProvider`로 주입됩니다.
-- **전역 상태(Zustand)**: `src/zustand/store.ts`에 인격/에고/패시브 **필터 옵션**과 **동기화(synchronization) 상태**가 있습니다. 도감의 필터 UI와 카드 일러스트 동기화 토글이 이 store를 공유합니다.
+- **전역 상태(Zustand)**: `src/zustand/`에 도메인별 store가 분리되어 있습니다 — `useIdentityFilterStore`/`useEgoFilterStore`/`usePassiveFilterStore`(도감 필터 옵션), `useSyncStore`(상세 페이지 동기화 단계). 서버 상태(로딩/에러)는 store가 아닌 TanStack Query가 담당합니다.
 - **DB 직접 접근**: `src/lib/db.ts`의 `pg` Pool을 사용. PostgreSQL `search_path`는 `baslimbus,public`. 개발 환경에서는 전역 싱글턴으로 재사용됩니다. 주로 게시판(`/api/posts`) 등 Next API Route에서 사용.
 - **인증**: next-auth v5. 세션은 `AuthSessionProvider`로 감싸고, 핸들러는 `src/app/api/auth/[...nextauth]/route.ts`. 관리자 식별은 `src/constants/adminIds.ts`. 로그인 관련 상세는 [`Login.md`](Login.md).
 - **정적 게임 데이터**: 다수의 게임 데이터가 `src/constants/*.json`(인격/에고/키워드/소속/수감자 등)에 빌드타임 데이터로 존재합니다.
@@ -157,4 +161,4 @@ NEXT_PUBLIC_API_URL="https://baslimbus.onrender.com"
 - **이미지 호스트 추가** 시 `next.config.ts`의 `remotePatterns`에도 등록해야 로드됩니다.
 - 새 라우트는 App Router 규칙(`src/app/<경로>/page.tsx`)을 따릅니다.
 - 새 서버 데이터 호출은 기존 패턴대로 `src/api/*.api.ts`에 추가하고 TanStack Query로 소비하세요.
-- 전역 필터/동기화 동작을 건드릴 때는 `src/zustand/store.ts` 인터페이스를 깨지 않도록 주의하세요.
+- 전역 필터/동기화 동작을 건드릴 때는 `src/zustand/`의 도메인별 store(`useIdentityFilterStore` 등) 인터페이스를 깨지 않도록 주의하세요. 필터 옵션 타입은 `src/interfaces/*`가 SSOT입니다.

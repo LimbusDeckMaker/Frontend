@@ -18,20 +18,20 @@ import {
   type ComponentProps,
 } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { getEgoDetail } from "@/api/detailAPI";
+import { getEgoDetail } from "@/api/detailApi";
 import EgoInfoBox from "@/components/detail/ego/EgoInfoBox";
 import EgoSkills from "@/components/detail/ego/EgoSkills";
 import EgoPassive from "@/components/detail/ego/EgoPassive";
 import Keyword from "@/components/detail/Keyword";
 import ErrorMessage from "@/ui/ErrorMessage";
-import useStore from "@/zustand/store";
+import { useSyncStore } from "@/zustand/useSyncStore";
 import keyword_data from "@/constants/keyword.json";
 import sinnersData from "@/constants/sinners.json";
 import { cn } from "@/lib/utils";
-import SyncButton from "@/components/detail/identity/identityTab/syncButton";
+import SyncButton from "@/components/detail/identity/identity-tab/SyncButton";
 import SortOrderButton, {
   type SortOrder,
-} from "@/components/detail/identity/identityTab/sortOrderButton";
+} from "@/components/detail/identity/identity-tab/SortOrderButton";
 import UserReviewSection from "@/components/detail/review/UserReviewSection";
 import { normalizeKeyword } from "@/utils/keywordHighlight";
 
@@ -40,12 +40,12 @@ const STALE_MS = 5 * 60 * 1000;
 const menu = ["스킬", "패시브", "키워드", "유저 평가"] as const;
 
 const EgoTabs = () => {
-  const setSynchronization = useStore((state) => state.setSynchronizationState);
+  const setSynchronization = useSyncStore((state) => state.setSynchronization);
   const [sortOrder, setSortOrder] = useState<SortOrder>("인기순");
 
   useEffect(() => {
     return () => {
-      setSynchronization({ synchronization: 0 });
+      setSynchronization(0);
     };
   }, [setSynchronization]);
 

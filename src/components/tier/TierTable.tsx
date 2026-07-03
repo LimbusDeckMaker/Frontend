@@ -2,7 +2,7 @@
 
 import { TierData } from "@/interfaces/identity";
 import type { RerollTierItem } from "@/interfaces/tier";
-import { getRerollTier } from "@/api/tier.api";
+import { getRerollTier } from "@/api/tierApi";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import TierLine from "./TierLine";

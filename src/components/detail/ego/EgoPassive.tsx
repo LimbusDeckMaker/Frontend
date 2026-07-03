@@ -1,13 +1,9 @@
 import KeywordHighlightedFiltered from "@/components/detail/KeywordHighlightedFiltered";
+import type { Passive } from "@/interfaces/egoDetail";
 
 interface Props {
-  Egodata: Passives;
+  Egodata: Passive;
   keywords: string[];
-}
-
-interface Passives {
-  name: string;
-  content: string;
 }
 
 const EgoPassive = ({ Egodata, keywords }: Props) => {

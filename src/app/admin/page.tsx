@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import { ButtonBar } from "@/components/admin/ButtonBar";
 import FilterBar from "@/components/admin/FilterBar";
 import { AdminCard } from "@/components/admin/AdminCard";
+
+export const metadata: Metadata = {
+  title: "관리자 - 단빵숲",
+  robots: { index: false, follow: false },
+};
 
 const AdminPage = () => {
   return (

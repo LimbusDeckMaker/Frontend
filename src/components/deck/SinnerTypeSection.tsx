@@ -15,16 +15,16 @@ interface SinnerTypeSectionProps {
   sinnerType: string;
   identities: Identity[];
   myList: number[];
-  handleSelect: (identity: Identity) => void;
-  handleSinnerAll: (sinner: string) => void;
+  onSelect: (identity: Identity) => void;
+  onSinnerAll: (sinner: string) => void;
 }
 
 const SinnerTypeSection = ({
   sinnerType,
   identities,
   myList,
-  handleSelect,
-  handleSinnerAll,
+  onSelect,
+  onSinnerAll,
 }: SinnerTypeSectionProps) => {
   const [isFolded, setIsFolded] = useState(false);
   const sinnerIdx = sinnersData.findIndex((s) => s.name === sinnerType) + 1;
@@ -74,7 +74,7 @@ const SinnerTypeSection = ({
           <Button
             className="min-w-[80px] flex gap-2 items-center bg-primary-400 px-2 md:px-4 py-0 md:py-1 font-sansLight text-sm md:text-base text-white  rounded"
             placeholder={undefined}
-            onClick={() => handleSinnerAll(sinnerType)}
+            onClick={() => onSinnerAll(sinnerType)}
           >
             <span className="pt-1 whitespace-nowrap text-primary-100">
               일괄 선택
@@ -98,7 +98,7 @@ const SinnerTypeSection = ({
                   key={identity.id}
                   identity={identity}
                   isSelected={myList.includes(identity.id)}
-                  handleSelect={handleSelect}
+                  onSelect={onSelect}
                 />
               ))}
           </ul>

@@ -5,7 +5,7 @@ import { useSession, signIn } from "next-auth/react";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import type { Post } from "@/types/index";
-import type { ReviewTargetType } from "@/lib/board-cache";
+import type { ReviewTargetType } from "@/lib/boardCache";
 import { createPost } from "@/api/postsApi";
 import { ApiError } from "@/api/fetchClient";
 

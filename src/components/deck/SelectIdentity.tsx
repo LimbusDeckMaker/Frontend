@@ -139,8 +139,8 @@ const SelectIdentity = ({
           sinnerType={sinnerType}
           identities={identities}
           myList={myList}
-          handleSelect={handleSelect}
-          handleSinnerAll={handleSinnerAll}
+          onSelect={handleSelect}
+          onSinnerAll={handleSinnerAll}
         />
       ))}
       <div className="text-right mt-4 mb-2 mr-2">

@@ -12,7 +12,7 @@ import keyword from "@/constants/keyword.json";
 import affiliation from "@/constants/affiliation.json";
 import etcKeyword from "@/constants/etcKeyword.json";
 import useSelectOptions from "@/hooks/useSelectOptions";
-import useStore from "@/zustand/store";
+import { useIdentityFilterStore } from "@/zustand/useIdentityFilterStore";
 
 interface Option {
   value: string;
@@ -25,8 +25,8 @@ const keywordOptionList: Option[] = keyword.map((item) => ({
 }));
 
 const Filter = () => {
-  const setOptions = useStore((state) => state.setOptionsState);
-  const options = useStore((state) => state.optionsState);
+  const setOptions = useIdentityFilterStore((state) => state.setOptions);
+  const options = useIdentityFilterStore((state) => state.options);
 
   const {
     selectedOptions: keywordOptions,
@@ -70,7 +70,7 @@ const Filter = () => {
         title="키워드"
         optionList={keywordOptionList}
         selectedOption={keywordOptions}
-        handleSelectChange={(selectedOptions: readonly Option[]) => {
+        onSelectChange={(selectedOptions: readonly Option[]) => {
           handleSelectChangeKeyword(selectedOptions);
           updateOptions("keyword", [...selectedOptions]);
         }}
@@ -80,7 +80,7 @@ const Filter = () => {
         title="소속"
         optionList={affiliation}
         selectedOption={affiliationOptions}
-        handleSelectChange={(selectedOptions) => {
+        onSelectChange={(selectedOptions) => {
           handleSelectChangeAffiliation(selectedOptions);
           updateOptions("affiliation", [...selectedOptions]);
         }}

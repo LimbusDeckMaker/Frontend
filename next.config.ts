@@ -1,27 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // 기존 설정 유지
-  env: {
-    NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
-  },
-
-  // 이미지 최적화 설정
+  // 이미지 설정 (unoptimized — 최적화 없이 원본 서빙)
   images: {
     unoptimized: true,
-    qualities: [1, 10, 30, 50, 75, 80, 85, 100],
     remotePatterns: [
       {
         protocol: "https",
         hostname: "encrypted-tbn0.gstatic.com",
-      },
-      {
-        protocol: "https",
-        hostname: "limbus-image-bucket.s3.amazonaws.com",
-      },
-      {
-        protocol: "https",
-        hostname: "limbus-image-bucket.s3.ap-northeast-2.amazonaws.com",
       },
       {
         protocol: "https",

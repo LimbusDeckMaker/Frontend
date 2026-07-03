@@ -9,7 +9,7 @@ interface FilterSelectGroupProps {
   title: string;
   optionList: Option[];
   selectedOption: Option[];
-  handleSelectChange: (option: readonly Option[]) => void;
+  onSelectChange: (option: readonly Option[]) => void;
   zIndex: string;
 }
 
@@ -17,7 +17,7 @@ const FilterSelectGroup = ({
   title,
   optionList,
   selectedOption,
-  handleSelectChange,
+  onSelectChange,
   zIndex,
 }: FilterSelectGroupProps) => {
   return (
@@ -28,7 +28,7 @@ const FilterSelectGroup = ({
           title={title}
           optionList={optionList}
           selectedOption={selectedOption}
-          handleSelectChange={handleSelectChange}
+          onSelectChange={onSelectChange}
         />
       </div>
     </div>

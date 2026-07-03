@@ -1,5 +1,7 @@
 // @/interfaces/search.ts
 
+import type { Passive, EgoSkill } from "./egoDetail";
+
 // getSearch API의 응답 타입
 export interface SearchResponse {
   searchSinnerId: number;
@@ -51,7 +53,7 @@ export interface SkillInfo {
   skillNum?: string;
 }
 
-// E.G.O 정보 DTO
+// E.G.O 정보 DTO (패시브/스킬 타입은 egoDetail과 공유)
 export interface EgoInfoDto {
   id: number;
   character: string;
@@ -63,36 +65,10 @@ export interface EgoInfoDto {
   season: number;
   resistance: string[];
   keyword: string[];
-  passive: PassiveInfo;
+  passive: Passive;
   releaseDate: string;
   obtainingMethod: string;
   cost: number[];
   egoskills: EgoSkill[];
   egoCorSkills: EgoSkill[];
-}
-
-// E.G.O 패시브 정보
-export interface PassiveInfo {
-  name: string;
-  content: string;
-}
-
-// E.G.O 스킬 정보
-export interface EgoSkill {
-  name: string;
-  power: string;
-  mentalConsume: number;
-  atkType: string;
-  resource: string;
-  skillPower: number;
-  coinPower: number;
-  coinNum: number;
-  atkWeight: number;
-  construeLevel: number;
-  normalEffect: string;
-  coin1Effect?: string;
-  coin2Effect?: string;
-  coin3Effect?: string;
-  coin4Effect?: string;
-  coin5Effect?: string;
 }

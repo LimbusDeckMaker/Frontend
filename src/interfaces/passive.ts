@@ -1,6 +1,6 @@
 // passive.ts
 
-export interface PasiveOptions {
+export interface PassiveOptions {
   [key: string]: string | string[] | number;
   sinner: string[];
   season: string[];

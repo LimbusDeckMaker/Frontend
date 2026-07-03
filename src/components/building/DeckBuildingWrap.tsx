@@ -7,15 +7,15 @@ import DeckBuildingPassive, { PassiveData } from "./DeckBuildingPassive";
 import DeckBuildingResource from "./DeckBuildingResource";
 import CardModal, { SelectionData } from "./CardModal";
 import defaultUrl from "./defaultUrl";
-import { postDeck, getDeck } from "@/api/deckBuilding.api";
-import { getSearch } from "@/api/search.api";
+import { postDeck, getDeck } from "@/api/deckBuildingApi";
+import { getSearch } from "@/api/searchApi";
 import { queryClient } from "@/api/queryClient";
 import {
   IdentityListInfoDto,
   EgoInfoDto,
   SearchResponse,
 } from "@/interfaces/search";
-import { Input } from "@/ui/Input/Input";
+import { Input } from "@/ui/input/Input";
 
 const RESOURCE_NAMES = ["분노", "색욕", "나태", "탐식", "우울", "오만", "질투"] as const;
 
@@ -90,8 +90,8 @@ export default function DeckBuildingWrap() {
   );
   const [searchData, setSearchData] = useState<SearchResponse | null>(null);
   const [uuid, setUuid] = useState("");
-  const [copied, setCopied] = useState(false);
-  const [openModal, setOpenModal] = useState(false);
+  const [isCopied, setIsCopied] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
   const [modalSelection, setModalSelection] = useState<SelectionData>({
     selectedIdentity: null,
@@ -189,14 +189,14 @@ export default function DeckBuildingWrap() {
   const isDownRef = useRef(false);
   const startXRef = useRef(0);
   const scrollLeftRef = useRef(0);
-  const [dragging, setDragging] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
 
   // 마우스 누름
   const onMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
     const el = scrollRef.current;
     if (!el) return;
     isDownRef.current = true;
-    setDragging(true);
+    setIsDragging(true);
     startXRef.current = e.pageX - el.offsetLeft;
     scrollLeftRef.current = el.scrollLeft;
   };
@@ -204,7 +204,7 @@ export default function DeckBuildingWrap() {
   // 마우스 떼거나 떠나면
   const onMouseUpOrLeave = () => {
     isDownRef.current = false;
-    setDragging(false);
+    setIsDragging(false);
   };
 
   // 마우스 이동
@@ -228,7 +228,7 @@ export default function DeckBuildingWrap() {
         egoResources={card.egoResources}
         index={idx}
         onClick={
-          !openModal
+          !isModalOpen
             ? async () => {
               const data = await queryClient.fetchQuery<SearchResponse>({
                 queryKey: ["search", idx + 1],
@@ -256,13 +256,13 @@ export default function DeckBuildingWrap() {
                 orderIndex: card.orderIndex,
               });
 
-              setOpenModal(true);
+              setIsModalOpen(true);
             }
             : undefined
         }
       />
     ),
-    [openModal]
+    [isModalOpen]
   );
 
   // 한 번만 만들어 재사용
@@ -401,8 +401,8 @@ export default function DeckBuildingWrap() {
       document.execCommand("copy");
       document.body.removeChild(ta);
     }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setIsCopied(true);
+    setTimeout(() => setIsCopied(false), 2000);
   };
 
   return (
@@ -449,7 +449,7 @@ export default function DeckBuildingWrap() {
               <Tooltip
                 className="bg-primary-500 text-primary-100 text-xs"
                 content={<span>편성코드 복사 완료!</span>}
-                open={copied}
+                open={isCopied}
               >
                 <Button
                   onClick={handleCopy}
@@ -482,26 +482,26 @@ export default function DeckBuildingWrap() {
           </div>
           <div
             ref={scrollRef}
-            className={`hidden sm:block ${styles.scrollXTouch} ${dragging ? styles.dragging : ""
+            className={`hidden sm:block ${styles.scrollXTouch} ${isDragging ? styles.dragging : ""
               }`}
             onMouseDown={(e) => {
-              if (!openModal) onMouseDown(e);
+              if (!isModalOpen) onMouseDown(e);
             }}
             onMouseLeave={() => {
-              if (!openModal) onMouseUpOrLeave();
+              if (!isModalOpen) onMouseUpOrLeave();
             }}
             onMouseUp={() => {
-              if (!openModal) onMouseUpOrLeave();
+              if (!isModalOpen) onMouseUpOrLeave();
             }}
             onMouseMove={(e) => {
-              if (!openModal) onMouseMove(e);
+              if (!isModalOpen) onMouseMove(e);
             }}
           >
             <div className="grid grid-cols-6 grid-rows-2 w-max gap-4 pt-2 mx-auto">
               {cardItems}
             </div>
           </div>
-          {openModal && selectedIdx !== null && searchData && (
+          {isModalOpen && selectedIdx !== null && searchData && (
             <CardModal
               searchData={searchData}
               initialSelection={modalSelection}
@@ -514,7 +514,7 @@ export default function DeckBuildingWrap() {
                 }));
               }}
               onClose={(identityId, imgUrl, useCase, orderIndex) => {
-                setOpenModal(false);
+                setIsModalOpen(false);
                 if (!identityId) return;
 
                 // 카드 정보 반영

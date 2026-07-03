@@ -8,7 +8,7 @@ import { FaThumbsUp, FaRegThumbsUp, FaCheck, FaTimes } from "react-icons/fa";
 import { toast } from "sonner";
 import type { Post } from "@/types/index";
 import profanityWords from "@/constants/profanity.json";
-import { isAdmin } from "@/constants/adminIds";
+import { isAdmin } from "@/utils/isAdmin";
 import { isReviewLiked, setReviewLiked } from "@/lib/reviewLikes";
 import { toggleLikePost, reportPost, deletePost } from "@/api/postsApi";
 import { ApiError } from "@/api/fetchClient";

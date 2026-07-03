@@ -1,7 +1,7 @@
 "use client";
 
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
-import useStore from "@/zustand/store";
+import { useSyncStore } from "@/zustand/useSyncStore";
 import { cn } from "@/lib/utils";
 import sinnersData from "@/constants/sinners.json";
 
@@ -14,11 +14,11 @@ interface SyncButtonProps {
 const SYNC_LABELS = ["III", "IV", "V"];
 
 const SyncButton = ({ character, syncCount = 2 }: SyncButtonProps) => {
-  const synchronization = useStore((state) => state.synchronizationState);
-  const setSynchronization = useStore((state) => state.setSynchronizationState);
+  const synchronization = useSyncStore((state) => state.synchronization);
+  const setSynchronization = useSyncStore((state) => state.setSynchronization);
 
   const levels = Math.min(Math.max(syncCount, 2), SYNC_LABELS.length);
-  const current = Math.min(synchronization.synchronization, levels - 1);
+  const current = Math.min(synchronization, levels - 1);
 
   const sinnerIdx = character
     ? sinnersData.findIndex((s) => s.name === character)
@@ -29,16 +29,16 @@ const SyncButton = ({ character, syncCount = 2 }: SyncButtonProps) => {
 
   const handlePrev = () => {
     const next = current <= 0 ? levels - 1 : current - 1;
-    setSynchronization({ synchronization: next });
+    setSynchronization(next);
   };
 
   const handleNext = () => {
     const next = current >= levels - 1 ? 0 : current + 1;
-    setSynchronization({ synchronization: next });
+    setSynchronization(next);
   };
 
   const handleSelect = (index: number) => {
-    setSynchronization({ synchronization: index });
+    setSynchronization(index);
   };
 
   return (

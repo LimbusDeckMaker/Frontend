@@ -2,28 +2,29 @@ import Layout from "@/ui/layout/Layout";
 import type { Metadata, Viewport } from "next";
 import Header from "@/components/main/layout_components/Header";
 import Footer from "@/components/main/layout_components/Footer";
-import QueryProvider from "@/components/main/layout_components/QueryProvider";
-import AuthSessionProvider from "@/components/main/layout_components/AuthSessionProvider";
+import QueryProvider from "@/providers/QueryProvider";
+import AuthSessionProvider from "@/providers/AuthSessionProvider";
 
 import { Toaster } from "@/ui/Sonner";
 import "./globals.css";
 import { GoogleAdSense } from "@/components/main/GoogleAdSense";
 import { GoogleAnalytics } from "@/components/main/GoogleAnalytics";
+import { SITE_URL, SITE_NAME } from "@/constants/siteConfig";
 
 export const metadata: Metadata = {
   title: "림버스 컴퍼니 정보 사이트 - 단빵숲",
   description: "최신 티어표 · 인격 · 에고 · 도감 · 필터링",
   keywords: ["림버스 컴퍼니", "인격", "에고", "도감", "필터링"],
-  authors: [{ name: "단빵숲" }],
-  metadataBase: new URL("https://baslimbus.info/"),
+  authors: [{ name: SITE_NAME }],
+  metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "림버스 컴퍼니 정보 사이트 단빵숲",
     description: "최신 티어표 · 인격 · 에고 · 도감 · 필터링",
-    url: "https://baslimbus.info/",
-    siteName: "단빵숲",
+    url: SITE_URL,
+    siteName: SITE_NAME,
     images: "/logo.webp",
     locale: "ko_KR",
     type: "website",

@@ -10,14 +10,14 @@ interface FilterSelectProps {
   title: string;
   optionList: Option[];
   selectedOption: Option[];
-  handleSelectChange: (option: readonly Option[]) => void;
+  onSelectChange: (option: readonly Option[]) => void;
 }
 
 const FilterSelect = ({
   title,
   optionList,
   selectedOption,
-  handleSelectChange,
+  onSelectChange,
 }: FilterSelectProps) => {
   const [isMounted, setIsMounted] = useState(false);
   useEffect(() => {
@@ -33,7 +33,7 @@ const FilterSelect = ({
     <Select
       options={optionList}
       value={selectedOption}
-      onChange={handleSelectChange}
+      onChange={onSelectChange}
       isMulti
       name={title}
       theme={(theme) => ({

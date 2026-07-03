@@ -12,13 +12,13 @@ import {
 import Image from "next/image";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import useStore from "@/zustand/store";
-import SyncButton from "./syncButton";
-import SortOrderButton, { type SortOrder } from "./sortOrderButton";
+import { useSyncStore } from "@/zustand/useSyncStore";
+import SyncButton from "./SyncButton";
+import SortOrderButton, { type SortOrder } from "./SortOrderButton";
 import UserReviewSection from "@/components/detail/review/UserReviewSection";
 import { useQuery } from "@tanstack/react-query";
-import { getIdentityDetail } from "@/api/detailAPI";
-import IdentityInfoBox from "@/components/detail/identity/IdentityBox/IdentityInfoBox";
+import { getIdentityDetail } from "@/api/detailApi";
+import IdentityInfoBox from "@/components/detail/identity/identity-box/IdentityInfoBox";
 import IdentitySkills from "@/components/detail/identity/IdentitySkills";
 import IdentityPassive from "@/components/detail/identity/IdentityPassive";
 import Keyword from "@/components/detail/Keyword";
@@ -32,12 +32,12 @@ import { normalizeKeyword } from "@/utils/keywordHighlight";
 const STALE_MS = 24 * 60 * 60 * 1000; // 24시간
 
 const IdentityTabs = () => {
-  const setSynchronization = useStore((state) => state.setSynchronizationState);
+  const setSynchronization = useSyncStore((state) => state.setSynchronization);
   const [sortOrder, setSortOrder] = useState<SortOrder>("인기순");
 
   useEffect(() => {
     return () => {
-      setSynchronization({ synchronization: 0 });
+      setSynchronization(0);
     };
   }, [setSynchronization]);
 

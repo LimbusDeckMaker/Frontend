@@ -133,7 +133,7 @@ const MainCarousel = () => {
             className="group absolute left-4 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/30 p-3 transition-all duration-200 hover:bg-white"
             style={{ zIndex: 20 }}
           >
-            <Arrow handlePrev={handlePrev} />
+            <Arrow isLeft />
           </button>
           <button
             onClick={handleNext}
@@ -149,11 +149,12 @@ const MainCarousel = () => {
 };
 
 interface ArrowProps {
-  handlePrev?: () => void;
+  /** 왼쪽(이전) 화살표 여부 */
+  isLeft?: boolean;
 }
 
-const Arrow = ({ handlePrev }: ArrowProps) => {
-  const isLeftArrow = !!handlePrev;
+const Arrow = ({ isLeft }: ArrowProps) => {
+  const isLeftArrow = !!isLeft;
   return (
     <svg
       width="32"

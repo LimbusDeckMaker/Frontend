@@ -1,16 +1,16 @@
 import PassiveCard from "./PassiveCard";
-import useStore from "@/zustand/store";
-import { Passives } from "@/interfaces/identityDetail";
+import { useSyncStore } from "@/zustand/useSyncStore";
+import { IdentityPassiveInfo } from "@/interfaces/identityDetail";
 
 interface Props {
-  identityPassives: Passives[];
+  identityPassives: IdentityPassiveInfo[];
   keywords: string[];
 }
 
 const IdentityPassive = ({ identityPassives, keywords }: Props) => {
-  const synchronization = useStore((state) => state.synchronizationState.synchronization);
+  const synchronization = useSyncStore((state) => state.synchronization);
 
-  const filteredPassives: Passives[] = identityPassives.filter(
+  const filteredPassives: IdentityPassiveInfo[] = identityPassives.filter(
     (passive) => passive.level === synchronization + 3
   );
 

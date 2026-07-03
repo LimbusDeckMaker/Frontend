@@ -1,6 +1,6 @@
 import { fetchInternal } from "./fetchClient";
 import type { Post } from "@/types/index";
-import type { ReviewTargetType } from "@/lib/board-cache";
+import type { ReviewTargetType } from "@/lib/boardCache";
 
 export interface CreatePostRequest {
   content: string;

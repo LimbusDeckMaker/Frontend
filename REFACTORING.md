@@ -33,74 +33,76 @@
 
 ---
 
-## ⏳ Phase 2 — Zustand store 분리 (미진행)
+## ✅ Phase 2 — Zustand store 분리 (완료)
 
-`src/zustand/store.ts` (117줄, 5 slice 모놀리식, **15개 파일이 import**) 분리:
+`src/zustand/store.ts` (117줄, 5 slice 모놀리식, 15개 파일 import) → 도메인별 4개 store 분리:
 
 ```
-src/zustand/useIdentityFilterStore.ts   # optionsState + setOptionsState
-src/zustand/useEgoFilterStore.ts        # egoOptionsState + setEgoOptionsState
-src/zustand/usePassiveFilterStore.ts    # passiveOptionsState + setPassiveOptionState
-src/zustand/useSyncStore.ts             # synchronizationState + setSynchronizationState
+src/zustand/useIdentityFilterStore.ts   # options + setOptions + resetOptions
+src/zustand/useEgoFilterStore.ts        # options + setOptions + resetOptions
+src/zustand/usePassiveFilterStore.ts    # options + setOptions + resetOptions
+src/zustand/useSyncStore.ts             # synchronization + setSynchronization
 ```
 
-- [ ] `identityState` slice(isLoading/isError/error) **삭제** — TanStack Query가 담당. `setIdentityState` 사용처(`syncButton.tsx` 등)를 해당 useQuery의 `isLoading`/`isError`로 대체
-- [ ] store 내부에 중복 정의된 `IdentityOptions`/`EgoOptions`/`PasiveOptions` 인터페이스 제거 → `src/interfaces/*` import
-- [ ] typo `PasiveOptions` → `PassiveOptions` 일괄 수정 (`interfaces/passive.ts`, store, `dictionaryPaginated.api.ts`)
-- [ ] importer 15개 갱신 (`grep -rl "zustand/store" src`) — 전부 selector 접근이라 기계적 교체 가능
-- [ ] 이행 중엔 `store.ts`를 re-export shim으로 유지, 참조 0 되면 삭제
+- [x] `identityState` slice(isLoading/isError/error) 삭제 — 서버 상태는 TanStack Query 담당, `setIdentityState` 사용처 0 확인
+- [x] store 내부 중복 인터페이스 제거 → `src/interfaces/*`의 `IdentityOptions`/`EgoOptions`/`PassiveOptions` import (타입 SSOT)
+- [x] typo `PasiveOptions` → `PassiveOptions` 일괄 수정 (`interfaces/passive.ts`, store, `dictionaryPaginated.api.ts`)
+- [x] importer 16개 전부 신규 store로 교체 (`zustand/store` 참조 0)
+- [x] `store.ts` → deprecated re-export shim으로 축소. **파일 삭제만 남음** (도구 권한 제한으로 미삭제 — `git rm src/zustand/store.ts` 수동 실행)
+- 검증: `npx tsc --noEmit` ✅ / `npm run build` ✅ (Next.js 16.2.4, 21 페이지)
+
+부수 작업: `CLAUDE.md`/`AGENTS.md`에 `frontend-convention.md` SSOT 참조 명시 + stale `store.ts` 언급 갱신
 
 ---
 
-## ⏳ Phase 3 — 구조/네이밍 정리 (미진행)
+## ✅ Phase 3 — 구조/네이밍 정리 (완료 — 일부 보류 항목 아래 명시)
 
-### 3-1. 폴더 kebab-case (Windows: `git mv` 2-step 필수)
+### 3-1. 폴더 kebab-case ✅
 
-```
-git mv src/ui/Button src/ui/button-tmp && git mv src/ui/button-tmp src/ui/button
-```
+- [x] `src/ui/button|card|input|switch|tags|toggle` (git mv 2-step)
+- [x] `detail/identity/identity-box`, `identity-tab`
+- [x] import 경로 전체 갱신
+- `app/aprilFool`은 컨벤션 2-7(레거시 pathname 허용)에 따라 유지
 
-- [ ] `src/ui/Button|Card|Input|Switch|Tags|Toggle` → 소문자
-- [ ] `src/components/detail/identity/IdentityBox` → `identity-box`, `identityTab` → `identity-tab`
-- [ ] import 경로 전체 갱신 (rename당 `grep -r "ui/Button" src` 후 일괄)
-- `app/aprilFool`은 컨벤션 2-7(레거시 pathname 허용)에 따라 **유지**
+### 3-2. 파일명 ✅
 
-### 3-2. 파일명
+- [x] `SortOrderButton.tsx`, `SyncButton.tsx` (import 갱신)
+- [x] api 5개: `detailApi.ts` / `tierApi.ts` / `searchApi.ts` / `deckBuildingApi.ts` / `dictionaryPaginatedApi.ts`
+- [x] `lib/boardCache.ts`
+- [x] `constants/nav copy.json` 삭제
+- [x] (추가) `.storybook/preview.ts` → `preview.tsx` (JSX 포함 파일 확장자 오류 — ESLint parse error 원인)
 
-- [ ] `sortOrderButton.tsx` → `SortOrderButton.tsx`, `syncButton.tsx` → `SyncButton.tsx` (import 갱신)
-- [ ] api 파일명 통일 (`camelCase.ts`): `detailAPI.ts`→`detailApi.ts`, `tier.api.ts`→`tierApi.ts`, `search.api.ts`→`searchApi.ts`, `deckBuilding.api.ts`→`deckBuildingApi.ts`, `dictionaryPaginated.api.ts`→`dictionaryPaginatedApi.ts`
-- [ ] `lib/board-cache.ts` → `boardCache.ts`
-- [ ] `constants/nav copy.json` 삭제 (미사용, 파일명에 공백)
+### 3-3. ui/ 도메인 누수 제거 ✅
 
-### 3-3. ui/ 도메인 누수 제거
+- [x] `sinColorMap`/`sinHexMap` → `constants/sinColor.ts` (`SIN_COLOR_MAP`/`SIN_HEX_MAP`/`SinType`)
+- [x] `ui/Slider.tsx` 순수 UI화 (`min`/`max`/`value`/`onChange` props) — store 구독은 `FilterSliderGroup`으로 이동
 
-- [ ] `ui/Card/SkillCard.tsx` — `sinColorMap`(죄악 색상 도메인 상수) → `constants/` 이동 or 컴포넌트 자체를 `components/`로
-- [ ] `ui/Slider.tsx` — zustand store 직접 import 제거 → `value`/`onChange` props 주입 (호출부 먼저 확인)
+### 3-4. Next.js 경계 (핵심 완료, 3건 보류)
 
-### 3-4. Next.js 경계
+- [x] `"use client"` 제거: `Footer.tsx`(material-tailwind Typography → 시맨틱 `<p>` 교체), `MenuCard.tsx`
+- [x] metadata: `app/admin`(noindex + title), `app/aprilFool`(title + canonical). 홈은 루트 layout metadata가 이미 canonical `/` 포함 전체 커버 — 중복 추가 안 함
+- [x] `AuthSessionProvider`/`QueryProvider` → `src/providers/` 분리
+- [x] (추가) layout.tsx 하드코딩 URL → `SITE_URL`/`SITE_NAME` 상수 사용
+- [ ] **보류** `NewsCard.tsx` 서버 전환 — Phase 1에서 useQuery 전환됨, 서버 fetch 전환은 설계 판단 필요
+- [ ] **보류** `/admin` middleware — 인증 정책 결정 필요 (기능 추가 성격)
+- [ ] **보류** Thumbnail 3종 `useInfiniteQuery` 전환 — 대규모 동작 변경, 별도 작업 권장
 
-- [ ] `"use client"` 제거: `Footer.tsx`(PrivacyPolicy 클라 필요 여부 먼저 확인), `MenuCard.tsx`
-- [ ] `NewsCard.tsx` 서버 컴포넌트 전환 검토 (getNotice 서버 fetch → props)
-- [ ] metadata 추가: `app/page.tsx`(홈 SEO — 최우선), `app/admin/page.tsx`, `app/aprilFool/page.tsx`
-- [ ] `/admin` 라우트 보호 middleware 부재
-- [ ] Thumbnail 3종(`IdentityThumnailList` 등) 수동 useEffect 페이지네이션 → `useInfiniteQuery` 전환
-- [ ] `layout_components/`의 Provider(`AuthSessionProvider`, `QueryProvider`) → `providers/` 분리
+### 3-5. 상수/타입/네이밍 ✅
 
-### 3-5. 상수/타입/네이밍
+- [x] `identityKeyword.ts` → `RED`~`ETC` UPPER_SNAKE + `as const` (소비처 `IdentityCard`/`ShowIdentity` `readonly number[]` 대응)
+- [x] `ADMIN_IDS` + `isAdmin` → `utils/isAdmin.ts`
+- [x] 타입 통합: 상세 `IdentityData` → `IdentityDetail`(EgoDetail과 네이밍 정합), `EgoSkill`/`Passive` egoDetail.ts 단일화(search.ts + EgoSkills/EgoSkillCard/EgoPassive 로컬 중복 4벌 제거), `PassiveInfo` 삭제
+- [x] `interfaces/apiError.ts` 삭제 → `fetchClient.ApiError` 클래스로 통합 (thumbnail 3종 catch에서 `instanceof` 처리)
+- [x] `Passives` → `IdentityPassiveInfo` (단수 의미)
+- [x] handleXxx props → onXxx: `onSelectChange`(FilterSelect 체인), `onSelect`/`onSinnerAll`(deck), `MainCarousel.Arrow`는 미호출 콜백이라 `isLeft` boolean으로 교체
+- [x] boolean prefix: `isCopied`/`isModalOpen`/`isDragging`(DeckBuildingWrap), `isGroupedBySinner`/`isThreeStarOnly`(ShowIdentity)
+- [x] Map `xxxByYyy`: `skillsByLevel`/`nextRankBySeq`(IdentitySkills), `bleedById`~`chargeById`(KeywordTierTable)
 
-- [ ] `constants/identityKeyword.ts` — 8개 export UPPER_SNAKE + `as const`
-- [ ] `constants/adminIds.ts` — `adminIds`→`ADMIN_IDS`, `isAdmin` 함수는 `utils/`로
-- [ ] 타입 중복 통합: `IdentityData`(identity.ts vs identityDetail.ts — 동명 이형!), `EgoSkill`(egoDetail.ts vs search.ts), `PassiveInfo`≒`Passive`
-- [ ] `interfaces/apiError.ts` 인터페이스 vs `api/fetchClient.ts`의 `ApiError` 클래스 통합 (thumbnail 3종이 인터페이스 사용 중)
-- [ ] `Passives`(복수형 타입명, identityDetail.ts:57) → 단수형
-- [ ] handleXxx props → onXxx (~12곳): `FilterSelect`/`FilterSelectGroup`/`IdentityFilter`/`EgoFilter`/`PassiveFilter` 체인, `SelectIdentity`/`SinnerTypeSection`, `MainCarousel.handlePrev`
-- [ ] boolean `is/has/can` prefix (~22곳): `DeckBuildingWrap`(copied/openModal/dragging), `ShowIdentity`(groupBySinner/showOnlyThreeStar) 등
-- [ ] Map `xxxByYyy` 네이밍 (~10곳): `KeywordTierTable`(bleed/burn/...), `IdentitySkills`(byLevel/nextRank)
+### 3-6. 설정 정리 ✅
 
-### 3-6. 설정 정리
-
-- [ ] `next.config.ts`: 불필요 `env:` 블록 제거(NEXT_PUBLIC_*은 자동 노출), `unoptimized: true`와 함께면 무의미한 `qualities` 제거, 미사용 S3 remotePatterns 2개 제거
-- [ ] **ESLint 수리**: Next.js 16에서 `next lint` 제거됨 + `eslint.config.mjs` 실행 시 circular structure 에러 (ESLint 9 flat config + FlatCompat 충돌). `npm run lint` 현재 동작 안 함 — 스크립트를 `eslint .`로 교체하고 flat config 재작성 필요
+- [x] `next.config.ts`: `env:` 블록·`qualities`·S3 remotePatterns 2개 제거
+- [x] **ESLint 수리**: `lint` 스크립트 → `eslint .`, flat config 재작성 (eslint-config-next 16 네이티브 flat preset — FlatCompat 제거). `npm run lint` 동작 확인
+- [ ] **후속**: lint가 드러낸 기존 코드 이슈 42건 (33 errors) — `react-hooks/rules-of-hooks` 조건부 훅(EgoSkillCard/IdentitySkillCard 등 실제 버그), `set-state-in-effect`, `no-img-element` 등. 동작 변경 수반 → 별도 fix 작업 필요
 
 ---
 

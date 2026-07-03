@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import IdentityTabs from "@/components/detail/identity/identityTab/IdentityTabs";
-import { getIdentityDetail } from "@/api/detailAPI";
+import IdentityTabs from "@/components/detail/identity/identity-tab/IdentityTabs";
+import { getIdentityDetail } from "@/api/detailApi";
 import { SITE_URL, SITE_NAME } from "@/constants/siteConfig";
 
 export async function generateMetadata({

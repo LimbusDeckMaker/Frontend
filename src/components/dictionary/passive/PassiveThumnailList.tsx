@@ -4,14 +4,14 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 import { Button, Tooltip, Spinner } from "@material-tailwind/react";
 import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
 import { LuSearch } from "react-icons/lu";
-import { getPassivePaginated } from "@/api/dictionaryPaginated.api";
-import useStore from "@/zustand/store";
+import { getPassivePaginated } from "@/api/dictionaryPaginatedApi";
+import { usePassiveFilterStore } from "@/zustand/usePassiveFilterStore";
 import ErrorMessage from "@/ui/ErrorMessage";
 import Filter from "./PassiveFilter";
 import { PassiveData } from "@/interfaces/passive";
-import { ApiError } from "@/interfaces/apiError";
+import { ApiError } from "@/api/fetchClient";
 import PassiveThumbnailCard from "./PassiveThumnailCard";
-import { Input } from "@/ui/Input/Input";
+import { Input } from "@/ui/input/Input";
 
 const PAGE_SIZE = 8;
 
@@ -67,7 +67,7 @@ const PassiveThumbnailList: React.FC = () => {
   const observerElem = useRef<HTMLDivElement | null>(null);
 
   // zustand에서 패시브 필터 옵션 가져오기
-  const options = useStore((state) => state.passiveOptionsState);
+  const options = usePassiveFilterStore((state) => state.options);
 
   // 무한 스크롤 옵저버 콜백
 
@@ -135,10 +135,14 @@ const PassiveThumbnailList: React.FC = () => {
         }
         setError(null);
       } catch (err) {
-        setError({
-          message: err instanceof Error ? err.message : "An error occurred",
-          status: 500,
-        });
+        setError(
+          err instanceof ApiError
+            ? err
+            : new ApiError(
+                err instanceof Error ? err.message : "An error occurred",
+                500
+              )
+        );
         if (page === 0) {
           setData([]);
         }

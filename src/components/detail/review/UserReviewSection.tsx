@@ -3,8 +3,8 @@
 import { useMemo } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Post } from "@/types/index";
-import type { ReviewTargetType } from "@/lib/board-cache";
-import type { SortOrder } from "@/components/detail/identity/identityTab/sortOrderButton";
+import type { ReviewTargetType } from "@/lib/boardCache";
+import type { SortOrder } from "@/components/detail/identity/identity-tab/SortOrderButton";
 import { getPosts } from "@/api/postsApi";
 import { POST_KEYS } from "@/constants/queryKeys";
 import { QUERY_STALE_TIME, QUERY_GC_TIME } from "@/constants/cacheTime";

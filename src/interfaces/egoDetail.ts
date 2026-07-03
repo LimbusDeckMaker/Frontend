@@ -36,9 +36,9 @@ export interface EgoSkill {
   atkWeight: number;
   construeLevel: number;
   normalEffect: string;
-  coin1Effect: string;
-  coin2Effect: string;
-  coin3Effect: string;
-  coin4Effect: string;
-  coin5Effect: string;
+  coin1Effect?: string;
+  coin2Effect?: string;
+  coin3Effect?: string;
+  coin4Effect?: string;
+  coin5Effect?: string;
 }

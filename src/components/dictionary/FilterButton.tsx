@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { Tooltip } from "@material-tailwind/react";
-import { Button } from "@/ui/Button/Button";
+import { Button } from "@/ui/button/Button";
 import Image from "next/image";
 
 interface FilterButtonProps {

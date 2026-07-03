@@ -3,38 +3,38 @@ import { Identity } from "@/interfaces/identity";
 import sinnersData from "@/constants/sinners.json";
 import { toImageProxyUrl } from "@/utils/imageProxy";
 import {
-  red,
-  orange,
-  yellow,
-  green,
-  blue,
-  navy,
-  purple,
+  RED,
+  ORANGE,
+  YELLOW,
+  GREEN,
+  BLUE,
+  NAVY,
+  PURPLE,
 } from "@/constants/identityKeyword";
 
 interface IdentityCardProps {
   identity: Identity;
   isSelected?: boolean;
-  handleSelect?: (identity: Identity) => void;
+  onSelect?: (identity: Identity) => void;
   groupingType?: "keyword" | "sinner";
   sinnerImagePosition?: "top-right" | "bottom-right" | "none";
   captureMode?: boolean;
 }
 
-const keywordCategories = {
-  화상: red,
-  출혈: orange,
-  진동: yellow,
-  파열: green,
-  침잠: blue,
-  호흡: navy,
-  충전: purple,
+const keywordCategories: Record<string, readonly number[]> = {
+  화상: RED,
+  출혈: ORANGE,
+  진동: YELLOW,
+  파열: GREEN,
+  침잠: BLUE,
+  호흡: NAVY,
+  충전: PURPLE,
 };
 
 const IdentityCard = ({
   identity,
   isSelected = true,
-  handleSelect,
+  onSelect,
   groupingType = "keyword",
   sinnerImagePosition,
   captureMode = false,
@@ -171,11 +171,11 @@ const IdentityCard = ({
 
   return (
     <li className="h-[90px] w-[130px]">
-      {handleSelect ? (
+      {onSelect ? (
         <button
           type="button"
           className="h-full w-full"
-          onClick={() => handleSelect(identity)}
+          onClick={() => onSelect(identity)}
         >
           {cardContent}
         </button>

@@ -1,4 +1,4 @@
-export interface IdentityData {
+export interface IdentityDetail {
   id: number;
   character: string;
   /** 인격 표시명 (한글 등) */
@@ -30,7 +30,7 @@ export interface IdentityData {
   identitySkill2s: Skill[];
   identitySkill3s: Skill[];
   identityDefSkills: Skill[];
-  identityPassives: Passives[];
+  identityPassives: IdentityPassiveInfo[];
 }
 
 export interface Skill {
@@ -54,7 +54,7 @@ export interface Skill {
   playableDescription?: string;
 }
 
-export interface Passives {
+export interface IdentityPassiveInfo {
   name: string;
   isMain: boolean;
   resource: string;
