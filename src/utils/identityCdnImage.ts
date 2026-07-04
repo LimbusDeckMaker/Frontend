@@ -84,23 +84,6 @@ export function buildIdentityCdnImageUrl(
 }
 
 /**
- * 인격 상세 프로필 크롭(모바일 박스 등): III → `*_normal_profile.webp`, IV → `*_gacksung_profile.webp`
- * API는 보통 `afterProfileImage`만 주므로 파일명 접미사만 교체.
- */
-export function resolveIdentityProfileCropUrl(input: {
-  synchronizationIsIV: boolean;
-  afterProfileImage: string;
-}): string {
-  const base = normalizeIdentityImageUrlDropInfoSuffix(
-    input.afterProfileImage.trimEnd()
-  );
-  if (input.synchronizationIsIV) {
-    return base.replace(/_normal_profile\.webp$/i, "_gacksung_profile.webp");
-  }
-  return base.replace(/_gacksung_profile\.webp$/i, "_normal_profile.webp");
-}
-
-/**
  * 인격 상세 모달용: III → beforeZoom/before, IV → afterZoom/after.
  * 줌이 비면 본편 일러스트. 각성(IV) 쪽 URL에 붙는 `_normal_info` / `_gacksung_info` 등은 정규화.
  */
@@ -135,7 +118,10 @@ export function identityImageUrlWithInfoSuffix(url: string): string {
   const qIdx = u.indexOf("?");
   const path = qIdx === -1 ? u : u.slice(0, qIdx);
   const query = qIdx === -1 ? "" : u.slice(qIdx);
-  if (/_normal_info\.webp$/i.test(path) || /_gacksung_info\.webp$/i.test(path)) {
+  if (
+    /_normal_info\.webp$/i.test(path) ||
+    /_gacksung_info\.webp$/i.test(path)
+  ) {
     return path + query;
   }
   if (/_normal\.webp$/i.test(path)) {

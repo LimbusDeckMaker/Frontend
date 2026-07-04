@@ -9,7 +9,7 @@ import resource from "@/constants/resource.json";
 import keyword from "@/constants/keyword.json";
 import etcKeyword from "@/constants/etcKeyword.json";
 import useSelectOptions from "@/hooks/useSelectOptions";
-import useStore from "@/zustand/store";
+import { usePassiveFilterStore } from "@/zustand/usePassiveFilterStore";
 
 interface Option {
   value: string;
@@ -22,8 +22,8 @@ const keywordOptionList: Option[] = keyword.map((item) => ({
 }));
 
 const Filter = () => {
-  const setOptions = useStore((state) => state.setPassiveOptionState);
-  const options = useStore((state) => state.passiveOptionsState);
+  const setOptions = usePassiveFilterStore((state) => state.setOptions);
+  const options = usePassiveFilterStore((state) => state.options);
 
   const {
     selectedOptions: keywordOptions,
@@ -63,7 +63,7 @@ const Filter = () => {
         title="키워드"
         optionList={keywordOptionList}
         selectedOption={keywordOptions}
-        handleSelectChange={(selectedOptions: readonly Option[]) => {
+        onSelectChange={(selectedOptions: readonly Option[]) => {
           handleSelectChangeKeyword(selectedOptions);
           updateOptions("keyword", [...selectedOptions]);
         }}

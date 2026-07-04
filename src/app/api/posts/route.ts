@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag, unstable_cache } from "next/cache";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
-import { reviewBoardTag, type ReviewTargetType } from "@/lib/board-cache";
+import { reviewBoardTag, type ReviewTargetType } from "@/lib/boardCache";
 import type { Post } from "@/types/index";
 
 const MAX_CONTENT_LENGTH = 300;

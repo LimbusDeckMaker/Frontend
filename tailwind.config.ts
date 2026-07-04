@@ -2,6 +2,7 @@
 
 import withMT from "@material-tailwind/react/utils/withMT";
 import colors from "tailwindcss/colors";
+import tailwindcssAnimate from "tailwindcss-animate";
 
 module.exports = withMT({
   content: ["./src/**/*.{html,ts,js,jsx,tsx}"],
@@ -41,13 +42,13 @@ module.exports = withMT({
         "grade-3": "#FFEF23",
 
         /* Resistance */
-        "res-red": "#8A3126", // 분노
-        "res-orange": "#B3622E", // 색욕
-        "res-yellow": "#E48800", // 나태
-        "res-green": "#618129", // 탐식
-        "res-blue": "#316672", // 우울
-        "res-navy": "#175184", // 오만
-        "res-purple": "#653E76", // 질투
+        "res-red": "#7A332B", // 분노
+        "res-orange": "#B36A3F", // 색욕
+        "res-yellow": "#D18F3A", // 나태
+        "res-green": "#6B7F3E", // 탐식
+        "res-blue": "#3F6270", // 우울
+        "res-navy": "#2E4C7A", // 오만
+        "res-purple": "#5A3E72", // 질투
       },
 
       /**
@@ -88,5 +89,5 @@ module.exports = withMT({
     },
   },
 
-  plugins: [],
+  plugins: [tailwindcssAnimate],
 });

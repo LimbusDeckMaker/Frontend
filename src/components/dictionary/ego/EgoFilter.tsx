@@ -13,7 +13,7 @@ import keyword from "@/constants/keyword.json";
 import egoGrade from "@/constants/egoGrade.json";
 import egoEtcKeyword from "@/constants/egoEtcKeyword.json";
 import useSelectOptions from "@/hooks/useSelectOptions";
-import useStore from "@/zustand/store";
+import { useEgoFilterStore } from "@/zustand/useEgoFilterStore";
 
 interface Option {
   value: string;
@@ -26,8 +26,8 @@ const keywordOptionList: Option[] = keyword.map((item) => ({
 }));
 
 const Filter = () => {
-  const setOptions = useStore((state) => state.setEgoOptionsState);
-  const options = useStore((state) => state.egoOptionsState);
+  const setOptions = useEgoFilterStore((state) => state.setOptions);
+  const options = useEgoFilterStore((state) => state.options);
 
   const {
     selectedOptions: keywordOptions,
@@ -67,7 +67,7 @@ const Filter = () => {
         title="키워드"
         optionList={keywordOptionList}
         selectedOption={keywordOptions}
-        handleSelectChange={(selectedOptions: readonly Option[]) => {
+        onSelectChange={(selectedOptions: readonly Option[]) => {
           handleSelectChangeKeyword(selectedOptions);
           updateOptions("keyword", [...selectedOptions]);
         }}

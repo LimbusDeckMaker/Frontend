@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -25,9 +23,9 @@ const MenuCard = ({ menu }: { menu: Menu }) => {
           <Image
             src={menu.image || ""}
             alt={menu.name}
-            layout="fill"
-            objectFit="cover"
-            className="absolute inset-0 rounded-lg transition-transform duration-500 ease-out transform group-hover:scale-110"
+            fill
+            sizes="(max-width: 768px) 50vw, 25vw"
+            className="absolute inset-0 rounded-lg object-cover transition-transform duration-500 ease-out transform group-hover:scale-110"
             quality={30}
           />
 
@@ -54,10 +52,11 @@ const NewMenuCard = ({ menu }: { menu: Menu }) => {
     return (
       <div className="relative rounded-lg w-full h-full overflow-hidden bg-primary-200">
         <Image
-          src={"assets/menu/disabled.png"}
+          src={"/assets/menu/disabled.png"}
           alt={"공사중"}
-          layout="fill"
-          objectFit="cover"
+          fill
+          sizes="(max-width: 768px) 50vw, 25vw"
+          className="object-cover"
         />
       </div>
     );
@@ -115,9 +114,9 @@ const LimBooksMenuCard = ({ menu }: { menu: Menu }) => {
           <Image
             src={menu.image || ""}
             alt={menu.name}
-            layout="fill"
-            objectFit="cover"
-            className="absolute inset-0 rounded-lg transition-transform duration-500 ease-out transform group-hover:scale-110"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="absolute inset-0 rounded-lg object-cover transition-transform duration-500 ease-out transform group-hover:scale-110"
             quality={30}
           />
 

@@ -10,7 +10,7 @@ const Layout = ({ children, isMobile = false }: LayoutProps) => {
   return (
     <div
       className={cn(
-        "w-full max-w-7xl py-4 mx-auto font-content",
+        "w-full max-w-7xl py-4 mx-auto font-pretendard-regular",
         isMobile ? "px-3" : "px-3 md:px-16"
       )}
     >

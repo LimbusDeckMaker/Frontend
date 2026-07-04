@@ -1,9 +1,13 @@
 "use client";
 
-import { useEffect, useState, useCallback, useMemo } from "react";
+import { useMemo } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Post } from "@/types/index";
-import type { ReviewTargetType } from "@/lib/board-cache";
-import type { SortOrder } from "@/components/detail/identity/identityTab/sortOrderButton";
+import type { ReviewTargetType } from "@/lib/boardCache";
+import type { SortOrder } from "@/components/detail/identity/identity-tab/SortOrderButton";
+import { getPosts } from "@/api/postsApi";
+import { POST_KEYS } from "@/constants/queryKeys";
+import { QUERY_STALE_TIME, QUERY_GC_TIME } from "@/constants/cacheTime";
 import ReviewInput from "./ReviewInput";
 import UserReviewCard from "./UserReviewCard";
 
@@ -19,19 +23,22 @@ const UserReviewSection = ({
   targetId,
   sortOrder,
 }: UserReviewSectionProps) => {
-  const [posts, setPosts] = useState<Post[]>([]);
+  const queryClient = useQueryClient();
+  const queryKey = POST_KEYS.list(targetType, targetId);
 
-  const fetchPosts = useCallback(async () => {
-    if (!Number.isFinite(targetId)) return;
-    const res = await fetch(
-      `/api/posts?target_type=${targetType}&identity_id=${targetId}`
-    );
-    if (res.ok) setPosts(await res.json());
-  }, [targetType, targetId]);
+  const { data: posts = [] } = useQuery({
+    queryKey,
+    queryFn: () => getPosts(targetType, targetId),
+    enabled: Number.isFinite(targetId),
+    staleTime: QUERY_STALE_TIME,
+    gcTime: QUERY_GC_TIME,
+  });
 
-  useEffect(() => {
-    fetchPosts();
-  }, [fetchPosts]);
+  // 서버 목록 캐시는 stale-while-revalidate 라 즉시 최신이 아니므로,
+  // 작성/좋아요/삭제 결과를 쿼리 캐시에 직접 반영한다.
+  const updatePosts = (updater: (prev: Post[]) => Post[]) => {
+    queryClient.setQueryData<Post[]>(queryKey, (prev) => updater(prev ?? []));
+  };
 
   // 인기순: 좋아요 수 내림차순(동률이면 최신순) / 최신순: 작성일 내림차순
   const sortedPosts = useMemo(() => {
@@ -48,7 +55,7 @@ const UserReviewSection = ({
       <ReviewInput
         targetType={targetType}
         targetId={targetId}
-        onPosted={(post) => setPosts((prev) => [post, ...prev])}
+        onPosted={(post) => updatePosts((prev) => [post, ...prev])}
       />
       {posts.length === 0 ? (
         <p className="text-primary-200 text-center text-sm py-4">
@@ -61,14 +68,14 @@ const UserReviewSection = ({
               key={post.id}
               post={post}
               onLikeToggle={(toggledId, likes, isLiked) =>
-                setPosts((prev) =>
+                updatePosts((prev) =>
                   prev.map((p) =>
                     p.id === toggledId ? { ...p, likes, isLiked } : p
                   )
                 )
               }
               onDeleted={(deletedId) =>
-                setPosts((prev) => prev.filter((p) => p.id !== deletedId))
+                updatePosts((prev) => prev.filter((p) => p.id !== deletedId))
               }
             />
           ))}

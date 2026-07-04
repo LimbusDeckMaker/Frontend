@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import IdentitySkillCard from "./IdentitySkillCard";
-import useStore from "@/zustand/store";
+import { useSyncStore } from "@/zustand/useSyncStore";
 import { Skill } from "@/interfaces/identityDetail";
 
 interface Props {
@@ -21,7 +21,7 @@ const IdentitySkills = ({
   identityNameEn,
   keywords,
 }: Props) => {
-  const synchronization = useStore((state) => state.synchronizationState.synchronization);
+  const synchronization = useSyncStore((state) => state.synchronization);
 
   const processedIdentitySkills = useMemo(() => {
     // identitySkill3s 등은 [슬롯A_lv3, 슬롯B_lv3, ..., 슬롯A_lv4, 슬롯B_lv4, ...] 형태로 옴.
@@ -40,16 +40,16 @@ const IdentitySkills = ({
         skills.forEach((s) => result.push([s]));
       } else {
         // level별로 묶기
-        const byLevel = new Map<number, Skill[]>();
+        const skillsByLevel = new Map<number, Skill[]>();
         for (const lv of levels) {
-          byLevel.set(lv, skills.filter((s) => s.level === lv));
+          skillsByLevel.set(lv, skills.filter((s) => s.level === lv));
         }
         // 각 level 안의 슬롯 수 (= 스킬 종류 수)
-        const slotCount = byLevel.get(levels[0])!.length;
+        const slotCount = skillsByLevel.get(levels[0])!.length;
         for (let slot = 0; slot < slotCount; slot++) {
           // 같은 슬롯 인덱스의 모든 level 버전을 하나의 카드에 묶음
           const pair: Skill[] = levels
-            .map((lv) => byLevel.get(lv)?.[slot])
+            .map((lv) => skillsByLevel.get(lv)?.[slot])
             .filter((s): s is Skill => s !== undefined);
           result.push(pair);
         }
@@ -72,7 +72,7 @@ const IdentitySkills = ({
     });
 
     const rankBySeqAndIndex = new Map<number, Map<number, number>>();
-    const nextRank = new Map<number, number>();
+    const nextRankBySeq = new Map<number, number>();
 
     processedIdentitySkills.forEach((skills, index) => {
       const seq = skills[0]?.skillSeq;
@@ -81,11 +81,11 @@ const IdentitySkills = ({
 
       if (!rankBySeqAndIndex.has(seq)) {
         rankBySeqAndIndex.set(seq, new Map());
-        nextRank.set(seq, 0);
+        nextRankBySeq.set(seq, 0);
       }
-      const r = nextRank.get(seq) ?? 0;
+      const r = nextRankBySeq.get(seq) ?? 0;
       rankBySeqAndIndex.get(seq)!.set(index, r);
-      nextRank.set(seq, r + 1);
+      nextRankBySeq.set(seq, r + 1);
     });
 
     return { countBySeq, rankBySeqAndIndex };

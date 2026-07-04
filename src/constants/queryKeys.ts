@@ -1,13 +1,14 @@
-// export const PAGE_KEYS = {
-//   byTitle: ({ groupId, title }: { groupId: number; title: string }) => ['pageByTitle', { groupId, title }] as const,
-//   recentChangeList: ({ groupId }: { groupId: number }) => ['recentChangeList', { groupId }] as const,
-//   searchKeyword: ({ groupId, keyword }: { groupId: number; keyword: string }) =>
-//     ['searchKeyword', { groupId, keyword }] as const,
-//   indexList: ({ groupId, pageId }: { groupId: number; pageId: number }) => ['indexList', { groupId, pageId }] as const,
-//   isExistence: ({ groupId, title }: { groupId: number; title: string }) => ['isExistence', { groupId, title }] as const,
-// };
+export const MAIN_KEYS = {
+  youtube: ["youtube"] as const,
+  notice: ["notice"] as const,
+} as const;
 
-export const Main_Keys = {
-  youtube: ['youtube'] as const,
-  news: ['news'] as const,
-}
+export const TIER_KEYS = {
+  reroll: ["rerollTier"] as const,
+  keyword: ["keywordTier"] as const,
+} as const;
+
+export const POST_KEYS = {
+  list: (targetType: string, targetId: number) =>
+    ["posts", targetType, targetId] as const,
+} as const;

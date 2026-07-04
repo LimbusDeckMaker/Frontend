@@ -5,7 +5,6 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import {
   identityImageUrlWithInfoSuffix,
   resolveIdentityModalEnlargedImageUrl,
-  resolveIdentityProfileCropUrl,
 } from "@/utils/identityCdnImage";
 import IdentityDetail from "./IdentityDetail";
 
@@ -89,11 +88,8 @@ const IdentityInfoBox = ({
     afterImage,
   });
 
-  /** 모바일 박스: III → normal_profile, IV → gacksung_profile (+ `_info` 제거 정규화는 유틸 내부) */
-  const mobileProfileCropSrc = resolveIdentityProfileCropUrl({
-    synchronizationIsIV: infoImageSync === 1,
-    afterProfileImage,
-  });
+  /** 모바일 박스: dictionary/identity/{id} 응답의 afterProfileImage 그대로 사용 */
+  const mobileProfileCropSrc = afterProfileImage;
   /** 데스크톱 박스: 인포 동기화 상태 기준 줌 이미지, 없으면 프로필 크롭 폴백 */
   const desktopBoxImageSrc = infoBoxEnlargedSrc || mobileProfileCropSrc;
 
@@ -147,10 +143,11 @@ const IdentityInfoBox = ({
                   width={1024}
                   height={1024}
                   quality={1}
-                  loading="lazy"
+                  priority
                   placeholder="blur"
                   blurDataURL="/images/placeholder.jpg"
                   sizes="(max-width: 768px) 100vw, 512px"
+                  style={{ width: "100%", height: "auto" }}
                 />
               </button>
               <button
@@ -179,6 +176,7 @@ const IdentityInfoBox = ({
                   height={72}
                   quality={10}
                   loading="lazy"
+                  style={{ width: "auto" }}
                 />
                 <div className="mt-1 flex min-w-0 w-full flex-col gap-0">
                   <p className="w-full text-start break-words text-xl font-bold leading-tight font-sans text-primary-100 md:text-2xl lg:font-sansBold">
@@ -219,10 +217,11 @@ const IdentityInfoBox = ({
                   width={1024}
                   height={1024}
                   quality={1}
-                  loading="lazy"
+                  priority
                   placeholder="blur"
                   blurDataURL="/images/placeholder.jpg"
                   sizes="(max-width: 1024px) 100vw, 896px"
+                  style={{ width: "100%", height: "auto" }}
                 />
               </button>
               <div
@@ -262,6 +261,7 @@ const IdentityInfoBox = ({
                 height={72}
                 quality={10}
                 loading="lazy"
+                style={{ width: "auto" }}
               />
               <div className="mt-1 flex min-w-0 w-full flex-col gap-0">
                 <p className="w-full text-start break-words text-xl font-bold leading-tight font-sans text-primary-100 md:text-2xl lg:font-sansBold">

@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from "react";
 import useToggleButtons from "@/hooks/useToggleButtons";
-import useStore from "@/zustand/store";
+import { useIdentityFilterStore } from "@/zustand/useIdentityFilterStore";
+import { useEgoFilterStore } from "@/zustand/useEgoFilterStore";
+import { usePassiveFilterStore } from "@/zustand/usePassiveFilterStore";
 import FilterEtcButton from "./FilterEtcButton";
 
 interface Content {
@@ -25,12 +27,12 @@ const FilterEtcButtonGroup = ({
   );
   const didInitializeRef = useRef(false);
 
-  const setOptions = useStore((state) => state.setOptionsState);
-  const setEgoOptions = useStore((state) => state.setEgoOptionsState);
-  const options = useStore((state) => state.optionsState);
-  const egoOptions = useStore((state) => state.egoOptionsState);
-  const passiveOptions = useStore((state) => state.passiveOptionsState);
-  const setpassiveOptions = useStore((state) => state.setPassiveOptionState);
+  const setOptions = useIdentityFilterStore((state) => state.setOptions);
+  const setEgoOptions = useEgoFilterStore((state) => state.setOptions);
+  const options = useIdentityFilterStore((state) => state.options);
+  const egoOptions = useEgoFilterStore((state) => state.options);
+  const passiveOptions = usePassiveFilterStore((state) => state.options);
+  const setPassiveOptions = usePassiveFilterStore((state) => state.setOptions);
 
   const getCurrentOptions = () => {
     if (PageType === "Identity") return options;
@@ -62,7 +64,7 @@ const FilterEtcButtonGroup = ({
         [propertyToSaveTo]: selectedButtons,
       });
     } else if (PageType === "Passive") {
-      setpassiveOptions({
+      setPassiveOptions({
         ...passiveOptions,
         [propertyToSaveTo]: selectedButtons,
       });

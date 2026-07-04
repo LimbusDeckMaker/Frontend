@@ -1,34 +1,25 @@
 "use client";
 
 import { TierData } from "@/interfaces/identity";
-import { getKeywordTier } from "@/api/tier.api";
+import type { KeywordTierItem } from "@/interfaces/tier";
+import { getKeywordTier } from "@/api/tierApi";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import TierLine from "./TierLine";
 import { Spinner } from "@material-tailwind/react";
+import { TIER_KEYS } from "@/constants/queryKeys";
+import { QUERY_STALE_TIME, QUERY_GC_TIME } from "@/constants/cacheTime";
 
-type KeywordTierItem = {
-  id: number;
-  name: string;
-  nameEn: string;
-  character: string;
-  characterEn: string;
-  beforeZoomImage: string;
-  keyword: string[];
-  type: "통상" | "이벤트" | "발푸르기스의 밤";
-  beforeSeason: boolean;
-  season: number;
-};
 const WALPURGIS_ON = false;
-const STALE_MS = 5 * 60 * 1000;
 
 const KeywordTierTable = () => {
   const [isSync] = useState(false);
 
   const { data: list, isLoading: loading } = useQuery<KeywordTierItem[]>({
-    queryKey: ["keywordTier"],
+    queryKey: TIER_KEYS.keyword,
     queryFn: getKeywordTier,
-    staleTime: STALE_MS,
+    staleTime: QUERY_STALE_TIME,
+    gcTime: QUERY_GC_TIME,
   });
 
   const processedData = useMemo(() => {
@@ -53,13 +44,13 @@ const KeywordTierTable = () => {
       season: v.season,
     });
 
-    const bleed = new Map<number, TierData>();
-    const burn = new Map<number, TierData>();
-    const vib = new Map<number, TierData>();
-    const rupture = new Map<number, TierData>();
-    const sink = new Map<number, TierData>();
-    const breath = new Map<number, TierData>();
-    const charge = new Map<number, TierData>();
+    const bleedById = new Map<number, TierData>();
+    const burnById = new Map<number, TierData>();
+    const vibById = new Map<number, TierData>();
+    const ruptureById = new Map<number, TierData>();
+    const sinkById = new Map<number, TierData>();
+    const breathById = new Map<number, TierData>();
+    const chargeById = new Map<number, TierData>();
 
     const put = (bucket: Map<number, TierData>, td: TierData) => {
       if (!bucket.has(td.id)) bucket.set(td.id, td);
@@ -68,24 +59,24 @@ const KeywordTierTable = () => {
     for (const v of visible) {
       const td = mapToTierData(v);
       for (const k of td.keywordType) {
-        if (k === "출혈") put(bleed, td);
-        else if (k === "화상") put(burn, td);
-        else if (k === "진동") put(vib, td);
-        else if (k === "파열") put(rupture, td);
-        else if (k === "침잠") put(sink, td);
-        else if (k === "호흡") put(breath, td);
-        else if (k === "충전") put(charge, td);
+        if (k === "출혈") put(bleedById, td);
+        else if (k === "화상") put(burnById, td);
+        else if (k === "진동") put(vibById, td);
+        else if (k === "파열") put(ruptureById, td);
+        else if (k === "침잠") put(sinkById, td);
+        else if (k === "호흡") put(breathById, td);
+        else if (k === "충전") put(chargeById, td);
       }
     }
 
     return {
-      s: Array.from(bleed.values()),
-      a: Array.from(burn.values()),
-      b: Array.from(vib.values()),
-      c: Array.from(rupture.values()),
-      d: Array.from(sink.values()),
-      e: Array.from(breath.values()),
-      f: Array.from(charge.values()),
+      s: Array.from(bleedById.values()),
+      a: Array.from(burnById.values()),
+      b: Array.from(vibById.values()),
+      c: Array.from(ruptureById.values()),
+      d: Array.from(sinkById.values()),
+      e: Array.from(breathById.values()),
+      f: Array.from(chargeById.values()),
     };
   }, [list]);
 

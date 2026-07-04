@@ -125,6 +125,17 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 @layer utilities {
+  /* Pretendard weight utilities */
+  .font-pretendard-thin       { font-family: "Pretendard", system-ui, sans-serif; font-weight: 100; }
+  .font-pretendard-extralight { font-family: "Pretendard", system-ui, sans-serif; font-weight: 200; }
+  .font-pretendard-light      { font-family: "Pretendard", system-ui, sans-serif; font-weight: 300; }
+  .font-pretendard-regular    { font-family: "Pretendard", system-ui, sans-serif; font-weight: 400; }
+  .font-pretendard-medium     { font-family: "Pretendard", system-ui, sans-serif; font-weight: 500; }
+  .font-pretendard-semibold   { font-family: "Pretendard", system-ui, sans-serif; font-weight: 600; }
+  .font-pretendard-bold       { font-family: "Pretendard", system-ui, sans-serif; font-weight: 700; }
+  .font-pretendard-extrabold  { font-family: "Pretendard", system-ui, sans-serif; font-weight: 800; }
+  .font-pretendard-black      { font-family: "Pretendard", system-ui, sans-serif; font-weight: 900; }
+
   /* WebKit (Chrome, Safari, Edge) */
   .scrollbar-hide::-webkit-scrollbar {
     display: none;

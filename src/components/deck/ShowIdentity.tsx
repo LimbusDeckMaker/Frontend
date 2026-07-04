@@ -1,12 +1,12 @@
 import {
-  blue,
-  etc,
-  green,
-  navy,
-  orange,
-  purple,
-  red,
-  yellow,
+  BLUE,
+  ETC,
+  GREEN,
+  NAVY,
+  ORANGE,
+  PURPLE,
+  RED,
+  YELLOW,
 } from "@/constants/identityKeyword";
 import MyIdentityCard from "./MyIdentityCard";
 import { Button, Tooltip } from "@material-tailwind/react";
@@ -30,25 +30,28 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
   const captureRef = useRef<HTMLDivElement | null>(null);
   const visibleResultRef = useRef<HTMLDivElement | null>(null);
   const [isLargeView, setIsLargeView] = useState(true);
-  const [groupBySinner, setGroupBySinner] = useState(false);
-  const [showOnlyThreeStar, setShowOnlyThreeStar] = useState(false);
+  const [isGroupedBySinner, setIsGroupedBySinner] = useState(false);
+  const [isThreeStarOnly, setIsThreeStarOnly] = useState(false);
   const [isCapturing, setIsCapturing] = useState(false);
 
-  const myRed = red.filter((item) => mine.includes(item));
-  const myOrange = orange.filter((item) => mine.includes(item));
-  const myYellow = yellow.filter((item) => mine.includes(item));
-  const myGreen = green.filter((item) => mine.includes(item));
-  const myBlue = blue.filter((item) => mine.includes(item));
-  const myNavy = navy.filter((item) => mine.includes(item));
-  const myPurple = purple.filter((item) => mine.includes(item));
-  const myEtc = etc.filter((item) => mine.includes(item));
+  const myRed = RED.filter((item) => mine.includes(item));
+  const myOrange = ORANGE.filter((item) => mine.includes(item));
+  const myYellow = YELLOW.filter((item) => mine.includes(item));
+  const myGreen = GREEN.filter((item) => mine.includes(item));
+  const myBlue = BLUE.filter((item) => mine.includes(item));
+  const myNavy = NAVY.filter((item) => mine.includes(item));
+  const myPurple = PURPLE.filter((item) => mine.includes(item));
+  const myEtc = ETC.filter((item) => mine.includes(item));
 
-  const getFilteredIdentities = (ids: number[], colorArray: number[]) => {
+  const getFilteredIdentities = (
+    ids: number[],
+    colorArray: readonly number[]
+  ) => {
     let filteredIdentities = identities.filter((identity) =>
       ids.includes(identity.id)
     );
 
-    if (showOnlyThreeStar) {
+    if (isThreeStarOnly) {
       filteredIdentities = filteredIdentities.filter(
         (identity) => identity.grade == "3"
       );
@@ -73,7 +76,7 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
         mine.includes(identity.id) && identity.character === sinnerName
     );
 
-    if (showOnlyThreeStar) {
+    if (isThreeStarOnly) {
       sinnerIdentities = sinnerIdentities.filter(
         (identity) => identity.grade == "3"
       );
@@ -87,14 +90,14 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
     });
   };
 
-  const filteredRed = getFilteredIdentities(myRed, red);
-  const filteredOrange = getFilteredIdentities(myOrange, orange);
-  const filteredYellow = getFilteredIdentities(myYellow, yellow);
-  const filteredGreen = getFilteredIdentities(myGreen, green);
-  const filteredBlue = getFilteredIdentities(myBlue, blue);
-  const filteredNavy = getFilteredIdentities(myNavy, navy);
-  const filteredPurple = getFilteredIdentities(myPurple, purple);
-  const filteredEtc = getFilteredIdentities(myEtc, etc);
+  const filteredRed = getFilteredIdentities(myRed, RED);
+  const filteredOrange = getFilteredIdentities(myOrange, ORANGE);
+  const filteredYellow = getFilteredIdentities(myYellow, YELLOW);
+  const filteredGreen = getFilteredIdentities(myGreen, GREEN);
+  const filteredBlue = getFilteredIdentities(myBlue, BLUE);
+  const filteredNavy = getFilteredIdentities(myNavy, NAVY);
+  const filteredPurple = getFilteredIdentities(myPurple, PURPLE);
+  const filteredEtc = getFilteredIdentities(myEtc, ETC);
 
   const waitForImages = async (container: HTMLElement) => {
     const images = Array.from(container.querySelectorAll("img"));
@@ -168,7 +171,7 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
     sectionIsLargeView: boolean,
     captureMode = false
   ) =>
-    !groupBySinner ? (
+    !isGroupedBySinner ? (
       <>
         {filteredRed.length > 0 && (
           <MyIdentityCard
@@ -325,12 +328,12 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
         <Button
           className="flex min-w-[80px] items-center justify-center gap-2 rounded bg-primary-300 px-1 py-1 font-sansLight text-sm text-primary-100 hover:bg-primary-200 md:px-2 md:text-base"
           placeholder={undefined}
-          onClick={() => setShowOnlyThreeStar((cur) => !cur)}
+          onClick={() => setIsThreeStarOnly((cur) => !cur)}
         >
           <p className="text-center font-sansLight text-sm text-primary-100">
             <span>3성만 보기</span>
           </p>
-          {showOnlyThreeStar ? (
+          {isThreeStarOnly ? (
             <FaCheckCircle className="text-primary-100" />
           ) : (
             <FaRegCircle className="text-primary-100" />
@@ -339,12 +342,12 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
         <Button
           className="flex min-w-[80px] items-center justify-center gap-2 rounded bg-primary-300 px-1 py-1 font-sansLight text-sm text-primary-100 hover:bg-primary-200 md:px-2 md:text-base"
           placeholder={undefined}
-          onClick={() => setGroupBySinner((cur) => !cur)}
+          onClick={() => setIsGroupedBySinner((cur) => !cur)}
         >
           <p className="text-center font-sansLight text-sm text-primary-100">
             <span>수감자로 분류</span>
           </p>
-          {groupBySinner ? (
+          {isGroupedBySinner ? (
             <FaCheckCircle className="text-primary-100" />
           ) : (
             <FaRegCircle className="text-primary-100" />

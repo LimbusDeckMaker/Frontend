@@ -2,7 +2,9 @@ import useToggleButtons from "@/hooks/useToggleButtons";
 import FilterButton from "./FilterButton";
 import { useEffect, useRef } from "react";
 import { Tooltip } from "@material-tailwind/react";
-import useStore from "@/zustand/store";
+import { useIdentityFilterStore } from "@/zustand/useIdentityFilterStore";
+import { useEgoFilterStore } from "@/zustand/useEgoFilterStore";
+import { usePassiveFilterStore } from "@/zustand/usePassiveFilterStore";
 import useGetEngName from "@/hooks/useGetEngName";
 
 interface Content {
@@ -48,12 +50,12 @@ const FilterButtonGroup = ({
 
   const getEngName = useGetEngName();
 
-  const options = useStore((state) => state.optionsState);
-  const setOptions = useStore((state) => state.setOptionsState);
-  const egoOptions = useStore((state) => state.egoOptionsState);
-  const setEgoOptions = useStore((state) => state.setEgoOptionsState);
-  const passiveOptions = useStore((state) => state.passiveOptionsState);
-  const setpassiveOptions = useStore((state) => state.setPassiveOptionState);
+  const options = useIdentityFilterStore((state) => state.options);
+  const setOptions = useIdentityFilterStore((state) => state.setOptions);
+  const egoOptions = useEgoFilterStore((state) => state.options);
+  const setEgoOptions = useEgoFilterStore((state) => state.setOptions);
+  const passiveOptions = usePassiveFilterStore((state) => state.options);
+  const setPassiveOptions = usePassiveFilterStore((state) => state.setOptions);
 
   const getCurrentOptions = () => {
     if (PageType === "Identity") return options;
@@ -86,7 +88,7 @@ const FilterButtonGroup = ({
         [propertyToSaveTo as keyof typeof egoOptions]: selectedButtons,
       });
     } else if (PageType === "Passive") {
-      setpassiveOptions({
+      setPassiveOptions({
         ...passiveOptions,
         [propertyToSaveTo as keyof typeof passiveOptions]: selectedButtons,
       });

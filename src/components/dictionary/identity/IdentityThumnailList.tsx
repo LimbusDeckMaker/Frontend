@@ -4,15 +4,15 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { Button, Tooltip, Spinner } from "@material-tailwind/react";
 import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
 import { LuSearch } from "react-icons/lu";
-import { getIdentityPaginated } from "@/api/dictionaryPaginated.api";
-import useStore from "@/zustand/store";
+import { getIdentityPaginated } from "@/api/dictionaryPaginatedApi";
+import { useIdentityFilterStore } from "@/zustand/useIdentityFilterStore";
 import IdentityThumbnailCard from "./IdentityThumbnailCard";
 import ErrorMessage from "@/ui/ErrorMessage";
 import nicknamesData from "@/constants/nicknames.json";
 import Filter from "./IdentityFilter";
-import { IdentityData, IdentityOptions } from "@/interfaces/identity";
-import { ApiError } from "@/interfaces/apiError";
-import { Input } from "@/ui/Input/Input";
+import { IdentityData } from "@/interfaces/identity";
+import { ApiError } from "@/api/fetchClient";
+import { Input } from "@/ui/input/Input";
 
 interface FilterModalProps {
   openFilter: boolean;
@@ -66,7 +66,7 @@ const TopTitleAndThumnailList = () => {
   const [isSync, setIsSync] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [openFilter, setOpenFilter] = useState(false);
-  const options = useStore((state) => state.optionsState) as IdentityOptions;
+  const options = useIdentityFilterStore((state) => state.options);
 
   const [nicknames, setNicknames] = useState<Record<string, string[]>>({});
   const [filteredData, setFilteredData] = useState<IdentityData[]>([]);
@@ -163,10 +163,14 @@ const TopTitleAndThumnailList = () => {
         }
         setError(null);
       } catch (err) {
-        setError({
-          message: err instanceof Error ? err.message : "An error occurred",
-          status: 500,
-        });
+        setError(
+          err instanceof ApiError
+            ? err
+            : new ApiError(
+                err instanceof Error ? err.message : "An error occurred",
+                500
+              )
+        );
       } finally {
         setIsLoading(false);
       }

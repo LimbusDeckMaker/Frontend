@@ -1,20 +1,23 @@
-// For more info, see https://github.com/storybookjs/eslint-plugin-storybook#configuration-flat-config-format
+// ESLint 9 flat config — eslint-config-next 16의 네이티브 flat preset 사용 (FlatCompat 불필요)
+import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
+import nextTypescript from "eslint-config-next/typescript";
+import prettier from "eslint-config-prettier/flat";
 import storybook from "eslint-plugin-storybook";
 
-import { dirname } from "path";
-import { fileURLToPath } from "url";
-import { FlatCompat } from "@eslint/eslintrc";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-});
-
 const eslintConfig = [
-  ...compat.extends("next/core-web-vitals", "next/typescript", "prettier"),
-  ...storybook.configs["flat/recommended"]
+  {
+    ignores: [
+      ".next/**",
+      "node_modules/**",
+      "storybook-static/**",
+      "public/**",
+      "src/scripts/**", // 번들 제외 크롤링/파싱 스크립트 (Node, 별도 규칙)
+    ],
+  },
+  ...nextCoreWebVitals,
+  ...nextTypescript,
+  prettier,
+  ...storybook.configs["flat/recommended"],
 ];
 
 export default eslintConfig;

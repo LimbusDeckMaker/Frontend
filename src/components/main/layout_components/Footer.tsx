@@ -1,7 +1,4 @@
-"use client";
-
 import React from "react";
-import { Typography } from "@material-tailwind/react";
 import PrivacyPolicy from "@/components/main/layout_components/PrivacyPolicy";
 import Image from "next/image";
 
@@ -11,10 +8,8 @@ const Footer = () => {
       <hr className="border-primary-100 mb-6" />
       <div className="md:flex md:justify-between">
         <div className="text-center md:text-left mt-2 text-primary-100">
-          <Typography className="font-title text-md">
-            단테의 빵과 수프
-          </Typography>
-          <Typography className="text-xs py-2 font-light">
+          <p className="font-title text-md">단테의 빵과 수프</p>
+          <p className="text-xs py-2 font-light">
             팀 단테의 빵과 수프입니다.
             <br />
             문의사항이나 버그 제보는 아래로 연락해주세요.
@@ -28,22 +23,8 @@ const Footer = () => {
             <br />
             단테의 빵과 수프는 프로젝트문 공식 서비스가 아니며, 모든 게임
             아트워크, 정보, 애셋의 권리와 저작권은 해당 저작권자의 소유입니다.
-          </Typography>
+          </p>
         </div>
-        {/* <div className="hidden md:flex mb-14">
-          <ul className="mt-2 mb-2 flex flex-col gap-2 md:mb-0 md:mt-0 md:flex-row md:items-center md:gap-6">
-            {nav.map((item) => (
-              <Typography
-                key={`footer_nav:${item.title}`}
-                as="li"
-                variant="small"
-                className="p-1 font-light text-xs md:text-sm text-primary-100"
-              >
-                <Link href={item.link}>{item.title}</Link>
-              </Typography>
-            ))}
-          </ul>
-        </div> */}
       </div>
 
       <div className="flex justify-between items-center mt-4">

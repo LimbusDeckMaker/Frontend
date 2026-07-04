@@ -2,24 +2,23 @@
 
 import React from "react";
 import { Button } from "@material-tailwind/react";
-import { create } from "zustand";
-
-// 상태 정의
-interface StoreState {
-  optionsState: Record<string, unknown>;
-  resetOptions: () => void;
-}
-
-const useStore = create<StoreState>((set) => ({
-  optionsState: {},
-  resetOptions: () => set({ optionsState: {} }),
-}));
+import { useIdentityFilterStore } from "@/zustand/useIdentityFilterStore";
+import { useEgoFilterStore } from "@/zustand/useEgoFilterStore";
+import { usePassiveFilterStore } from "@/zustand/usePassiveFilterStore";
 
 const FilterHeader = () => {
-  const resetOptions = useStore((state) => state.resetOptions);
+  const resetIdentityOptions = useIdentityFilterStore(
+    (state) => state.resetOptions
+  );
+  const resetEgoOptions = useEgoFilterStore((state) => state.resetOptions);
+  const resetPassiveOptions = usePassiveFilterStore(
+    (state) => state.resetOptions
+  );
 
   const handleResetOptions = () => {
-    resetOptions();
+    resetIdentityOptions();
+    resetEgoOptions();
+    resetPassiveOptions();
     window.location.reload();
   };
 

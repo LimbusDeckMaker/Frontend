@@ -33,7 +33,7 @@ const PassiveCard = ({ type, passive, keywords }: PassiveCardProps) => {
   const isSupportPassive = type === "Support Passive";
 
   return (
-    <div className="relative overflow-hidden rounded-md bg-gradient-to-r from-primary-400 to-primary-450 px-4 py-4 font-pretendard sm:px-5">
+    <div className="relative overflow-hidden rounded-md bg-gradient-to-r from-primary-400 to-primary-450 px-4 py-4 font-pretendard-regular sm:px-5">
       {isSupportPassive ? (
         <span
           className="pointer-events-none absolute bottom-0 right-0 z-0 select-none font-sansBold text-[48px] leading-none text-primary-100 opacity-[0.05] sm:text-[72px]"

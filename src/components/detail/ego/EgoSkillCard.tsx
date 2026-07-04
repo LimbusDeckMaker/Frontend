@@ -7,32 +7,14 @@ import {
   resourceGradientMap,
 } from "@/utils/resourceSkillCardGradient";
 import { resolveEgoSkillCardProfileBgUrl } from "@/utils/egoCdnImage";
+import type { EgoSkill } from "@/interfaces/egoDetail";
 
 interface SkillCardProps {
   type: string;
   synchronization: number;
-  skill: Skill[];
+  skill: EgoSkill[];
   keywords: string[];
   profileBaseImageUrl: string;
-}
-
-interface Skill {
-  name: string;
-  power: string;
-  mentalConsume: number;
-  atkType: string;
-  resource: string;
-  skillPower: number;
-  coinPower: number;
-  atkWeight: number;
-  construeLevel: number;
-  coinNum: number;
-  normalEffect: string;
-  coin1Effect: string;
-  coin2Effect: string;
-  coin3Effect: string;
-  coin4Effect: string;
-  coin5Effect: string;
 }
 
 const EgoSkillCard = ({
@@ -72,7 +54,7 @@ const EgoSkillCard = ({
     type === "Corrosion" ? "침식 스킬" : "각성 스킬";
 
   return (
-    <div className="relative overflow-hidden rounded-lg bg-primary-500 px-4 py-4 font-pretendard sm:px-5">
+    <div className="relative overflow-hidden rounded-lg bg-primary-500 px-4 py-4 font-pretendard-regular sm:px-5">
       <div
         className="absolute inset-0 z-0 pointer-events-none"
         style={{ background: resourceGradient }}
@@ -137,8 +119,8 @@ const EgoSkillCard = ({
             </span>
             <span className="inline-flex items-center translate-y-[3px]">
               {[...Array(currentSkill.coinNum)].map((_, index) => {
-                const effectKey = `coin${index + 1}Effect`;
-                const effect = currentSkill[effectKey as keyof Skill] as string;
+                const effectKey = `coin${index + 1}Effect` as keyof EgoSkill;
+                const effect = (currentSkill[effectKey] as string | undefined) ?? "";
                 const effectParts = effect.split("\n");
                 let coinString = "normal_coin";
                 const isUnbreakableCoin = effectParts[0] === "파게 불가 코인";
@@ -207,8 +189,8 @@ const EgoSkillCard = ({
           <KeywordHighlightedFiltered text={currentSkill.normalEffect} keywords={keywords} />
           <div className="mt-1 font-normal">
             {[...Array(currentSkill.coinNum)].map((_, index) => {
-              const effectKey = `coin${index + 1}Effect`;
-              const effect = currentSkill[effectKey as keyof Skill] as string;
+              const effectKey = `coin${index + 1}Effect` as keyof EgoSkill;
+              const effect = (currentSkill[effectKey] as string | undefined) ?? "";
               if (effect.trim() !== "") {
                 const effectParts = effect.split("\n");
                 return (

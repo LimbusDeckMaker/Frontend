@@ -1,15 +1,11 @@
 "use client";
 import React, { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { getNotice } from "../../api/mainApi";
+import { getNotice } from "@/api/mainApi";
+import { MAIN_KEYS } from "@/constants/queryKeys";
+import { QUERY_STALE_TIME, QUERY_GC_TIME } from "@/constants/cacheTime";
+import type { Notice as NoticeItem } from "@/interfaces/main";
 import ModalLayout from "../../ui/ModalLayout";
-
-interface NoticeItem {
-  id: number;
-  title: string;
-  content: string;
-  date: string;
-}
 
 const Notice = () => {
   const [selectedNotice, setSelectedNotice] = useState<NoticeItem | null>(null);
@@ -20,8 +16,10 @@ const Notice = () => {
     isLoading,
     error,
   } = useQuery({
-    queryKey: ["notice"],
+    queryKey: MAIN_KEYS.notice,
     queryFn: getNotice,
+    staleTime: QUERY_STALE_TIME,
+    gcTime: QUERY_GC_TIME,
   });
 
   const handleNoticeClick = (notice: NoticeItem) => {

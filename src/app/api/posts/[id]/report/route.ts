@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
-import { reviewBoardTag } from "@/lib/board-cache";
+import { reviewBoardTag } from "@/lib/boardCache";
 
 type Params = { params: Promise<{ id: string }> };
 

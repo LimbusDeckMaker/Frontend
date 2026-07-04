@@ -2,8 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
-import { reviewBoardTag } from "@/lib/board-cache";
-import { isAdmin } from "@/constants/adminIds";
+import { reviewBoardTag } from "@/lib/boardCache";
+import { isAdmin } from "@/utils/isAdmin";
 
 const MAX_CONTENT_LENGTH = 300;
 

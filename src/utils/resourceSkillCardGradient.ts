@@ -1,13 +1,14 @@
 /** Identity & E.G.O skill cards — resource tint gradient */
-const resourceConfig: { [key: string]: { borderClass: string; hex: string } } = {
-  분노: { borderClass: "border-b-res-red", hex: "#8A3126" },
-  색욕: { borderClass: "border-b-res-orange", hex: "#B3622E" },
-  나태: { borderClass: "border-b-res-yellow", hex: "#E48800" },
-  탐식: { borderClass: "border-b-res-green", hex: "#618129" },
-  우울: { borderClass: "border-b-res-blue", hex: "#316672" },
-  오만: { borderClass: "border-b-res-navy", hex: "#175184" },
-  질투: { borderClass: "border-b-res-purple", hex: "#653E76" },
-};
+const resourceConfig: { [key: string]: { borderClass: string; hex: string } } =
+  {
+    분노: { borderClass: "border-b-res-red", hex: "#8A3126" },
+    색욕: { borderClass: "border-b-res-orange", hex: "#B3622E" },
+    나태: { borderClass: "border-b-res-yellow", hex: "#E48800" },
+    탐식: { borderClass: "border-b-res-green", hex: "#618129" },
+    우울: { borderClass: "border-b-res-blue", hex: "#316672" },
+    오만: { borderClass: "border-b-res-navy", hex: "#175184" },
+    질투: { borderClass: "border-b-res-purple", hex: "#653E76" },
+  };
 
 /** 왼쪽: 자원색 60% 불투명 → 카드 너비 86% 지점에서 0%까지 감소 (이후 투명) */
 export const hexToGradient = (hex: string) => {
