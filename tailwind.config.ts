@@ -2,6 +2,7 @@
 
 import withMT from "@material-tailwind/react/utils/withMT";
 import colors from "tailwindcss/colors";
+import tailwindcssAnimate from "tailwindcss-animate";
 
 module.exports = withMT({
   content: ["./src/**/*.{html,ts,js,jsx,tsx}"],
@@ -88,5 +89,5 @@ module.exports = withMT({
     },
   },
 
-  plugins: [],
+  plugins: [tailwindcssAnimate],
 });

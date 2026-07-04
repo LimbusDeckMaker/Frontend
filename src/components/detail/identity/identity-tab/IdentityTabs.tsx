@@ -1,14 +1,8 @@
 "use client";
 
-import {
-  Tabs,
-  TabsHeader,
-  TabsBody,
-  Tab,
-  TabPanel,
-  Spinner,
-  useTabs,
-} from "@material-tailwind/react";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/ui/Tabs";
+import { motion } from "framer-motion";
+import { Loader2 } from "lucide-react";
 import Image from "next/image";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -34,6 +28,7 @@ const STALE_MS = 24 * 60 * 60 * 1000; // 24시간
 const IdentityTabs = () => {
   const setSynchronization = useSyncStore((state) => state.setSynchronization);
   const [sortOrder, setSortOrder] = useState<SortOrder>("인기순");
+  const [activeTab, setActiveTab] = useState("스킬");
 
   useEffect(() => {
     return () => {
@@ -73,7 +68,7 @@ const IdentityTabs = () => {
   if (isLoading) {
     return (
       <div className="flex justify-center items-center h-96">
-        <Spinner className="w-8 h-8 text-primary-200" />
+        <Loader2 className="w-8 h-8 animate-spin text-primary-200" />
       </div>
     );
   }
@@ -109,7 +104,11 @@ const IdentityTabs = () => {
 
   return (
     <div className="mb-8 overflow-visible">
-      <Tabs value="스킬" orientation="horizontal" className="flex flex-col w-full gap-2 sm:gap-4 overflow-visible">
+      <Tabs
+        value={activeTab}
+        onValueChange={setActiveTab}
+        className="flex flex-col w-full gap-2 sm:gap-4 overflow-visible"
+      >
         <div className="flex flex-col lg:items-start items-center gap-2 mt-4">
           {identityData && (
             <IdentityInfoBox
@@ -138,53 +137,51 @@ const IdentityTabs = () => {
               )}
               <div className="w-full mt-1 sm:mt-0 sm:w-[144px] flex flex-col-reverse sm:flex-1 sm:flex sm:flex-col sm:min-h-0 sm:gap-1 sm:bg-primary-450 sm:items-start">
                 <TabsHeaderRow
+                  active={activeTab}
                   character={identityData?.character}
                   sortOrder={sortOrder}
                   setSortOrder={setSortOrder}
                 />
                 <div
-                  className="sm:flex-1 sm:min-h-0 sm:w-full sm:flex [&>nav]:sm:flex-1 [&>nav]:sm:min-h-0 [&>nav]:sm:w-full [&>nav]:sm:h-full bg-no-repeat bg-left-bottom bg-[length:120px_auto] identity-tab-logo-bg"
+                  className="sm:flex-1 sm:min-h-0 sm:w-full sm:flex bg-no-repeat bg-left-bottom bg-[length:120px_auto] identity-tab-logo-bg"
                   style={
                     {
                       "--identity-logo-bg": `url(/assets/profile/logo/${logoNumber}.webp)`,
                     } as React.CSSProperties
                   }
                 >
-                  <TabsHeader
-                    className="bg-primary-500 bg-opacity-100 mb-4 sm:mb-0 sm:flex-col sm:h-full sm:w-full sm:rounded-tl-lg sm:rounded-bl-lg sm:rounded-tr-none sm:rounded-br-none [&_li]:h-[30px] p-1 px-2"
-                    placeholder={"TabsHeader"}
-                    indicatorProps={{
-                      className: "bg-primary-300 shadow-none rounded-md",
-                    }}
-                  >
+                  <TabsList className="bg-primary-500 mb-4 sm:mb-0 sm:flex-col sm:flex-1 sm:min-h-0 sm:h-full sm:w-full sm:rounded-tl-lg sm:rounded-bl-lg sm:rounded-tr-none sm:rounded-br-none p-1 px-2 w-full">
                     {menu.map((value) => (
-                      <Tab
+                      <TabsTrigger
                         key={value}
                         value={value}
-                        placeholder={"Tab"}
-                        className="text-primary-100 sm:mt-1 font-sans font-bold text-[14px] p-0 md:p-1"
+                        className="relative h-[30px] flex-1 sm:flex-none sm:w-full text-primary-100 sm:mt-1 font-sans font-bold text-[14px] p-0 md:p-1"
                       >
-                        {value}
-                      </Tab>
+                        {activeTab === value && (
+                          <motion.span
+                            layoutId="identity-tab-indicator"
+                            className="absolute inset-0 rounded-md bg-primary-300"
+                            transition={{
+                              type: "spring",
+                              stiffness: 500,
+                              damping: 40,
+                            }}
+                          />
+                        )}
+                        <span className="relative z-10">{value}</span>
+                      </TabsTrigger>
                     ))}
-                  </TabsHeader>
+                  </TabsList>
                 </div>
               </div>
             </div>
-            <TabsBodyWithKey
-              placeholder={"TabsBody"}
-              className="w-full min-w-0 flex-1 order-2 sm:rounded-r-lg bg-primary-500 overflow-hidden pt-[10px] pr-2 pb-[10px] pl-0"
-              animate={{
-                initial: { y: 0, x: 0 },
-                mount: { y: 0, x: 0 },
-                unmount: { y: 50, x: 0 },
-              }}
-            >
+            <div className="w-full min-w-0 flex-1 order-2 sm:rounded-r-lg bg-primary-500 overflow-hidden pt-[10px] pr-2 pb-[10px] pl-0">
               {menu.map((value) => (
-                <TabPanel
+                <TabsContent
                   key={value}
                   value={value}
-                  className="text-white font-bold p-0 w-full min-w-0 flex flex-col gap-0"
+                  forceMount
+                  className="text-white font-bold p-0 w-full min-w-0 flex flex-col gap-0 data-[state=inactive]:hidden data-[state=active]:animate-in data-[state=active]:fade-in-0 data-[state=active]:slide-in-from-bottom-2 duration-200"
                 >
                   <div className="">
                     {value === "스킬" && (
@@ -227,9 +224,9 @@ const IdentityTabs = () => {
                   />
                 )} */}
                   </div>
-                </TabPanel>
+                </TabsContent>
               ))}
-            </TabsBodyWithKey>
+            </div>
           </div>
         </div>
       </Tabs>
@@ -238,22 +235,6 @@ const IdentityTabs = () => {
 };
 
 const menu = ["스킬", "패시브", "키워드", "유저 평가"]; // 인격사용법 - 일단 숨김
-
-/**
- * TabsBody에 key(=활성 탭)를 주입해 탭 전환마다 깔끔하게 리마운트한다.
- * 0.5초 전환 애니메이션 중 패널이 겹치며 생기는 "빠른 탭 전환 꼬임"을 방지한다.
- */
-const TabsBodyWithKey = ({
-  children,
-  ...props
-}: React.ComponentProps<typeof TabsBody>) => {
-  const { state } = useTabs();
-  return (
-    <TabsBody key={state.active} {...props}>
-      {children}
-    </TabsBody>
-  );
-};
 
 const LeftColumnLogo = ({ character }: { character: string }) => {
   const sinnerIdx = sinnersData.findIndex((s) => s.name === character);
@@ -274,17 +255,16 @@ const LeftColumnLogo = ({ character }: { character: string }) => {
 };
 
 const TabsHeaderRow = ({
+  active,
   character,
   sortOrder,
   setSortOrder,
 }: {
+  active: string;
   character?: string;
   sortOrder: SortOrder;
   setSortOrder: (order: SortOrder) => void;
 }) => {
-  const { state } = useTabs();
-  const active = state.active as string;
-
   const showSync =
     active === "스킬" || active === "패시브" || active === "키워드";
   const showSort = active === "유저 평가";

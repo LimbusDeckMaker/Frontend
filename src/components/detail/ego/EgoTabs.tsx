@@ -1,22 +1,11 @@
 "use client";
 
-import {
-  Tabs,
-  TabsHeader,
-  TabsBody,
-  Tab,
-  TabPanel,
-  Spinner,
-  useTabs,
-} from "@material-tailwind/react";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/ui/Tabs";
+import { motion } from "framer-motion";
+import { Loader2 } from "lucide-react";
 import Image from "next/image";
 import { useParams } from "next/navigation";
-import {
-  useEffect,
-  useState,
-  type CSSProperties,
-  type ComponentProps,
-} from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getEgoDetail } from "@/api/detailApi";
 import EgoInfoBox from "@/components/detail/ego/EgoInfoBox";
@@ -42,6 +31,7 @@ const menu = ["스킬", "패시브", "키워드", "유저 평가"] as const;
 const EgoTabs = () => {
   const setSynchronization = useSyncStore((state) => state.setSynchronization);
   const [sortOrder, setSortOrder] = useState<SortOrder>("인기순");
+  const [activeTab, setActiveTab] = useState<string>(menu[0]);
 
   useEffect(() => {
     return () => {
@@ -84,7 +74,7 @@ const EgoTabs = () => {
   if (isLoading) {
     return (
       <div className="flex h-96 items-center justify-center">
-        <Spinner className="h-8 w-8 text-primary-200" />
+        <Loader2 className="h-8 w-8 animate-spin text-primary-200" />
       </div>
     );
   }
@@ -118,8 +108,8 @@ const EgoTabs = () => {
   return (
     <div className="mb-8 overflow-visible">
       <Tabs
-        value={menu[0]}
-        orientation="horizontal"
+        value={activeTab}
+        onValueChange={setActiveTab}
         className="flex w-full flex-col gap-2 overflow-visible sm:gap-4"
       >
         <div className="mt-4 flex flex-col items-center gap-2 lg:items-start">
@@ -144,54 +134,52 @@ const EgoTabs = () => {
               )}
               <div className="mt-1 flex w-full flex-col-reverse sm:mt-0 sm:flex sm:min-h-0 sm:w-[144px] sm:flex-1 sm:flex-col sm:items-start sm:gap-1 sm:bg-primary-450">
                 <EgoTabsHeaderRow
+                  active={activeTab}
                   character={egoData.character}
                   sortOrder={sortOrder}
                   setSortOrder={setSortOrder}
                   syncCount={syncCount}
                 />
                 <div
-                  className="identity-tab-logo-bg bg-[length:120px_auto] bg-left-bottom bg-no-repeat sm:flex sm:min-h-0 sm:w-full sm:flex-1 [&>nav]:sm:h-full [&>nav]:sm:min-h-0 [&>nav]:sm:w-full [&>nav]:sm:flex-1"
+                  className="identity-tab-logo-bg bg-[length:120px_auto] bg-left-bottom bg-no-repeat sm:flex sm:min-h-0 sm:w-full sm:flex-1"
                   style={
                     {
                       "--identity-logo-bg": `url(/assets/profile/logo/${logoNumber}.webp)`,
                     } as CSSProperties
                   }
                 >
-                  <TabsHeader
-                    className="mb-4 bg-primary-500 bg-opacity-100 p-1 px-2 sm:mb-0 sm:h-full sm:w-full sm:flex-col sm:rounded-bl-lg sm:rounded-br-none sm:rounded-tl-lg sm:rounded-tr-none [&_li]:h-[30px]"
-                    placeholder={"TabsHeader"}
-                    indicatorProps={{
-                      className: "bg-primary-300 shadow-none rounded-md",
-                    }}
-                  >
+                  <TabsList className="mb-4 w-full bg-primary-500 p-1 px-2 sm:mb-0 sm:h-full sm:min-h-0 sm:w-full sm:flex-1 sm:flex-col sm:rounded-bl-lg sm:rounded-br-none sm:rounded-tl-lg sm:rounded-tr-none">
                     {menu.map((value) => (
-                      <Tab
+                      <TabsTrigger
                         key={value}
                         value={value}
-                        placeholder={"Tab"}
-                        className="p-0 font-sans text-[14px] font-bold text-primary-100 sm:mt-1 md:p-1"
+                        className="relative h-[30px] flex-1 p-0 font-sans text-[14px] font-bold text-primary-100 sm:mt-1 sm:w-full sm:flex-none md:p-1"
                       >
-                        {value}
-                      </Tab>
+                        {activeTab === value && (
+                          <motion.span
+                            layoutId="ego-tab-indicator"
+                            className="absolute inset-0 rounded-md bg-primary-300"
+                            transition={{
+                              type: "spring",
+                              stiffness: 500,
+                              damping: 40,
+                            }}
+                          />
+                        )}
+                        <span className="relative z-10">{value}</span>
+                      </TabsTrigger>
                     ))}
-                  </TabsHeader>
+                  </TabsList>
                 </div>
               </div>
             </div>
-            <TabsBodyWithKey
-              placeholder={"TabsBody"}
-              className="order-2 w-full min-w-0 flex-1 overflow-hidden bg-primary-500 pb-[10px] pl-0 pr-2 pt-[10px] sm:rounded-r-lg"
-              animate={{
-                initial: { y: 0, x: 0 },
-                mount: { y: 0, x: 0 },
-                unmount: { y: 50, x: 0 },
-              }}
-            >
+            <div className="order-2 w-full min-w-0 flex-1 overflow-hidden bg-primary-500 pb-[10px] pl-0 pr-2 pt-[10px] sm:rounded-r-lg">
               {menu.map((value) => (
-                <TabPanel
+                <TabsContent
                   key={value}
                   value={value}
-                  className="flex w-full min-w-0 flex-col gap-0 p-0 font-bold text-white"
+                  forceMount
+                  className="flex w-full min-w-0 flex-col gap-0 p-0 font-bold text-white duration-200 data-[state=active]:animate-in data-[state=active]:fade-in-0 data-[state=active]:slide-in-from-bottom-2 data-[state=inactive]:hidden"
                 >
                   <div className="">
                     {value === menu[0] &&
@@ -228,25 +216,13 @@ const EgoTabs = () => {
                       />
                     )}
                   </div>
-                </TabPanel>
+                </TabsContent>
               ))}
-            </TabsBodyWithKey>
+            </div>
           </div>
         </div>
       </Tabs>
     </div>
-  );
-};
-
-const TabsBodyWithKey = ({
-  children,
-  ...props
-}: ComponentProps<typeof TabsBody>) => {
-  const { state } = useTabs();
-  return (
-    <TabsBody key={state.active} {...props}>
-      {children}
-    </TabsBody>
   );
 };
 
@@ -269,19 +245,18 @@ const LeftColumnLogo = ({ character }: { character: string }) => {
 };
 
 const EgoTabsHeaderRow = ({
+  active,
   character,
   sortOrder,
   setSortOrder,
   syncCount,
 }: {
+  active: string;
   character?: string;
   sortOrder: SortOrder;
   setSortOrder: (order: SortOrder) => void;
   syncCount: number;
 }) => {
-  const { state } = useTabs();
-  const active = state.active as string;
-
   const showSort = active === menu[3];
   const showSync = !showSort;
   const showRow = showSync || showSort;
