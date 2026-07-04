@@ -50,7 +50,7 @@ function EgoDetailCircularArt({
             sizes="(max-width: 1024px) 45vw, min(70vw, 640px)"
             quality={quality}
             priority={priority}
-            className="object-cover object-center scale-[1.15]"
+            className="scale-[1.15] object-cover object-center"
           />
         </div>
       </div>
@@ -105,8 +105,8 @@ const EgoInfoBox = ({
   };
 
   return (
-    <div className="bg-primary-500 text-white w-full rounded-md">
-      <div className="w-full h-auto px-1 lg:px-0 gap-2 flex flex-col items-center relative">
+    <div className="w-full rounded-md bg-primary-500 text-white">
+      <div className="relative flex h-auto w-full flex-col items-center gap-2 px-1 lg:px-0">
         <div className="w-full p-3 lg:p-0">
           <div className="flex w-full flex-row items-stretch gap-4 lg:hidden">
             <div className="flex w-[40%] min-w-0 shrink-0 flex-col">
@@ -136,7 +136,8 @@ const EgoInfoBox = ({
                   <span className="text-primary-100">시즌 </span>: {season}
                 </p>
                 <p className="break-words">
-                  <span className="text-primary-100">출시시기 </span>: {releaseDate}
+                  <span className="text-primary-100">출시시기 </span>:{" "}
+                  {releaseDate}
                 </p>
               </div>
             </div>
@@ -152,11 +153,11 @@ const EgoInfoBox = ({
                   loading="lazy"
                   style={{ width: "auto" }}
                 />
-                <div className="mt-1 flex min-w-0 w-full flex-col gap-0">
-                  <p className="w-full text-start break-words text-xl font-bold leading-tight font-sans text-primary-100 md:text-2xl lg:font-sansBold">
+                <div className="mt-1 flex w-full min-w-0 flex-col gap-0">
+                  <p className="w-full break-words text-start font-sans text-xl font-bold leading-tight text-primary-100 md:text-2xl lg:font-sansBold">
                     {name}
                   </p>
-                  <p className="text-xl font-bold leading-tight font-sans text-primary-100 md:text-2xl lg:font-sansBold">
+                  <p className="font-sans text-xl font-bold leading-tight text-primary-100 md:text-2xl lg:font-sansBold">
                     {character}
                   </p>
                 </div>
@@ -176,7 +177,7 @@ const EgoInfoBox = ({
           </div>
 
           <div className="hidden lg:flex lg:w-full lg:flex-row lg:items-stretch lg:gap-0">
-            <div className="relative min-w-0 w-[70%] overflow-hidden rounded-l-md">
+            <div className="relative w-[70%] min-w-0 overflow-hidden rounded-l-md">
               <button
                 type="button"
                 onClick={() => setProfileModalOpen(true)}
@@ -192,7 +193,7 @@ const EgoInfoBox = ({
                 />
               </button>
               <div
-                className="absolute bottom-0 left-0 z-10 flex w-fit max-w-full overflow-hidden flex-row flex-wrap items-center gap-1.5 rounded-tr-md bg-primary-500 p-1.5 sm:gap-2 sm:p-2 md:gap-2 md:p-2.5 lg:gap-2.5 lg:p-3"
+                className="absolute bottom-0 left-0 z-10 flex w-fit max-w-full flex-row flex-wrap items-center gap-1.5 overflow-hidden rounded-tr-md bg-primary-500 p-1.5 sm:gap-2 sm:p-2 md:gap-2 md:p-2.5 lg:gap-2.5 lg:p-3"
                 role="group"
                 aria-label="침식 및 크게보기"
               >
@@ -219,7 +220,7 @@ const EgoInfoBox = ({
                 </button>
               </div>
             </div>
-            <div className="flex min-w-0 w-[30%] flex-none flex-col gap-2 pl-5 pr-5 pt-8 pb-8">
+            <div className="flex w-[30%] min-w-0 flex-none flex-col gap-2 pb-8 pl-5 pr-5 pt-8">
               <Image
                 src={`/assets/common/${grade}.webp`}
                 alt="grade"
@@ -230,11 +231,11 @@ const EgoInfoBox = ({
                 loading="lazy"
                 style={{ width: "auto" }}
               />
-              <div className="mt-1 flex min-w-0 w-full flex-col gap-0">
-                <p className="w-full text-start break-words text-xl font-bold leading-tight font-sans text-primary-100 md:text-2xl lg:font-sansBold">
+              <div className="mt-1 flex w-full min-w-0 flex-col gap-0">
+                <p className="w-full break-words text-start font-sans text-xl font-bold leading-tight text-primary-100 md:text-2xl lg:font-sansBold">
                   {name}
                 </p>
-                <p className="text-xl font-bold leading-tight font-sans text-primary-100 md:text-2xl lg:font-sansBold">
+                <p className="font-sans text-xl font-bold leading-tight text-primary-100 md:text-2xl lg:font-sansBold">
                   {character}
                 </p>
               </div>
@@ -254,7 +255,7 @@ const EgoInfoBox = ({
 
       {profileModalOpen ? (
         <div
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 bg-black/80"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/80 p-4"
           role="dialog"
           aria-modal="true"
           aria-label="Ego art"
@@ -270,7 +271,7 @@ const EgoInfoBox = ({
                 variant="modal"
                 src={boxImageSrc}
                 alt=""
-                className="h-[min(78vh,92vw)] w-[min(78vh,92vw)] max-w-[40rem]"
+                className="h-[min(78vh,92vw)] w-[min(78vh,92vw)]"
                 quality={100}
                 priority
               />
@@ -289,7 +290,6 @@ const EgoInfoBox = ({
                 className="flex h-12 w-20 shrink-0 items-center justify-center rounded-md bg-primary-300 font-sansBold text-xl text-white"
               >
                 닫기
-
               </button>
             </div>
           </div>
