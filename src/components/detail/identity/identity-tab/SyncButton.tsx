@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { useSyncStore } from "@/zustand/useSyncStore";
 import { cn } from "@/lib/utils";
@@ -27,14 +28,60 @@ const SyncButton = ({ character, syncCount = 2 }: SyncButtonProps) => {
 
   const hasV = levels >= 3;
 
+  // 무한 캐러셀 트랙: [V클론, III..V, III클론]. trackPos 1..levels가 실제 단계.
+  const slots = levels + 2;
+  const trackLabels = [
+    SYNC_LABELS[levels - 1],
+    ...SYNC_LABELS.slice(0, levels),
+    SYNC_LABELS[0],
+  ];
+  const [trackPos, setTrackPos] = useState(current + 1);
+  const [isAnimated, setIsAnimated] = useState(true);
+  const isWrapping = trackPos === 0 || trackPos === levels + 1;
+
+  // 외부에서 동기화 단계가 바뀐 경우 렌더 중 트랙 위치 보정
+  const [prevCurrent, setPrevCurrent] = useState(current);
+  if (prevCurrent !== current) {
+    setPrevCurrent(current);
+    const real =
+      trackPos === 0 ? levels - 1 : trackPos === levels + 1 ? 0 : trackPos - 1;
+    if (real !== current) {
+      setTrackPos(current + 1);
+    }
+  }
+
+  useEffect(() => {
+    if (isAnimated) return;
+    // 클론 → 실제 위치로 스냅한 뒤 다음 프레임에 트랜지션 복원
+    const id = requestAnimationFrame(() =>
+      requestAnimationFrame(() => setIsAnimated(true))
+    );
+    return () => cancelAnimationFrame(id);
+  }, [isAnimated]);
+
   const handlePrev = () => {
-    const next = current <= 0 ? levels - 1 : current - 1;
-    setSynchronization(next);
+    if (isWrapping) return;
+    setTrackPos((pos) => pos - 1);
+    setSynchronization(current <= 0 ? levels - 1 : current - 1);
   };
 
   const handleNext = () => {
-    const next = current >= levels - 1 ? 0 : current + 1;
-    setSynchronization(next);
+    if (isWrapping) return;
+    setTrackPos((pos) => pos + 1);
+    setSynchronization(current >= levels - 1 ? 0 : current + 1);
+  };
+
+  const handleTrackTransitionEnd = (
+    e: React.TransitionEvent<HTMLDivElement>
+  ) => {
+    if (e.target !== e.currentTarget || e.propertyName !== "transform") return;
+    if (trackPos === 0) {
+      setIsAnimated(false);
+      setTrackPos(levels);
+    } else if (trackPos === levels + 1) {
+      setIsAnimated(false);
+      setTrackPos(1);
+    }
   };
 
   const handleSelect = (index: number) => {
@@ -74,17 +121,24 @@ const SyncButton = ({ character, syncCount = 2 }: SyncButtonProps) => {
 
           <div className="relative h-8 w-8 overflow-hidden rounded bg-primary-300 sm:h-8 sm:w-8">
             <div
-              className="flex h-full transition-transform duration-300 ease-out"
+              className={cn(
+                "flex h-full ease-out",
+                isAnimated && "transition-transform duration-300"
+              )}
               style={{
-                width: `${levels * 100}%`,
-                transform: `translateX(-${current * (100 / levels)}%)`,
+                width: `${slots * 100}%`,
+                transform: `translateX(-${trackPos * (100 / slots)}%)`,
               }}
+              onTransitionEnd={handleTrackTransitionEnd}
             >
-              {SYNC_LABELS.slice(0, levels).map((label) => (
+              {trackLabels.map((label, index) => (
                 <div
-                  key={label}
-                  className="flex h-full shrink-0 items-center justify-center text-xs font-bold text-primary-100 sm:text-sm"
-                  style={{ width: `${100 / levels}%` }}
+                  key={`${label}-${index}`}
+                  className={cn(
+                    "flex h-full shrink-0 items-center justify-center text-xs font-bold text-primary-100 sm:text-sm",
+                    label === "V" && "[text-shadow:0_0_4px_#FF0000]"
+                  )}
+                  style={{ width: `${100 / slots}%` }}
                 >
                   {label}
                 </div>
