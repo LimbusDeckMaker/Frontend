@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import KeywordHighlightedFiltered from "../KeywordHighlightedFiltered";
 import Image from "next/image";
 import useGetEngName from "@/hooks/useGetEngName";
@@ -69,27 +69,21 @@ const IdentitySkillCard = ({
 
   const getEngName = useGetEngName();
 
-  if (!currentSkill) return null;
-
-  const typeEngName = getEngName(currentSkill.type);
-
-  const mappedGradient = resourceGradientMap[currentSkill.resource];
-  const resourceGradient = mappedGradient ?? gray700Gradient;
-  const cardBgClass = mappedGradient ? "" : "bg-gray-700";
-
-  const imageSkillSeq = currentSkill.skillSeq;
+  const imageSkillSeq = currentSkill?.skillSeq;
 
   const skillImageCandidates = useMemo(
     () =>
-      getSkillImagePathCandidates(
-        referenceImageUrl,
-        characterNameEn,
-        identityNameEn,
-        imageSkillSeq,
-        synchronization,
-        skillDuplicateRank,
-        skillDuplicateCount
-      ),
+      imageSkillSeq === undefined
+        ? null
+        : getSkillImagePathCandidates(
+            referenceImageUrl,
+            characterNameEn,
+            identityNameEn,
+            imageSkillSeq,
+            synchronization,
+            skillDuplicateRank,
+            skillDuplicateCount
+          ),
     [
       referenceImageUrl,
       characterNameEn,
@@ -103,16 +97,26 @@ const IdentitySkillCard = ({
 
   const [candidateIdx, setCandidateIdx] = useState(0);
   const [skillImageVisible, setSkillImageVisible] = useState(true);
-  const skillImagePath = skillImageCandidates?.[candidateIdx] ?? null;
-
-  useEffect(() => {
+  /** 후보 목록이 바뀌면 렌더 중 상태 재조정 — effect 없이 첫 후보부터 다시 시도 */
+  const [prevCandidates, setPrevCandidates] = useState(skillImageCandidates);
+  if (prevCandidates !== skillImageCandidates) {
+    setPrevCandidates(skillImageCandidates);
     setCandidateIdx(0);
     setSkillImageVisible(true);
-  }, [skillImageCandidates]);
+  }
+  const skillImagePath = skillImageCandidates?.[candidateIdx] ?? null;
+
+  if (!currentSkill) return null;
+
+  const typeEngName = getEngName(currentSkill.type);
+
+  const mappedGradient = resourceGradientMap[currentSkill.resource];
+  const resourceGradient = mappedGradient ?? gray700Gradient;
+  const cardBgClass = mappedGradient ? "" : "bg-gray-800";
 
   return (
     <div
-      className={`relative overflow-hidden rounded-lg ${cardBgClass} px-4 py-4 font-pretendard-regular sm:px-5`}
+      className={`relative overflow-hidden rounded-lg ${cardBgClass} font-pretendard-regular px-4 py-4 sm:px-5`}
     >
       {/* 자원색 그라데이션 레이어 — resource 있을 때만 오버레이 */}
       {resourceGradient && (
@@ -304,7 +308,7 @@ const IdentitySkillCard = ({
         </div>
 
         {currentSkill.playableDescription && (
-          <div className="mt-2 font-pretendard-regular text-xs text-primary-200 sm:text-sm">
+          <div className="font-pretendard-regular mt-2 text-xs text-primary-200 sm:text-sm">
             {currentSkill.playableDescription}
           </div>
         )}
