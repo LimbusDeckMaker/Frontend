@@ -27,7 +27,9 @@ const SinnerTypeSection = ({
   onSinnerAll,
 }: SinnerTypeSectionProps) => {
   const [isFolded, setIsFolded] = useState(false);
+  const [imgError, setImgError] = useState(false);
   const sinnerIdx = sinnersData.findIndex((s) => s.name === sinnerType) + 1;
+  const hasLogo = sinnerIdx > 0 && !imgError;
   const sinnerIdentities = identities.filter(
     (identity) => identity.character === sinnerType
   );
@@ -43,16 +45,23 @@ const SinnerTypeSection = ({
   return (
     <div className="my-2 rounded-md overflow-hidden">
       <span className="flex px-2 items-center justify-between bg-primary-400">
-        <div className="flex gap-2">
-          <Image
-            src={`/assets/profile/logo/${sinnerIdx}.webp`}
-            alt={sinnerType}
-            className="block w-6 h-6 rounded-full"
-            width={64}
-            height={64}
-            quality={10}
-            loading="lazy"
-          />
+        <div className="flex gap-2 items-center">
+          {hasLogo ? (
+            <Image
+              src={`/assets/profile/logo/${sinnerIdx}.webp`}
+              alt={sinnerType}
+              className="block w-6 h-6 rounded-full"
+              width={64}
+              height={64}
+              quality={10}
+              loading="lazy"
+              onError={() => setImgError(true)}
+            />
+          ) : (
+            <span className="text-primary-100 text-[10px] whitespace-nowrap">
+              이미지 준비중
+            </span>
+          )}
           <h3 className="text-primary-100">{sinnerType}</h3>
         </div>
 
