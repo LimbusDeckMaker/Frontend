@@ -29,20 +29,20 @@ const MainCarousel = () => {
       ] as const)
     : ([
         {
-          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Rodion/Identities/The%20House%20of%20Spiders%20The%20Thumb%20Nursefather/10916_gacksung.webp`,
+          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Gregor/Identities/Dawn_Office_Rep/11216_gacksung.webp`,
           spanText: "",
           headingText:
-            "걸리적거리니까, 비켜. 쯧. 이래서 [전쟁]도 안 겪어본 것들은…",
-          realeasedText: "거미집 검지 아비 로쟈 추가",
-          linkPath: "/identity/196",
+            "나 때는… 이렇게 향긋한 [쌍화차] 냄새는 꿈도 꾸질 못 했지.",
+          realeasedText: "새벽 사무소 대표 그레고르 추가",
+          linkPath: "/identity/198",
           linkText: "인격 정보 바로가기",
         },
         {
-          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Heathcliff/Identities/The_House_of_Spiders_The_Thumb_Apprentice/10716_gacksung.webp`,
+          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Faust/Identities/Dawn_Office_Fixe/10216_gacksung.webp`,
           spanText: "",
-          headingText: "일대일 결투에선, [팔레르모]를 익힌 제가 유리합니다.",
-          realeasedText: "거미집 검지 제자 히스클리프 추가",
-          linkPath: "/identity/195",
+          headingText: "[홈 파티]는 못 하게 되겠군요.",
+          realeasedText: "새벽 사무소 해결사 파우스트 추가",
+          linkPath: "/identity/197",
           linkText: "인격 정보 바로가기",
         },
       ] as const);

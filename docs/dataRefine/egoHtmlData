@@ -1,112 +1,103 @@
-====# 착영휘도[着影揮刀] #==== [include(틀:Limbus Company/E.G.O, EGO=착영휘도,
-수감자=뫼르소, 죄악=오만, 오만=, 획득대사=망월참항! 숨을 거두리라!,
-환상체=그슨대, HE=, 시즌=7 [이벤트], 출시시기=2026.06.11, 티켓인사말="그림자
-없는 햇살은 없으니\, 이 [그늘] 또한 기꺼이 받아낼 뿐.", 티켓인사말틀높이=45,
-획득방법=이벤트 추출 (시즌 7) / 뫼르소 특정 추출 (시즌 8 이후) / 자아 파편 400
-교환 (시즌 7 (2026.08.18 이후)\, 시즌 9 이후), 획득방법틀높이=55, 분노내성보통=,
-색욕내성견딤=, 나태내성취약=, 탐식내성보통=, 우울내성취약=, 오만내성내성=,
-질투내성보통=, 스킬이미지지정=, 각성스킬공격유형=참격, 각성스킬코인2=,
-각성스킬스킬위력=12, 각성스킬코인위력=+4, 각성스킬공격가중치=1,
-각성스킬코인효과=전투에서 처음 사용 시 정신력 소모량 15 감소 <br />- 검계
-우두머리 뫼르소면\, 필요한 E.G.O 자원이 분노 1\, 오만 1\, 질투 1 감소
-<br />자신의 <span style="color: Yellow">호흡</span> 4당\, 합 위력 +1\, 피해량
-+6% (각각 최대 8\, 30%) <br />이번 전투에서
-<span style="color: Yellow">추모주</span>를 얻었으면\, 메인 타겟에게 가하는
-피해량 +100% <br />- 검계 우두머리 뫼르소면\, 해당 효과가 피해량 +200%로 적용
-<br /><span style="color: LightGreen">[공격 시작 전]</span> (최대 공명 수/2)만큼
-공격 가중치 증가 (최대 2\, 소수점 버림) <br /><span style="color: LightGreen"
-  >[공격 시작 전]</span
->
-편성 순서가 가장 빠른 아군 (3 + 최대 공명 수)명의
-<span style="color: Yellow">호흡</span> 횟수 4 증가 <br /><span
-  style="color: LightGreen"
-  >[공격 종료시]</span
->
-자신을 제외한 정신력이 가장 낮은 검계 소속 인격 4명의 정신력 10 회복 <br /><span
-  style="color: LightGreen"
-  >[공격 종료시]</span
->
-다음 턴에 <span style="color: Yellow">추모주</span> 4 얻음,
-각성스킬코인1효과=<span style="color: LightGreen">[적중시]</span>
-<span style="color: Red">출혈</span> 4 부여, 각성스킬코인2효과=<span
-  style="color: LightGreen"
-  >[적중시]</span
->
-<span style="color: Red">출혈</span> 횟수 2 증가, 침식스킬공격유형=참격,
-침식스킬코인4=, 침식스킬파괴불가코인1=, 침식스킬파괴불가코인2=,
-침식스킬파괴불가코인3=, 침식스킬파괴불가코인4=, 침식스킬스킬위력=13,
-침식스킬코인위력=-2, 침식스킬공격가중치=3, 침식스킬코인효과=<span
-  style="color: Red"
-  >[피아식별불가]</span
-><br />무작위 대상 공격 <br />자신의
-<span style="color: Yellow">호흡</span> 4당\, 합 위력 +2\, 피해량 +6% (각각 최대
-16\, 30%) <br />이번 전투에서 <span style="color: Yellow">추모주</span>를
-얻었으면\, 메인 타겟에게 가하는 피해량 +100% <br />- 검계 우두머리 뫼르소면\,
-해당 효과가 피해량 +200%로 적용 <br /><span style="color: LightGreen"
-  >[공격 시작 전]</span
->
-파괴된 코인 수당 기본 위력 -2 (최대 -8) <br /><span style="color: LightGreen"
-  >[공격 시작 전]</span
->
-모든 적과 아군이 <span style="color: Yellow">호흡</span> 횟수 4\,
-<span style="color: Yellow">피해량 증가</span> 1\,
-<span style="color: Red">참격 취약</span> 1 얻음 <br /><span
-  style="color: LightGreen"
-  >[공격 종료시]</span
->
-자신을 제외한 정신력이 가장 낮은 검계 소속 인격 4명의 정신력 10 회복 <br /><span
-  style="color: LightGreen"
-  >[공격 종료시]</span
->
-다음 턴에 <span style="color: Yellow">추모주</span> 4 얻음,
-침식스킬코인1효과=<span style="color: brown">파괴 불가 코인</span> <br /><span
-  style="color: LightGreen"
-  >[크리티컬 적중 시]</span
->
-마지막 코인의 최종 위력 +2 <br /><span style="color: LightGreen">[적중시]</span>
-<span style="color: Red">출혈</span> 1 부여, 침식스킬코인2효과=<span
-  style="color: brown"
-  >파괴 불가 코인</span
->
-<br /><span style="color: LightGreen">[크리티컬 적중 시]</span> 마지막 코인의
-최종 위력 +2 <br /><span style="color: LightGreen">[적중시]</span>
-<span style="color: Red">출혈</span> 1 부여, 침식스킬코인3효과=<span
-  style="color: brown"
-  >파괴 불가 코인</span
->
-<br /><span style="color: LightGreen">[크리티컬 적중 시]</span> 마지막 코인의
-최종 위력 +2 <br /><span style="color: LightGreen">[적중시]</span>
-<span style="color: Red">출혈</span> 1 부여, 침식스킬코인4효과=<span
-  style="color: brown"
-  >파괴 불가 코인</span
->
-<br /><span style="color: LightGreen">[적중시]</span>
-<span style="color: Red">출혈</span> 횟수 2 증가, 패시브이름=칼끝에 맺힌 술방울,
-패시브설명=<span style="color: LightGreen"
-  >[검계 우두머리 뫼르소 전용 상시 효과]</span
->
-<br />기본 스킬의 공격 적중 시\, 대상에게 <span style="color: Red">출혈</span> 2
-부여 (스킬당 1회) <br /><br />이 인격은 <span style="color: Red">출혈</span>\,
-<span style="color: Yellow">호흡</span>을 부여하는 인격으로 취급됨 <br />- 이
-효과로 인해서 기본 스킬이 <span style="color: Red">출혈</span>과
-<span style="color: Yellow">호흡</span>을 부여하는 스킬로 취급됨
-<br /><br /><span style="color: LightGreen">[사용 효과]</span> <br />아군 사망시
-다음 턴에 <span style="color: Yellow">추모주</span> 1 얻음 <br />- 사망한 아군이
-검계 소속이면\, 대신 <span style="color: Yellow">추모주</span> 2 얻음
-<br /><br />턴 시작 시 자신에게 <span style="color: Yellow">추모주</span>가
-있으면\, <span style="color: Yellow">원한</span> 상태가 됨 <br />- 검계 우두머리
-뫼르소면\, 위 효과 발동시 <span style="color: Yellow">한 서린 검집</span>을 얻음
-<br /><br />턴 시작 시 <span style="color: Yellow">추모주</span>가 없으면\,
-자신의 <span style="color: Yellow">원한</span>\,
-<span style="color: Yellow">맺혀가는 응어리</span>\,
-<span style="color: Yellow">한 서린 검집</span> 소멸함 <br /><br /><span
-  style="color: Yellow"
-  >추모주</span
->가 있을 때 체력이 0이 되는 피해를 받으면\, 자신의 체력을 최대 체력의 (<span
-  style="color: Yellow"
-  >추모주</span
->
-× 25)%만큼 회복하고 <span style="color: Yellow">추모주</span> 소멸함 (인격
-패시브 우선 발동) <br />- 흐트러짐 상태면\, 흐트러짐 해제 (강제 흐트러짐 제외),
-공격레벨=63(+3) / 64(+4), 분노코스트=, 분노코스트자원=1, 오만코스트=,
-오만코스트자원=4, 질투코스트=, 질투코스트자원=1, )]
+====# 엄숙한 애도 #====
+||<-5><tablealign=center><tablewidth=700><tablebordercolor=#3a3><tablebgcolor=#fff,#1f2023><bgcolor=#000> [[Limbus Company|[[파일:logo_Limbus.png|width=130]]]][br]'''[[Limbus Company|{{{#3a3 Limbus Company}}}]]{{{#3a3 의}}} [[Limbus Company/이벤트/발푸르기스의 밤|{{{#3a3 발푸르기스의 밤}}}]] {{{#3a3 한정 E.G.O}}}''' ||
+||<bgcolor=#000><width=20%> '''[[Limbus Company/이벤트/발푸르기스의 밤#s-2.8|{{{#3a3 제8회[br]호박색 어스름의 시련}}}]]''' ||<|4><bgcolor=#222><width=4%><nopad> [[파일:림버스_화살표.png|width=95%]] ||<bgcolor=#000><width=20%> [[Limbus Company/이벤트/발푸르기스의 밤#s-2.9|'''{{{#3a3 제9회[br]새벽녘의 해결사}}}''']] ||<|4><bgcolor=#222><width=4%><nopad> [[파일:림버스_화살표.png|width=95%]]||<bgcolor=#000><width=20%> '''[[Limbus Company/이벤트/발푸르기스의 밤#s-2.10|{{{#3a3 제10회[br]???}}}]]''' ||
+||<bgcolor=#000><nopad> [[싱클레어(Project Moon 세계관)/인게임 정보#하모니|[[파일:싱클레어_하모니_확대_1000x1000.webp|width=100%]]]] ||<bgcolor=#000><nopad> [[#엄숙한 애도|[[파일:림버스_E.G.O_빈 이미지.png|width=100%]]]] ||<bgcolor=#000><nopad> [[|[[파일:림버스_E.G.O_빈 이미지.png|width=100%]]]] ||
+||<bgcolor=#3A2716> '''{{{-2 [[싱클레어(Project Moon 세계관)/인게임 정보#하모니|{{{#FFCC66 [하모니] 싱클레어}}}]]}}}''' ||<bgcolor=#3A2716> '''{{{-2 [[#엄숙한 애도|{{{#FFCC66 [엄숙한 애도] 이상}}}]]}}}''' ||<bgcolor=#3A2716> '''{{{-2 [[|{{{#FFCC66 [???] ???}}}]]}}}''' ||
+[include(틀:Limbus Company/E.G.O,
+EGO=엄숙한 애도,
+수감자=이상,
+티켓인사말=,
+죄악=우울, 우울=,
+
+획득대사=초종. 부고를 전하겠소. 이 처참한 포화\, 호접이 그대를 화장할지니! …그 후로 아무것도 남지 않으리.,
+환상체=죽은 나비들의 장례,
+등급=HE,
+
+시즌=발푸르기스의 밤 Ⅸ,
+출시시기=2026.07.09,
+획득방법=발푸르기스의 밤 기간 내 추출 / 발푸르기스의 밤 기간 내 자아 파편 400 교환 (10회차 이후),
+
+분노내성=보통,
+색욕내성=보통,
+나태내성=견딤,
+탐식내성=취약,
+우울내성=내성,
+오만내성=보통,
+질투내성=취약,
+
+각성스킬공격유형=관통,
+각성스킬스킬위력=6,
+각성스킬코인위력=+3,
+각성스킬공격가중치=3,
+각성스킬코인=5,
+각성스킬파괴불가코인=12345,
+각성스킬코인효과=<span style="color:brown">광역 난사</span>
+<br>이 스킬의 효과로 무작위 <span style="color: Red">나비</span> 부여시 앞면이 나올 확률로 죽은나비를 부여. 부여하지 않은 경우\, 산나비를 부여. (<span style="color: Red">나비</span> 1당 개별 판정)
+<br>메인 타겟의 <span style="color: Red">침잠</span>과 모든 <span style="color: Red">나비</span>의 합 4당\, 합 위력 +1 (최대 4)
+<br><br>로보토미 E.G.O::엄숙한 애도 이상이면\,
+<br>- <span style="color: LightGreen">[공격 시작 전]</span> (우울 공명 수 + 1)만큼 무작위 <span style="color:brown">산나비·죽은나비</span>를 얻음 (최대 7)
+<br>- <span style="color: LightGreen">[공격 종료시]</span> <span style="color:brown">재장전</span>,
+각성스킬코인1효과=<span style="color:brown">파괴 불가 코인</span>
+<br><span style="color: LightGreen">[적중시]</span> 무작위 <span style="color: Red">나비</span> 1 부여
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">침잠</span> 횟수 1 증가,
+각성스킬코인2효과=<span style="color:brown">파괴 불가 코인</span>
+<br><span style="color: LightGreen">[적중시]</span> 무작위 <span style="color: Red">나비</span> 2 부여
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">침잠</span> 횟수 1 증가,
+각성스킬코인3효과=<span style="color:brown">파괴 불가 코인</span>
+<br><span style="color: LightGreen">[적중시]</span> 무작위 <span style="color: Red">나비</span> 2 부여
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">침잠</span> 횟수 1 증가,
+각성스킬코인4효과=<span style="color:brown">파괴 불가 코인</span>
+<br><span style="color: LightGreen">[적중시]</span> 무작위 <span style="color: Red">나비</span> 3 부여
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">침잠</span> 횟수 1 증가
+<br><span style="color: LightGreen">[적중시]</span> 이번 턴과 다음 턴에 <span style="color: Red">우울 취약</span> 1\, <span style="color: Red">우울 내성 약화</span> 1 부여,
+각성스킬코인5효과=<span style="color:brown">파괴 불가 코인</span>
+<br>보유한 <span style="color:brown">산나비·죽은나비</span> 전부 소모
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">침잠</span> 3 부여
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">진동</span> 3 부여
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">나비</span>(산나비) 2 부여
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">나비</span>(죽은나비) 2 부여
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">진동 폭발</span>. <span style="color: Red">진동</span> 횟수 1 감소
+<br><span style="color: LightGreen">[적중시]</span> 대상의 모든 <span style="color: Red">나비</span>만큼 우울 피해
+<br><span style="color: LightGreen">[적중시]</span> 이 코인 최종 피해량의 (이 코인에서 소모한 <span style="color:brown">산나비·죽은나비</span> × 2)%만큼 우울 피해,
+
+침식스킬공격유형=관통,
+침식스킬스킬위력=16,
+침식스킬코인위력=-3,
+침식스킬코인=3,
+침식스킬파괴불가코인=123,
+침식스킬공격가중치=3,
+침식스킬코인효과=<span style="color: Red">[피아식별불가]</span><br>무작위 대상 공격
+<br>메인 타겟의 <span style="color: Red">침잠</span>과 모든 <span style="color: Red">나비</span>의 합 4당\, 합 위력 +1 (최대 4)
+<br><span style="color: LightGreen">[공격 시작 전]</span> (최대 공명 수 / 2)만큼 공격 가중치 증가 (최대 2\, 소수점 버림)
+<br><span style="color: LightGreen">[공격 시작 전]</span> 파괴된 코인 수당 기본 위력 -2 (최대 -6),
+침식스킬코인1효과=<span style="color:brown">파괴 불가 코인</span>
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">나비</span>(산나비) 3 부여,
+침식스킬코인2효과=<span style="color:brown">파괴 불가 코인</span>
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">나비</span>(죽은나비) 3 부여
+<br><span style="color: LightGreen">[적중시]</span> 이번 턴과 다음 턴에 <span style="color: Red">우울 취약</span> 1\, <span style="color: Red">우울 내성 약화</span> 1 부여,
+침식스킬코인3효과=<span style="color:brown">파괴 불가 코인</span>
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">침잠</span> 5 부여
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">진동</span> 5 부여
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">진동 폭발</span>. <span style="color: Red">진동</span> 횟수 1 감소
+<br><span style="color: LightGreen">[적중시]</span> 대상의 모든 <span style="color: Red">나비</span>만큼 우울 피해
+<br><span style="color: LightGreen">[적중시]</span> 대상의 <span style="color: Red">침잠</span> 위력만큼 우울 피해,
+
+패시브이름=날개축처어진나비는입김에어리는가난한이슬을먹는다,
+패시브설명=대상이 <span style="color: Red">나비</span>를 보유하고 있으면\, 합 위력 +1
+<br><br><span style="color: Red">침잠</span>과 모든 <span style="color: Red">나비</span>의 합이 15 이상인 대상에게 공격 적중 시\, <span style="color: Red">나비</span>(산나비) 1 \, <span style="color: Red">나비</span>(죽은나비) 1 부여 (턴당 1회\, 집중 전투인 경우\, 부위로 판정)
+<br><br><span style="color: LightGreen">[로보토미 E.G.O::엄숙한 애도 이상 전용 상시 효과]</span>
+<br>기본 스킬의 공격 적중 시\, 대상에게 <span style="color: Red">진동</span> 2 부여 (스킬당 1회)
+<br><br>이 인격은 <span style="color: Red">진동</span>\, <span style="color: Red">침잠</span>을 부여하는 인격으로 취급됨
+<br>- 이 효과로 인해서 기본 스킬이 <span style="color: Red">진동</span>\, <span style="color: Red">침잠</span>을 부여하는 스킬로 취급됨
+<br><br><span style="color: LightGreen">[로보토미 E.G.O::엄숙한 애도 이상 전용 사용 효과]</span>
+<br>- 자신의 <span style="color:brown">산나비·죽은나비</span>(위력+횟수) 최댓값 +10
+<br>- <span style="color:brown">재장전</span> 후\, 정신력을 10 회복하고 자신의 모든 스킬 슬롯에서 '이상으로 장례는 이상이오'를 제외한 등급이 가장 낮은 기본 공격 스킬을 <span style="color:brown">버림</span> (턴당 2회)
+<br>- 수비 스킬을 장착한 턴 종료시\, 정신력 10 회복
+<br>- 턴 종료시 흐트러짐 상태면\, 흐트러짐을 해제하고 <span style="color:brown">재장전</span> (전투당 1회\, 강제 흐트러짐 제외),
+
+공격레벨=64(+4),
+정신소모력=20 / 25,
+나태코스트=1,
+우울코스트=4,
+오만코스트=2,
+)]

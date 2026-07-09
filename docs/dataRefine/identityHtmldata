@@ -1,252 +1,174 @@
-====# 거미집 엄지 아비 #====
+====# 새벽 사무소 대표 #====
+||<-10><tablealign=center><tablewidth=800><tablebordercolor=#3a3><tablebgcolor=#fff,#1f2023><bgcolor=#000> [[Limbus Company|[[파일:logo_Limbus.png|width=130]]]][br]'''[[Limbus Company|{{{#3a3 Limbus Company}}}]]{{{#3a3 의 발푸르기스의 밤 한정 3성 인격}}}''' ||
+||<-2><bgcolor=#000><width=36.8%> '''[[Limbus Company/이벤트/발푸르기스의 밤#s-2.8|{{{#3a3 제8회[br]호박색 어스름의 시련}}}]]''' ||<|3><bgcolor=#222><width=4%><nopad> [[파일:림버스_화살표.png|width=95%]] ||<-2><bgcolor=#000><width=36.8%> '''[[Limbus Company/이벤트/발푸르기스의 밤#s-2.9|{{{#3a3 제9회[br]새벽녘의 해결사}}}]]''' ||<|3><-2><bgcolor=#222><width=4%><nopad> [[파일:림버스_화살표.png|width=95%]]||<bgcolor=#000><width=18.4%> '''[[Limbus Company/이벤트/발푸르기스의 밤#s-2.9|{{{#3a3 제10회[br]???}}}]]''' ||
+||<bgcolor=#000><nopad> [[료슈/인게임 정보#s-2.3.9|[[파일:림버스_료슈_로보토미 E.G.O::잔향 · 외로움-아이콘.png|width=100%]]]] ||<bgcolor=#000><nopad> [[뫼르소/인게임 정보#s-2.3.9|[[파일:림버스_뫼르소_로보토미 E.G.O::호넷【변조】-아이콘.png|width=100%]]]] ||<bgcolor=#000><nopad> [[그레고르(Project Moon 세계관)/인게임 정보#s-2.3.11|[[파일:림버스_그레고르_새벽 사무소 대표-아이콘.png|width=100%]]]] ||<bgcolor=#000><nopad> [[파우스트(Project Moon 세계관)/인게임 정보#s-2.3.11|[[파일:림버스_파우스트_새벽 사무소 해결사-아이콘.png|width=100%]]]] ||<bgcolor=#000><nopad> [[|[[파일:림버스_빈 이미지-아이콘.png|width=100%]]]] ||
 [include(틀:Limbus Company/인격/추가스킬,
-로쟈=, 수감자=로쟈,
-인격=거미집 엄지 아비,
+수감자=그레고르,
+인격=새벽 사무소 대표,
+획득대사=오… 쌍화차인가? 오늘따라 차의 맛과 향이 진해서 좋구만. 이번에도 노른자는 한가운데에 잘 띄워놓았군\, 그래?,
+동기화대사=…후. 그럼\, 그렇게나 많은 죽음을 머금고 편하게 마무리 지을 수 있을 거라고 생각했나? 이번엔 정말\, 각오하는 게 좋을 거다. 애송이.,
 
-체력=248, 속도=4 - 7, 방어력=60(0),
+체력=271, 속도=4 - 6, 방어력=64(+4),
 참격=내성, 관통=보통, 타격=취약,
-획득대사=…난 이미 기다릴 만큼 기다렸어. 이제야 좀 이 개같은 추위에서 벗어나나 싶더니…<br>고작 그 애새끼 하나 때문에 티켓이 백지 쪼가리가 됐다고? 하… 하하… 지랄도 정도껏 해야지.,
 
-3성=, 시즌=7, 출시시기=2026.06.25,
-티켓인사말="걸리적거리니까\, 비켜. 쯧. 이래서 [전쟁]도 안 겪어본 것들은…",
-획득방법=추출 (시즌 7 이후) / 자아 파편 400 교환 (시즌 7 (2026.07.02 이후)\, 시즌 9 이후),
-특성키워드=엄지\, 거미집\, <span style="color: red"><s>7대 패밀리</s></span>\, <span style="color: red"><s>언더보스</s></span>\, 손가락\, 연기전쟁\, 전쟁영웅,
-특성키워드틀높이=45,
+등급=3성, 시즌=발푸르기스의 밤 Ⅸ, 출시시기=2026.07.09,
+티켓인사말="나 때는… 이렇게 향긋한 [쌍화차] 냄새는 꿈도 꾸질 못 했지.",
+획득방법=발푸르기스의 밤 기간 내 추출 (9회차 이후) / 발푸르기스의 밤 기간 내 자아 파편 400 교환 (10회차 이후),
+특성키워드=해결사\, 새벽 사무소,
 
-흐트러짐구간1=,
-첫번째흐트러짐=60,
-
-2동기화틀높이=95,
-3동기화틀높이=95,
-
-스킬이미지지정=,
-스킬1이름=콜피 디 탈리오,
+스킬1이름=여명의 섬광,
+스킬1코인=2,
 스킬1공격레벨=62(+2),
-스킬1코인2=,
 스킬1공격유형=참격,
-스킬1죄악속성=오만,
-스킬1오만=,
+스킬1죄악속성=나태,
 스킬1스킬위력=3,
 스킬1코인위력=+4,
-스킬1코인효과=<span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:yellow">호흡</span>이 6 이상이면\, 최종 위력 +1
-<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color:red">화상</span>과 <span style="color:red">진동</span>의 합 6당\, 코인 위력 +1 (최대 2)
-<br><span style="color: orange">[합 승리시]</span> 남은 코인 수만큼 자신의 <span style="color:yellow">예지안</span>을 감소시키고\, 감소한 수치 1당\, 피해량 +5% (최대 10%),
-스킬1코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color:red">화상</span> 1 부여
-<br><span style="color: LightGreen">[적중시]</span> <span style="color:red">진동</span> 1 부여,
-스킬1코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color:red">화상</span> 횟수 1 증가
-<br><span style="color: LightGreen">[적중시]</span> <span style="color:red">진동</span> 횟수 1 증가,
+스킬1코인효과=<span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color: Red">화상</span>과 <span style="color: Red">진동</span>의 합 4당\, 최종 위력 +1 (최대 3)
+<br><span style="color: SkyBlue">[사용시]</span> <span style="color:yellow">새벽불</span>이 20 이상이면\, 스킬의 2코인이 <span style="color:brown">파괴 불가 코인</span>으로 1개 추가됨,
+스킬1코인1효과=<span style="color:LightGreen">[적중시]</span> <span style="color: Red">화상</span> 1 부여
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 횟수 2 증가,
+스킬1코인2효과=<span style="color:LightGreen">[적중시]</span> <span style="color: Red">화상</span> 1 부여,
 
-스킬2이름=기꺼이 이 탄환으로 꿰뚫어주지,
+스킬2이름=노을빛 검,
+스킬2코인=3,
 스킬2공격레벨=63(+3),
-스킬2코인3=,
 스킬2공격유형=참격,
-스킬2죄악속성=나태,
-스킬2나태=,
+스킬2죄악속성=오만,
 스킬2스킬위력=4,
 스킬2코인위력=+4,
-스킬2코인효과=턴 시작 시 <span style="color:brown">가속탄</span>이 없다면\, '세치오나투라 디 체르보'로 변경됨
-<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:yellow">호흡</span>이 6 이상이면\, 최종 위력 +1
-<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color:red">화상</span>과 <span style="color:red">진동</span>의 합 6당\, 코인 위력 +1 (최대 2)
-<br><span style="color: orange">[합 승리시]</span> 남은 코인 수만큼 자신의 <span style="color:yellow">예지안</span>을 감소시키고\, 감소한 수치 1당\, 피해량 +5% (최대 15%),
-스킬2코인1효과=<span style="color:brown">가속탄</span> 1 소모
-<br><span style="color: LightGreen">[적중시]</span> <span style="color:red">화상</span> 2 부여
-<br><span style="color: LightGreen">[적중시]</span> <span style="color:red">진동</span> 2 부여,
-스킬2코인2효과=<span style="color:brown">가속탄</span> 1 소모
-<br><span style="color: LightGreen">[적중시]</span> <span style="color:red">진동</span> 1 부여\, <span style="color:red">진동</span> 횟수 1 증가,
-스킬2코인3효과=<span style="color: LightGreen">[적중시]</span> <span style="color:red">진동 폭발</span>. <span style="color:red">진동</span> 횟수 1 감소,
+스킬2코인효과=<span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color: Red">화상</span>과 <span style="color: Red">진동</span>의 합 4당\, 최종 위력 +1 (최대 4)
+<br><span style="color: SkyBlue">[사용시]</span> <span style="color:yellow">새벽불</span>이 20 이상이면\, 다음 효과가 적용됨
+<br>- 스킬의 3코인이 <span style="color:brown">파괴 불가 코인</span>으로 1개 추가됨
+<br>- 추가된 코인 적중 시 <span style="color: Red">진동 폭발</span>. 대상의 <span style="color: Red">진동</span> 횟수 1 감소,
+스킬2코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">화상</span> 2 부여,
+스킬2코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">화상</span> 1 부여
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 1 부여,
+스킬2코인3효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">화상</span> 횟수 1 증가
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 횟수 1 증가,
 
-스킬3이름=세치오나투라 디 엘레판테,
+스킬3이름=새벽을 가르는 검,
+스킬3코인=4,
 스킬3공격레벨=64(+4),
-스킬3코인4=,
 스킬3공격유형=참격,
 스킬3죄악속성=분노,
-스킬3분노=,
 스킬3스킬위력=4,
 스킬3코인위력=+3,
-스킬3코인효과=<span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:yellow">호흡</span>이 6 이상이면\, 최종 위력 +1
-<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color:red">화상</span>과 <span style="color:red">진동</span>의 합 6당\, 코인 위력 +1 (최대 2)
-<br><span style="color: LightGreen">[공격 시작 전]</span> 자신의 <span style="color:yellow">예지안</span>을 최대 10 감소시킴 (턴당 1회),
-스킬3코인1효과=<span style="color:brown">가속탄</span> 1 소모
-<br><span style="color: LightGreen">[적중시]</span> <span style="color:red">화상</span> 2 부여
-<br><span style="color: LightGreen">[적중시]</span> <span style="color:red">진동</span> 2 부여,
-스킬3코인2효과=<span style="color:brown">가속탄</span> 1 소모
-<br><span style="color: LightGreen">[적중시]</span> <span style="color:red">화상</span> 횟수 2 증가
-<br><span style="color: LightGreen">[적중시]</span> <span style="color:red">진동</span> 횟수 2 증가,
-스킬3코인3효과=<span style="color:brown">가속탄</span> 1 소모
-<br><span style="color: LightGreen">[적중시]</span> <span style="color:red">진동 - 작열</span>로 <span style="color:brown">진폭 변환</span>,
-스킬3코인4효과=<span style="color: LightGreen">[적중시]</span> <span style="color:red">진동 폭발</span>. <span style="color:red">진동</span> 횟수 1 감소
-<br>- 이 스킬에서 소모한 <span style="color:brown">가속탄</span>만큼 효과 추가 발동 (최대 2회),
+스킬3코인효과=피해량 +(자신과 대상이 보유한 <span style="color: Red">화상</span> 위력)% (최대 30%)
+<br><span style="color:LightGreen">[전투 시작시]</span> 자신을 제외한 무작위 아군에게 <span style="color:yellow">보호</span> 2 부여 (턴당 1회\, <span style="color:yellow">보호</span>가 없는 아군 중 새벽 사무소 소속 아군에게 우선 부여)
+<br><span style="color:LightGreen">[사용전]</span> <span style="color:yellow">새벽불</span>이 30이면\, '새벽녘'으로 발동됨
+<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color: Red">화상</span>과 <span style="color: Red">진동</span>의 합 6당\, 코인 위력 +1 (최대 2)
+<br><span style="color: SkyBlue">[사용시]</span> <span style="color:yellow">새벽불</span>이 20 이상이면\, 다음 효과가 적용됨
+<br>- 최종 위력 +1
+<br>- 이 스킬의 모든 코인이 <span style="color:brown">파괴 불가 코인</span>이 됨
+<br>- 마지막 코인 적중 시\, 대상의 <span style="color: Red">화상</span> 발동. 대상의 <span style="color: Red">화상</span> 횟수 1 감소,
+<br><span style="color:LightGreen">[공격 종료시]</span> 다음 턴에 모든 아군에게 <span style="color:yellow">새벽맞이</span> 2 부여
+<br>- <span style="color:yellow">새벽불</span>이 20 이상이면\, <span style="color:yellow">새벽맞이</span> 1 추가 부여,
+스킬3코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">화상</span> 3 부여,
+스킬3코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">화상</span> 3 부여,
+스킬3코인3효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">화상</span> 횟수 2 증가
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 횟수 2 증가,
+스킬3코인4효과=<span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동 - 작열</span>로 <span style="color:brown">진폭 변환</span>
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동 폭발</span>. 대상의 <span style="color: Red">진동</span> 횟수 1 감소,
 
-수비스킬이름=꺼져!,
+스킬3추가1이름=새벽녘,
+스킬3추가1코인=4,
+스킬3추가1파괴불가코인=1234,
+스킬3추가1공격레벨=64(+4),
+스킬3추가1공격유형=참격,
+스킬3추가1죄악속성=분노,
+스킬3추가1스킬수량=스킬 3 참조,
+스킬3추가1스킬위력=5,
+스킬3추가1코인위력=+3,
+스킬3추가1공격가중치=3,
+스킬3추가1코인효과=이 스킬 공격 가중치보다 낮은 공격 대상 1당 피해량 +75% (집중 전투인 경우\, 부위로 판정)
+<br><span style="color: SkyBlue">[사용시]</span> 자신을 제외한 무작위 아군에게 다음 턴에 <span style="color:yellow">보호</span> 2 부여 (턴당 1회\, <span style="color:yellow">보호</span>가 없는 아군 중 새벽 사무소 소속 아군에게 우선 부여)
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color: Red">화상</span> 위력이 15 이상이면\, 코인 위력 +1
+<br><span style="color: SkyBlue">[사용시]</span> 메인 타겟의 <span style="color: Red">화상</span>과 <span style="color: Red">진동</span>의 합 6당\, 코인 위력 +1 (최대 2)
+<br><span style="color:LightGreen">[공격 종료시]</span> 다음 효과 발동
+<br>- 다음 턴에 모든 아군에게 <span style="color:yellow">새벽맞이</span> 3 부여
+<br>- 자신의 <span style="color: Red">화상</span> 위력을 15 소모하여 최대 체력의 (15 + 소모한 <span style="color: Red">화상</span> 위력)%만큼 체력 회복
+<br>- <span style="color:yellow">새벽불</span> 전부 소모,
+스킬3추가1코인1효과=<span style="color:brown">파괴 불가 코인</span>
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">화상</span> 횟수 3 증가
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 횟수 3 증가,
+스킬3추가1코인2효과=<span style="color:brown">파괴 불가 코인</span>
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 5 부여,
+스킬3추가1코인3효과=<span style="color:brown">파괴 불가 코인</span>
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">화상</span> 5 부여,
+스킬3추가1코인4효과=<span style="color:brown">파괴 불가 코인</span>
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동 - 작열</span>로 <span style="color:brown">진폭 변환</span>
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동 폭발</span>. 대상의 <span style="color: Red">진동</span> 횟수 1 감소
+<br><span style="color:LightGreen">[적중시]</span> 대상의 <span style="color: Red">화상</span> 발동. <span style="color: Red">화상</span> 횟수 1 감소
+<br><i><span style="color: #b47f53">연기전쟁의 치열했던 여러 전장 중 한 곳. 그곳에서 어느 결전 병기의 남은 날개 한 쌍을 공간과 함께 녹여 자르며 새벽의 끝을 알리던 기술.<br><br>“하… 죽을 뻔했네…”<br>“이봐. 저 괴물을… 해치워 줄 수… 있겠나?”</span></i>,
+
+수비스킬이름=수호자,
 수비스킬방어레벨=62(+2),
-수비스킬죄악속성=오만,
-수비스킬오만=,
-수비유형=강화 반격,
-수비유형반격=,
+수비스킬코인=2,
+수비스킬유형=강화 반격,
+수비스킬유형반격=,
+수비스킬반격유형=참격,
+수비스킬죄악속성=분노,
 수비스킬스킬위력=3,
 수비스킬코인위력=+4,
 수비스킬공격가중치=1,
-수비스킬코인2=,
 수비스킬코인효과=<span style="color:#F1670E">[합 가능 반격]</span>
-<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color:red">화상</span>과 <span style="color:red">진동</span>의 합 4당\, 최종 위력 +1 (최대 2)
-<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:yellow">예지안</span> 4 감소
-<br><span style="color: LightGreen">[턴 종료 시]</span> 자신의 <span style="color:brown">가속탄</span>이 5 미만이면\, <span style="color:brown">가속탄</span>이 5가 되도록 장전 (턴당 1회),
-수비스킬코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color:red">화상</span> 1 부여
-<br><span style="color: LightGreen">[적중시]</span> <span style="color:red">진동</span> 1 부여,
-수비스킬코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color:red">화상</span> 1 부여
-<br><span style="color: LightGreen">[적중시]</span> <span style="color:red">진동</span> 1 부여,
+<br><span style="color:LightGreen">[전투 시작시]</span> <span style="color:brown">원호 방어</span> 1 얻음 (턴당 1회)
+<br><span style="color:LightGreen">[사용전]</span> <span style="color:yellow">새벽불</span>이 20이면\, '새벽녘'로 발동됨 (턴당 1회)
+<br><span style="color: SkyBlue">[사용시]</span> <span style="color:yellow">새벽불</span> 5 얻음 (턴당 1회)
+<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color: Red">화상</span>과 <span style="color: Red">진동</span>의 합 4당\, 최종 위력 +1 (최대 2)
+<br><span style="color:orange">[합 승리시]</span> 자신의 <span style="color: Red">화상</span> 횟수 2 감소 (턴당 1회)
+<br><span style="color:LightGreen">[스킬 종료시]</span> 자신의 <span style="color: Red">화상</span> 5 감소 (턴당 1회),
+수비스킬코인1효과=<span style="color:LightGreen">[적중시]</span> <span style="color: Red">화상</span> 1 부여
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 1 부여,
+수비스킬코인2효과=<span style="color:LightGreen">[적중시]</span> <span style="color: Red">화상</span> 횟수 1 증가,
 
-추가스킬1=,
-추가스킬1등급=1,
-추가스킬1이름=세치오나투라 디 코닐리오,
-추가스킬1유형공격=,
-추가스킬1스킬수량=패시브 참조,
-추가스킬1공격레벨=62(+2),
-추가스킬1코인2=,
-추가스킬1공격유형=참격,
-추가스킬1죄악속성=색욕,
-추가스킬1색욕=,
-추가스킬1스킬위력=4,
-추가스킬1코인위력=+4,
-추가스킬1코인효과=<span style="color:red">[합 불가능]</span>
-<br>이 스킬은 수비 스킬을 발동시키지 않으며\, 외부 효과로 재사용할 수 없음
-<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:yellow">호흡</span>이 6 이상이면\, 최종 위력 +1
-<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color:red">화상</span>과 <span style="color:red">진동</span>의 합 4당\, 기본 위력 +1 (최대 2),
-추가스킬1코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color:red">화상</span> 횟수 1 증가
-<br><span style="color: LightGreen">[적중시]</span> <span style="color:red">진동</span> 횟수 2 증가,
-추가스킬1코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color:red">진동 폭발</span>. <span style="color:red">진동</span> 횟수 1 감소,
+수비스킬2이름=아지랑이,
+수비스킬2방어레벨=62(+2),
+수비스킬2코인=2,
+수비스킬2유형=강화 반격,
+수비스킬2유형반격=,
+수비스킬2반격유형=참격,
+수비스킬2죄악속성=분노,
+수비스킬2스킬수량=원호 방어 참조,
+수비스킬2스킬위력=4,
+수비스킬2코인위력=+4,
+수비스킬2공격가중치=1,
+수비스킬2코인효과=<span style="color:#F1670E">[합 가능 반격]</span>
+<br><span style="color:brown">원호 방어</span> 전용 스킬
+<br><span style="color:LightGreen">[사용전]</span> <span style="color:yellow">새벽불</span> 5 얻음 (턴당 1회)
+<br><span style="color: SkyBlue">[사용시]</span> <span style="color:yellow">보호</span> 2 얻음 (턴당 1회)
+<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color: Red">화상</span>과 <span style="color: Red">진동</span>의 합 6당\, 코인 위력 +1 (최대 2)
+<br><span style="color: SkyBlue">[사용시]</span> <span style="color:yellow">새벽불</span>이 20 이상이거나\, 이번 턴에 '새벽녘' 스킬을 사용했으면\, 이 스킬의 모든 코인이 <span style="color:brown">파괴 불가 코인</span>이 됨,
+수비스킬2코인1효과=<span style="color:LightGreen">[적중시]</span> <span style="color: Red">화상</span> 1 부여,
+수비스킬2코인2효과=<span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 1 부여,
 
-추가스킬2=,
-추가스킬2등급=2,
-추가스킬2이름=세치오나투라 디 체르보,
-추가스킬2유형공격=,
-추가스킬2스킬수량=2스킬 참조,
-추가스킬2공격레벨=63(+3),
-추가스킬2코인3=,
-추가스킬2공격유형=참격,
-추가스킬2죄악속성=나태,
-추가스킬2나태=,
-추가스킬2스킬위력=4,
-추가스킬2코인위력=+4,
-추가스킬2코인효과=<span style="color: SkyBlue">[사용시]</span> <span style="color:yellow">예지안 과열</span> 상태면\, 최종 위력 +2\, 모든 코인이 <span style="color:brown">파괴 불가 코인</span>으로 변경됨
-<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:yellow">호흡</span> 횟수 4 증가
-<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color:red">화상</span>과 <span style="color:red">진동</span>의 합 6당\, 코인 위력 +1 (최대 2)
-<br><span style="color: orange">[합 승리시]</span> 남은 코인 수만큼 자신의 <span style="color:yellow">예지안</span>을 감소시키고\, 감소한 수치 1당\, 피해량 +5% (최대 15%),
-추가스킬2코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color:yellow">호흡</span> 5 얻음
-<br><span style="color: LightGreen">[적중시]</span> <span style="color:red">화상</span> 2 부여,
-추가스킬2코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color:red">진동</span> 2 부여\, <span style="color:red">진동</span> 횟수 2 증가
-<br><span style="color: LightGreen">[적중시]</span> <span style="color:red">진동 - 작열</span>로 <span style="color:brown">진폭 변환</span>,
-추가스킬2코인3효과=<span style="color: LightGreen">[적중시]</span> <span style="color:red">진동 폭발</span>\, <span style="color:red">진동</span> 횟수 1 감소
-<br><span style="color: LightGreen">[적중시]</span> 대상의 <span style="color:red">진동</span>이 10 이상이면\, <span style="color:red">진동 폭발</span>. <span style="color:red">진동</span> 횟수 1 감소,
+패시브스킬이름=모르겐포이어 [스티그마 공방],
+패시브분노=2,
+패시브나태=2,
+패시브조건=보유,
+패시브설명=자신에게 <span style="color:yellow">새벽맞이</span>가 있을 때 기본 공격 스킬 적중시 <span style="color:yellow">새벽불</span> 2 얻음
+<br><br>자신 이외의 새벽 사무소 소속 인격이 다음 조건 만족 시\, 새벽 사무소 대표 그레고르가 대상 적에게 '여명의 섬광' 사용
+<br>- 기본 스킬 공격 종료 시 적중한 적이 흐트러졌을 때\, 대상에게 사용 (해당 스킬 공격 시작 전 이미 흐트러짐 상태였으면\, 발동하지 않음)
+<br>- 새벽 사무소 해결사 파우스트의 '사출'\, '사출-정오'\, '정오의 해체' 또는 새벽 사무소 해결사 싱클레어의 '낙인'\, '타오르는 일격' 공격 종료 시\, 적중한 적에게 사용 (흐트러진 대상 우선)
+<br><br>새벽 사무소 해결사 싱클레어가 전장에 있으면\, 새벽 사무소 대표 그레고르가 사용하는 기본 스킬의 추가된 코인 적중 시 대상 적의 <span style="color: Red">화상</span> 위력만큼 분노 피해를 추가로 입힘 (최대 10\, 턴당 최대 20)
+<br>- <span style="color: Red">화상</span>이 발동한 것으로 취급,
 
-추가스킬3=,
-추가스킬3이름=처분,
-추가스킬3유형공격=,
-추가스킬3스킬수량=패시브 참조,
-추가스킬3공격레벨=65(+5),
-추가스킬3코인5=,
-추가스킬3파괴불가코인1=,
-추가스킬3파괴불가코인2=,
-추가스킬3파괴불가코인3=,
-추가스킬3파괴불가코인4=,
-추가스킬3파괴불가코인5=,
-추가스킬3공격유형=참격,
-추가스킬3죄악속성=분노,
-추가스킬3분노=,
-추가스킬3스킬위력=5,
-추가스킬3코인위력=+3,
-추가스킬3코인효과=대상의 현재 체력이 50% 이하면\, 피해량 +50%
-<br><span style="color:brown">사냥 표적</span>을 보유한 대상 공격 시\, 코인 위력 +1
-<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:brown">가속탄</span>이 1 이상이면\, 코인 위력 +1
-<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color:red">화상</span>과 <span style="color:red">진동</span>의 합 4당 최종 위력 +1 (최대 5)
-<br><span style="color: LightGreen">[적 처치 시]</span> <span style="color:brown">사냥 표적</span>을 보유한 대상 처치 시\, '처분' 스킬 1개를 다음 턴에 사용할 스킬 목록에 추가함 (이 효과로 추가된 '처분' 스킬은 해당 효과를 발동하지 않음)
-<br><span style="color: LightGreen">[적 처치 시]</span> <span style="color:brown">재장전</span> (턴당 1회),
-추가스킬3코인1효과=<span style="color:brown">파괴 불가 코인</span>
-<br><span style="color: LightGreen">[적중시]</span> <span style="color:red">화상</span> 2 부여
-<br><span style="color: LightGreen">[적중시]</span> <span style="color:red">진동</span> 2 부여,
-추가스킬3코인2효과=<span style="color:brown">파괴 불가 코인</span>
-<br><span style="color: LightGreen">[적중시]</span> <span style="color:red">화상</span> 2 부여
-<br><span style="color: LightGreen">[적중시]</span> <span style="color:red">진동</span> 2 부여,
-추가스킬3코인3효과=<span style="color:brown">파괴 불가 코인</span>
-<br><span style="color: LightGreen">[적중시]</span> <span style="color:red">화상</span> 횟수 3 증가
-<br><span style="color: LightGreen">[적중시]</span> <span style="color:red">진동</span> 횟수 3 증가,
-추가스킬3코인4효과=<span style="color:brown">파괴 불가 코인</span>
-<br><span style="color: LightGreen">[적중시]</span> <span style="color:red">진동 - 작열</span>로 <span style="color:brown">진폭 변환</span>,
-추가스킬3코인5효과=<span style="color:brown">파괴 불가 코인</span>
-<br><span style="color:brown">가속탄</span> 최대 5까지 소모
-<br>이 코인 효과로 소모할 <span style="color:brown">가속탄</span> 1당\, 피해량 +10% (최대 50%)
-<br><span style="color: LightGreen">[적중시]</span> <span style="color:red">진동 폭발</span>. <span style="color:red">진동</span> 횟수 1 감소
-<br>- 소모한 <span style="color:brown">가속탄</span>만큼 효과 추가 발동 (최대 3회),
+추가패시브1스킬이름=새벽녘의 해결사,
+추가패시브1설명=스테이지 첫 등장 시 <span style="color:yellow">새벽불</span> 0 얻음
+<br><br><span style="color: Red">화상</span> 피해로 흐트러짐 상태가 되거나 체력이 1 미만으로 감소하지 않음
+<br><span style="color: Red">화상</span> 효과로 받는 피해량 -50%
+<br>- 체력이 50% 미만이면 효과가 강화되어\, <span style="color: Red">화상</span> 효과로 받는 피해량 -75%,
 
-추가스킬4=,
-추가스킬4등급=1,
-추가스킬4이름=예지,
-추가스킬4공수여부=수비,
-추가스킬4수비유형=회피,
-추가스킬4스킬수량=패시브 참조,
-추가스킬4공격레벨=62(+2),
-추가스킬4죄악속성=우울,
-추가스킬4우울=,
-추가스킬4스킬위력=3,
-추가스킬4코인위력=+7,
-추가스킬4코인효과=스킬의 모든 코인을 회피 성공할 시\, 공격한 적에게 '세치오나투라 디 코닐리오'로 일방 공격함 (턴당 1회)
-<br>자신의 <span style="color:yellow">예지안</span> 수치 2당\, 코인 위력 +1 (최대 4)
-<br>10을 초과하는 <span style="color:yellow">예지안</span> 수치 2당 기본 위력 +1 (최대 4)
-<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:yellow">호흡</span> 횟수 3 증가 (턴당 1회)
-<br><span style="color: LightGreen">[회피 성공시]</span> <span style="color:yellow">호흡</span> 2 얻음 (턴당 2회)
-<br><span style="color: LightGreen">[회피 성공시]</span> 정신력 3 회복 (턴당 2회)
-<br><span style="color: LightGreen">[스킬 종료시]</span> 자신의 <span style="color:yellow">예지안</span> 2 감소,
+추가패시브2스킬이름=새벽 사무소,
+추가패시브2설명=스테이지 첫 등장 시 자신을 포함한 전장에 있는 새벽 사무소 소속 인격이 2명 이상이면\, 모든 새벽 사무소 소속 인격에게 해당 인원 수 만큼 <span style="color:yellow">새벽 사무소</span> 부여
+<br><br>새벽 사무소 해결사 싱클레어가 전장에 있으면\, 다음 효과 발동
+<br>- 새벽 사무소 해결사 싱클레어가 <span style="color:yellow">새벽에서 노을로</span> 얻음
+<br>- 새벽 사무소 대표 그레고르가 사망했으면\, 턴 시작 시 새벽 사무소 해결사 싱클레어가 보유한 <span style="color:yellow">새벽에서 노을로</span>가 <span style="color:yellow">타오르는 노을</span>로 변경됨
+<br>- 턴 시작 시 새벽 사무소 해결사 싱클레어의 체력이 50% 미만이면\, <span style="color:brown">도주 장치</span> 부여,
 
-패시브스킬이름=팔레르모 스파다,
-패시브죄악요구2=,
-패시브죄악=분노,
-패시브자원=3,
-패시브죄악2=나태,
-패시브자원2=2 보유,
-패시브설명=보유한 <span style="color:brown">가속탄</span>이 1 이상이면\, 스킬 3의 코인 위력 +1\, 피해량 +25%
-<br><br>메인 타겟의 <span style="color:red">화상</span> 2당\, 기본 스킬로 가하는 피해량 +1% (최대 15%)
-<br>- 메인 타겟에게 보호막이 있으면\, 대신 기본 스킬로 가하는 피해량 +3% (최대 45%),
-
-추가패시브1=,
-추가패시브1스킬이름=예지안,
-추가패시브1설명=스테이지에 첫 등장 시 <span style="color:yellow">예지안</span> 30 얻음
-<br>자신의 <span style="color:yellow">예지안</span> 수치가 0이 되면\, <span style="color:yellow">예지안</span>이 <span style="color:yellow">예지안 과열</span>로 변경됨
-<br><br><span style="color:yellow">예지안</span>이 있을 때\, 다음 효과 발동
-<br>- 합 진행 시 매 합마다 <span style="color:yellow">가속하는 미래</span> 1 얻음 (스킬당 5회)
-<br>- 일방 공격 또는 <span style="color:brown">파괴 불가 코인</span> 공격을 당하거나 공격 스킬에 합 패배 시 '예지' 스킬 발동 (턴당 1회)
-<br><br><span style="color:yellow">예지안</span>은 다음 조건에 따라 수치가 감소
-<br>- 매 합마다 <span style="color:yellow">예지안</span> 1 감소
-<br>- 일방 공격 또는 <span style="color:brown">파괴 불가 코인</span> 공격을 당하여\, 패시브 효과로 '예지' 스킬 발동 시 <span style="color:yellow">예지안</span> 3 감소
-<br>- 합 패배 시 패시브 효과로 '예지' 스킬 발동 시 <span style="color:yellow">예지안</span> 5 감소
-<br><br>자신의 <span style="color:yellow">예지안</span>이 <span style="color:yellow">예지안 과열</span>로 변경된 턴 종료 시\, 다음 효과 발동
-<br>- <span style="color:brown">재장전</span> (전투당 1회)
-<br>- 다음 턴 시작 시 조작 슬롯에 '처분'이 없으면\, 기본 스킬 하나를 '처분'으로 변경 (가장 왼쪽 슬롯의 위 스킬 우선)
-<br><br>전투 중 자신의 <span style="color:yellow">예지안</span>이 0이 되거나\, 흐트러짐 상태가 되거나 거미집 엄지 제자 히스클리프가 사망하였으면\, 다음 턴에 <span style="color:yellow">신(心) - 불명예</span> 얻음
-<br>(대기 해제 시 거미집 엄지 제자 히스클리프가 사망한 상태면\, 턴 시작 시 <span style="color:yellow">신(心) - 불명예</span> 얻음)
-<br><br>턴 종료 시 이번 턴에 처음으로 흐트러졌으면\, 흐트러짐 해제 (강제 흐트러짐 제외),
-
-추가패시브2=,
-추가패시브2스킬이름=보냐텔리 가문의 수치,
-추가패시브2설명=<span style="color:brown">가속탄</span> 소모한 수치 1당\, <span style="color:yellow">호흡</span> 2 얻음\, 자신의 <span style="color:yellow">호흡</span> 횟수 2 증가
-<br><span style="color:brown">가속탄</span>을 소모하는 코인을 굴릴 때\, <span style="color:brown">가속탄</span>이 없는 경우에도 공격을 취소하지 않음
-<br><br>이 인격은 <span style="color:red">화상</span>\, <span style="color:red">진동</span>을 부여하는 인격으로만 취급됨
-<br><br>턴 시작 시 슬롯 내 '처분' 스킬이 있으면\, 이전 턴에 가장 마지막으로 공격한 적에게 <span style="color:brown">사냥 표적</span> 부여 (집중 전투일 경우\, 부위로 판정)
-<br>- 대상이 없을 시\, 체력이 가장 낮은 적에게 <span style="color:brown">사냥 표적</span> 부여,
-
-추가패시브3=,
-추가패시브3스킬이름=재회 [再会] - 엄지,
-추가패시브3설명=스테이지 시작시 사망한 상태거나 전투 중 사망 시\, 거미집의 검 료슈 인격이 아래 효과 얻음
-<br>- <span style="color:yellow">얽힘</span> 1 얻음
-<br>- 수비 스킬 코인 위력 +1\, 보호막을 보유한 대상에게 가하는 기본 공격 스킬 피해량 +10%,
-
-서포트패시브스킬이름=약해 빠진 것들,
-서포트패시브죄악=분노,
-서포트패시브자원=3 공명,
-서포트패시브설명=속도가 가장 빠른 아군 1명이 적에게 <span style="color:red">진동 폭발</span> 시\, 다음 턴에 <span style="color:yellow">공격 레벨 증가</span> 2 얻음 (턴당 1회)
-<br>- 엄지 소속의 경우 추가로 <span style="color:yellow">신속</span> 1 얻음 (턴당 1회),
-
-정신력증가조건설명=합 승리 시 합 횟수에 비례하여 증가
-<br>(증가량: 기본 값 10. 2합부터 1합당 20%씩 증가)
-<br>적 처치 시 처치한 적의 레벨에 관계 없이 10 증가
-<br>아군이 처치한 적의 레벨에 관계 없이 5 증가,
+서포트패시브스킬이름=스티그마 공방 의체,
+서포트패시브분노=3,
+서포트패시브조건=공명,
+서포트패시브설명=현재 체력이 가장 많은 아군이 <span style="color: Red">화상</span>이 있는 적에게 공격 적중 시\, <span style="color: Red">진동</span> 2 부여 (턴당 1회)
+<br>- 대상의 <span style="color: Red">화상</span>이 10 이상이면\, 마지막 코인 적중 시 <span style="color: Red">진동 폭발</span>. <span style="color: Red">진동</span> 횟수 1 감소,
 )]
