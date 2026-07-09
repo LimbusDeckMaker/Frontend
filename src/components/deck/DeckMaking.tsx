@@ -3,13 +3,25 @@
 import { getAllIdentity } from "@/api/dictionaryApi";
 import SelectIdentity from "@/components/deck/SelectIdentity";
 import ShowIdentity from "@/components/deck/ShowIdentity";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Spinner } from "@material-tailwind/react";
 import ErrorMessage from "@/ui/ErrorMessage";
 
+const loadSavedIdentities = (): number[] => {
+  if (typeof window === "undefined") return [];
+  try {
+    const saved = localStorage.getItem("selectedIdentities");
+    if (!saved) return [];
+    const ids: unknown = JSON.parse(saved);
+    return Array.isArray(ids) ? (ids as number[]) : [];
+  } catch {
+    return [];
+  }
+};
+
 const DeckMaking = () => {
-  const [mine, setMine] = useState<number[]>([]);
+  const [mine, setMine] = useState<number[]>(loadSavedIdentities);
   const [isResult, setIsResult] = useState(false);
 
   const {
@@ -21,22 +33,6 @@ const DeckMaking = () => {
     queryFn: getAllIdentity,
     staleTime: 1000 * 60 * 60 * 24, // 24시간 동안 브라우저 캐시 유지
   });
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const saved = localStorage.getItem("selectedIdentities");
-      if (saved) {
-        try {
-          const ids: number[] = JSON.parse(saved);
-          if (Array.isArray(ids) && ids.length > 0) {
-            setMine(ids);
-          }
-        } catch {
-          // ignore parse errors
-        }
-      }
-    }
-  }, []);
 
   if (isLoading)
     return (

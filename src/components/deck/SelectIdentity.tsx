@@ -1,5 +1,5 @@
 import { Button } from "@material-tailwind/react";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Identity } from "@/interfaces/identity";
 import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
 import SinnerTypeSection from "./SinnerTypeSection"; // Import the new component
@@ -18,9 +18,8 @@ const SelectIdentity = ({
   initialSelected = [],
 }: Props) => {
   const [myList, setMyList] = useState<number[]>(initialSelected);
-  const [isSelect, setIsSelect] = useState(
-    initialSelected.length > 0 && initialSelected.length === identities.length
-  );
+  const isSelect =
+    myList.length > 0 && myList.length === identities.length;
   const sinners = [
     "이상",
     "파우스트",
@@ -46,25 +45,12 @@ const SelectIdentity = ({
     });
   };
 
-  // initialSelected가 바뀌면 myList 갱신
-  useEffect(() => {
-    setMyList(initialSelected);
-  }, [initialSelected]);
-
-  // initialSelected/identities 변경 시 '일괄 선택' 버튼 상태 갱신
-  useEffect(() => {
-    setIsSelect(
-      initialSelected.length > 0 && initialSelected.length === identities.length
-    );
-  }, [initialSelected, identities]);
-
   const handleSelectAll = () => {
     if (isSelect) {
       setMyList([]);
     } else {
       setMyList(identities.map((identity) => identity.id));
     }
-    setIsSelect(!isSelect);
   };
 
   const handleSinnerAll = (sinner: string) => {
