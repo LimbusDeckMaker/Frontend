@@ -75,9 +75,11 @@ const TopTitleAndThumnailList = () => {
   const isLastPageRef = useRef(false);
   const errorRef = useRef<ApiError | null>(null);
 
-  isLoadingRef.current = isLoading;
-  isLastPageRef.current = isLastPage;
-  errorRef.current = error;
+  useEffect(() => {
+    isLoadingRef.current = isLoading;
+    isLastPageRef.current = isLastPage;
+    errorRef.current = error;
+  }, [isLoading, isLastPage, error]);
 
   // Observer 콜백: ref로 최신 상태를 읽으므로 의존성 없음
   const handleObserver = useCallback(
@@ -95,12 +97,14 @@ const TopTitleAndThumnailList = () => {
     [] // 의존성 없음 — ref를 통해 항상 최신 값 참조
   );
 
-  useEffect(() => {
+  const prevOptionsRef = useRef(options);
+  if (prevOptionsRef.current !== options) {
+    prevOptionsRef.current = options;
     setPage(0);
     setData([]);
     setIsLastPage(false);
     setError(null);
-  }, [options]);
+  }
 
   // Observer 등록 — handleObserver가 안정적이므로 한 번만 등록
   useEffect(() => {
