@@ -29,8 +29,16 @@ const PassiveThumbnailCard = ({
       ?.identitySkillInfos.find((s) => s.skillType === "SUPPORT_PASSIVE") ?? null;
 
   const activeCondText = baseSkill?.activeCond ?? "";
-  const resources =
+  const rawEntries =
     baseSkill && baseSkill.resource ? Object.entries(baseSkill.resource) : [];
+  const firstCount = rawEntries[0]?.[1] ?? 0;
+  const shouldSplit = firstCount >= 10 && rawEntries.length > 1;
+  const resources: [string, number][] = shouldSplit
+    ? rawEntries.map(([key], i) => [
+        key,
+        i === 0 ? Math.floor(firstCount / 10) : firstCount % 10,
+      ])
+    : rawEntries;
 
   const targetLevel = isSync ? 4 : 3;
   const targetSkill =

@@ -26,7 +26,7 @@ const PassiveCard = ({ type, passive, keywords }: PassiveCardProps) => {
     .filter((res) => res.length > 0);
 
   const quantities =
-    passive.resQuantity >= 30
+    passive.resQuantity >= 10
       ? [Math.floor(passive.resQuantity / 10), passive.resQuantity % 10]
       : [passive.resQuantity];
 

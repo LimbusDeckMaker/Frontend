@@ -59,6 +59,13 @@ const FilterModal: React.FC<FilterModalProps> = ({
 
 const PAGE_SIZE = 15;
 
+const NICKNAMES_BY_ID: Record<string, string[]> = (
+  nicknamesData as { id: string; nicknames: string[] }[]
+).reduce<Record<string, string[]>>((acc, item) => {
+  acc[item.id] = item.nicknames;
+  return acc;
+}, {});
+
 const TopTitleAndThumnailList = () => {
   const [data, setData] = useState<IdentityData[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -68,7 +75,6 @@ const TopTitleAndThumnailList = () => {
   const [openFilter, setOpenFilter] = useState(false);
   const options = useIdentityFilterStore((state) => state.options);
 
-  const [nicknames, setNicknames] = useState<Record<string, string[]>>({});
   const [filteredData, setFilteredData] = useState<IdentityData[]>([]);
   const [page, setPage] = useState(0);
   const [isLastPage, setIsLastPage] = useState(false);
@@ -79,9 +85,11 @@ const TopTitleAndThumnailList = () => {
   const isLastPageRef = useRef(false);
   const errorRef = useRef<ApiError | null>(null);
 
-  isLoadingRef.current = isLoading;
-  isLastPageRef.current = isLastPage;
-  errorRef.current = error;
+  useEffect(() => {
+    isLoadingRef.current = isLoading;
+    isLastPageRef.current = isLastPage;
+    errorRef.current = error;
+  }, [isLoading, isLastPage, error]);
 
   // Observer 콜백: ref로 최신 상태를 읽으므로 의존성 없음
   const handleObserver = useCallback(
@@ -99,13 +107,15 @@ const TopTitleAndThumnailList = () => {
     [] // 의존성 없음 — ref를 통해 항상 최신 값 참조
   );
 
-  // 옵션 변경 시 전체 초기화
-  useEffect(() => {
+  // 옵션 변경 시 전체 초기화 — render-time 상태 조정 (effect 대신)
+  const prevOptionsRef = useRef(options);
+  if (prevOptionsRef.current !== options) {
+    prevOptionsRef.current = options;
     setPage(0);
     setData([]);
     setIsLastPage(false);
     setError(null);
-  }, [options]);
+  }
 
   // Observer 등록 — handleObserver가 안정적이므로 한 번만 등록
   useEffect(() => {
@@ -122,15 +132,6 @@ const TopTitleAndThumnailList = () => {
       if (currentElem) observer.unobserve(currentElem);
     };
   }, [handleObserver]);
-
-  // 닉네임 데이터 초기화
-  useEffect(() => {
-    const nicknamesMap: Record<string, string[]> = {};
-    nicknamesData.forEach((item: { id: string; nicknames: string[] }) => {
-      nicknamesMap[item.id] = item.nicknames;
-    });
-    setNicknames(nicknamesMap);
-  }, []);
 
   const lastFetchKeyRef = useRef<string>("");
 
@@ -186,7 +187,7 @@ const TopTitleAndThumnailList = () => {
         .toLowerCase()
         .includes(searchTerm.toLowerCase());
       const nicknameMatch =
-        nicknames[item.id]?.some((nickname) =>
+        NICKNAMES_BY_ID[item.id]?.some((nickname) =>
           nickname.toLowerCase().includes(searchTerm.toLowerCase())
         ) ?? false;
 
@@ -194,7 +195,7 @@ const TopTitleAndThumnailList = () => {
     });
 
     setFilteredData(filtered);
-  }, [data, searchTerm, nicknames]);
+  }, [data, searchTerm]);
 
   return (
     <>

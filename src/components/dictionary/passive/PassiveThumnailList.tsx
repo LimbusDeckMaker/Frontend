@@ -86,10 +86,12 @@ const PassiveThumbnailList: React.FC = () => {
     [isLoading, isLastPage, error]
   );
 
-  useEffect(() => {
+  const prevOptionsRef = useRef(options);
+  if (prevOptionsRef.current !== options) {
+    prevOptionsRef.current = options;
     setPage(0);
     setData([]);
-  }, [options]);
+  }
 
   useEffect(() => {
     const option = {
