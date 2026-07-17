@@ -4,7 +4,7 @@ export interface RerollTierItem {
   name: string;
   character: string;
   beforeZoomImage: string;
-  grade: "S" | "A" | "B";
+  grade: "SSS" | "SS" | "S" | "A" | "B" | "C" | "D";
   type: "통상" | "이벤트" | "발푸르기스의 밤";
   keywordType?: string[];
   beforeSeason: boolean;

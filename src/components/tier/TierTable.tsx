@@ -13,7 +13,7 @@ import { QUERY_STALE_TIME, QUERY_GC_TIME } from "@/constants/cacheTime";
 import moment from "moment-timezone";
 import aprilFoolData from "@/constants/aprilFool.json";
 
-const WALPURGIS_ON = false; // 발푸밤 여부
+const WALPURGIS_ON = true; // 발푸밤 여부
 const aprilFool = moment.tz("Asia/Seoul").format("MM-DD") === "04-01";
 
 const TierTable = () => {
@@ -27,7 +27,8 @@ const TierTable = () => {
   });
 
   const processedData = useMemo(() => {
-    if (!list) return { s: [], a: [], b: [], af: [] };
+    if (!list)
+      return { sss: [], ss: [], s: [], a: [], b: [], c: [], d: [], af: [] };
 
     const mapped: TierData[] = list.map((v) => ({
       id: v.id,
@@ -70,8 +71,8 @@ const TierTable = () => {
             "https://image.baslimbus.info",
             cdn
           ),
-          grade: aprilFoolData.grade as any,
-          type: aprilFoolData.type as any,
+          grade: aprilFoolData.grade as TierData["grade"],
+          type: aprilFoolData.type as TierData["type"],
           keywordType: aprilFoolData.keywordType,
           beforeSeason: aprilFoolData.beforeSeason,
           sinnerName: aprilFoolData.sinnerName,
@@ -82,9 +83,13 @@ const TierTable = () => {
     }
 
     return {
+      sss: visible.filter((m) => m.grade === "SSS"),
+      ss: visible.filter((m) => m.grade === "SS"),
       s: visible.filter((m) => m.grade === "S"),
       a: visible.filter((m) => m.grade === "A"),
       b: visible.filter((m) => m.grade === "B"),
+      c: visible.filter((m) => m.grade === "C"),
+      d: visible.filter((m) => m.grade === "D"),
       af,
     };
   }, [list]);
@@ -124,21 +129,45 @@ const TierTable = () => {
             />
           )}
           <TierLine
+            title="SSS"
+            color="bg-tier-sss"
+            data={processedData.sss}
+            isSync={isSync}
+          />
+          <TierLine
+            title="SS"
+            color="bg-tier-ss"
+            data={processedData.ss}
+            isSync={isSync}
+          />
+          <TierLine
             title="S"
-            color="bg-res-red"
+            color="bg-tier-s"
             data={processedData.s}
             isSync={isSync}
           />
           <TierLine
             title="A"
-            color="bg-res-orange"
+            color="bg-tier-a"
             data={processedData.a}
             isSync={isSync}
           />
           <TierLine
             title="B"
-            color="bg-res-yellow"
+            color="bg-tier-b"
             data={processedData.b}
+            isSync={isSync}
+          />
+          <TierLine
+            title="C"
+            color="bg-tier-c"
+            data={processedData.c}
+            isSync={isSync}
+          />
+          <TierLine
+            title="D"
+            color="bg-tier-d"
+            data={processedData.d}
             isSync={isSync}
           />
         </div>
