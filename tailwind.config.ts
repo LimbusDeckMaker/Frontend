@@ -51,13 +51,13 @@ module.exports = withMT({
         "res-purple": "#5A3E72", // 질투
 
         /* Tier */
-        "tier-sss": "#B75872", // 분홍/자주
-        "tier-ss": "#C64B3F", // 붉은 벽돌
-        "tier-s": "#C7532C", // 진한 오렌지
-        "tier-a": "#E8A040", // 밝은 오렌지
-        "tier-b": "#C6B845", // 노랑/올리브
-        "tier-c": "#7BA835", // 초록/라임
-        "tier-d": "#6E7368", // 회녹색
+        "tier-sss": "#F64B7C", // 분홍/자주
+        "tier-ss": "#F35542", // 붉은 벽돌
+        "tier-s": "#FF812F", // 진한 오렌지
+        "tier-a": "#FFAC38", // 밝은 오렌지
+        "tier-b": "#FFD11B", // 노랑
+        "tier-c": "#A9E73C", // 초록/라임
+        "tier-d": "#74EC56", // 연두
       },
 
       /**

@@ -32,18 +32,24 @@ const TierCard = ({ data, isSync }: { data: TierData; isSync: boolean }) => {
       <li className="relative aspect-[5/7] w-full overflow-hidden">
         {/* 배경 이미지 */}
         <div className="absolute inset-0 z-0 h-full w-full">
-          <Image
-            src={data.afterImage?.trimEnd() ?? ""}
-            alt={data.name}
-            className="h-full w-full object-cover object-center"
-            width={1024}
-            height={1024}
-            quality={1}
-            loading="lazy"
-            placeholder="blur"
-            blurDataURL="/images/placeholder.jpg"
-            sizes="(max-width: 768px) 100vw, 512px"
-          />
+          {data.afterImage?.trim() ? (
+            <Image
+              src={data.afterImage.trimEnd()}
+              alt={data.name}
+              className="h-full w-full object-cover object-center"
+              width={1024}
+              height={1024}
+              quality={1}
+              loading="lazy"
+              placeholder="blur"
+              blurDataURL="/images/placeholder.jpg"
+              sizes="(max-width: 768px) 100vw, 512px"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center bg-primary-500 text-center font-title text-[17px] text-primary-100">
+              이미지 준비중
+            </div>
+          )}
         </div>
 
         {/* 하단 그라데이션 오버레이 */}
