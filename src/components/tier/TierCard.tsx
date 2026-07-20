@@ -33,7 +33,7 @@ const TierCard = ({ data, isSync }: { data: TierData; isSync: boolean }) => {
         {/* 배경 이미지 */}
         <div className="absolute inset-0 z-0 h-full w-full">
           <Image
-            src={data.beforeImage?.trimEnd() ?? ""}
+            src={data.afterImage?.trimEnd() ?? ""}
             alt={data.name}
             className="h-full w-full object-cover object-center"
             width={1024}

@@ -33,7 +33,7 @@ const TierTable = () => {
     const mapped: TierData[] = list.map((v) => ({
       id: v.id,
       name: v.name,
-      beforeImage: v.beforeZoomImage?.trim() ?? "",
+      afterImage: (v.afterZoomImage ?? v.beforeZoomImage)?.trim() ?? "",
       grade: v.grade,
       type: v.type,
       keywordType: v.keywordType ?? [],
@@ -63,7 +63,7 @@ const TierTable = () => {
         {
           id: aprilFoolData.identityId,
           name: aprilFoolData.identityName,
-          beforeImage: aprilFoolData.beforeProfileImage.replace(
+          afterImage: aprilFoolData.beforeProfileImage.replace(
             "https://image.baslimbus.info",
             cdn
           ),

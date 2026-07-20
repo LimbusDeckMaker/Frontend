@@ -34,7 +34,7 @@ const KeywordTierTable = () => {
     const mapToTierData = (v: KeywordTierItem): TierData => ({
       id: v.id,
       name: v.name,
-      beforeImage: v.beforeZoomImage?.trim() ?? "",
+      afterImage: (v.afterZoomImage ?? v.beforeZoomImage)?.trim() ?? "",
       grade: "A",
       type: v.type,
       keywordType: v.keyword.filter((k) => TITLE_KEYWORDS.has(k)),
