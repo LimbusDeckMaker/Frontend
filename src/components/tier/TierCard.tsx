@@ -62,9 +62,9 @@ const TierCard = ({ data, isSync }: { data: TierData; isSync: boolean }) => {
           />
         )}
 
-        {/* 하단 텍스트 - 단어 단위 개행 */}
+        {/* 하단 텍스트 - 어절 단위 개행 (한글 단어 유지) */}
         <div className="absolute inset-x-0 bottom-0 z-30 px-2 pb-3">
-          <span className="block break-normal text-right font-title text-[17px] leading-tight text-primary-100">
+          <span className="block break-keep text-right font-title text-[17px] leading-tight text-primary-100">
             {data.name}
           </span>
         </div>
