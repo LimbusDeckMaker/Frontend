@@ -6,7 +6,8 @@ import { getRerollTier } from "@/api/tierApi";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import TierLine from "./TierLine";
-import { Spinner } from "@material-tailwind/react";
+import { Button, Spinner } from "@material-tailwind/react";
+import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
 import { TIER_KEYS } from "@/constants/queryKeys";
 import { QUERY_STALE_TIME, QUERY_GC_TIME } from "@/constants/cacheTime";
 
@@ -17,7 +18,7 @@ const WALPURGIS_ON = true; // 발푸밤 여부
 const aprilFool = moment.tz("Asia/Seoul").format("MM-DD") === "04-01";
 
 const TierTable = () => {
-  const [isSync] = useState(false);
+  const [isSync, setIsSync] = useState(false);
 
   const { data: list, isLoading: loading } = useQuery<RerollTierItem[]>({
     queryKey: TIER_KEYS.reroll,
@@ -33,7 +34,11 @@ const TierTable = () => {
     const mapped: TierData[] = list.map((v) => ({
       id: v.id,
       name: v.name,
-      afterImage: (v.afterZoomImage ?? v.beforeZoomImage)?.trim() ?? "",
+      afterImage:
+        (isSync
+          ? (v.beforeZoomImage ?? v.afterZoomImage)
+          : (v.afterZoomImage ?? v.beforeZoomImage)
+        )?.trim() ?? "",
       grade: v.grade,
       type: v.type,
       keywordType: v.keywordType ?? [],
@@ -92,26 +97,44 @@ const TierTable = () => {
       d: visible.filter((m) => m.grade === "D"),
       af,
     };
-  }, [list]);
+  }, [list, isSync]);
 
   return (
     <div className="w-full min-w-0">
       {/* 범례 */}
-      <div className="my-2 flex flex-col items-start justify-start gap-2 font-sans text-xs md:flex-row md:items-center md:text-sm">
-        <div className="flex items-center gap-2">
-          <div className="h-5 w-5 rounded-sm bg-green-900 md:h-6 md:w-6"></div>
-          <span className="text-primary-100">발푸르기스의 밤 </span>
-          <span className="text-primary-200">(특정기간 획득가능)</span>
+      <div className="flex items-start justify-between gap-2 md:items-center">
+        <div className="my-2 flex flex-col items-start justify-start gap-2 font-sans text-xs md:flex-row md:items-center md:text-sm">
+          <div className="flex items-center gap-2">
+            <div className="h-5 w-5 rounded-sm bg-green-900 md:h-6 md:w-6"></div>
+            <span className="text-primary-100">발푸르기스의 밤 </span>
+            <span className="text-primary-200">(특정기간 획득가능)</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="h-5 w-5 rounded-sm bg-orange-400 md:h-6 md:w-6"></div>
+            <span className="text-primary-100">자판기 교환불가 </span>
+            <span className="text-primary-200">(추출가능)</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="h-5 w-5 rounded-sm bg-red-900 md:h-6 md:w-6"></div>
+            <span className="text-primary-100">이번 시즌 획득불가</span>
+          </div>
         </div>
-        <div className="flex items-center gap-2">
-          <div className="h-5 w-5 rounded-sm bg-orange-400 md:h-6 md:w-6"></div>
-          <span className="text-primary-100">자판기 교환불가 </span>
-          <span className="text-primary-200">(추출가능)</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="h-5 w-5 rounded-sm bg-red-900 md:h-6 md:w-6"></div>
-          <span className="text-primary-100">이번 시즌 획득불가</span>
-        </div>
+
+        <Button
+          className="flex min-w-[80px] items-center justify-center gap-2 rounded bg-primary-300 px-1 py-1 font-pretendard-bold text-sm text-primary-100 hover:bg-primary-200 md:px-2 md:text-base"
+          placeholder={undefined}
+          onClick={() => setIsSync((prev) => !prev)}
+        >
+          <p className="font-pretendard-bold text-center text-sm text-primary-100">
+            <span>동기화 일러스트</span>
+          </p>
+
+          {isSync ? (
+            <FaCheckCircle className="text-primary-100" />
+          ) : (
+            <FaRegCircle className="text-primary-100" />
+          )}
+        </Button>
       </div>
 
       {loading ? (
