@@ -120,6 +120,7 @@ const TierTable = () => {
           </div>
         </div>
 
+        {/* TODO: 업데이트 후 적용 */}
         <Button
           className="flex min-w-[80px] items-center justify-center gap-2 rounded bg-primary-300 px-1 py-1 font-pretendard-bold text-sm text-primary-100 hover:bg-primary-200 md:px-2 md:text-base"
           placeholder={undefined}
