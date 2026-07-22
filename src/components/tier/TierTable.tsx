@@ -6,8 +6,10 @@ import { getRerollTier } from "@/api/tierApi";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import TierLine from "./TierLine";
-import { Button, Spinner } from "@material-tailwind/react";
-import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
+import { Spinner } from "@material-tailwind/react";
+// TODO: 업데이트 후 적용 — 동기화 일러스트 기능 복구 시 함께 활성화
+// import { Button } from "@material-tailwind/react";
+// import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
 import { TIER_KEYS } from "@/constants/queryKeys";
 import { QUERY_STALE_TIME, QUERY_GC_TIME } from "@/constants/cacheTime";
 
@@ -18,7 +20,8 @@ const WALPURGIS_ON = true; // 발푸밤 여부
 const aprilFool = moment.tz("Asia/Seoul").format("MM-DD") === "04-01";
 
 const TierTable = () => {
-  const [isSync, setIsSync] = useState(false);
+  // TODO: 업데이트 후 적용 — 동기화 일러스트 토글 (현재 비활성, afterImage 고정)
+  const [isSync] = useState(false);
 
   const { data: list, isLoading: loading } = useQuery<RerollTierItem[]>({
     queryKey: TIER_KEYS.reroll,
@@ -34,11 +37,13 @@ const TierTable = () => {
     const mapped: TierData[] = list.map((v) => ({
       id: v.id,
       name: v.name,
-      afterImage:
-        (isSync
-          ? (v.beforeZoomImage ?? v.afterZoomImage)
-          : (v.afterZoomImage ?? v.beforeZoomImage)
-        )?.trim() ?? "",
+      // TODO: 업데이트 후 적용 — isSync 토글 시 before/after 전환
+      // afterImage:
+      //   (isSync
+      //     ? (v.beforeZoomImage ?? v.afterZoomImage)
+      //     : (v.afterZoomImage ?? v.beforeZoomImage)
+      //   )?.trim() ?? "",
+      afterImage: (v.afterZoomImage ?? v.beforeZoomImage)?.trim() ?? "",
       grade: v.grade,
       type: v.type,
       keywordType: v.keywordType ?? [],
@@ -97,7 +102,7 @@ const TierTable = () => {
       d: visible.filter((m) => m.grade === "D"),
       af,
     };
-  }, [list, isSync]);
+  }, [list]);
 
   return (
     <div className="w-full min-w-0">
@@ -120,7 +125,8 @@ const TierTable = () => {
           </div>
         </div>
 
-        {/* TODO: 업데이트 후 적용 */}
+        {/* TODO: 업데이트 후 적용 — 동기화 일러스트 버튼 (현재 비활성) */}
+        {/*
         <Button
           className="flex min-w-[80px] items-center justify-center gap-2 rounded bg-primary-300 px-1 py-1 font-pretendard-bold text-sm text-primary-100 hover:bg-primary-200 md:px-2 md:text-base"
           placeholder={undefined}
@@ -136,6 +142,7 @@ const TierTable = () => {
             <FaRegCircle className="text-primary-100" />
           )}
         </Button>
+        */}
       </div>
 
       {loading ? (
