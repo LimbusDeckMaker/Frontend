@@ -9,10 +9,10 @@ export interface IdentityDetail {
   characterNameEn?: string;
   /** 인격 서브폴더 경로용 영문 (`nameEn`과 동일 케이스 많음) */
   identityNameEn?: string;
-  beforeImage: string;
-  beforeZoomImage: string;
-  afterImage: string;
-  afterZoomImage: string;
+  beforeImage: string | null;
+  beforeZoomImage: string | null;
+  afterImage: string | null;
+  afterZoomImage: string | null;
   afterProfileImage: string;
   affiliation: string;
   grade: number;

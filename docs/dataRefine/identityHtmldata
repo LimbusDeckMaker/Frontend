@@ -1,174 +1,128 @@
-====# 새벽 사무소 대표 #====
-||<-10><tablealign=center><tablewidth=800><tablebordercolor=#3a3><tablebgcolor=#fff,#1f2023><bgcolor=#000> [[Limbus Company|[[파일:logo_Limbus.png|width=130]]]][br]'''[[Limbus Company|{{{#3a3 Limbus Company}}}]]{{{#3a3 의 발푸르기스의 밤 한정 3성 인격}}}''' ||
-||<-2><bgcolor=#000><width=36.8%> '''[[Limbus Company/이벤트/발푸르기스의 밤#s-2.8|{{{#3a3 제8회[br]호박색 어스름의 시련}}}]]''' ||<|3><bgcolor=#222><width=4%><nopad> [[파일:림버스_화살표.png|width=95%]] ||<-2><bgcolor=#000><width=36.8%> '''[[Limbus Company/이벤트/발푸르기스의 밤#s-2.9|{{{#3a3 제9회[br]새벽녘의 해결사}}}]]''' ||<|3><-2><bgcolor=#222><width=4%><nopad> [[파일:림버스_화살표.png|width=95%]]||<bgcolor=#000><width=18.4%> '''[[Limbus Company/이벤트/발푸르기스의 밤#s-2.9|{{{#3a3 제10회[br]???}}}]]''' ||
-||<bgcolor=#000><nopad> [[료슈/인게임 정보#s-2.3.9|[[파일:림버스_료슈_로보토미 E.G.O::잔향 · 외로움-아이콘.png|width=100%]]]] ||<bgcolor=#000><nopad> [[뫼르소/인게임 정보#s-2.3.9|[[파일:림버스_뫼르소_로보토미 E.G.O::호넷【변조】-아이콘.png|width=100%]]]] ||<bgcolor=#000><nopad> [[그레고르(Project Moon 세계관)/인게임 정보#s-2.3.11|[[파일:림버스_그레고르_새벽 사무소 대표-아이콘.png|width=100%]]]] ||<bgcolor=#000><nopad> [[파우스트(Project Moon 세계관)/인게임 정보#s-2.3.11|[[파일:림버스_파우스트_새벽 사무소 해결사-아이콘.png|width=100%]]]] ||<bgcolor=#000><nopad> [[|[[파일:림버스_빈 이미지-아이콘.png|width=100%]]]] ||
+====# LCE E.G.O::차원찢개 #====
 [include(틀:Limbus Company/인격/추가스킬,
-수감자=그레고르,
-인격=새벽 사무소 대표,
-획득대사=오… 쌍화차인가? 오늘따라 차의 맛과 향이 진해서 좋구만. 이번에도 노른자는 한가운데에 잘 띄워놓았군\, 그래?,
-동기화대사=…후. 그럼\, 그렇게나 많은 죽음을 머금고 편하게 마무리 지을 수 있을 거라고 생각했나? 이번엔 정말\, 각오하는 게 좋을 거다. 애송이.,
+수감자=이상,
+인격=LCE E.G.O::차원찢개,
 
-체력=271, 속도=4 - 6, 방어력=64(+4),
+획득대사=아… 고맙소. 잘 먹으리다.
+…혹 일전에 낯간지럽다며 거절하였던 부서 회식… 염치 불구하고 함께해도… 되겠소?,
+동기화대사=무수히 많은 차원을 파헤쳐\, 마침내 돌아왔건만…,
+
+체력=242, 속도=3 - 7, 방어력=58(-2),
 참격=내성, 관통=보통, 타격=취약,
+등급=3성, 시즌=7, 출시시기=2026.07.23,
 
-등급=3성, 시즌=발푸르기스의 밤 Ⅸ, 출시시기=2026.07.09,
-티켓인사말="나 때는… 이렇게 향긋한 [쌍화차] 냄새는 꿈도 꾸질 못 했지.",
-획득방법=발푸르기스의 밤 기간 내 추출 (9회차 이후) / 발푸르기스의 밤 기간 내 자아 파편 400 교환 (10회차 이후),
-특성키워드=해결사\, 새벽 사무소,
+첫번째흐트러짐=70,
+두번째흐트러짐=40,
+세번째흐트러짐=20,
 
-스킬1이름=여명의 섬광,
-스킬1코인=2,
-스킬1공격레벨=62(+2),
+티켓인사말="[]",
+획득방법=추출 (시즌 7 이후) / 자아 파편 400 교환 (시즌 7 (2026.07.30 이후)\, 시즌 9 이후),
+특성키워드=림버스 컴퍼니\, LCE\, E.G.O 장비,
+
+스킬1이름=차원 베기,
+스킬1코인=1,
+스킬1공격레벨=63(+3),
 스킬1공격유형=참격,
-스킬1죄악속성=나태,
-스킬1스킬위력=3,
-스킬1코인위력=+4,
-스킬1코인효과=<span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color: Red">화상</span>과 <span style="color: Red">진동</span>의 합 4당\, 최종 위력 +1 (최대 3)
-<br><span style="color: SkyBlue">[사용시]</span> <span style="color:yellow">새벽불</span>이 20 이상이면\, 스킬의 2코인이 <span style="color:brown">파괴 불가 코인</span>으로 1개 추가됨,
-스킬1코인1효과=<span style="color:LightGreen">[적중시]</span> <span style="color: Red">화상</span> 1 부여
-<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 횟수 2 증가,
-스킬1코인2효과=<span style="color:LightGreen">[적중시]</span> <span style="color: Red">화상</span> 1 부여,
+스킬1죄악속성=오만,
+스킬1스킬위력=6,
+스킬1코인위력=+7,
+스킬1코인효과=<span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:Yellow">충전</span> 횟수와 대상의 <span style="color:red">파열</span>\, <span style="color:red">차원 균열</span>의 합 6당 최종 위력 +1 (최대 3)
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:Yellow">충전</span> 횟수를 2 소모하여\, 코인 위력 +1,
+스킬1코인1효과=<span style="color: LightGreen">[적중시]</span> 자신의 <span style="color:Yellow">충전</span> 횟수 6 증가 (스킬당 1회)
+<br><span style="color: LightGreen">[적중시]</span> <span style="color:red">파열</span> 2 부여
+<br><span style="color: LightGreen">[적중시]</span> <span style="color:Yellow">차원 표류</span>를 1 소모하여 이 코인 재사용 (스킬당 1회),
 
-스킬2이름=노을빛 검,
-스킬2코인=3,
+스킬2이름=연속 차원 베기,
+스킬2코인=2,
 스킬2공격레벨=63(+3),
 스킬2공격유형=참격,
-스킬2죄악속성=오만,
+스킬2죄악속성=탐식,
 스킬2스킬위력=4,
-스킬2코인위력=+4,
-스킬2코인효과=<span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color: Red">화상</span>과 <span style="color: Red">진동</span>의 합 4당\, 최종 위력 +1 (최대 4)
-<br><span style="color: SkyBlue">[사용시]</span> <span style="color:yellow">새벽불</span>이 20 이상이면\, 다음 효과가 적용됨
-<br>- 스킬의 3코인이 <span style="color:brown">파괴 불가 코인</span>으로 1개 추가됨
-<br>- 추가된 코인 적중 시 <span style="color: Red">진동 폭발</span>. 대상의 <span style="color: Red">진동</span> 횟수 1 감소,
-스킬2코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">화상</span> 2 부여,
-스킬2코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">화상</span> 1 부여
-<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 1 부여,
-스킬2코인3효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">화상</span> 횟수 1 증가
-<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 횟수 1 증가,
+스킬2코인위력=+6,
+스킬2코인효과=<span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color:red">파열</span>\, <span style="color:red">차원 균열</span>의 합 6당 최종 위력 +1 (최대 3)
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:Yellow">충전</span> 횟수를 5 소모하여\, 최종 위력 +2
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:Yellow">충전</span> 위력이 3 이상이면\, 코인 위력 +1,
+스킬2코인1효과=<span style="color: LightGreen">[적중시]</span> 자신의 <span style="color:Yellow">충전</span> 횟수 6 증가
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">파열</span> 1 부여,
+스킬2코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">파열</span> 2 부여
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">차원 균열</span> 1 부여
+<br><span style="color: LightGreen">[적중시]</span> 이 코인 최종 피해량의 (<span style="color:Yellow">충전</span> 위력 × 4)%만큼 참격 피해 (최대 20%),
 
-스킬3이름=새벽을 가르는 검,
-스킬3코인=4,
+스킬3이름=공간 절단,
+스킬3코인=3,
 스킬3공격레벨=64(+4),
 스킬3공격유형=참격,
-스킬3죄악속성=분노,
-스킬3스킬위력=4,
-스킬3코인위력=+3,
-스킬3코인효과=피해량 +(자신과 대상이 보유한 <span style="color: Red">화상</span> 위력)% (최대 30%)
-<br><span style="color:LightGreen">[전투 시작시]</span> 자신을 제외한 무작위 아군에게 <span style="color:yellow">보호</span> 2 부여 (턴당 1회\, <span style="color:yellow">보호</span>가 없는 아군 중 새벽 사무소 소속 아군에게 우선 부여)
-<br><span style="color:LightGreen">[사용전]</span> <span style="color:yellow">새벽불</span>이 30이면\, '새벽녘'으로 발동됨
-<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color: Red">화상</span>과 <span style="color: Red">진동</span>의 합 6당\, 코인 위력 +1 (최대 2)
-<br><span style="color: SkyBlue">[사용시]</span> <span style="color:yellow">새벽불</span>이 20 이상이면\, 다음 효과가 적용됨
-<br>- 최종 위력 +1
-<br>- 이 스킬의 모든 코인이 <span style="color:brown">파괴 불가 코인</span>이 됨
-<br>- 마지막 코인 적중 시\, 대상의 <span style="color: Red">화상</span> 발동. 대상의 <span style="color: Red">화상</span> 횟수 1 감소,
-<br><span style="color:LightGreen">[공격 종료시]</span> 다음 턴에 모든 아군에게 <span style="color:yellow">새벽맞이</span> 2 부여
-<br>- <span style="color:yellow">새벽불</span>이 20 이상이면\, <span style="color:yellow">새벽맞이</span> 1 추가 부여,
-스킬3코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">화상</span> 3 부여,
-스킬3코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">화상</span> 3 부여,
-스킬3코인3효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">화상</span> 횟수 2 증가
-<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 횟수 2 증가,
-스킬3코인4효과=<span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동 - 작열</span>로 <span style="color:brown">진폭 변환</span>
-<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동 폭발</span>. 대상의 <span style="color: Red">진동</span> 횟수 1 감소,
+스킬3죄악속성=질투,
+스킬3스킬위력=5,
+스킬3코인위력=+4,
+스킬3코인효과=<span style="color: LightGreen">[사용 전]</span> 자신의 <span style="color:Yellow">충전</span> 횟수가 15 이상이면\, '사차각 왜곡 시계열 절단'으로 발동
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:Yellow">충전</span> 횟수가 7 이상\, 15 미만이면\,
+<br>- <span style="color:Yellow">충전</span> 횟수를 전부 소모하고\, 소모한 <span style="color:Yellow">충전</span> 횟수 7당 코인 위력 +1 (최대 2)
+<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color:red">파열</span>\, <span style="color:red">차원 균열</span>의 합 6당 최종 위력 +1 (최대 4)
+<br><span style="color: SkyBlue">[사용시]</span> <span style="color:Yellow">차원 표류</span> 1\, <span style="color:Yellow">사색 차원</span> 1 얻음,
+스킬3코인1효과=<span style="color: LightGreen">[적중시]</span> 자신의 <span style="color:Yellow">충전</span> 횟수 1 증가
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">파열</span> 1 부여,
+스킬3코인2효과=<span style="color: LightGreen">[적중시]</span> 자신의 <span style="color:Yellow">충전</span> 횟수 1 증가
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">파열</span> 1 부여,
+스킬3코인3효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">파열</span> 1 부여
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">차원 균열</span> 2 부여
+<br><span style="color: LightGreen">[적중시]</span> 이 코인 최종 피해량의 (<span style="color:Yellow">충전</span> 위력 × 4)%만큼 참격 피해 (최대 20%),
 
-스킬3추가1이름=새벽녘,
+스킬3추가1이름=사차각 왜곡 시계열 절단,
+스킬3추가1순서=1,
 스킬3추가1코인=4,
-스킬3추가1파괴불가코인=1234,
-스킬3추가1공격레벨=64(+4),
+스킬3추가1공격레벨=65(+5),
 스킬3추가1공격유형=참격,
-스킬3추가1죄악속성=분노,
+스킬3추가1죄악속성=질투,
 스킬3추가1스킬수량=스킬 3 참조,
 스킬3추가1스킬위력=5,
 스킬3추가1코인위력=+3,
-스킬3추가1공격가중치=3,
-스킬3추가1코인효과=이 스킬 공격 가중치보다 낮은 공격 대상 1당 피해량 +75% (집중 전투인 경우\, 부위로 판정)
-<br><span style="color: SkyBlue">[사용시]</span> 자신을 제외한 무작위 아군에게 다음 턴에 <span style="color:yellow">보호</span> 2 부여 (턴당 1회\, <span style="color:yellow">보호</span>가 없는 아군 중 새벽 사무소 소속 아군에게 우선 부여)
-<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color: Red">화상</span> 위력이 15 이상이면\, 코인 위력 +1
-<br><span style="color: SkyBlue">[사용시]</span> 메인 타겟의 <span style="color: Red">화상</span>과 <span style="color: Red">진동</span>의 합 6당\, 코인 위력 +1 (최대 2)
-<br><span style="color:LightGreen">[공격 종료시]</span> 다음 효과 발동
-<br>- 다음 턴에 모든 아군에게 <span style="color:yellow">새벽맞이</span> 3 부여
-<br>- 자신의 <span style="color: Red">화상</span> 위력을 15 소모하여 최대 체력의 (15 + 소모한 <span style="color: Red">화상</span> 위력)%만큼 체력 회복
-<br>- <span style="color:yellow">새벽불</span> 전부 소모,
-스킬3추가1코인1효과=<span style="color:brown">파괴 불가 코인</span>
-<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">화상</span> 횟수 3 증가
-<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 횟수 3 증가,
-스킬3추가1코인2효과=<span style="color:brown">파괴 불가 코인</span>
-<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 5 부여,
-스킬3추가1코인3효과=<span style="color:brown">파괴 불가 코인</span>
-<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">화상</span> 5 부여,
-스킬3추가1코인4효과=<span style="color:brown">파괴 불가 코인</span>
-<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동 - 작열</span>로 <span style="color:brown">진폭 변환</span>
-<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동 폭발</span>. 대상의 <span style="color: Red">진동</span> 횟수 1 감소
-<br><span style="color:LightGreen">[적중시]</span> 대상의 <span style="color: Red">화상</span> 발동. <span style="color: Red">화상</span> 횟수 1 감소
-<br><i><span style="color: #b47f53">연기전쟁의 치열했던 여러 전장 중 한 곳. 그곳에서 어느 결전 병기의 남은 날개 한 쌍을 공간과 함께 녹여 자르며 새벽의 끝을 알리던 기술.<br><br>“하… 죽을 뻔했네…”<br>“이봐. 저 괴물을… 해치워 줄 수… 있겠나?”</span></i>,
+스킬3추가1공격가중치=4,
+스킬3추가1코인효과=<span style="color:brown">광역 난사</span>
+<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color:red">파열</span>\, <span style="color:red">차원 균열</span>의 합 6당 최종 위력 +1 (최대 3)
+<br><span style="color: SkyBlue">[사용시]</span> <span style="color:Yellow">차원 표류</span> 1\, <span style="color:Yellow">사색 차원</span> 1 얻음
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:Yellow">충전</span> 횟수를 15 소모하여\, 최종 위력 +1\, 코인 위력 +2,
+스킬3추가1코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color:Yellow">사색 차원</span> 1 얻음
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">파열</span> 1 부여
+<br><span style="color: LightGreen">[적중시]</span> 이 코인 최종 피해량의 5%만큼 모든 공격 대상에게 참격 피해,
+스킬3추가1코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color:Yellow">사색 차원</span> 1 얻음
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">파열</span> 1 부여
+<br><span style="color: LightGreen">[적중시]</span> 이 코인 최종 피해량의 5%만큼 모든 공격 대상에게 참격 피해,
+스킬3추가1코인3효과=<span style="color: LightGreen">[적중시]</span> <span style="color:Yellow">사색 차원</span> 1 얻음
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">파열</span> 1 부여
+<br><span style="color: LightGreen">[적중시]</span> 이 코인 최종 피해량의 5%만큼 모든 공격 대상에게 참격 피해,
+스킬3추가1코인4효과=<span style="color: LightGreen">[적중시]</span> 자신의 <span style="color:Yellow">충전</span> 횟수 1 증가
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">파열</span> 2 부여
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">차원 균열</span> 2 부여
+<br><span style="color: LightGreen">[적중시]</span> 이 코인 최종 피해량의 5%만큼 모든 공격 대상에게 참격 피해
+<br><span style="color: LightGreen">[적중시]</span> 자신의 <span style="color:Yellow">충전</span> 위력이 5 이상이면\, 이 코인 재사용 (스킬당 1회),
 
-수비스킬이름=수호자,
+수비스킬이름=회피,
 수비스킬방어레벨=62(+2),
-수비스킬코인=2,
-수비스킬유형=강화 반격,
-수비스킬유형반격=,
-수비스킬반격유형=참격,
-수비스킬죄악속성=분노,
-수비스킬스킬위력=3,
-수비스킬코인위력=+4,
-수비스킬공격가중치=1,
-수비스킬코인효과=<span style="color:#F1670E">[합 가능 반격]</span>
-<br><span style="color:LightGreen">[전투 시작시]</span> <span style="color:brown">원호 방어</span> 1 얻음 (턴당 1회)
-<br><span style="color:LightGreen">[사용전]</span> <span style="color:yellow">새벽불</span>이 20이면\, '새벽녘'로 발동됨 (턴당 1회)
-<br><span style="color: SkyBlue">[사용시]</span> <span style="color:yellow">새벽불</span> 5 얻음 (턴당 1회)
-<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color: Red">화상</span>과 <span style="color: Red">진동</span>의 합 4당\, 최종 위력 +1 (최대 2)
-<br><span style="color:orange">[합 승리시]</span> 자신의 <span style="color: Red">화상</span> 횟수 2 감소 (턴당 1회)
-<br><span style="color:LightGreen">[스킬 종료시]</span> 자신의 <span style="color: Red">화상</span> 5 감소 (턴당 1회),
-수비스킬코인1효과=<span style="color:LightGreen">[적중시]</span> <span style="color: Red">화상</span> 1 부여
-<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 1 부여,
-수비스킬코인2효과=<span style="color:LightGreen">[적중시]</span> <span style="color: Red">화상</span> 횟수 1 증가,
+수비스킬유형=회피,
+수비스킬죄악속성=질투,
+수비스킬스킬위력=4,
+수비스킬코인위력=+10,
+수비스킬코인효과=<span style="color: LightGreen">[전투 시작시]</span> 자신의 <span style="color:Yellow">충전</span> 위력만큼 <span style="color:Yellow">충전 역장</span> 얻음 (턴당 1회\, 최대 5)
+<br><span style="color: LightGreen">[전투 시작시]</span> <span style="color:Yellow">차원 표류</span> 1\, <span style="color:Yellow">사색 차원</span> 1 얻음 (턴당 1회)
+<br>- 자신의 <span style="color:Yellow">충전</span> 위력이 3 이상이면 추가로 1 얻음
+<br><span style="color: LightGreen">[전투 시작시]</span> 자신의 <span style="color:Yellow">충전</span> 횟수가 7 미만이면\, 최대 체력의 (부족한 <span style="color:Yellow">충전</span> 횟수)%만큼 체력을 소모하여 <span style="color:Yellow">충전</span> 횟수를 7까지 얻음 (이 피해로 체력이 0이 되지 않음\, 소수점 버림)
+<br><span style="color: LightGreen">[전투 시작시]</span> 자신의 <span style="color:Yellow">충전</span> 횟수가 15를 초과하면\, 초과하는 <span style="color:Yellow">충전</span> 횟수를 최대 10 소모하고\, 아래 효과 적용
+<br>- (소모값)%만큼 체력 회복
+<br>- (소모값 / 3)만큼 다음 턴에 <span style="color:Yellow">신속</span> 얻음 (소수점 버림),
 
-수비스킬2이름=아지랑이,
-수비스킬2방어레벨=62(+2),
-수비스킬2코인=2,
-수비스킬2유형=강화 반격,
-수비스킬2유형반격=,
-수비스킬2반격유형=참격,
-수비스킬2죄악속성=분노,
-수비스킬2스킬수량=원호 방어 참조,
-수비스킬2스킬위력=4,
-수비스킬2코인위력=+4,
-수비스킬2공격가중치=1,
-수비스킬2코인효과=<span style="color:#F1670E">[합 가능 반격]</span>
-<br><span style="color:brown">원호 방어</span> 전용 스킬
-<br><span style="color:LightGreen">[사용전]</span> <span style="color:yellow">새벽불</span> 5 얻음 (턴당 1회)
-<br><span style="color: SkyBlue">[사용시]</span> <span style="color:yellow">보호</span> 2 얻음 (턴당 1회)
-<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color: Red">화상</span>과 <span style="color: Red">진동</span>의 합 6당\, 코인 위력 +1 (최대 2)
-<br><span style="color: SkyBlue">[사용시]</span> <span style="color:yellow">새벽불</span>이 20 이상이거나\, 이번 턴에 '새벽녘' 스킬을 사용했으면\, 이 스킬의 모든 코인이 <span style="color:brown">파괴 불가 코인</span>이 됨,
-수비스킬2코인1효과=<span style="color:LightGreen">[적중시]</span> <span style="color: Red">화상</span> 1 부여,
-수비스킬2코인2효과=<span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 1 부여,
+패시브스킬이름=속도와좌표와속도,
+패시브질투=,
+패시브조건=4 보유,
+패시브설명=자신의 속도가 대상보다 빠르면\, (대상과의 속도 차이 × 자신의 <span style="color:Yellow">충전</span> 위력)%만큼 피해량이 증가 (최대 20%)
+<br><br>턴 종료 시\, (자신의 <span style="color:Yellow">충전</span> 위력 / 2)만큼 다음 턴에 <span style="color:Yellow">신속</span> 얻음 (최대 2\, 소수점 버림),
 
-패시브스킬이름=모르겐포이어 [스티그마 공방],
-패시브분노=2,
-패시브나태=2,
-패시브조건=보유,
-패시브설명=자신에게 <span style="color:yellow">새벽맞이</span>가 있을 때 기본 공격 스킬 적중시 <span style="color:yellow">새벽불</span> 2 얻음
-<br><br>자신 이외의 새벽 사무소 소속 인격이 다음 조건 만족 시\, 새벽 사무소 대표 그레고르가 대상 적에게 '여명의 섬광' 사용
-<br>- 기본 스킬 공격 종료 시 적중한 적이 흐트러졌을 때\, 대상에게 사용 (해당 스킬 공격 시작 전 이미 흐트러짐 상태였으면\, 발동하지 않음)
-<br>- 새벽 사무소 해결사 파우스트의 '사출'\, '사출-정오'\, '정오의 해체' 또는 새벽 사무소 해결사 싱클레어의 '낙인'\, '타오르는 일격' 공격 종료 시\, 적중한 적에게 사용 (흐트러진 대상 우선)
-<br><br>새벽 사무소 해결사 싱클레어가 전장에 있으면\, 새벽 사무소 대표 그레고르가 사용하는 기본 스킬의 추가된 코인 적중 시 대상 적의 <span style="color: Red">화상</span> 위력만큼 분노 피해를 추가로 입힘 (최대 10\, 턴당 최대 20)
-<br>- <span style="color: Red">화상</span>이 발동한 것으로 취급,
+추가패시브1스킬이름=뚫린 골목,
+추가패시브1설명=전투 중 누적으로 자신의 <span style="color:Yellow">충전</span> 횟수 10 소모할 때마다 <span style="color:Yellow">충전</span> 위력 1 얻음
+<br><br>자신을 제외한 아군의 스킬이 적에게 적중하면\, 해당 공격 종료시 <span style="color:Yellow">차원 표류</span>를 1 소모하여 대상에게 '차원 베기'를 발동한 후\, <span style="color:Yellow">사색 차원</span> 1 얻음,
 
-추가패시브1스킬이름=새벽녘의 해결사,
-추가패시브1설명=스테이지 첫 등장 시 <span style="color:yellow">새벽불</span> 0 얻음
-<br><br><span style="color: Red">화상</span> 피해로 흐트러짐 상태가 되거나 체력이 1 미만으로 감소하지 않음
-<br><span style="color: Red">화상</span> 효과로 받는 피해량 -50%
-<br>- 체력이 50% 미만이면 효과가 강화되어\, <span style="color: Red">화상</span> 효과로 받는 피해량 -75%,
-
-추가패시브2스킬이름=새벽 사무소,
-추가패시브2설명=스테이지 첫 등장 시 자신을 포함한 전장에 있는 새벽 사무소 소속 인격이 2명 이상이면\, 모든 새벽 사무소 소속 인격에게 해당 인원 수 만큼 <span style="color:yellow">새벽 사무소</span> 부여
-<br><br>새벽 사무소 해결사 싱클레어가 전장에 있으면\, 다음 효과 발동
-<br>- 새벽 사무소 해결사 싱클레어가 <span style="color:yellow">새벽에서 노을로</span> 얻음
-<br>- 새벽 사무소 대표 그레고르가 사망했으면\, 턴 시작 시 새벽 사무소 해결사 싱클레어가 보유한 <span style="color:yellow">새벽에서 노을로</span>가 <span style="color:yellow">타오르는 노을</span>로 변경됨
-<br>- 턴 시작 시 새벽 사무소 해결사 싱클레어의 체력이 50% 미만이면\, <span style="color:brown">도주 장치</span> 부여,
-
-서포트패시브스킬이름=스티그마 공방 의체,
-서포트패시브분노=3,
-서포트패시브조건=공명,
-서포트패시브설명=현재 체력이 가장 많은 아군이 <span style="color: Red">화상</span>이 있는 적에게 공격 적중 시\, <span style="color: Red">진동</span> 2 부여 (턴당 1회)
-<br>- 대상의 <span style="color: Red">화상</span>이 10 이상이면\, 마지막 코인 적중 시 <span style="color: Red">진동 폭발</span>. <span style="color: Red">진동</span> 횟수 1 감소,
+서포트패시브스킬이름=사람은광선보다도빠르게달아나라,
+서포트패시브질투=,
+서포트패시브조건=3 보유,
+서포트패시브설명=속도가 가장 빠른 아군 1명이 <span style="color:Yellow">충전</span> 횟수를 소모하거나 얻는 스킬 사용시\, 다음 턴에 <span style="color:Yellow">신속</span> 1 얻음 (턴당 1회),
 )]

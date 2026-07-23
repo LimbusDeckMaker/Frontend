@@ -29,20 +29,11 @@ const MainCarousel = () => {
       ] as const)
     : ([
         {
-          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Gregor/Identities/Dawn_Office_Rep/11216_gacksung.webp`,
+          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Yi_Sang/Identities/LCE_E.G.O_Dimension_Shredder/10116_gacksung.webp`,
           spanText: "",
-          headingText:
-            "나 때는… 이렇게 향긋한 [쌍화차] 냄새는 꿈도 꾸질 못 했지.",
-          realeasedText: "새벽 사무소 대표 그레고르 추가",
-          linkPath: "/identity/198",
-          linkText: "인격 정보 바로가기",
-        },
-        {
-          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Faust/Identities/Dawn_Office_Fixe/10216_gacksung.webp`,
-          spanText: "",
-          headingText: "[홈 파티]는 못 하게 되겠군요.",
-          realeasedText: "새벽 사무소 해결사 파우스트 추가",
-          linkPath: "/identity/197",
+          headingText: "무수히 많은 차원을 파헤쳐, 마침내 돌아왔건만…",
+          realeasedText: "LCE E.G.O::차원찢개 이상 추가",
+          linkPath: "/identity/199",
           linkText: "인격 정보 바로가기",
         },
       ] as const);
