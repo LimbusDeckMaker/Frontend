@@ -6,7 +6,7 @@ import { Skill } from "@/interfaces/identityDetail";
 interface Props {
   identitySkills: Skill[][];
   /** API 일러스트 URL — 스킬 PNG 경로의 기본 번호·폴더 파싱에 사용 */
-  beforeImage?: string;
+  beforeImage?: string | null;
   /** 경로용 — 예: `Don Quixote` (`beforeImage` 파싱 실패 시) */
   characterNameEn?: string;
   /** 경로용 — 예: `Heishou Pack - Wei Branch` */

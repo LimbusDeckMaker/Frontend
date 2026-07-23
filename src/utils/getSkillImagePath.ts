@@ -222,7 +222,7 @@ function getSkillImageFileNameCandidates(
  * 없을 때만 URL 경로 세그먼트 사용. 둘 다 `normalizeDriveFolderNameForLocal` 통과.
  */
 export function getSkillImagePathCandidates(
-  referenceImageUrl: string | undefined,
+  referenceImageUrl: string | null | undefined,
   characterNameEn: string | undefined,
   identityNameEn: string | undefined,
   imageSkillSeq: number,

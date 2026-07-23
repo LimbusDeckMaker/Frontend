@@ -12,10 +12,10 @@ interface IdentityInfoBoxProps {
   character: string;
   name: string;
   affiliation: string;
-  beforeImage: string;
-  beforeZoomImage: string;
-  afterImage: string;
-  afterZoomImage: string;
+  beforeImage: string | null;
+  beforeZoomImage: string | null;
+  afterImage: string | null;
+  afterZoomImage: string | null;
   afterProfileImage: string;
   grade: number;
   season: number;

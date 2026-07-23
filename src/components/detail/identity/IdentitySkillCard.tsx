@@ -14,7 +14,7 @@ interface SkillCardProps {
   type: string;
   synchronization: number;
   skill: Skill[];
-  referenceImageUrl?: string;
+  referenceImageUrl?: string | null;
   characterNameEn?: string;
   identityNameEn?: string;
   keywords: string[];

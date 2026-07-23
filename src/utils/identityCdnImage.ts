@@ -89,10 +89,10 @@ export function buildIdentityCdnImageUrl(
  */
 export function resolveIdentityModalEnlargedImageUrl(input: {
   synchronizationIsIV: boolean;
-  beforeZoomImage: string;
-  afterZoomImage: string;
-  beforeImage: string;
-  afterImage: string;
+  beforeZoomImage: string | null | undefined;
+  afterZoomImage: string | null | undefined;
+  beforeImage: string | null | undefined;
+  afterImage: string | null | undefined;
 }): string {
   const {
     synchronizationIsIV,
@@ -103,8 +103,8 @@ export function resolveIdentityModalEnlargedImageUrl(input: {
   } = input;
   const zoomRaw = synchronizationIsIV ? afterZoomImage : beforeZoomImage;
   const baseRaw = synchronizationIsIV ? afterImage : beforeImage;
-  const zoom = normalizeIdentityImageUrlDropInfoSuffix(zoomRaw.trimEnd());
-  const base = normalizeIdentityImageUrlDropInfoSuffix(baseRaw.trimEnd());
+  const zoom = normalizeIdentityImageUrlDropInfoSuffix((zoomRaw ?? "").trimEnd());
+  const base = normalizeIdentityImageUrlDropInfoSuffix((baseRaw ?? "").trimEnd());
   return zoom || base;
 }
 
