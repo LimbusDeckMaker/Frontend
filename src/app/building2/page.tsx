@@ -219,13 +219,6 @@ function blessingStateWeight(state: BlessingState) {
   return 3;
 }
 
-function formatBlessingState(state: BlessingState) {
-  if (state === "inactive") return "비활성";
-  if (state === "selected") return "일반 선택";
-  if (state === "plus") return "+";
-  return "++";
-}
-
 const toDeckSlot = (identity: IdentityListInfoDto, egos: EgoInfoDto[], index: number): DeckSlot => ({
   id: identity.identityId,
   identityName: identity.identityName,
@@ -1589,21 +1582,6 @@ function KeywordIcon({
     >
       <Image src={src} alt="" fill sizes="31px" className="object-cover p-[1px]" />
     </button>
-  );
-}
-
-function GiftIcon({ isCompact = false, isSelected = false }: { isCompact?: boolean; isSelected?: boolean }) {
-  const size = isCompact ? 45 : 68;
-  return (
-    <div
-      className={`relative shrink-0 border-[5px] border-[#281910] bg-[#3a2716] ${
-        isSelected ? "border-[#996633] bg-[#6d421a]" : ""
-      }`}
-      style={{ width: size, height: isCompact ? size : 70 }}
-    >
-      <span className="absolute -top-[4px] left-0 z-10 text-[24px] font-bold leading-none text-[#ffd7ac]">IV</span>
-      <Image src={GIFT_ICON} alt="기프트" fill sizes={`${size}px`} className="p-[7px]" />
-    </div>
   );
 }
 
