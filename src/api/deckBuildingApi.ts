@@ -69,10 +69,6 @@ export interface EgoGiftDto {
   keyword: string[];
 }
 
-export interface EgoGiftDetailDto extends EgoGiftDto {
-  description: string;
-}
-
 export interface StarterBuffEffectDto {
   id: number;
   level: string;
@@ -96,9 +92,6 @@ export const getPackDetail = (id: number): Promise<PackDetailDto> =>
 
 export const getEgoGifts = (): Promise<EgoGiftDto[]> =>
   fetchClient.get<EgoGiftDto[]>("/dictionary/ego-gift");
-
-export const getEgoGiftDetail = (id: number): Promise<EgoGiftDetailDto> =>
-  fetchClient.get<EgoGiftDetailDto>(`/dictionary/ego-gift/${id}`);
 
 export const getStarterBuffs = (): Promise<StarterBuffDto[]> =>
   fetchClient.get<StarterBuffDto[]>("/dictionary/starter-buff");
