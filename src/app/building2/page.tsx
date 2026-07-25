@@ -1365,23 +1365,27 @@ function ThemePackSelectModal({
     return { pack: packs[index], index, offset };
   });
 
-  const filteredPacks = useMemo(() => packs
-    .map((pack, index) => ({ pack, index }))
-    .filter(({ pack }) => {
-      const query = searchQuery.trim().toLowerCase();
-      if (!query) return true;
-      return (
-        pack.koreanName.toLowerCase().includes(query) ||
-        pack.englishName.toLowerCase().includes(query)
-      );
-    }), [packs, searchQuery]);
+  const filterPacks = (query: string) =>
+    packs
+      .map((pack, index) => ({ pack, index }))
+      .filter(({ pack }) => {
+        const normalized = query.trim().toLowerCase();
+        if (!normalized) return true;
+        return (
+          pack.koreanName.toLowerCase().includes(normalized) ||
+          pack.englishName.toLowerCase().includes(normalized)
+        );
+      });
 
-  useEffect(() => {
-    if (!filteredPacks.length) return;
-    if (!filteredPacks.some(({ index }) => index === activeIndex)) {
-      setActiveIndex(filteredPacks[0].index);
+  const filteredPacks = useMemo(() => filterPacks(searchQuery), [packs, searchQuery]);
+
+  const handleSearchChange = (value: string) => {
+    setSearchQuery(value);
+    const nextFiltered = filterPacks(value);
+    if (nextFiltered.length && !nextFiltered.some(({ index }) => index === activeIndex)) {
+      setActiveIndex(nextFiltered[0].index);
     }
-  }, [activeIndex, filteredPacks]);
+  };
 
   return (
     <div
@@ -1495,7 +1499,7 @@ function ThemePackSelectModal({
           </div>
           <input
             value={searchQuery}
-            onChange={(event) => setSearchQuery(event.currentTarget.value)}
+            onChange={(event) => handleSearchChange(event.currentTarget.value)}
             placeholder="한글 이름 검색"
             className="mt-[10px] h-[32px] w-full bg-[#281910] px-[10px] text-[15px] text-[#ffd7ac] outline-none shadow-[inset_0_0_0_1px_#6d421a] placeholder:text-[#6d421a]"
           />
