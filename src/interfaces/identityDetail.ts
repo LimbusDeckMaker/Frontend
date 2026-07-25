@@ -14,7 +14,7 @@ export interface IdentityDetail {
   afterImage: string | null;
   afterZoomImage: string | null;
   afterProfileImage: string;
-  affiliation: string;
+  affiliation: string | string[];
   grade: number;
   season: number;
   releaseDate: string;

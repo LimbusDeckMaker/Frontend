@@ -48,7 +48,7 @@ export interface Identity {
   speed: number;
   weight: number;
   grade: number | string;
-  affiliation: string;
+  affiliation: string | string[];
   keyword: string;
   etcKeyword: string[];
   resources: string[];
