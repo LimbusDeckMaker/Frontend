@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import {
   getDeck,
@@ -29,9 +29,11 @@ import PackGrid from "@/components/building2/PackGrid";
 import ThemePackSelectModal from "@/components/building2/ThemePackSelectModal";
 
 export default function Build2Page() {
-  const [storedUuid] = useState(() =>
-    typeof window === "undefined" ? null : localStorage.getItem("deckUuid")
-  );
+  const [storedUuid, setStoredUuid] = useState<string | null>(null);
+
+  useEffect(() => {
+    setStoredUuid(localStorage.getItem("deckUuid"));
+  }, []);
   const [deckCode, setDeckCode] = useState("");
   const [isCopied, setIsCopied] = useState(false);
   const [isBlessingDetailsVisible, setIsBlessingDetailsVisible] = useState(false);
