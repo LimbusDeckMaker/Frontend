@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { getDeck, postDeck } from "@/api/deckBuilding.api";
+import { getDeck, postDeck } from "@/api/deckBuildingApi";
 import defaultUrl from "@/components/building/defaultUrl";
 import type { EgoInfoDto, IdentityListInfoDto } from "@/interfaces/search";
 import egoGiftManifest from "../../../public/assets/egoGift/manifest.json";
