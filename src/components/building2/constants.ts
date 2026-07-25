@@ -1,5 +1,3 @@
-import type { EgoInfoDto, IdentityListInfoDto } from "@/interfaces/search";
-
 export const RESOURCE_ITEMS = [
   { name: "분노", icon: "/assets/resource/Wrath.webp" },
   { name: "색욕", icon: "/assets/resource/Lust.webp" },
@@ -54,47 +52,3 @@ export const CARD_KEYWORD_ICONS = [
 
 export const THEME_PACK_DRAG_STEP = 118;
 export const THEME_PACK_DRAG_THRESHOLD = 62;
-
-export type BlessingState = "inactive" | "selected" | "plus" | "double";
-
-export function blessingStateWeight(state: BlessingState) {
-  if (state === "inactive") return 0;
-  if (state === "selected") return 1;
-  if (state === "plus") return 2;
-  return 3;
-}
-
-export type DeckSlot = {
-  id: number;
-  identityName: string;
-  url: string;
-  urlNormal?: string;
-  afterProfileImage?: string;
-  ego: number[];
-  useCase: "편성" | "서포트" | null;
-  orderIndex: number | null;
-  resources: number[];
-  types: number[];
-  sinnerName: string;
-};
-
-export const toDeckSlot = (
-  identity: IdentityListInfoDto,
-  egos: EgoInfoDto[],
-  index: number
-): DeckSlot => ({
-  id: identity.identityId,
-  identityName: identity.identityName,
-  url: identity.afterZoomImage ?? identity.beforeZoomImage,
-  afterProfileImage: identity.afterProfileImage,
-  ego: egos.map((ego) => ego.id),
-  useCase: "편성",
-  orderIndex: index,
-  resources: identity.resources ?? [],
-  types: identity.types ?? [],
-  sinnerName: identity.sinnerName,
-});
-
-export function modulo(value: number, length: number) {
-  return ((value % length) + length) % length;
-}

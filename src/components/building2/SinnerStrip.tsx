@@ -1,10 +1,6 @@
 import Image from "next/image";
-import {
-  CARD_KEYWORD_ICONS,
-  RESOURCE_ITEMS,
-  SINNER_FALLBACKS,
-  type DeckSlot,
-} from "./constants";
+import { CARD_KEYWORD_ICONS, RESOURCE_ITEMS, SINNER_FALLBACKS } from "./constants";
+import type { DeckSlot } from "@/interfaces/building2";
 
 export default function SinnerStrip({
   cards,

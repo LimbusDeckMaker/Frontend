@@ -1,11 +1,8 @@
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { PackDto } from "@/api/deckBuildingApi";
-import {
-  THEME_PACK_DRAG_STEP,
-  THEME_PACK_DRAG_THRESHOLD,
-  modulo,
-} from "./constants";
+import { THEME_PACK_DRAG_STEP, THEME_PACK_DRAG_THRESHOLD } from "./constants";
+import { modulo } from "@/utils/building2";
 
 export default function ThemePackSelectModal({
   floorIndex,

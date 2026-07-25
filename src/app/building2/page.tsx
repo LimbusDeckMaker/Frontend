@@ -12,14 +12,9 @@ import {
 import type { PackDto } from "@/api/deckBuildingApi";
 import defaultUrl from "@/components/building/defaultUrl";
 import type { EgoInfoDto, IdentityListInfoDto } from "@/interfaces/search";
-import {
-  RESOURCE_ITEMS,
-  ATTACK_ITEMS,
-  blessingStateWeight,
-  toDeckSlot,
-  type DeckSlot,
-  type BlessingState,
-} from "@/components/building2/constants";
+import { RESOURCE_ITEMS, ATTACK_ITEMS } from "@/components/building2/constants";
+import { blessingStateWeight, toDeckSlot } from "@/utils/building2";
+import type { DeckSlot, BlessingState } from "@/interfaces/building2";
 import DeckNamePanel from "@/components/building2/DeckNamePanel";
 import SinnerStrip from "@/components/building2/SinnerStrip";
 import SummaryBar from "@/components/building2/SummaryBar";

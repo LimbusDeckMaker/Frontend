@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { StarterBuffDto } from "@/api/deckBuildingApi";
-import { blessingStateWeight, type BlessingState } from "./constants";
+import { blessingStateWeight } from "@/utils/building2";
+import type { BlessingState } from "@/interfaces/building2";
 
 export default function BlessingSection({
   starterBuffs,
