@@ -242,10 +242,10 @@ const toDeckSlot = (identity: IdentityListInfoDto, egos: EgoInfoDto[], index: nu
 export default function Build2Page() {
   const [cards, setCards] = useState<DeckSlot[]>(defaultUrl as DeckSlot[]);
   const [deckCode, setDeckCode] = useState("");
-  const [copied, setCopied] = useState(false);
+  const [isCopied, setIsCopied] = useState(false);
   const [isPostingDeck, setIsPostingDeck] = useState(false);
   const [isLoadingDeck, setIsLoadingDeck] = useState(false);
-  const [showBlessingDetails, setShowBlessingDetails] = useState(false);
+  const [isBlessingDetailsVisible, setIsBlessingDetailsVisible] = useState(false);
   const [selectedKeywordIndex, setSelectedKeywordIndex] = useState<number | null>(null);
   const [selectedThemePacks, setSelectedThemePacks] = useState<(ThemePackOption | null)[]>(
     () => Array.from({ length: 15 }, () => null)
@@ -353,8 +353,8 @@ export default function Build2Page() {
       document.execCommand("copy");
       document.body.removeChild(textarea);
     }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1600);
+    setIsCopied(true);
+    window.setTimeout(() => setIsCopied(false), 1600);
   };
 
   const setBlessing = (index: number, state: BlessingState) => {
@@ -408,7 +408,7 @@ export default function Build2Page() {
               disabled={!deckCode}
               className="h-full w-[130px] bg-[#3a2716] text-[19px] text-[#ffd7ac] disabled:opacity-45"
             >
-              {copied ? "복사 완료" : "코드 복사"}
+              {isCopied ? "복사 완료" : "코드 복사"}
             </button>
           </div>
           <button
@@ -433,9 +433,9 @@ export default function Build2Page() {
       <SummaryBar resourceCounts={resourceCounts} attackCounts={attackCounts} />
       <BlessingSection
         levels={blessingLevels}
-        showDetails={showBlessingDetails}
+        isShowingDetails={isBlessingDetailsVisible}
         starTotal={starTotal}
-        onToggleDetails={() => setShowBlessingDetails((value) => !value)}
+        onToggleDetails={() => setIsBlessingDetailsVisible((value) => !value)}
         onSetLevel={setBlessing}
         onSetAll={setAllBlessings}
       />
@@ -512,11 +512,11 @@ function SinnerStrip({ cards, isLoading }: { cards: DeckSlot[]; isLoading: boole
       <div className="grid h-96 grid-cols-12">
           {cards.slice(0, 12).map((card, index) => {
             const isUsed = card.useCase !== null;
-            const accent = index === 7 || index === 8 || index === 9;
-            const accentClass = accent ? "bg-[#00c7d8]" : "bg-[#f59e0b]";
+            const isAccented = index === 7 || index === 8 || index === 9;
+            const accentClass = isAccented ? "bg-[#00c7d8]" : "bg-[#f59e0b]";
             const accentText = !isUsed
               ? "text-[#6d421a]"
-              : accent
+              : isAccented
                 ? "text-[#00c7d8]"
                 : "text-[#f59e0b]";
             const imageSrc = getCardImage(card, index, isUsed);
@@ -663,18 +663,18 @@ function SummaryBar({
 }
 
 function MetricValue({ value }: { value: number }) {
-  const active = value > 0;
-  const glowing = value >= 10;
+  const isActive = value > 0;
+  const isGlowing = value >= 10;
 
   return (
     <span className="relative inline-flex min-w-[14px] items-center justify-start text-2xl font-normal leading-8">
-      {glowing && (
+      {isGlowing && (
         <span
           aria-hidden="true"
           className="absolute left-1/2 top-1/2 size-6 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#996633] blur-[5px]"
         />
       )}
-      <span className={`relative ${active ? "text-[#ffd7ac]" : "text-[#6d421a]"}`}>
+      <span className={`relative ${isActive ? "text-[#ffd7ac]" : "text-[#6d421a]"}`}>
         {value}
       </span>
     </span>
@@ -683,14 +683,14 @@ function MetricValue({ value }: { value: number }) {
 
 function BlessingSection({
   levels,
-  showDetails,
+  isShowingDetails,
   starTotal,
   onToggleDetails,
   onSetLevel,
   onSetAll,
 }: {
   levels: BlessingState[];
-  showDetails: boolean;
+  isShowingDetails: boolean;
   starTotal: number;
   onToggleDetails: () => void;
   onSetLevel: (index: number, state: BlessingState) => void;
@@ -713,7 +713,7 @@ function BlessingSection({
           className="flex items-center gap-[9px] text-lg font-normal text-[#996633]"
         >
           <span className="relative flex size-5 items-center justify-center rounded-full bg-[#996633]">
-            <span className={`text-[14px] font-bold leading-none text-[#170c0a] ${showDetails ? "opacity-100" : "opacity-0"}`}>
+            <span className={`text-[14px] font-bold leading-none text-[#170c0a] ${isShowingDetails ? "opacity-100" : "opacity-0"}`}>
               ✓
             </span>
           </span>
@@ -727,7 +727,7 @@ function BlessingSection({
               key={`${blessing.name}-${index}`}
               blessing={blessing}
               level={levels[index]}
-              showDetails={showDetails}
+              isShowingDetails={isShowingDetails}
               onSelect={() => onSetLevel(index, levels[index] === "inactive" ? "selected" : "inactive")}
               onPlus={() => onSetLevel(index, "plus")}
               onDouble={() => onSetLevel(index, "double")}
@@ -747,26 +747,26 @@ function BlessingSection({
 function BlessingCard({
   blessing,
   level,
-  showDetails,
+  isShowingDetails,
   onSelect,
   onPlus,
   onDouble,
 }: {
   blessing: (typeof BLESSING_SOURCE)[number];
   level: BlessingState;
-  showDetails: boolean;
+  isShowingDetails: boolean;
   onSelect: () => void;
   onPlus: () => void;
   onDouble: () => void;
 }) {
-  const reverse = level === "selected";
-  const expanded = showDetails;
+  const isReversed = level === "selected";
+  const isExpanded = isShowingDetails;
   const visibleCost = blessing.cost * Math.max(1, blessingStateWeight(level));
   return (
     <article
       className={`relative overflow-hidden rounded-[1px] ${
-        reverse ? "bg-[#6d421a]" : "bg-[#170c0a]"
-      } ${expanded ? "min-h-56 pb-[18px]" : "h-[78px]"}`}
+        isReversed ? "bg-[#6d421a]" : "bg-[#170c0a]"
+      } ${isExpanded ? "min-h-56 pb-[18px]" : "h-[78px]"}`}
     >
       <button
         type="button"
@@ -776,14 +776,14 @@ function BlessingCard({
       />
       <div
         className={`pointer-events-none absolute right-0 top-[-9px] w-[96px] text-right text-[55px] font-bold leading-[66px] opacity-10 ${
-          reverse ? "text-[#170c0a]" : "text-[#ffd7ac]"
+          isReversed ? "text-[#170c0a]" : "text-[#ffd7ac]"
         }`}
       >
         {visibleCost}
       </div>
       <div
         className={`pointer-events-none absolute left-[13px] top-[9px] text-2xl font-bold leading-[29px] ${
-          reverse ? "text-[#170c0a]" : "text-[#ffd7ac]"
+          isReversed ? "text-[#170c0a]" : "text-[#ffd7ac]"
         }`}
       >
         {blessing.name}
@@ -820,7 +820,7 @@ function BlessingCard({
           ++
         </button>
       </div>
-      {expanded && (
+      {isExpanded && (
         <ul className="relative z-10 mt-[99px] w-[184px] list-disc space-y-[4px] pl-[32px] pr-[10px] text-base font-bold leading-[21px] text-[#ffd7ac]">
           {blessing.effects.map((effect) => (
             <li key={effect}>
@@ -937,7 +937,7 @@ function GiftRows({
                 <KeywordIcon
                   key={icon}
                   src={icon}
-                  selected={selectedKeywordIndex === index}
+                  isSelected={selectedKeywordIndex === index}
                   onClick={() => onSelectKeyword(index)}
                 />
               ))}
@@ -947,7 +947,7 @@ function GiftRows({
                 <GiftSlotButton
                   key={`start-a-${index}`}
                   gift={gift}
-                  selected={index === 2}
+                  isSelected={index === 2}
                   onClick={() => setEditingGiftSlot({ group: "start", index })}
                 />
               ))}
@@ -957,7 +957,7 @@ function GiftRows({
                 <GiftSlotButton
                   key={`start-b-${index}`}
                   gift={gift}
-                  selected={index === 0}
+                  isSelected={index === 0}
                   onClick={() => setEditingGiftSlot({ group: "start", index: index + 3 })}
                 />
               ))}
@@ -978,7 +978,7 @@ function GiftRows({
               <GiftSlotButton
                 key={`build-${index}`}
                 gift={gift}
-                selected={index < 3}
+                isSelected={index < 3}
                 onClick={() => setEditingGiftSlot({ group: "build", index })}
               />
             ))}
@@ -1005,19 +1005,19 @@ function PackGrid({
   selectedPacks: (ThemePackOption | null)[];
   onOpenPack: (floorIndex: number) => void;
 }) {
-  const [showPackGifts, setShowPackGifts] = useState(true);
+  const [isShowingPackGifts, setIsShowingPackGifts] = useState(true);
 
   return (
     <section className="mt-[70px]">
       <div className="mb-[9px] flex justify-end">
         <button
           type="button"
-          onClick={() => setShowPackGifts((value) => !value)}
+          onClick={() => setIsShowingPackGifts((value) => !value)}
           className="flex items-center gap-[10px] text-[19px] text-[#996633]"
         >
           <span
             className={`flex h-[24px] w-[24px] items-center justify-center rounded-full border border-[#996633] ${
-              showPackGifts ? "bg-[#996633] text-[#281910]" : "bg-transparent text-transparent"
+              isShowingPackGifts ? "bg-[#996633] text-[#281910]" : "bg-transparent text-transparent"
             }`}
           >
             ✓
@@ -1031,7 +1031,7 @@ function PackGrid({
             key={index}
             index={index + 1}
             pack={pack}
-            showGifts={showPackGifts}
+            isShowingGifts={isShowingPackGifts}
             onClick={() => onOpenPack(index)}
           />
         ))}
@@ -1042,11 +1042,11 @@ function PackGrid({
 
 function GiftSlotButton({
   gift,
-  selected = false,
+  isSelected = false,
   onClick,
 }: {
   gift: EgoGiftOption | null;
-  selected?: boolean;
+  isSelected?: boolean;
   onClick: () => void;
 }) {
   return (
@@ -1054,7 +1054,7 @@ function GiftSlotButton({
       {gift ? (
         <div
           className={`relative h-[70px] w-[70px] border-[5px] bg-[#3a2716] ${
-            selected ? "border-[#996633] bg-[#6d421a]" : "border-[#281910]"
+            isSelected ? "border-[#996633] bg-[#6d421a]" : "border-[#281910]"
           }`}
         >
           <Image
@@ -1172,12 +1172,12 @@ function EgoGiftSelectModal({
 function PackCard({
   index,
   pack,
-  showGifts,
+  isShowingGifts,
   onClick,
 }: {
   index: number;
   pack: ThemePackOption | null;
-  showGifts: boolean;
+  isShowingGifts: boolean;
   onClick: () => void;
 }) {
   const packGifts = pack ? THEME_PACK_GIFT_BY_NAME.get(pack.koreanName) ?? [] : [];
@@ -1215,7 +1215,7 @@ function PackCard({
             <span className="text-[72px] font-normal leading-none text-[#996633]">+</span>
           </div>
         )}
-        {pack && showGifts && packGifts.length > 0 && (
+        {pack && isShowingGifts && packGifts.length > 0 && (
           <div className="absolute left-[7px] right-[7px] top-[7px] z-10 grid grid-cols-4 gap-[5px]">
             {packGifts.map((gift) => (
               <PackGiftIcon key={gift.englishName} gift={gift} />
@@ -1269,10 +1269,10 @@ function ThemePackSelectModal({
   const listItemRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const scrollSyncRef = useRef(false);
   const dragRef = useRef({
-    active: false,
+    isActive: false,
     startX: 0,
     currentX: 0,
-    moved: false,
+    hasMoved: false,
     pressIndex: null as number | null,
   });
 
@@ -1300,10 +1300,10 @@ function ThemePackSelectModal({
 
   const startDrag = (clientX: number, pressIndex: number | null) => {
     dragRef.current = {
-      active: true,
+      isActive: true,
       startX: clientX,
       currentX: clientX,
-      moved: false,
+      hasMoved: false,
       pressIndex,
     };
     setDragOffset(0);
@@ -1311,10 +1311,10 @@ function ThemePackSelectModal({
 
   const updateDrag = (clientX: number) => {
     const drag = dragRef.current;
-    if (!drag.active) return;
+    if (!drag.isActive) return;
     drag.currentX = clientX;
     let delta = clientX - drag.startX;
-    if (Math.abs(delta) > 8) drag.moved = true;
+    if (Math.abs(delta) > 8) drag.hasMoved = true;
     if (Math.abs(delta) >= THEME_PACK_DRAG_STEP) {
       const steps = Math.trunc(delta / THEME_PACK_DRAG_STEP);
       setActiveIndex((current) => modulo(current - steps, packs.length));
@@ -1327,7 +1327,7 @@ function ThemePackSelectModal({
   const endDrag = () => {
     const drag = dragRef.current;
     const delta = drag.currentX - drag.startX;
-    if (!drag.moved) {
+    if (!drag.hasMoved) {
       const rect = carouselRef.current?.getBoundingClientRect();
       const clickOffset = rect
         ? Math.max(-3, Math.min(3, Math.round((drag.currentX - (rect.left + rect.width / 2)) / THEME_PACK_DRAG_STEP)))
@@ -1339,10 +1339,10 @@ function ThemePackSelectModal({
     setDragOffset(0);
     window.setTimeout(() => {
       dragRef.current = {
-        active: false,
+        isActive: false,
         startX: 0,
         currentX: 0,
-        moved: false,
+        hasMoved: false,
         pressIndex: null,
       };
     }, 0);
@@ -1450,7 +1450,7 @@ function ThemePackSelectModal({
           >
             <div ref={carouselRef} className="relative mx-auto h-full w-[760px] cursor-grab select-none [perspective:1100px] active:cursor-grabbing">
               {visibleItems.map(({ pack, index, offset }) => {
-                const active = offset === 0;
+                const isActive = offset === 0;
                 const easedOffset = offset + dragOffset / 190;
                 const distance = Math.abs(easedOffset);
                 return (
@@ -1463,12 +1463,12 @@ function ThemePackSelectModal({
                       event.stopPropagation();
                     }}
                     className={`absolute left-1/2 top-1/2 h-[520px] w-[286px] origin-center overflow-hidden bg-[#281910] shadow-[0_16px_36px_rgba(0,0,0,0.55)] ${
-                      dragRef.current.active ? "" : "transition-all duration-300 ease-out"
+                      dragRef.current.isActive ? "" : "transition-all duration-300 ease-out"
                     }`}
                     style={{
-                      transform: `translate(-50%, -50%) translateX(${easedOffset * 118}px) translateZ(${active ? 90 : -distance * 86}px) rotateY(${easedOffset * -18}deg) scale(${active ? 1 : 0.82 - distance * 0.05})`,
+                      transform: `translate(-50%, -50%) translateX(${easedOffset * 118}px) translateZ(${isActive ? 90 : -distance * 86}px) rotateY(${easedOffset * -18}deg) scale(${isActive ? 1 : 0.82 - distance * 0.05})`,
                       zIndex: 20 - Math.round(distance),
-                      opacity: distance > 2 ? 0.28 : active ? 1 : 0.62,
+                      opacity: distance > 2 ? 0.28 : isActive ? 1 : 0.62,
                     }}
                   >
                     <Image
@@ -1570,11 +1570,11 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 
 function KeywordIcon({
   src,
-  selected = false,
+  isSelected = false,
   onClick,
 }: {
   src: string;
-  selected?: boolean;
+  isSelected?: boolean;
   onClick?: () => void;
 }) {
   return (
@@ -1582,7 +1582,7 @@ function KeywordIcon({
       type="button"
       onClick={onClick}
       className={`relative h-[31px] w-[31px] overflow-hidden border-[3px] ${
-        selected
+        isSelected
           ? "border-[#996633] bg-[#6d421a]"
           : "border-[#281910] bg-[#3a2716]"
       }`}
@@ -1592,14 +1592,14 @@ function KeywordIcon({
   );
 }
 
-function GiftIcon({ compact = false, selected = false }: { compact?: boolean; selected?: boolean }) {
-  const size = compact ? 45 : 68;
+function GiftIcon({ isCompact = false, isSelected = false }: { isCompact?: boolean; isSelected?: boolean }) {
+  const size = isCompact ? 45 : 68;
   return (
     <div
       className={`relative shrink-0 border-[5px] border-[#281910] bg-[#3a2716] ${
-        selected ? "border-[#996633] bg-[#6d421a]" : ""
+        isSelected ? "border-[#996633] bg-[#6d421a]" : ""
       }`}
-      style={{ width: size, height: compact ? size : 70 }}
+      style={{ width: size, height: isCompact ? size : 70 }}
     >
       <span className="absolute -top-[4px] left-0 z-10 text-[24px] font-bold leading-none text-[#ffd7ac]">IV</span>
       <Image src={GIFT_ICON} alt="기프트" fill sizes={`${size}px`} className="p-[7px]" />
