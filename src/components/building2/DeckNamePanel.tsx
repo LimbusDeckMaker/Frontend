@@ -20,7 +20,7 @@ export default function DeckNamePanel() {
       <p className="mt-[36px] w-full text-xl font-normal leading-[27px]">
         <span className="text-[#996633]">
           덱 운영과 관련한 팁 또는 메모를 작성해 주세요. 생략 가능하며,
-          텍스트가 3줄을 넘어가면 저장창에서 '...더보기'를 통해 접고 펼 수
+          텍스트가 3줄을 넘어가면 저장창에서 &apos;...더보기&apos;를 통해 접고 펼 수
           있습니다.{" "}
         </span>
         <span className="text-[#ffd7ac]">

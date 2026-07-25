@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import type { PackDto, PackDetailDto } from "@/api/deckBuildingApi";
+import type { PackDto } from "@/api/deckBuildingApi";
 import { getPackDetail } from "@/api/deckBuildingApi";
 import { GIFT_ICON } from "./constants";
 

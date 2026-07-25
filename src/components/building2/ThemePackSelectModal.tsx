@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { PackDto } from "@/api/deckBuildingApi";
 import {
   THEME_PACK_DRAG_STEP,
@@ -154,21 +154,24 @@ export default function ThemePackSelectModal({
     return { pack: packs[index], index, offset };
   });
 
-  const filterPacks = (query: string) =>
-    packs
-      .map((pack, index) => ({ pack, index }))
-      .filter(({ pack }) => {
-        const normalized = query.trim().toLowerCase();
-        if (!normalized) return true;
-        return (
-          pack.name.toLowerCase().includes(normalized) ||
-          pack.nameEn.toLowerCase().includes(normalized)
-        );
-      });
+  const filterPacks = useCallback(
+    (query: string) =>
+      packs
+        .map((pack, index) => ({ pack, index }))
+        .filter(({ pack }) => {
+          const normalized = query.trim().toLowerCase();
+          if (!normalized) return true;
+          return (
+            pack.name.toLowerCase().includes(normalized) ||
+            pack.nameEn.toLowerCase().includes(normalized)
+          );
+        }),
+    [packs]
+  );
 
   const filteredPacks = useMemo(
     () => filterPacks(searchQuery),
-    [packs, searchQuery]
+    [filterPacks, searchQuery]
   );
 
   const handleSearchChange = (value: string) => {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import {
   getDeck,
@@ -9,7 +9,7 @@ import {
   getEgoGifts,
   getStarterBuffs,
 } from "@/api/deckBuildingApi";
-import type { PackDto, EgoGiftDto, StarterBuffDto } from "@/api/deckBuildingApi";
+import type { PackDto } from "@/api/deckBuildingApi";
 import defaultUrl from "@/components/building/defaultUrl";
 import type { EgoInfoDto, IdentityListInfoDto } from "@/interfaces/search";
 import {
@@ -29,11 +29,11 @@ import PackGrid from "@/components/building2/PackGrid";
 import ThemePackSelectModal from "@/components/building2/ThemePackSelectModal";
 
 export default function Build2Page() {
-  const [storedUuid, setStoredUuid] = useState<string | null>(null);
-
-  useEffect(() => {
-    setStoredUuid(localStorage.getItem("deckUuid"));
-  }, []);
+  const storedUuid = useSyncExternalStore(
+    () => () => {},
+    () => localStorage.getItem("deckUuid"),
+    () => null
+  );
   const [deckCode, setDeckCode] = useState("");
   const [isCopied, setIsCopied] = useState(false);
   const [isBlessingDetailsVisible, setIsBlessingDetailsVisible] = useState(false);
