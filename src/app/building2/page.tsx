@@ -9,7 +9,7 @@ import egoGiftManifest from "../../../public/assets/egoGift/manifest.json";
 import themePackGiftManifest from "../../../public/assets/themePack/egoGiftManifest.json";
 import themePackManifest from "../../../public/assets/themePack/manifest.json";
 
-const resourceItems = [
+const RESOURCE_ITEMS = [
   { name: "분노", icon: "/assets/resource/Wrath.webp" },
   { name: "색욕", icon: "/assets/resource/Lust.webp" },
   { name: "나태", icon: "/assets/resource/Sloth.webp" },
@@ -19,13 +19,13 @@ const resourceItems = [
   { name: "질투", icon: "/assets/resource/Envy.webp" },
 ] as const;
 
-const attackItems = [
+const ATTACK_ITEMS = [
   { name: "참격", icon: "/assets/attackType/infoAttackType/slash_small.webp" },
   { name: "관통", icon: "/assets/attackType/infoAttackType/pierce_small.webp" },
   { name: "타격", icon: "/assets/attackType/infoAttackType/blunt_small.webp" },
 ] as const;
 
-const sinnerFallbacks = [
+const SINNER_FALLBACKS = [
   "/assets/profile/이상.webp",
   "/assets/profile/파우스트.webp",
   "/assets/profile/돈키호테.webp",
@@ -40,7 +40,7 @@ const sinnerFallbacks = [
   "/assets/profile/그레고르.webp",
 ];
 
-const blessingSource = [
+const BLESSING_SOURCE = [
   {
     name: "시작의 별",
     cost: 10,
@@ -139,7 +139,7 @@ const blessingSource = [
   },
 ];
 
-const keywordIcons = [
+const KEYWORD_ICONS = [
   "/assets/keyword/화상.webp",
   "/assets/keyword/출혈.webp",
   "/assets/keyword/진동.webp",
@@ -152,8 +152,8 @@ const keywordIcons = [
   "/assets/attackType/infoAttackType/blunt_small.webp",
 ];
 
-const giftIcon = "/assets/keyword/가호.webp";
-const cardKeywordIcons = [
+const GIFT_ICON = "/assets/keyword/가호.webp";
+const CARD_KEYWORD_ICONS = [
   "/assets/keyword/출혈.webp",
   "/assets/keyword/출혈.webp",
   "/assets/keyword/출혈.webp",
@@ -178,7 +178,7 @@ type ThemePackGiftManifestItem = {
   gifts: ThemePackGift[];
 };
 
-const themePackOptions = themePackManifest as ThemePackOption[];
+const THEME_PACK_OPTIONS = themePackManifest as ThemePackOption[];
 type EgoGiftOption = {
   name: string;
   koreanName?: string;
@@ -186,15 +186,15 @@ type EgoGiftOption = {
   path: string;
 };
 
-const egoGiftOptions = egoGiftManifest as EgoGiftOption[];
-const themePackGiftByName = new Map(
+const EGO_GIFT_OPTIONS = egoGiftManifest as EgoGiftOption[];
+const THEME_PACK_GIFT_BY_NAME = new Map(
   (themePackGiftManifest as ThemePackGiftManifestItem[]).map((pack) => [
     pack.koreanName,
     pack.gifts,
   ])
 );
-const themePackDragStep = 118;
-const themePackDragThreshold = 62;
+const THEME_PACK_DRAG_STEP = 118;
+const THEME_PACK_DRAG_THRESHOLD = 62;
 
 type DeckSlot = {
   id: number;
@@ -252,7 +252,7 @@ export default function Build2Page() {
   );
   const [editingThemePackFloor, setEditingThemePackFloor] = useState<number | null>(null);
   const [blessingLevels, setBlessingLevels] = useState<BlessingState[]>(
-    () => blessingSource.map((): BlessingState => "inactive")
+    () => BLESSING_SOURCE.map((): BlessingState => "inactive")
   );
 
   useEffect(() => {
@@ -294,7 +294,7 @@ export default function Build2Page() {
 
   const resourceCounts = useMemo(
     () =>
-      resourceItems.map((_, index) =>
+      RESOURCE_ITEMS.map((_, index) =>
         activeCards.reduce((sum, card) => sum + (card.resources?.[index] ?? 0), 0)
       ),
     [activeCards]
@@ -302,7 +302,7 @@ export default function Build2Page() {
 
   const attackCounts = useMemo(
     () =>
-      attackItems.map((_, index) =>
+      ATTACK_ITEMS.map((_, index) =>
         activeCards.reduce((sum, card) => sum + (card.types?.[index] ?? 0), 0)
       ),
     [activeCards]
@@ -310,7 +310,7 @@ export default function Build2Page() {
 
   const starTotal = useMemo(
     () =>
-      blessingSource.reduce(
+      BLESSING_SOURCE.reduce(
         (sum, blessing, index) =>
           sum + blessing.cost * blessingStateWeight(blessingLevels[index]),
         0
@@ -370,7 +370,7 @@ export default function Build2Page() {
       const nextState = prev.every((level) => level === state)
         ? "inactive"
         : state;
-      return Array.from({ length: blessingSource.length }, () => nextState);
+      return Array.from({ length: BLESSING_SOURCE.length }, () => nextState);
     });
   };
 
@@ -453,7 +453,7 @@ export default function Build2Page() {
       {editingThemePackFloor !== null && (
         <ThemePackSelectModal
           floorIndex={editingThemePackFloor}
-          packs={themePackOptions}
+          packs={THEME_PACK_OPTIONS}
           selectedPack={selectedThemePacks[editingThemePackFloor]}
           onClose={() => setEditingThemePackFloor(null)}
           onSelect={(pack) => {
@@ -521,12 +521,12 @@ function SinnerStrip({ cards, isLoading }: { cards: DeckSlot[]; isLoading: boole
                 : "text-[#f59e0b]";
             const imageSrc = getCardImage(card, index, isUsed);
             const cardResources = card.resources
-              .map((value, resourceIndex) => ({ value, resource: resourceItems[resourceIndex] }))
+              .map((value, resourceIndex) => ({ value, resource: RESOURCE_ITEMS[resourceIndex] }))
               .filter((item) => item.value > 0)
               .slice(0, 3);
             const resources = cardResources.length
               ? cardResources
-              : resourceItems.slice(0, 3).map((resource) => ({ value: 0, resource }));
+              : RESOURCE_ITEMS.slice(0, 3).map((resource) => ({ value: 0, resource }));
 
             return (
               <article key={`${card.id}-${index}`} className="isolate relative h-96 w-24 overflow-visible">
@@ -559,7 +559,7 @@ function SinnerStrip({ cards, isLoading }: { cards: DeckSlot[]; isLoading: boole
                 <div className={`absolute left-[-2px] top-[-15px] z-0 justify-center font-pretendard text-5xl font-bold ${accentText}`}>
                   {String(index + 1).padStart(2, "0")}
                 </div>
-                {cardKeywordIcons.map((icon, keywordIndex) => (
+                {CARD_KEYWORD_ICONS.map((icon, keywordIndex) => (
                   <Image
                     key={`${icon}-${keywordIndex}`}
                     src={icon}
@@ -603,7 +603,7 @@ function SinnerStrip({ cards, isLoading }: { cards: DeckSlot[]; isLoading: boole
 }
 
 function getCardImage(card: DeckSlot, index: number, isUsed: boolean) {
-  const fallback = sinnerFallbacks[index] ?? sinnerFallbacks[0];
+  const fallback = SINNER_FALLBACKS[index] ?? SINNER_FALLBACKS[0];
   if (card.identityName === "LCB 수감자") return fallback;
 
   const candidates = [card.urlNormal, card.url, card.afterProfileImage].filter(Boolean) as string[];
@@ -639,7 +639,7 @@ function SummaryBar({
       <div className="flex items-center gap-[35px]">
         <span className="text-2xl font-bold leading-8 text-[#996633]">죄악 자원</span>
         <div className="flex items-center gap-[29px]">
-          {resourceItems.map((item, index) => (
+          {RESOURCE_ITEMS.map((item, index) => (
             <div key={item.name} className="flex items-center gap-[5px]">
               <Image src={item.icon} alt={item.name} width={25} height={30} />
               <MetricValue value={resourceCounts[index]} />
@@ -650,7 +650,7 @@ function SummaryBar({
       <div className="flex items-center gap-[40px]">
         <span className="text-2xl font-bold leading-8 text-[#996633]">공격 유형</span>
         <div className="flex items-center gap-[31px]">
-          {attackItems.map((item, index) => (
+          {ATTACK_ITEMS.map((item, index) => (
             <div key={item.name} className="flex items-center gap-[7px]">
               <Image src={item.icon} alt={item.name} width={30} height={26} />
               <MetricValue value={attackCounts[index]} />
@@ -722,7 +722,7 @@ function BlessingSection({
       </div>
       <div className="mt-[24px] grid w-full grid-cols-[1fr_131px] gap-[16px]">
         <div className="grid grid-cols-5 gap-x-[7px] gap-y-[12px]">
-          {blessingSource.map((blessing, index) => (
+          {BLESSING_SOURCE.map((blessing, index) => (
             <BlessingCard
               key={`${blessing.name}-${index}`}
               blessing={blessing}
@@ -752,7 +752,7 @@ function BlessingCard({
   onPlus,
   onDouble,
 }: {
-  blessing: (typeof blessingSource)[number];
+  blessing: (typeof BLESSING_SOURCE)[number];
   level: BlessingState;
   showDetails: boolean;
   onSelect: () => void;
@@ -933,7 +933,7 @@ function GiftRows({
           <SectionTitle>시작 키워드<br />&기프트</SectionTitle>
           <div className="flex items-center pl-[19px] pr-[32px]">
             <div className="grid grid-cols-5 gap-x-[10px] gap-y-[6px]">
-              {keywordIcons.map((icon, index) => (
+              {KEYWORD_ICONS.map((icon, index) => (
                 <KeywordIcon
                   key={icon}
                   src={icon}
@@ -989,7 +989,7 @@ function GiftRows({
       {editingGiftSlot && (
         <EgoGiftSelectModal
           slotLabel={`${editingGiftSlot.group === "start" ? "시작" : "빌드"} 기프트 ${editingGiftSlot.index + 1}`}
-          gifts={egoGiftOptions}
+          gifts={EGO_GIFT_OPTIONS}
           onClose={() => setEditingGiftSlot(null)}
           onSelect={setGiftSlot}
         />
@@ -1180,7 +1180,7 @@ function PackCard({
   showGifts: boolean;
   onClick: () => void;
 }) {
-  const packGifts = pack ? themePackGiftByName.get(pack.koreanName) ?? [] : [];
+  const packGifts = pack ? THEME_PACK_GIFT_BY_NAME.get(pack.koreanName) ?? [] : [];
 
   return (
     <button
@@ -1239,7 +1239,7 @@ function PackGiftIcon({ gift }: { gift: ThemePackGift }) {
           className="object-contain p-[3px]"
         />
       ) : (
-        <Image src={giftIcon} alt="" fill sizes="48px" className="p-[9px] opacity-35 grayscale" />
+        <Image src={GIFT_ICON} alt="" fill sizes="48px" className="p-[9px] opacity-35 grayscale" />
       )}
     </div>
   );
@@ -1315,10 +1315,10 @@ function ThemePackSelectModal({
     drag.currentX = clientX;
     let delta = clientX - drag.startX;
     if (Math.abs(delta) > 8) drag.moved = true;
-    if (Math.abs(delta) >= themePackDragStep) {
-      const steps = Math.trunc(delta / themePackDragStep);
+    if (Math.abs(delta) >= THEME_PACK_DRAG_STEP) {
+      const steps = Math.trunc(delta / THEME_PACK_DRAG_STEP);
       setActiveIndex((current) => modulo(current - steps, packs.length));
-      drag.startX += steps * themePackDragStep;
+      drag.startX += steps * THEME_PACK_DRAG_STEP;
       delta = clientX - drag.startX;
     }
     setDragOffset(delta);
@@ -1330,10 +1330,10 @@ function ThemePackSelectModal({
     if (!drag.moved) {
       const rect = carouselRef.current?.getBoundingClientRect();
       const clickOffset = rect
-        ? Math.max(-3, Math.min(3, Math.round((drag.currentX - (rect.left + rect.width / 2)) / themePackDragStep)))
+        ? Math.max(-3, Math.min(3, Math.round((drag.currentX - (rect.left + rect.width / 2)) / THEME_PACK_DRAG_STEP)))
         : 0;
       setActiveIndex((current) => modulo(current + clickOffset, packs.length));
-    } else if (Math.abs(delta) >= themePackDragThreshold) {
+    } else if (Math.abs(delta) >= THEME_PACK_DRAG_THRESHOLD) {
       setActiveIndex((current) => modulo(current + (delta < 0 ? 1 : -1), packs.length));
     }
     setDragOffset(0);
@@ -1602,7 +1602,7 @@ function GiftIcon({ compact = false, selected = false }: { compact?: boolean; se
       style={{ width: size, height: compact ? size : 70 }}
     >
       <span className="absolute -top-[4px] left-0 z-10 text-[24px] font-bold leading-none text-[#ffd7ac]">IV</span>
-      <Image src={giftIcon} alt="기프트" fill sizes={`${size}px`} className="p-[7px]" />
+      <Image src={GIFT_ICON} alt="기프트" fill sizes={`${size}px`} className="p-[7px]" />
     </div>
   );
 }
