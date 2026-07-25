@@ -1256,6 +1256,7 @@ function ThemePackSelectModal({
     : 0;
   const [activeIndex, setActiveIndex] = useState(selectedIndex);
   const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const listRef = useRef<HTMLDivElement | null>(null);
   const carouselRef = useRef<HTMLDivElement | null>(null);
@@ -1300,6 +1301,7 @@ function ThemePackSelectModal({
       pressIndex,
     };
     setDragOffset(0);
+    setIsDragging(true);
   };
 
   const updateDrag = (clientX: number) => {
@@ -1330,6 +1332,7 @@ function ThemePackSelectModal({
       setActiveIndex((current) => modulo(current + (delta < 0 ? 1 : -1), packs.length));
     }
     setDragOffset(0);
+    setIsDragging(false);
     window.setTimeout(() => {
       dragRef.current = {
         isActive: false,
@@ -1460,7 +1463,7 @@ function ThemePackSelectModal({
                       event.stopPropagation();
                     }}
                     className={`absolute left-1/2 top-1/2 h-[520px] w-[286px] origin-center overflow-hidden bg-[#281910] shadow-[0_16px_36px_rgba(0,0,0,0.55)] ${
-                      dragRef.current.isActive ? "" : "transition-all duration-300 ease-out"
+                      isDragging ? "" : "transition-all duration-300 ease-out"
                     }`}
                     style={{
                       transform: `translate(-50%, -50%) translateX(${easedOffset * 118}px) translateZ(${isActive ? 90 : -distance * 86}px) rotateY(${easedOffset * -18}deg) scale(${isActive ? 1 : 0.82 - distance * 0.05})`,
