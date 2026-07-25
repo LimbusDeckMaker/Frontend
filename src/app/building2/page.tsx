@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { getDeck, postDeck } from "@/api/deckBuildingApi";
 import defaultUrl from "@/components/building/defaultUrl";
 import type { EgoInfoDto, IdentityListInfoDto } from "@/interfaces/search";
@@ -233,11 +234,11 @@ const toDeckSlot = (identity: IdentityListInfoDto, egos: EgoInfoDto[], index: nu
 });
 
 export default function Build2Page() {
-  const [cards, setCards] = useState<DeckSlot[]>(defaultUrl as DeckSlot[]);
+  const [storedUuid] = useState(() =>
+    typeof window === "undefined" ? null : localStorage.getItem("deckUuid")
+  );
   const [deckCode, setDeckCode] = useState("");
   const [isCopied, setIsCopied] = useState(false);
-  const [isPostingDeck, setIsPostingDeck] = useState(false);
-  const [isLoadingDeck, setIsLoadingDeck] = useState(false);
   const [isBlessingDetailsVisible, setIsBlessingDetailsVisible] = useState(false);
   const [selectedKeywordIndex, setSelectedKeywordIndex] = useState<number | null>(null);
   const [selectedThemePacks, setSelectedThemePacks] = useState<(ThemePackOption | null)[]>(
@@ -248,37 +249,39 @@ export default function Build2Page() {
     () => BLESSING_SOURCE.map((): BlessingState => "inactive")
   );
 
-  useEffect(() => {
-    const storedUuid = localStorage.getItem("deckUuid");
-    if (!storedUuid) return;
+  const { data: deckSlots, isLoading: isLoadingDeck } = useQuery({
+    queryKey: ["deck", storedUuid],
+    queryFn: () => getDeck(storedUuid!),
+    enabled: !!storedUuid,
+    staleTime: Infinity,
+    gcTime: 0,
+    select: (res) => {
+      const deck = res.deckList?.[0];
+      const identities = deck?.identityListInfoDto ?? [];
+      const egos = deck?.egoListInfoDto ?? [];
+      if (!identities.length) return null;
+      return identities.map((identity: IdentityListInfoDto, index: number) =>
+        toDeckSlot(
+          identity,
+          egos.filter((ego: EgoInfoDto) => ego.character === identity.sinnerName),
+          index
+        )
+      );
+    },
+  });
 
-    const fetchDeck = async () => {
-      setIsLoadingDeck(true);
-      try {
-        const res = await getDeck(storedUuid);
-        const deck = res.deckList?.[0];
-        const identities = deck?.identityListInfoDto ?? [];
-        const egos = deck?.egoListInfoDto ?? [];
-        if (!identities.length) return;
+  const cards = deckSlots ?? (defaultUrl as DeckSlot[]);
 
-        setCards(
-          identities.map((identity: IdentityListInfoDto, index: number) =>
-            toDeckSlot(
-              identity,
-              egos.filter((ego: EgoInfoDto) => ego.character === identity.sinnerName),
-              index
-            )
-          )
-        );
-      } catch (error) {
-        console.error("GET /deck 실패:", error);
-      } finally {
-        setIsLoadingDeck(false);
-      }
-    };
-
-    fetchDeck();
-  }, []);
+  const { mutate: saveDeck, isPending: isPostingDeck } = useMutation({
+    mutationFn: postDeck,
+    onSuccess: (res) => {
+      if (res.uuid) localStorage.setItem("deckUuid", res.uuid);
+      if (res.limbusDeckKeyList?.length) setDeckCode(res.limbusDeckKeyList[0]);
+    },
+    onError: (error) => {
+      console.error("POST /deck 실패:", error);
+    },
+  });
 
   const activeCards = useMemo(
     () => cards.filter((card) => card.useCase === "편성"),
@@ -311,27 +314,17 @@ export default function Build2Page() {
     [blessingLevels]
   );
 
-  const handleExtract = async () => {
-    setIsPostingDeck(true);
-    try {
-      const res = await postDeck({
-        name: "덱 빌드",
-        deckList: [
-          {
-            name: "덱 빌드",
-            identityList: cards.map((card) => card.id),
-            egoList: cards.flatMap((card) => card.ego),
-          },
-        ],
-      });
-
-      if (res.uuid) localStorage.setItem("deckUuid", res.uuid);
-      if (res.limbusDeckKeyList?.length) setDeckCode(res.limbusDeckKeyList[0]);
-    } catch (error) {
-      console.error("POST /deck 실패:", error);
-    } finally {
-      setIsPostingDeck(false);
-    }
+  const handleExtract = () => {
+    saveDeck({
+      name: "덱 빌드",
+      deckList: [
+        {
+          name: "덱 빌드",
+          identityList: cards.map((card) => card.id),
+          egoList: cards.flatMap((card) => card.ego),
+        },
+      ],
+    });
   };
 
   const handleCopy = async () => {
