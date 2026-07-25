@@ -5,7 +5,7 @@ interface IdentityDetailProps {
   statusArray: string[];
   resistance: string[];
   obtainingMethod: string;
-  affiliation: string;
+  affiliation: string | string[];
   releaseDate: string;
   /** lg 미만에서 소속·출시시기는 인포 상단 열로 옮길 때 상세 블록에서는 숨김 */
   omitAffiliationRelease?: boolean;
@@ -83,7 +83,8 @@ const IdentityDetail = ({ statusArray, resistance, obtainingMethod, affiliation,
       {!omitAffiliationRelease ? (
         <div className="flex flex-col w-2/5 justify-end flex-2/5 lg:w-full">
           <p className="">
-            <span className="text-primary-100">소속 </span>: {affiliation}
+            <span className="text-primary-100">소속 </span>:{" "}
+            {Array.isArray(affiliation) ? affiliation.join(", ") : affiliation}
           </p>
           <p className="">
             <span className="text-primary-100">출시시기 </span>: {releaseDate}
