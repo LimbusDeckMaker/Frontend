@@ -1,17 +1,15 @@
 import Image from "next/image";
 import { useState } from "react";
-import {
-  GIFT_ICON,
-  THEME_PACK_GIFT_BY_NAME,
-  type ThemePackGift,
-  type ThemePackOption,
-} from "./constants";
+import { useQuery } from "@tanstack/react-query";
+import type { PackDto, PackDetailDto } from "@/api/deckBuildingApi";
+import { getPackDetail } from "@/api/deckBuildingApi";
+import { GIFT_ICON } from "./constants";
 
 export default function PackGrid({
   selectedPacks,
   onOpenPack,
 }: {
-  selectedPacks: (ThemePackOption | null)[];
+  selectedPacks: (PackDto | null)[];
   onOpenPack: (floorIndex: number) => void;
 }) {
   const [isShowingPackGifts, setIsShowingPackGifts] = useState(true);
@@ -58,13 +56,19 @@ function PackCard({
   onClick,
 }: {
   index: number;
-  pack: ThemePackOption | null;
+  pack: PackDto | null;
   isShowingGifts: boolean;
   onClick: () => void;
 }) {
-  const packGifts = pack
-    ? THEME_PACK_GIFT_BY_NAME.get(pack.koreanName) ?? []
-    : [];
+  const { data: packDetail } = useQuery({
+    queryKey: ["packDetail", pack?.id],
+    queryFn: () => getPackDetail(pack!.id),
+    enabled: !!pack && isShowingGifts,
+    staleTime: 1000 * 60 * 60,
+    gcTime: 1000 * 60 * 60 * 24,
+  });
+
+  const packGifts = packDetail?.egoGiftList ?? [];
 
   return (
     <button
@@ -83,20 +87,22 @@ function PackCard({
       >
         {pack ? (
           <>
-            <Image
-              src={pack.path}
-              alt={pack.koreanName}
-              fill
-              sizes="245px"
-              className="object-cover"
-              style={{ objectPosition: "center top" }}
-            />
+            {pack.image && (
+              <Image
+                src={pack.image}
+                alt={pack.name}
+                fill
+                sizes="245px"
+                className="object-cover"
+                style={{ objectPosition: "center top" }}
+              />
+            )}
             <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-[#170c0a] via-[#170c0a]/85 to-transparent px-[10px] pb-[12px] pt-[70px]">
               <p className="text-[20px] font-bold leading-[24px] text-[#ffd7ac]">
-                {pack.koreanName}
+                {pack.name}
               </p>
               <p className="mt-[2px] text-[12px] leading-[15px] text-[#996633]">
-                {pack.englishName}
+                {pack.nameEn}
               </p>
             </div>
           </>
@@ -110,7 +116,7 @@ function PackCard({
         {pack && isShowingGifts && packGifts.length > 0 && (
           <div className="absolute left-[7px] right-[7px] top-[7px] z-10 grid grid-cols-4 gap-[5px]">
             {packGifts.map((gift) => (
-              <PackGiftIcon key={gift.englishName} gift={gift} />
+              <PackGiftIcon key={gift.id} image={gift.image} name={gift.name} />
             ))}
           </div>
         )}
@@ -119,13 +125,13 @@ function PackCard({
   );
 }
 
-function PackGiftIcon({ gift }: { gift: ThemePackGift }) {
+function PackGiftIcon({ image, name }: { image: string; name: string }) {
   return (
     <div className="relative aspect-square w-full shrink-0 border-[4px] border-[#281910] bg-[#3a2716]">
-      {gift.image ? (
+      {image ? (
         <Image
-          src={gift.image}
-          alt={gift.koreanName ?? gift.englishName}
+          src={image}
+          alt={name}
           fill
           sizes="48px"
           className="object-contain p-[3px]"

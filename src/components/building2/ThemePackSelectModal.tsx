@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { PackDto } from "@/api/deckBuildingApi";
 import {
   THEME_PACK_DRAG_STEP,
   THEME_PACK_DRAG_THRESHOLD,
   modulo,
-  type ThemePackOption,
 } from "./constants";
 
 export default function ThemePackSelectModal({
@@ -15,15 +15,15 @@ export default function ThemePackSelectModal({
   onSelect,
 }: {
   floorIndex: number;
-  packs: ThemePackOption[];
-  selectedPack: ThemePackOption | null;
+  packs: PackDto[];
+  selectedPack: PackDto | null;
   onClose: () => void;
-  onSelect: (pack: ThemePackOption) => void;
+  onSelect: (pack: PackDto) => void;
 }) {
   const selectedIndex = selectedPack
     ? Math.max(
         0,
-        packs.findIndex((pack) => pack.koreanName === selectedPack.koreanName)
+        packs.findIndex((pack) => pack.id === selectedPack.id)
       )
     : 0;
   const [activeIndex, setActiveIndex] = useState(selectedIndex);
@@ -161,8 +161,8 @@ export default function ThemePackSelectModal({
         const normalized = query.trim().toLowerCase();
         if (!normalized) return true;
         return (
-          pack.koreanName.toLowerCase().includes(normalized) ||
-          pack.englishName.toLowerCase().includes(normalized)
+          pack.name.toLowerCase().includes(normalized) ||
+          pack.nameEn.toLowerCase().includes(normalized)
         );
       });
 
@@ -200,7 +200,7 @@ export default function ThemePackSelectModal({
               {floorIndex + 1}층 테마팩
             </p>
             <h2 className="mt-[4px] text-[42px] font-bold leading-[48px] text-[#ffd7ac]">
-              {packs[activeIndex]?.koreanName}
+              {packs[activeIndex]?.name}
             </h2>
           </div>
           <button
@@ -258,7 +258,7 @@ export default function ThemePackSelectModal({
                 const distance = Math.abs(easedOffset);
                 return (
                   <button
-                    key={`${pack.koreanName}-${index}-${offset}`}
+                    key={`${pack.id}-${index}-${offset}`}
                     type="button"
                     data-theme-pack-index={index}
                     onClick={(event) => {
@@ -274,20 +274,22 @@ export default function ThemePackSelectModal({
                       opacity: distance > 2 ? 0.28 : isActive ? 1 : 0.62,
                     }}
                   >
-                    <Image
-                      src={pack.path}
-                      alt={pack.koreanName}
-                      fill
-                      sizes="286px"
-                      draggable={false}
-                      className="pointer-events-none object-cover"
-                    />
+                    {pack.image && (
+                      <Image
+                        src={pack.image}
+                        alt={pack.name}
+                        fill
+                        sizes="286px"
+                        draggable={false}
+                        className="pointer-events-none object-cover"
+                      />
+                    )}
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#170c0a] via-[#170c0a]/90 to-transparent px-[14px] pb-[18px] pt-[96px]">
                       <p className="text-[25px] font-bold leading-[30px] text-[#ffd7ac]">
-                        {pack.koreanName}
+                        {pack.name}
                       </p>
                       <p className="mt-[4px] text-[13px] leading-[16px] text-[#996633]">
-                        {pack.englishName}
+                        {pack.nameEn}
                       </p>
                     </div>
                   </button>
@@ -317,7 +319,7 @@ export default function ThemePackSelectModal({
           <input
             value={searchQuery}
             onChange={(event) => handleSearchChange(event.currentTarget.value)}
-            placeholder="한글 이름 검색"
+            placeholder="이름 검색"
             className="mt-[10px] h-[32px] w-full bg-[#281910] px-[10px] text-[15px] text-[#ffd7ac] outline-none shadow-[inset_0_0_0_1px_#6d421a] placeholder:text-[#6d421a]"
           />
           <div
@@ -328,7 +330,7 @@ export default function ThemePackSelectModal({
             <div className="space-y-[8px] pb-[260px]">
               {filteredPacks.map(({ pack, index }) => (
                 <button
-                  key={pack.koreanName}
+                  key={pack.id}
                   type="button"
                   ref={(node) => {
                     listItemRefs.current[index] = node;
@@ -342,21 +344,23 @@ export default function ThemePackSelectModal({
                   }`}
                 >
                   <span className="relative h-[64px] w-[40px] overflow-hidden bg-[#170c0a]">
-                    <Image
-                      src={pack.path}
-                      alt=""
-                      fill
-                      sizes="40px"
-                      draggable={false}
-                      className="object-cover"
-                    />
+                    {pack.image && (
+                      <Image
+                        src={pack.image}
+                        alt=""
+                        fill
+                        sizes="40px"
+                        draggable={false}
+                        className="object-cover"
+                      />
+                    )}
                   </span>
                   <span className="min-w-0">
                     <span className="block truncate text-[17px] font-bold leading-[21px]">
-                      {pack.koreanName}
+                      {pack.name}
                     </span>
                     <span className="mt-[2px] block truncate text-[12px] leading-[15px] opacity-75">
-                      {pack.englishName}
+                      {pack.nameEn}
                     </span>
                   </span>
                 </button>

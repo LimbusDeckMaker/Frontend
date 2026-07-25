@@ -1,11 +1,9 @@
 import Image from "next/image";
-import {
-  BLESSING_SOURCE,
-  blessingStateWeight,
-  type BlessingState,
-} from "./constants";
+import type { StarterBuffDto } from "@/api/deckBuildingApi";
+import { blessingStateWeight, type BlessingState } from "./constants";
 
 export default function BlessingSection({
+  starterBuffs,
   levels,
   isShowingDetails,
   starTotal,
@@ -13,6 +11,7 @@ export default function BlessingSection({
   onSetLevel,
   onSetAll,
 }: {
+  starterBuffs: StarterBuffDto[];
   levels: BlessingState[];
   isShowingDetails: boolean;
   starTotal: number;
@@ -53,10 +52,10 @@ export default function BlessingSection({
       </div>
       <div className="mt-[24px] grid w-full grid-cols-[1fr_131px] gap-[16px]">
         <div className="grid grid-cols-5 gap-x-[7px] gap-y-[12px]">
-          {BLESSING_SOURCE.map((blessing, index) => (
+          {starterBuffs.map((buff, index) => (
             <BlessingCard
-              key={`${blessing.name}-${index}`}
-              blessing={blessing}
+              key={buff.id}
+              buff={buff}
               level={levels[index]}
               isShowingDetails={isShowingDetails}
               onSelect={() =>
@@ -87,14 +86,14 @@ export default function BlessingSection({
 }
 
 function BlessingCard({
-  blessing,
+  buff,
   level,
   isShowingDetails,
   onSelect,
   onPlus,
   onDouble,
 }: {
-  blessing: (typeof BLESSING_SOURCE)[number];
+  buff: StarterBuffDto;
   level: BlessingState;
   isShowingDetails: boolean;
   onSelect: () => void;
@@ -103,7 +102,10 @@ function BlessingCard({
 }) {
   const isReversed = level === "selected";
   const isExpanded = isShowingDetails;
-  const visibleCost = blessing.cost * Math.max(1, blessingStateWeight(level));
+  const cost = Number(buff.cost);
+  const visibleCost = cost * Math.max(1, blessingStateWeight(level));
+  const displayName = buff.name.replace(/^별의 가호 - /, "");
+
   return (
     <article
       className={`relative overflow-hidden rounded-[1px] ${
@@ -112,7 +114,7 @@ function BlessingCard({
     >
       <button
         type="button"
-        aria-label={`${blessing.name} 선택`}
+        aria-label={`${displayName} 선택`}
         onClick={onSelect}
         className="absolute inset-0 z-0"
       />
@@ -128,7 +130,7 @@ function BlessingCard({
           isReversed ? "text-[#170c0a]" : "text-[#ffd7ac]"
         }`}
       >
-        {blessing.name}
+        {displayName}
       </div>
       <div className="absolute left-[12px] top-[46px] z-10 grid h-5 w-[calc(100%-24px)] grid-cols-2 gap-[10px]">
         <button
@@ -160,57 +162,17 @@ function BlessingCard({
           ++
         </button>
       </div>
-      {isExpanded && (
+      {isExpanded && buff.starterBuffEffectDtoList.length > 0 && (
         <ul className="relative z-10 mt-[99px] w-[184px] list-disc space-y-[4px] pl-[32px] pr-[10px] text-base font-bold leading-[21px] text-[#ffd7ac]">
-          {blessing.effects.map((effect) => (
-            <li key={effect}>
-              <FormattedBlessingEffect text={effect} />
+          {buff.starterBuffEffectDtoList.map((effect) => (
+            <li key={effect.id}>
+              <span className="text-[#ffd7ac]">{effect.description}</span>
             </li>
           ))}
         </ul>
       )}
     </article>
   );
-}
-
-function FormattedBlessingEffect({ text }: { text: string }) {
-  const keywords = [
-    "코스트",
-    "테마팩",
-    "상점 기프트",
-    "상점 일반 새로고침",
-    "기프트 판매 비용",
-    "합 위력 증가",
-    "피해량 증가",
-    "보호",
-    "속도 최댓값",
-    "강화 상점",
-    "E.G.O 기프트",
-  ];
-  const pattern = new RegExp(
-    `(${keywords.map(escapeRegExp).join("|")})`,
-    "g"
-  );
-
-  return (
-    <>
-      {text.split(pattern).map((part, index) =>
-        keywords.includes(part) ? (
-          <span key={`${part}-${index}`} className="text-[#996633]">
-            {part}
-          </span>
-        ) : (
-          <span key={`${part}-${index}`} className="text-[#ffd7ac]">
-            {part}
-          </span>
-        )
-      )}
-    </>
-  );
-}
-
-function escapeRegExp(value: string) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 function BlessingActionButton({

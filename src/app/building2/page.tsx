@@ -2,19 +2,23 @@
 
 import { useMemo, useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
-import { getDeck, postDeck } from "@/api/deckBuildingApi";
+import {
+  getDeck,
+  postDeck,
+  getPacks,
+  getEgoGifts,
+  getStarterBuffs,
+} from "@/api/deckBuildingApi";
+import type { PackDto, EgoGiftDto, StarterBuffDto } from "@/api/deckBuildingApi";
 import defaultUrl from "@/components/building/defaultUrl";
 import type { EgoInfoDto, IdentityListInfoDto } from "@/interfaces/search";
 import {
   RESOURCE_ITEMS,
   ATTACK_ITEMS,
-  BLESSING_SOURCE,
-  THEME_PACK_OPTIONS,
   blessingStateWeight,
   toDeckSlot,
   type DeckSlot,
   type BlessingState,
-  type ThemePackOption,
 } from "@/components/building2/constants";
 import DeckNamePanel from "@/components/building2/DeckNamePanel";
 import SinnerStrip from "@/components/building2/SinnerStrip";
@@ -32,13 +36,38 @@ export default function Build2Page() {
   const [isCopied, setIsCopied] = useState(false);
   const [isBlessingDetailsVisible, setIsBlessingDetailsVisible] = useState(false);
   const [selectedKeywordIndex, setSelectedKeywordIndex] = useState<number | null>(null);
-  const [selectedThemePacks, setSelectedThemePacks] = useState<(ThemePackOption | null)[]>(
+  const [selectedThemePacks, setSelectedThemePacks] = useState<(PackDto | null)[]>(
     () => Array.from({ length: 15 }, () => null)
   );
   const [editingThemePackFloor, setEditingThemePackFloor] = useState<number | null>(null);
-  const [blessingLevels, setBlessingLevels] = useState<BlessingState[]>(
-    () => BLESSING_SOURCE.map((): BlessingState => "inactive")
-  );
+
+  const { data: packs = [] } = useQuery({
+    queryKey: ["packs"],
+    queryFn: getPacks,
+    staleTime: 1000 * 60 * 60,
+    gcTime: 1000 * 60 * 60 * 24,
+  });
+
+  const { data: egoGifts = [] } = useQuery({
+    queryKey: ["egoGifts"],
+    queryFn: getEgoGifts,
+    staleTime: 1000 * 60 * 60,
+    gcTime: 1000 * 60 * 60 * 24,
+  });
+
+  const { data: starterBuffs = [] } = useQuery({
+    queryKey: ["starterBuffs"],
+    queryFn: getStarterBuffs,
+    staleTime: 1000 * 60 * 60,
+    gcTime: 1000 * 60 * 60 * 24,
+  });
+
+  const [blessingLevels, setBlessingLevels] = useState<BlessingState[]>([]);
+
+  const resolvedBlessingLevels = useMemo(() => {
+    if (blessingLevels.length === starterBuffs.length) return blessingLevels;
+    return starterBuffs.map((): BlessingState => "inactive");
+  }, [blessingLevels, starterBuffs]);
 
   const { data: deckSlots, isLoading: isLoadingDeck } = useQuery({
     queryKey: ["deck", storedUuid],
@@ -97,12 +126,12 @@ export default function Build2Page() {
 
   const starTotal = useMemo(
     () =>
-      BLESSING_SOURCE.reduce(
-        (sum, blessing, index) =>
-          sum + blessing.cost * blessingStateWeight(blessingLevels[index]),
+      starterBuffs.reduce(
+        (sum, buff, index) =>
+          sum + Number(buff.cost) * blessingStateWeight(resolvedBlessingLevels[index]),
         0
       ),
-    [blessingLevels]
+    [starterBuffs, resolvedBlessingLevels]
   );
 
   const handleExtract = () => {
@@ -136,18 +165,24 @@ export default function Build2Page() {
 
   const setBlessing = (index: number, state: BlessingState) => {
     setBlessingLevels((prev) => {
-      const next = [...prev];
-      next[index] = prev[index] === state ? "inactive" : state;
+      const levels = prev.length === starterBuffs.length
+        ? prev
+        : starterBuffs.map((): BlessingState => "inactive");
+      const next = [...levels];
+      next[index] = levels[index] === state ? "inactive" : state;
       return next;
     });
   };
 
   const setAllBlessings = (state: BlessingState) => {
     setBlessingLevels((prev) => {
-      const nextState = prev.every((level) => level === state)
+      const levels = prev.length === starterBuffs.length
+        ? prev
+        : starterBuffs.map((): BlessingState => "inactive");
+      const nextState = levels.every((level) => level === state)
         ? "inactive"
         : state;
-      return Array.from({ length: BLESSING_SOURCE.length }, () => nextState);
+      return Array.from({ length: starterBuffs.length }, () => nextState);
     });
   };
 
@@ -209,7 +244,8 @@ export default function Build2Page() {
       <SinnerStrip cards={cards} isLoading={isLoadingDeck} />
       <SummaryBar resourceCounts={resourceCounts} attackCounts={attackCounts} />
       <BlessingSection
-        levels={blessingLevels}
+        starterBuffs={starterBuffs}
+        levels={resolvedBlessingLevels}
         isShowingDetails={isBlessingDetailsVisible}
         starTotal={starTotal}
         onToggleDetails={() => setIsBlessingDetailsVisible((value) => !value)}
@@ -217,6 +253,7 @@ export default function Build2Page() {
         onSetAll={setAllBlessings}
       />
       <GiftRows
+        egoGifts={egoGifts}
         selectedKeywordIndex={selectedKeywordIndex}
         onSelectKeyword={(index) =>
           setSelectedKeywordIndex((current) => (current === index ? null : index))
@@ -227,10 +264,10 @@ export default function Build2Page() {
         selectedPacks={selectedThemePacks}
         onOpenPack={(floorIndex) => setEditingThemePackFloor(floorIndex)}
       />
-      {editingThemePackFloor !== null && (
+      {editingThemePackFloor !== null && packs.length > 0 && (
         <ThemePackSelectModal
           floorIndex={editingThemePackFloor}
-          packs={THEME_PACK_OPTIONS}
+          packs={packs}
           selectedPack={selectedThemePacks[editingThemePackFloor]}
           onClose={() => setEditingThemePackFloor(null)}
           onSelect={(pack) => {

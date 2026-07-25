@@ -1,28 +1,31 @@
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
-import { KEYWORD_ICONS, EGO_GIFT_OPTIONS, type EgoGiftOption } from "./constants";
+import type { EgoGiftDto } from "@/api/deckBuildingApi";
+import { KEYWORD_ICONS } from "./constants";
 
 export default function GiftRows({
+  egoGifts,
   selectedKeywordIndex,
   onSelectKeyword,
   onResetKeyword,
 }: {
+  egoGifts: EgoGiftDto[];
   selectedKeywordIndex: number | null;
   onSelectKeyword: (index: number) => void;
   onResetKeyword: () => void;
 }) {
   const [selectedStartGifts, setSelectedStartGifts] = useState<
-    (EgoGiftOption | null)[]
+    (EgoGiftDto | null)[]
   >(() => Array.from({ length: 6 }, () => null));
   const [selectedBuildGifts, setSelectedBuildGifts] = useState<
-    (EgoGiftOption | null)[]
+    (EgoGiftDto | null)[]
   >(() => Array.from({ length: 10 }, () => null));
   const [editingGiftSlot, setEditingGiftSlot] = useState<{
     group: "start" | "build";
     index: number;
   } | null>(null);
 
-  const setGiftSlot = (gift: EgoGiftOption) => {
+  const setGiftSlot = (gift: EgoGiftDto) => {
     if (!editingGiftSlot) return;
     if (editingGiftSlot.group === "start") {
       setSelectedStartGifts((current) => {
@@ -117,7 +120,7 @@ export default function GiftRows({
       {editingGiftSlot && (
         <EgoGiftSelectModal
           slotLabel={`${editingGiftSlot.group === "start" ? "시작" : "빌드"} 기프트 ${editingGiftSlot.index + 1}`}
-          gifts={EGO_GIFT_OPTIONS}
+          gifts={egoGifts}
           onClose={() => setEditingGiftSlot(null)}
           onSelect={setGiftSlot}
         />
@@ -131,7 +134,7 @@ function GiftSlotButton({
   isSelected = false,
   onClick,
 }: {
-  gift: EgoGiftOption | null;
+  gift: EgoGiftDto | null;
   isSelected?: boolean;
   onClick: () => void;
 }) {
@@ -144,8 +147,8 @@ function GiftSlotButton({
           }`}
         >
           <Image
-            src={gift.path}
-            alt={gift.koreanName ?? gift.name}
+            src={gift.image}
+            alt={gift.name}
             fill
             sizes="70px"
             className="object-contain p-[6px]"
@@ -165,9 +168,9 @@ function EgoGiftSelectModal({
   onSelect,
 }: {
   slotLabel: string;
-  gifts: EgoGiftOption[];
+  gifts: EgoGiftDto[];
   onClose: () => void;
-  onSelect: (gift: EgoGiftOption) => void;
+  onSelect: (gift: EgoGiftDto) => void;
 }) {
   const [query, setQuery] = useState("");
 
@@ -185,8 +188,8 @@ function EgoGiftSelectModal({
     return gifts.filter(
       (gift) =>
         gift.name.toLowerCase().includes(normalizedQuery) ||
-        (gift.koreanName?.toLowerCase().includes(normalizedQuery) ?? false) ||
-        gift.category.toLowerCase().includes(normalizedQuery)
+        gift.nameEn.toLowerCase().includes(normalizedQuery) ||
+        gift.keyword.some((kw) => kw.toLowerCase().includes(normalizedQuery))
     );
   }, [gifts, query]);
 
@@ -222,32 +225,34 @@ function EgoGiftSelectModal({
         <input
           value={query}
           onChange={(event) => setQuery(event.currentTarget.value)}
-          placeholder="기프트 이름 또는 분류 검색"
+          placeholder="기프트 이름 또는 키워드 검색"
           className="mt-[24px] h-[36px] w-full bg-[#281910] px-[12px] text-[16px] text-[#ffd7ac] outline-none shadow-[inset_0_0_0_1px_#6d421a] placeholder:text-[#6d421a]"
         />
         <div className="mt-[18px] min-h-0 flex-1 overflow-y-auto pr-[8px] [scrollbar-color:#6d421a_#281910] [scrollbar-width:thin]">
           <div className="grid grid-cols-6 gap-[10px]">
             {filteredGifts.map((gift) => (
               <button
-                key={`${gift.category}-${gift.name}`}
+                key={gift.id}
                 type="button"
                 onClick={() => onSelect(gift)}
                 className="group bg-[#281910] p-[8px] text-left shadow-[inset_0_0_0_1px_#3a2716] hover:bg-[#6d421a] hover:shadow-[inset_0_0_0_1px_#996633]"
               >
                 <span className="relative block aspect-square w-full bg-[#170c0a]">
-                  <Image
-                    src={gift.path}
-                    alt={gift.koreanName ?? gift.name}
-                    fill
-                    sizes="128px"
-                    className="object-contain p-[8px]"
-                  />
+                  {gift.image && (
+                    <Image
+                      src={gift.image}
+                      alt={gift.name}
+                      fill
+                      sizes="128px"
+                      className="object-contain p-[8px]"
+                    />
+                  )}
                 </span>
                 <span className="mt-[8px] block truncate text-[14px] font-bold leading-[18px] text-[#ffd7ac]">
-                  {gift.koreanName ?? gift.name}
+                  {gift.name}
                 </span>
                 <span className="mt-[2px] block truncate text-[11px] leading-[14px] text-[#996633] group-hover:text-[#ffd7ac]/75">
-                  {gift.koreanName ? gift.name : gift.category}
+                  {gift.keyword.join(", ") || gift.nameEn}
                 </span>
               </button>
             ))}
