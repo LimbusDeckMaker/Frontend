@@ -17,9 +17,9 @@ export interface IdentityOptions {
 export interface TierData {
   id: number;
   name: string;
-  beforeImage: string;
+  afterImage: string;
   beforeZoomImage?: string;
-  grade: "S" | "A" | "B";
+  grade: "SSS" | "SS" | "S" | "A" | "B" | "C" | "D";
   type: "통상" | "이벤트" | "발푸르기스의 밤" | "상시";
   keywordType: string[];
   beforeSeason: boolean;
