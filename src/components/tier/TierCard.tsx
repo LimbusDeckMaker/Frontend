@@ -8,22 +8,16 @@ const TierCard = ({ data, isSync }: { data: TierData; isSync: boolean }) => {
   const item = data;
 
   const isWalpurgis = item.type === "발푸르기스의 밤";
-
-  // '이벤트' 이면서 season이 SEASON-1일 때만 true
   const isRecentEvent =
     item.type === "이벤트" && [SEASON - 1].includes(item.season);
-
   const isPreviousSeason = item.beforeSeason === true;
   const isNormal = item.type === "상시";
 
   const getBottomStripClass = () => {
     if (isNormal) return "";
-    if (isWalpurgis)
-      return "bg-gradient-to-t from-green-900 via-green-900/60 to-transparent";
-    if (isRecentEvent)
-      return "bg-gradient-to-t from-red-900 via-red-900/60 to-transparent";
-    if (isPreviousSeason)
-      return "bg-gradient-to-t from-yellow-700 via-yellow-700/60 to-transparent";
+    if (isWalpurgis) return "bg-green-900";
+    if (isRecentEvent) return "bg-red-900";
+    if (isPreviousSeason) return "bg-yellow-700";
     return "";
   };
 
@@ -55,16 +49,16 @@ const TierCard = ({ data, isSync }: { data: TierData; isSync: boolean }) => {
         {/* 하단 그라데이션 오버레이 */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-3/5 bg-gradient-to-t from-black via-black/70 to-transparent" />
 
-        {/* 타입별 컬러 그라데이션 (발푸밤/이벤트/이전시즌) — 이름 텍스트 아래 */}
+        {/* 타입별 컬러 라인 (발푸밤/이벤트/이전시즌) */}
         {getBottomStripClass() && (
           <div
-            className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 h-3 ${getBottomStripClass()}`}
+            className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 h-1.5 ${getBottomStripClass()}`}
           />
         )}
 
         {/* 하단 텍스트 - 어절 단위 개행 (한글 단어 유지) */}
         <div className="absolute inset-x-0 bottom-0 z-30 px-2 pb-3">
-          <span className="block break-keep text-right font-title text-[17px] leading-tight text-primary-100">
+          <span className="block break-keep text-right font-title text-[10px] md:text-[17px] leading-tight text-primary-100">
             {data.name}
           </span>
         </div>
