@@ -49,6 +49,15 @@ module.exports = withMT({
         "res-blue": "#3F6270", // 우울
         "res-navy": "#2E4C7A", // 오만
         "res-purple": "#5A3E72", // 질투
+
+        /* Tier */
+        "tier-sss": "#F64B7C", // 분홍/자주
+        "tier-ss": "#F35542", // 붉은 벽돌
+        "tier-s": "#FF812F", // 진한 오렌지
+        "tier-a": "#FFAC38", // 밝은 오렌지
+        "tier-b": "#FFD11B", // 노랑
+        "tier-c": "#A9E73C", // 초록/라임
+        "tier-d": "#74EC56", // 연두
       },
 
       /**

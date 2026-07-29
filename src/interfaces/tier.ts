@@ -4,7 +4,8 @@ export interface RerollTierItem {
   name: string;
   character: string;
   beforeZoomImage: string;
-  grade: "S" | "A" | "B";
+  afterZoomImage?: string;
+  grade: "SSS" | "SS" | "S" | "A" | "B" | "C" | "D";
   type: "통상" | "이벤트" | "발푸르기스의 밤";
   keywordType?: string[];
   beforeSeason: boolean;
@@ -19,6 +20,7 @@ export interface KeywordTierItem {
   character: string;
   characterEn: string;
   beforeZoomImage: string;
+  afterZoomImage?: string;
   keyword: string[];
   type: "통상" | "이벤트" | "발푸르기스의 밤";
   beforeSeason: boolean;
