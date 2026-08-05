@@ -377,7 +377,7 @@ const UserReviewCard = ({
 
         {/* 리뷰 내용 */}
         {editing ? (
-          <div className="my-2 flex w-full min-w-0 items-center rounded-[5px] bg-primary-450 p-3">
+          <div className="my-2 flex w-full min-w-0 items-center rounded-[5px] bg-primary-300/45 p-3">
             <textarea
               ref={textareaRef}
               value={editValue}
@@ -392,7 +392,7 @@ const UserReviewCard = ({
               disabled={isUpdating}
               maxLength={MAX_CONTENT_LENGTH}
               rows={3}
-              className="w-full resize-none border-none bg-transparent font-sans text-sm leading-[21.8px] text-primary-200 placeholder-primary-200 outline-none disabled:opacity-50 sm:text-base"
+              className="w-full resize-none border-none bg-transparent font-sans text-sm leading-[21.8px] text-white placeholder-primary-200 outline-none disabled:opacity-50 sm:text-base"
             />
           </div>
         ) : (
