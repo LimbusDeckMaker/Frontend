@@ -4,7 +4,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/ui/Tabs";
 import { motion } from "framer-motion";
 import { Loader2 } from "lucide-react";
 import Image from "next/image";
-import { useParams } from "next/navigation";
+import { notFound, useParams } from "next/navigation";
 import { useEffect, useState, type CSSProperties } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getEgoDetail } from "@/api/detailApi";
@@ -12,7 +12,6 @@ import EgoInfoBox from "@/components/detail/ego/EgoInfoBox";
 import EgoSkills from "@/components/detail/ego/EgoSkills";
 import EgoPassive from "@/components/detail/ego/EgoPassive";
 import Keyword from "@/components/detail/Keyword";
-import ErrorMessage from "@/ui/ErrorMessage";
 import { useSyncStore } from "@/zustand/useSyncStore";
 import keyword_data from "@/constants/keyword.json";
 import sinnersData from "@/constants/sinners.json";
@@ -61,14 +60,7 @@ const EgoTabs = () => {
   });
 
   if (!idValid) {
-    return (
-      <div className="my-8 w-full text-center text-primary-200">
-        <ErrorMessage
-          title="잘못된 주소예요."
-          message="에고 ID를 확인해 주세요."
-        />
-      </div>
-    );
+    notFound();
   }
 
   if (isLoading) {
@@ -80,11 +72,7 @@ const EgoTabs = () => {
   }
 
   if (isError || !egoData) {
-    return (
-      <div className="my-8 w-full text-center text-primary-200">
-        <ErrorMessage />
-      </div>
-    );
+    throw new Error("에고 데이터를 불러오지 못했습니다.");
   }
 
   const keywordInfo = egoData.keyword.some((kw: string) => {
