@@ -29,17 +29,9 @@ const SortOrderButton = ({ sortOrder, setSortOrder }: SortOrderButtonProps) => {
         <div
           className="absolute inset-y-0 left-0 w-1/2 rounded bg-primary-300 transition-all duration-200 ease-out"
           style={{
-            transform: isLatest ? "translateX(100%)" : "translateX(0)",
+            transform: isLatest ? "translateX(0)" : "translateX(100%)",
           }}
         />
-        <span
-          className={cn(
-            "relative z-10 flex-1 flex items-center justify-center py-0.5 sm:py-0 text-sm font-bold transition-colors duration-200 pointer-events-none",
-            !isLatest ? "text-primary-100" : "text-primary-200"
-          )}
-        >
-          인기순
-        </span>
         <span
           className={cn(
             "relative z-10 flex-1 flex items-center justify-center py-0.5 sm:py-0 text-sm font-bold transition-colors duration-200 pointer-events-none",
@@ -47,6 +39,14 @@ const SortOrderButton = ({ sortOrder, setSortOrder }: SortOrderButtonProps) => {
           )}
         >
           최신순
+        </span>
+        <span
+          className={cn(
+            "relative z-10 flex-1 flex items-center justify-center py-0.5 sm:py-0 text-sm font-bold transition-colors duration-200 pointer-events-none",
+            !isLatest ? "text-primary-100" : "text-primary-200"
+          )}
+        >
+          인기순
         </span>
       </div>
     </button>

@@ -27,7 +27,7 @@ const STALE_MS = 24 * 60 * 60 * 1000; // 24시간
 
 const IdentityTabs = () => {
   const setSynchronization = useSyncStore((state) => state.setSynchronization);
-  const [sortOrder, setSortOrder] = useState<SortOrder>("인기순");
+  const [sortOrder, setSortOrder] = useState<SortOrder>("최신순");
   const [activeTab, setActiveTab] = useState("스킬");
 
   useEffect(() => {
