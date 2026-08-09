@@ -98,6 +98,9 @@ export const fetchInternal = {
   post<T>(path: string, body?: unknown, options?: FetchOptions): Promise<T> {
     return request<T>(path, toRequestInit("POST", options, body));
   },
+  patch<T>(path: string, body?: unknown, options?: FetchOptions): Promise<T> {
+    return request<T>(path, toRequestInit("PATCH", options, body));
+  },
   delete<T>(path: string, options?: FetchOptions): Promise<T> {
     return request<T>(path, toRequestInit("DELETE", options));
   },

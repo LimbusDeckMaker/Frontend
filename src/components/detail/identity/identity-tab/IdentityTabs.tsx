@@ -4,7 +4,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/ui/Tabs";
 import { motion } from "framer-motion";
 import { Loader2 } from "lucide-react";
 import Image from "next/image";
-import { useParams } from "next/navigation";
+import { notFound, useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useSyncStore } from "@/zustand/useSyncStore";
 import SyncButton from "./SyncButton";
@@ -17,7 +17,6 @@ import IdentitySkills from "@/components/detail/identity/IdentitySkills";
 import IdentityPassive from "@/components/detail/identity/IdentityPassive";
 import Keyword from "@/components/detail/Keyword";
 // import DetailImage from "@/components/detail/DetailImage";
-import ErrorMessage from "@/ui/ErrorMessage";
 import keyword_data from "@/constants/keyword.json";
 import sinnersData from "@/constants/sinners.json";
 import { cn } from "@/lib/utils";
@@ -27,7 +26,7 @@ const STALE_MS = 24 * 60 * 60 * 1000; // 24시간
 
 const IdentityTabs = () => {
   const setSynchronization = useSyncStore((state) => state.setSynchronization);
-  const [sortOrder, setSortOrder] = useState<SortOrder>("인기순");
+  const [sortOrder, setSortOrder] = useState<SortOrder>("최신순");
   const [activeTab, setActiveTab] = useState("스킬");
 
   useEffect(() => {
@@ -58,11 +57,7 @@ const IdentityTabs = () => {
   });
 
   if (!idValid) {
-    return (
-      <div className="text-primary-200 text-center w-full my-8">
-        <ErrorMessage title="잘못된 주소예요." message="인격 ID를 확인해 주세요." />
-      </div>
-    );
+    notFound();
   }
 
   if (isLoading) {
@@ -74,11 +69,7 @@ const IdentityTabs = () => {
   }
 
   if (isError) {
-    return (
-      <div className="text-primary-200 text-center w-full my-8">
-        <ErrorMessage />
-      </div>
-    );
+    throw new Error("인격 데이터를 불러오지 못했습니다.");
   }
 
   const keywordInfo = identityData?.keyword.some((kw: string) => {

@@ -12,6 +12,11 @@ export interface LikePostResponse {
   likes: number;
 }
 
+export interface EditPostResponse {
+  id: string;
+  content: string;
+}
+
 export const getPosts = (
   targetType: ReviewTargetType,
   targetId: number
@@ -28,6 +33,12 @@ export const toggleLikePost = (
   like: boolean
 ): Promise<LikePostResponse> =>
   fetchInternal.post<LikePostResponse>(`/api/posts/${postId}/like`, { like });
+
+export const editPost = (
+  postId: string,
+  content: string
+): Promise<EditPostResponse> =>
+  fetchInternal.patch<EditPostResponse>(`/api/posts/${postId}`, { content });
 
 export const reportPost = (postId: string): Promise<void> =>
   fetchInternal.post<void>(`/api/posts/${postId}/report`);

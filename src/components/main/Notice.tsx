@@ -58,9 +58,9 @@ const Notice = () => {
             <div className="text-sm text-gray-400">공지가 없습니다.</div>
           </div>
         ) : (
-          notices.slice(0, 3).map((notice: NoticeItem) => (
+          notices.slice(0, 2).map((notice: NoticeItem, idx: number) => (
             <div
-              key={notice.id}
+              key={`${notice.id}-${idx}`}
               onClick={() => handleNoticeClick(notice)}
               className="flex cursor-pointer items-center gap-2 rounded-md bg-black/10 transition-colors hover:bg-black/20"
             >

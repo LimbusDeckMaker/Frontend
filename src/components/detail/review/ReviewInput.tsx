@@ -36,6 +36,7 @@ const ReviewInput = ({ targetType, targetId, onPosted }: ReviewInputProps) => {
       // 생성 응답(Post)을 그대로 목록에 반영해 작성자에게 바로 보이게 한다.
       setValue("");
       onPosted(post);
+      toast.success("리뷰가 등록되었습니다.");
     },
     onError: (error) => {
       // 세션 만료 등으로 클라 가드를 통과한 경우의 2차 방어

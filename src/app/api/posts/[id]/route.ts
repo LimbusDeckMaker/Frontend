@@ -3,7 +3,6 @@ import { revalidateTag } from "next/cache";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
 import { reviewBoardTag } from "@/lib/boardCache";
-import { isAdmin } from "@/utils/isAdmin";
 
 const MAX_CONTENT_LENGTH = 300;
 
@@ -71,7 +70,7 @@ export async function PATCH(req: NextRequest, { params }: Params) {
   }
 }
 
-// DELETE /api/posts/{id} — 리뷰 삭제 (작성자 본인 또는 관리자)
+// DELETE /api/posts/{id} — 리뷰 삭제 (작성자 본인만)
 // 실제 행을 지우지 않고 is_blinded = TRUE 로 숨김 처리(soft delete)한다.
 // 숨김된 리뷰는 목록 조회(GET)의 is_blinded = FALSE 필터로 노출되지 않는다.
 export async function DELETE(_req: NextRequest, { params }: Params) {
@@ -87,24 +86,15 @@ export async function DELETE(_req: NextRequest, { params }: Params) {
   }
 
   try {
-    // 관리자는 모든 리뷰를, 일반 사용자는 본인 리뷰만 숨길 수 있다.
+    // 본인 리뷰만 숨길 수 있다.
     // 이미 숨김된 리뷰는 다시 매칭되지 않도록 is_blinded = FALSE 조건을 둔다.
-    const admin = isAdmin(session.user.id);
-    const { rows } = admin
-      ? await db.query<{ identity_id: string; target_type: string }>(
-          `UPDATE review_board
-              SET is_blinded = TRUE, updated_dt = now()
-            WHERE id = $1 AND is_blinded = FALSE
-          RETURNING identity_id, target_type`,
-          [boardId]
-        )
-      : await db.query<{ identity_id: string; target_type: string }>(
-          `UPDATE review_board
-              SET is_blinded = TRUE, updated_dt = now()
-            WHERE id = $1 AND discord_id = $2 AND is_blinded = FALSE
-          RETURNING identity_id, target_type`,
-          [boardId, session.user.id]
-        );
+    const { rows } = await db.query<{ identity_id: string; target_type: string }>(
+      `UPDATE review_board
+          SET is_blinded = TRUE, updated_dt = now()
+        WHERE id = $1 AND discord_id = $2 AND is_blinded = FALSE
+      RETURNING identity_id, target_type`,
+      [boardId, session.user.id]
+    );
 
     if (rows.length === 0) {
       // is_blinded = FALSE 인 행만 조회해 404/403 을 구분한다.
