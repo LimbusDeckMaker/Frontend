@@ -77,6 +77,13 @@ const UserReviewSection = ({
               onDeleted={(deletedId) =>
                 updatePosts((prev) => prev.filter((p) => p.id !== deletedId))
               }
+              onEdited={(editedId, editedContent) =>
+                updatePosts((prev) =>
+                  prev.map((p) =>
+                    p.id === editedId ? { ...p, content: editedContent } : p
+                  )
+                )
+              }
             />
           ))}
         </div>

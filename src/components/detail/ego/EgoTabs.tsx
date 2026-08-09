@@ -29,7 +29,7 @@ const menu = ["스킬", "패시브", "키워드", "유저 평가"] as const;
 
 const EgoTabs = () => {
   const setSynchronization = useSyncStore((state) => state.setSynchronization);
-  const [sortOrder, setSortOrder] = useState<SortOrder>("인기순");
+  const [sortOrder, setSortOrder] = useState<SortOrder>("최신순");
   const [activeTab, setActiveTab] = useState<string>(menu[0]);
 
   useEffect(() => {
