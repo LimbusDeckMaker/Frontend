@@ -10,31 +10,37 @@ export default function ThemePackSelectModal({
   floorIndex,
   packs,
   selectedPack,
+  selectedPacks,
   onClose,
   onSelect,
 }: {
   floorIndex: number;
   packs: PackDto[];
   selectedPack: PackDto | null;
+  selectedPacks: (PackDto | null)[];
   onClose: () => void;
   onSelect: (pack: PackDto) => void;
 }) {
-  void floorIndex;
-
+  const floorNumber = floorIndex + 1;
   const selectedIndex = selectedPack
     ? Math.max(
         0,
         packs.findIndex((pack) => pack.id === selectedPack.id)
       )
-    : 0;
+    : Math.max(
+        0,
+        packs.findIndex((pack) => canSelectPackAtFloor(pack, floorNumber))
+      );
   const [activeIndex, setActiveIndex] = useState(selectedIndex);
   const [searchQuery, setSearchQuery] = useState("");
+  const selectedPackId = selectedPack?.id;
 
   const filteredPacks = useMemo(() => {
     const normalizedQuery = searchQuery.trim().toLowerCase();
     return packs
       .map((pack, index) => ({ pack, index }))
       .filter(({ pack }) => {
+        if (!canSelectPackAtFloor(pack, floorNumber)) return false;
         if (!normalizedQuery) return true;
         return (
           pack.name.toLowerCase().includes(normalizedQuery) ||
@@ -43,10 +49,30 @@ export default function ThemePackSelectModal({
             keyword.toLowerCase().includes(normalizedQuery)
           )
         );
+      })
+      .sort((a, b) => {
+        if (!selectedPackId) return 0;
+        if (a.pack.id === selectedPackId) return -1;
+        if (b.pack.id === selectedPackId) return 1;
+        return 0;
       });
-  }, [packs, searchQuery]);
+  }, [floorNumber, packs, searchQuery, selectedPackId]);
 
-  const activePack = packs[activeIndex] ?? filteredPacks[0]?.pack;
+  const selectedFloorByPackId = useMemo(() => {
+    const floorByPackId = new Map<number, number>();
+    selectedPacks.forEach((pack, index) => {
+      if (!pack || floorByPackId.has(pack.id)) return;
+      floorByPackId.set(pack.id, index + 1);
+    });
+    if (selectedPack) {
+      floorByPackId.set(selectedPack.id, floorIndex + 1);
+    }
+    return floorByPackId;
+  }, [floorIndex, selectedPack, selectedPacks]);
+
+  const activePack =
+    filteredPacks.find(({ index }) => index === activeIndex)?.pack ??
+    filteredPacks[0]?.pack;
   const { data: activePackDetail } = useQuery({
     queryKey: ["packDetail", activePack?.id],
     queryFn: () => getPackDetail(activePack!.id),
@@ -102,7 +128,7 @@ export default function ThemePackSelectModal({
                     pack={pack}
                     order={index + 1}
                     isActive={index === activeIndex}
-                    isSelected={selectedPack?.id === pack.id}
+                    selectedFloorNumber={selectedFloorByPackId.get(pack.id)}
                     onFocus={() => setActiveIndex(index)}
                     onSelect={() => onSelect(pack)}
                   />
@@ -130,10 +156,6 @@ export default function ThemePackSelectModal({
                     name={gift.name}
                   />
                 ))}
-              {!activePackDetail?.egoGiftList?.length &&
-                Array.from({ length: 3 }).map((_, index) => (
-                  <ThemeGiftIcon key={index} image="" name="" />
-                ))}
             </div>
           </aside>
         </div>
@@ -146,17 +168,18 @@ function PackSelectCard({
   pack,
   order,
   isActive,
-  isSelected,
+  selectedFloorNumber,
   onFocus,
   onSelect,
 }: {
   pack: PackDto;
   order: number;
   isActive: boolean;
-  isSelected: boolean;
+  selectedFloorNumber?: number;
   onFocus: () => void;
   onSelect: () => void;
 }) {
+  const isSelected = selectedFloorNumber !== undefined;
   const floorLimitLabel = formatFloorLimit(pack.depth);
   const difficultyLabel = order % 7 === 0 ? "HARD" : order % 5 === 0 ? "EX" : "";
 
@@ -177,18 +200,16 @@ function PackSelectCard({
           alt={pack.name}
           fill
           sizes="134px"
-          className={`object-cover transition-opacity group-hover:opacity-85 ${
-            isSelected ? "opacity-45 grayscale" : ""
-          }`}
+          className="object-cover transition-opacity group-hover:opacity-85"
         />
       )}
 
       {isSelected && (
-        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/60 text-center font-bold">
-          <span className="text-pc-select-index leading-none text-resource-red">
-            {order}
+        <div className="absolute inset-0 z-30 bg-black/60 text-center font-pretendard font-bold">
+          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[115%] text-pc-select-index leading-none text-resource-red">
+            {selectedFloorNumber}
           </span>
-          <span className="text-pc-deck-text leading-[25px] text-primary-100">
+          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-pc-deck-text leading-[25px] text-primary-100">
             SELECT
           </span>
         </div>
@@ -229,6 +250,11 @@ function formatFloorLimit(depth: unknown) {
   }
 
   return `${floors.join(", ")}F`;
+}
+
+function canSelectPackAtFloor(pack: PackDto, floorNumber: number) {
+  const floors = normalizeFloors(pack.depth);
+  return floors.length === 0 || floors.includes(floorNumber);
 }
 
 function normalizeFloors(depth: unknown) {

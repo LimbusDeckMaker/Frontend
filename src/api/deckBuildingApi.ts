@@ -53,7 +53,7 @@ export interface PackDto {
   name: string;
   nameEn: string;
   image: string;
-  depth: number | null;
+  depth: number | string | (number | string)[] | null;
   keyword: string[];
 }
 

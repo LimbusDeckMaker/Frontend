@@ -336,6 +336,7 @@ export default function Build2Page() {
           floorIndex={editingThemePackFloor}
           packs={packs}
           selectedPack={selectedThemePacks[editingThemePackFloor]}
+          selectedPacks={selectedThemePacks}
           onClose={() => setEditingThemePackFloor(null)}
           onSelect={(pack) => {
             setSelectedThemePacks((current) => {
