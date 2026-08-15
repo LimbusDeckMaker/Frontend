@@ -29,12 +29,12 @@ const MainCarousel = () => {
       ] as const)
     : ([
         {
-          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Yi_Sang/Identities/LCE_E.G.O_Dimension_Shredder/10116_gacksung.webp`,
+          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Don_Quixote/EGO/I_ll_Go_fer_Scissors._How%20_Bout_You/20310_cg.webp`,
           spanText: "",
-          headingText: "무수히 많은 차원을 파헤쳐, 마침내 돌아왔건만…",
-          realeasedText: "LCE E.G.O::차원찢개 이상 추가",
-          linkPath: "/identity/199",
-          linkText: "인격 정보 바로가기",
+          headingText: "그대의 패배! 규칙은 규칙이니… 자, 그 팔 이리 내시게!",
+          realeasedText: "난 가위를 낼게, 너는? 돈키호테 추가",
+          linkPath: "/ego/127",
+          linkText: "에고 정보 바로가기",
         },
       ] as const);
 

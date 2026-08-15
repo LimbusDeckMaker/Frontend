@@ -102,6 +102,16 @@ src/
 
 ---
 
+## 폰트
+
+- 폰트 적용 시 **`src/app/globals.css`에 정의된 유틸 클래스**를 사용한다. Tailwind 기본 `font-*` + `font-bold` 조합 임의 사용 금지.
+- Pretendard 굵기별 클래스 (globals.css `@layer` 정의): `font-pretendard-thin/extralight/light/regular/medium/semibold/bold/extrabold/black`
+  - 예: Pretendard Bold → `font-pretendard-bold` (❌ `font-pretendard font-bold`)
+- 그 외 폰트 패밀리는 `tailwind.config.ts` `fontFamily`: `font-sans`(GmarketMedium) · `font-sansBold` · `font-sansLight` · `font-title`(KOTRA) · `font-content`(SCDream5) 등.
+- 새 폰트/굵기 필요 시 globals.css `@font-face` + `@layer` 클래스 먼저 추가 후 사용.
+
+---
+
 ## 환경 변수
 
 ```

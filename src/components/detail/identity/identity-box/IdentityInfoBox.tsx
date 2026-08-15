@@ -11,7 +11,7 @@ import IdentityDetail from "./IdentityDetail";
 interface IdentityInfoBoxProps {
   character: string;
   name: string;
-  affiliation: string;
+  affiliation: string | string[];
   beforeImage: string | null;
   beforeZoomImage: string | null;
   afterImage: string | null;
@@ -159,7 +159,8 @@ const IdentityInfoBox = ({
               </button>
               <div className="mt-2 w-full text-start font-sans text-2xs text-white md:text-sm">
                 <p className="break-words">
-                  <span className="text-primary-100">소속 </span>: {affiliation}
+                  <span className="text-primary-100">소속 </span>:{" "}
+                  {Array.isArray(affiliation) ? affiliation.join(", ") : affiliation}
                 </p>
                 <p className="break-words">
                   <span className="text-primary-100">출시시기 </span>: {releaseDate}

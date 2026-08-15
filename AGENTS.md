@@ -80,7 +80,7 @@ src/
 - **데이터 페칭**: `src/api/*.api.ts` 모듈이 axios로 호출을 캡슐화하고, 컴포넌트는 TanStack Query(또는 SWR)로 소비합니다. QueryClient는 `src/components/main/layout_components/QueryProvider`로 주입됩니다.
 - **전역 상태(Zustand)**: `src/zustand/`에 도메인별 store가 분리되어 있습니다 — `useIdentityFilterStore`/`useEgoFilterStore`/`usePassiveFilterStore`(도감 필터 옵션), `useSyncStore`(상세 페이지 동기화 단계). 서버 상태(로딩/에러)는 store가 아닌 TanStack Query가 담당합니다.
 - **DB 직접 접근**: `src/lib/db.ts`의 `pg` Pool을 사용. PostgreSQL `search_path`는 `baslimbus,public`. 개발 환경에서는 전역 싱글턴으로 재사용됩니다. 주로 게시판(`/api/posts`) 등 Next API Route에서 사용.
-- **인증**: next-auth v5. 세션은 `AuthSessionProvider`로 감싸고, 핸들러는 `src/app/api/auth/[...nextauth]/route.ts`. 관리자 식별은 `src/constants/adminIds.ts`. 로그인 관련 상세는 [`Login.md`](Login.md).
+- **인증**: next-auth v5. 세션은 `AuthSessionProvider`로 감싸고, 핸들러는 `src/app/api/auth/[...nextauth]/route.ts`. 로그인 관련 상세는 [`Login.md`](Login.md).
 - **정적 게임 데이터**: 다수의 게임 데이터가 `src/constants/*.json`(인격/에고/키워드/소속/수감자 등)에 빌드타임 데이터로 존재합니다.
 - **이미지**: `next.config.ts`의 `remotePatterns`에 허용된 호스트만 사용. `images.unoptimized: true`이며 CDN 캐싱 헤더가 설정되어 있습니다.
 
