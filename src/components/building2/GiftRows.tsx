@@ -44,9 +44,9 @@ export default function GiftRows({
   };
 
   return (
-    <section className="mt-[37px] w-full space-y-[40px]">
-      <div className="grid h-[120px] grid-cols-[1fr_131px] gap-[16px]">
-        <div className="grid grid-cols-[260px_1fr] bg-[#170c0a]">
+    <section className="ml-[16px] mt-[51px] w-[1230px] space-y-[40px]">
+      <div className="grid h-[120px] grid-cols-[1083px_131px] gap-[16px]">
+        <div className="grid grid-cols-[260px_1fr] bg-primary-500">
           <SectionTitle>
             시작 키워드
             <br />
@@ -56,7 +56,7 @@ export default function GiftRows({
             <div className="grid grid-cols-5 gap-x-[10px] gap-y-[6px]">
               {KEYWORD_ICONS.map((icon, index) => (
                 <KeywordIcon
-                  key={icon}
+                  key={`${icon}-${index}`}
                   src={icon}
                   isSelected={selectedKeywordIndex === index}
                   onClick={() => onSelectKeyword(index)}
@@ -95,8 +95,8 @@ export default function GiftRows({
         </div>
       </div>
 
-      <div className="grid h-[120px] grid-cols-[1fr_131px] gap-[16px]">
-        <div className="grid grid-cols-[260px_1fr] bg-[#170c0a]">
+      <div className="grid h-[120px] grid-cols-[1083px_131px] gap-[16px]">
+        <div className="grid grid-cols-[260px_1fr] bg-primary-500">
           <SectionTitle>기프트 빌드</SectionTitle>
           <div className="flex items-center gap-[8px] pl-[19px] pr-[20px]">
             {selectedBuildGifts.map((gift, index) => (
@@ -104,9 +104,7 @@ export default function GiftRows({
                 key={`build-${index}`}
                 gift={gift}
                 isSelected={index < 3}
-                onClick={() =>
-                  setEditingGiftSlot({ group: "build", index })
-                }
+                onClick={() => setEditingGiftSlot({ group: "build", index })}
               />
             ))}
           </div>
@@ -119,7 +117,9 @@ export default function GiftRows({
       </div>
       {editingGiftSlot && (
         <EgoGiftSelectModal
-          slotLabel={`${editingGiftSlot.group === "start" ? "시작" : "빌드"} 기프트 ${editingGiftSlot.index + 1}`}
+          slotLabel={`${
+            editingGiftSlot.group === "start" ? "시작" : "빌드"
+          } 기프트 ${editingGiftSlot.index + 1}`}
           gifts={egoGifts}
           onClose={() => setEditingGiftSlot(null)}
           onSelect={setGiftSlot}
@@ -142,8 +142,10 @@ function GiftSlotButton({
     <button type="button" onClick={onClick} className="shrink-0">
       {gift ? (
         <div
-          className={`relative h-[70px] w-[70px] border-[5px] bg-[#3a2716] ${
-            isSelected ? "border-[#996633] bg-[#6d421a]" : "border-[#281910]"
+          className={`relative h-[70px] w-[70px] border-[5px] bg-primary-400 ${
+            isSelected
+              ? "border-primary-200 bg-primary-300"
+              : "border-primary-450"
           }`}
         >
           <Image
@@ -202,22 +204,20 @@ function EgoGiftSelectModal({
       onWheel={(event) => event.stopPropagation()}
     >
       <div
-        className="flex h-[760px] w-[1040px] flex-col bg-[#170c0a] p-[28px] shadow-[0_0_0_1px_#6d421a]"
+        className="flex h-[760px] w-[1040px] flex-col bg-primary-500 p-[28px] shadow-[0_0_0_1px_theme(colors.primary.300)]"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex h-[48px] items-center justify-between">
           <div>
-            <p className="text-[16px] leading-[20px] text-[#996633]">
-              {slotLabel}
-            </p>
-            <h2 className="text-[30px] font-bold leading-[36px] text-[#ffd7ac]">
+            <p className="text-base leading-5 text-primary-200">{slotLabel}</p>
+            <h2 className="text-[30px] font-bold leading-[36px] text-primary-100">
               E.G.O 기프트 선택
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-[30px] leading-none text-[#996633]"
+            className="text-[30px] leading-none text-primary-200"
           >
             ×
           </button>
@@ -226,18 +226,18 @@ function EgoGiftSelectModal({
           value={query}
           onChange={(event) => setQuery(event.currentTarget.value)}
           placeholder="기프트 이름 또는 키워드 검색"
-          className="mt-[24px] h-[36px] w-full bg-[#281910] px-[12px] text-[16px] text-[#ffd7ac] outline-none shadow-[inset_0_0_0_1px_#6d421a] placeholder:text-[#6d421a]"
+          className="mt-[24px] h-[36px] w-full bg-primary-450 px-[12px] text-base text-primary-100 outline-none shadow-[inset_0_0_0_1px_theme(colors.primary.300)] placeholder:text-primary-300"
         />
-        <div className="mt-[18px] min-h-0 flex-1 overflow-y-auto pr-[8px] [scrollbar-color:#6d421a_#281910] [scrollbar-width:thin]">
+        <div className="scrollbar-primary mt-[18px] min-h-0 flex-1 overflow-y-auto pr-[8px]">
           <div className="grid grid-cols-6 gap-[10px]">
             {filteredGifts.map((gift) => (
               <button
                 key={gift.id}
                 type="button"
                 onClick={() => onSelect(gift)}
-                className="group bg-[#281910] p-[8px] text-left shadow-[inset_0_0_0_1px_#3a2716] hover:bg-[#6d421a] hover:shadow-[inset_0_0_0_1px_#996633]"
+                className="group bg-primary-450 p-[8px] text-left shadow-[inset_0_0_0_1px_theme(colors.primary.400)] hover:bg-primary-300 hover:shadow-[inset_0_0_0_1px_theme(colors.primary.200)]"
               >
-                <span className="relative block aspect-square w-full bg-[#170c0a]">
+                <span className="relative block aspect-square w-full bg-primary-500">
                   {gift.image && (
                     <Image
                       src={gift.image}
@@ -248,17 +248,17 @@ function EgoGiftSelectModal({
                     />
                   )}
                 </span>
-                <span className="mt-[8px] block truncate text-[14px] font-bold leading-[18px] text-[#ffd7ac]">
+                <span className="mt-[8px] block truncate text-sm font-bold leading-[18px] text-primary-100">
                   {gift.name}
                 </span>
-                <span className="mt-[2px] block truncate text-[11px] leading-[14px] text-[#996633] group-hover:text-[#ffd7ac]/75">
+                <span className="mt-[2px] block truncate text-pc-xs leading-[14px] text-primary-200 group-hover:text-primary-100/75">
                   {gift.keyword.join(", ") || gift.nameEn}
                 </span>
               </button>
             ))}
           </div>
           {filteredGifts.length === 0 && (
-            <div className="py-[80px] text-center text-[16px] text-[#6d421a]">
+            <div className="py-[80px] text-center text-base text-primary-300">
               검색 결과가 없습니다.
             </div>
           )}
@@ -283,18 +283,18 @@ function KeywordIcon({
       onClick={onClick}
       className={`relative h-[31px] w-[31px] overflow-hidden border-[3px] ${
         isSelected
-          ? "border-[#996633] bg-[#6d421a]"
-          : "border-[#281910] bg-[#3a2716]"
+          ? "border-primary-200 bg-primary-300"
+          : "border-primary-450 bg-primary-400"
       }`}
     >
-      <Image src={src} alt="" fill sizes="31px" className="object-cover p-[1px]" />
+      <Image src={src} alt="" fill sizes="31px" className="object-cover p-px" />
     </button>
   );
 }
 
 function EmptyGift() {
   return (
-    <div className="relative h-[70px] w-[70px] shrink-0 border-[5px] border-[#281910] bg-[#3a2716]">
+    <div className="relative h-[70px] w-[70px] shrink-0 border-[5px] border-primary-450 bg-primary-400">
       <Image
         src="/assets/keyword/가호.webp"
         alt=""
@@ -308,7 +308,7 @@ function EmptyGift() {
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex items-center justify-end pr-[33px] font-pretendard text-[45px] font-bold leading-[45px] text-[#6d421a]">
+    <div className="flex items-center justify-end pr-[33px] font-pretendard text-pc-headline font-bold leading-[45px] text-primary-300">
       {children}
     </div>
   );
@@ -325,7 +325,7 @@ function ActionButton({
     <button
       type="button"
       onClick={onClick}
-      className="bg-[#170c0a] px-[10px] text-center text-[19px] leading-[23px] text-[#996633] shadow-[inset_0_0_0_1px_#996633] hover:bg-[#996633] hover:text-[#281910]"
+      className="bg-primary-500 px-[10px] text-center text-pc-body leading-[23px] text-primary-200 shadow-[inset_0_0_0_1px_theme(colors.primary.200)] hover:bg-primary-200 hover:text-primary-450"
     >
       {children}
     </button>

@@ -9,9 +9,9 @@ export default function SummaryBar({
   attackCounts: number[];
 }) {
   return (
-    <section className="mt-[50px] flex h-14 items-center justify-between rounded-[1px] bg-[#170c0a] px-[52px]">
+    <section className="ml-[16px] mt-[50px] flex h-[54px] w-[1230px] items-center justify-between rounded-[1px] bg-primary-500 px-[52px]">
       <div className="flex items-center gap-[35px]">
-        <span className="text-2xl font-bold leading-8 text-[#996633]">
+        <span className="text-pc-body-lg font-bold leading-8 text-primary-200">
           죄악 자원
         </span>
         <div className="flex items-center gap-[29px]">
@@ -24,7 +24,7 @@ export default function SummaryBar({
         </div>
       </div>
       <div className="flex items-center gap-[40px]">
-        <span className="text-2xl font-bold leading-8 text-[#996633]">
+        <span className="text-pc-body-lg font-bold leading-8 text-primary-200">
           공격 유형
         </span>
         <div className="flex items-center gap-[31px]">
@@ -45,15 +45,15 @@ function MetricValue({ value }: { value: number }) {
   const isGlowing = value >= 10;
 
   return (
-    <span className="relative inline-flex min-w-[14px] items-center justify-start text-2xl font-normal leading-8">
+    <span className="relative inline-flex min-w-[14px] items-center justify-start text-pc-body-lg font-normal leading-8">
       {isGlowing && (
         <span
           aria-hidden="true"
-          className="absolute left-1/2 top-1/2 size-6 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#996633] blur-[5px]"
+          className="absolute left-1/2 top-1/2 size-6 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-200 blur-[5px]"
         />
       )}
       <span
-        className={`relative ${isActive ? "text-[#ffd7ac]" : "text-[#6d421a]"}`}
+        className={`relative ${isActive ? "text-primary-100" : "text-primary-300"}`}
       >
         {value}
       </span>

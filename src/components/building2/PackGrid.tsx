@@ -1,8 +1,8 @@
 import Image from "next/image";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import type { PackDto } from "@/api/deckBuildingApi";
 import { getPackDetail } from "@/api/deckBuildingApi";
+import type { PackDto } from "@/api/deckBuildingApi";
 import { GIFT_ICON } from "./constants";
 
 export default function PackGrid({
@@ -13,36 +13,50 @@ export default function PackGrid({
   onOpenPack: (floorIndex: number) => void;
 }) {
   const [isShowingPackGifts, setIsShowingPackGifts] = useState(true);
+  const packRows = [
+    selectedPacks.slice(0, 5),
+    selectedPacks.slice(5, 10),
+    selectedPacks.slice(10, 15),
+  ];
 
   return (
-    <section className="mt-[70px]">
-      <div className="mb-[9px] flex justify-end">
-        <button
-          type="button"
-          onClick={() => setIsShowingPackGifts((value) => !value)}
-          className="flex items-center gap-[10px] text-[19px] text-[#996633]"
+    <section className="relative ml-[16px] mt-[5px] h-[1646px] w-[1230px]">
+      <button
+        type="button"
+        onClick={() => setIsShowingPackGifts((value) => !value)}
+        className="absolute right-0 top-[77px] z-20 flex h-[24px] items-center gap-[10px] text-pc-body leading-[23px] text-primary-200"
+      >
+        <span
+          className={`flex h-[24px] w-[24px] items-center justify-center rounded-full border border-primary-200 ${
+            isShowingPackGifts
+              ? "bg-primary-200 text-primary-450"
+              : "bg-transparent text-transparent"
+          }`}
         >
-          <span
-            className={`flex h-[24px] w-[24px] items-center justify-center rounded-full border border-[#996633] ${
-              isShowingPackGifts
-                ? "bg-[#996633] text-[#281910]"
-                : "bg-transparent text-transparent"
-            }`}
+          ✓
+        </span>
+        팩에깊 표기
+      </button>
+
+      <div className="space-y-[35px]">
+        {packRows.map((row, rowIndex) => (
+          <div
+            key={rowIndex}
+            className="grid h-[525px] grid-cols-[repeat(5,240px)] gap-x-[7px]"
           >
-            ✓
-          </span>
-          팩에깊 표기
-        </button>
-      </div>
-      <div className="grid w-full grid-cols-5 gap-x-[8px] gap-y-[35px]">
-        {selectedPacks.map((pack, index) => (
-          <PackCard
-            key={index}
-            index={index + 1}
-            pack={pack}
-            isShowingGifts={isShowingPackGifts}
-            onClick={() => onOpenPack(index)}
-          />
+            {row.map((pack, index) => {
+              const packIndex = rowIndex * 5 + index;
+              return (
+                <PackCard
+                  key={packIndex}
+                  index={packIndex + 1}
+                  pack={pack}
+                  isShowingGifts={isShowingPackGifts}
+                  onClick={() => onOpenPack(packIndex)}
+                />
+              );
+            })}
+          </div>
         ))}
       </div>
     </section>
@@ -75,14 +89,14 @@ function PackCard({
       type="button"
       aria-label={`${index}층 테마팩 선택`}
       onClick={onClick}
-      className="relative h-[386px] w-full overflow-visible bg-transparent pt-[34px] text-left"
+      className="relative h-[525px] w-[240px] overflow-visible bg-transparent pt-[112px] text-left"
     >
-      <div className="absolute left-0 top-[-48px] z-30 font-number text-[115px] leading-none text-[#6d421a] opacity-30">
+      <div className="absolute left-0 top-0 z-30 font-number text-pc-pack-index leading-[162px] text-primary-300 opacity-30">
         {index}
       </div>
       <div
-        className={`relative h-full w-full overflow-hidden bg-[#170c0a] ${
-          pack ? "" : "border border-dashed border-[#6d421a]"
+        className={`relative h-[413px] w-full overflow-hidden bg-primary-500 ${
+          pack ? "" : "border border-dashed border-primary-300"
         }`}
       >
         {pack ? (
@@ -92,29 +106,29 @@ function PackCard({
                 src={pack.image}
                 alt={pack.name}
                 fill
-                sizes="245px"
+                sizes="240px"
                 className="object-cover"
                 style={{ objectPosition: "center top" }}
               />
             )}
-            <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-[#170c0a] via-[#170c0a]/85 to-transparent px-[10px] pb-[12px] pt-[70px]">
-              <p className="text-[20px] font-bold leading-[24px] text-[#ffd7ac]">
+            <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-primary-500 via-primary-500/85 to-transparent px-[10px] pb-[12px] pt-[70px]">
+              <p className="text-xl font-bold leading-[24px] text-primary-100">
                 {pack.name}
               </p>
-              <p className="mt-[2px] text-[12px] leading-[15px] text-[#996633]">
+              <p className="mt-[2px] text-pc-caption leading-[15px] text-primary-200">
                 {pack.nameEn}
               </p>
             </div>
           </>
         ) : (
           <div className="absolute inset-0 flex items-center justify-center">
-            <span className="text-[72px] font-normal leading-none text-[#996633]">
+            <span className="text-pc-pack-plus font-normal leading-none text-primary-200">
               +
             </span>
           </div>
         )}
         {pack && isShowingGifts && packGifts.length > 0 && (
-          <div className="absolute left-[7px] right-[7px] top-[7px] z-10 grid grid-cols-4 gap-[5px]">
+          <div className="absolute left-[7px] right-[7px] top-[7px] z-10 grid grid-cols-3 gap-[5px]">
             {packGifts.map((gift) => (
               <PackGiftIcon key={gift.id} image={gift.image} name={gift.name} />
             ))}
@@ -127,13 +141,13 @@ function PackCard({
 
 function PackGiftIcon({ image, name }: { image: string; name: string }) {
   return (
-    <div className="relative aspect-square w-full shrink-0 border-[4px] border-[#281910] bg-[#3a2716]">
+    <div className="relative aspect-square w-full shrink-0 border-[4px] border-primary-450 bg-primary-400">
       {image ? (
         <Image
           src={image}
           alt={name}
           fill
-          sizes="48px"
+          sizes="70px"
           className="object-contain p-[3px]"
         />
       ) : (
@@ -141,7 +155,7 @@ function PackGiftIcon({ image, name }: { image: string; name: string }) {
           src={GIFT_ICON}
           alt=""
           fill
-          sizes="48px"
+          sizes="70px"
           className="p-[9px] opacity-35 grayscale"
         />
       )}

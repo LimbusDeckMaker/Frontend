@@ -11,6 +11,9 @@ module.exports = withMT({
       boxShadow: {
         /** E.G.O 침식 스킬 카드 — 안쪽 빨강 포인트 (`shadow-inner-red`) */
         "inner-red": "inset 0 0 20px rgb(188 28 28)",
+        "pack-guide": "4px 4px 6px 0 #170C0A",
+        "gift-frame": "inset 0 0 0 5px #170C0A",
+        "primary-ring": "0 0 0 2px #996633",
       },
 
       colors: {
@@ -49,6 +52,11 @@ module.exports = withMT({
         "res-blue": "#3F6270", // 우울
         "res-navy": "#2E4C7A", // 오만
         "res-purple": "#5A3E72", // 질투
+
+        /* Figma resource accents */
+        "resource-red": "#BE3828",
+        "resource-orange": "#D56823",
+        "resource-yellow": "#F9A32A",
       },
 
       /**
@@ -74,8 +82,21 @@ module.exports = withMT({
         "pc-display": "50px",
         "pc-headline": "45px",
         "pc-title": "35px",
+        "pc-deck-title": "32px",
+        "pc-modal-title": "42px",
+        "pc-modal-arrow": "38px",
+        "pc-pack-index": "115px",
+        "pc-pack-plus": "72px",
+        "pc-emphasis": "55px",
+        "pc-select-index": "41px",
+        "pc-card-title": "25px",
         "pc-body-lg": "24px",
+        "pc-deck-text": "21px",
         "pc-body": "19px",
+        "pc-control": "17px",
+        "pc-input": "15px",
+        "pc-small": "13px",
+        "pc-xs": "11px",
         "pc-caption": "12px",
 
         /* Mobile */

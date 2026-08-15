@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, useSyncExternalStore } from "react";
+import { useRouter } from "next/navigation";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import {
   getDeck,
@@ -22,8 +23,12 @@ import BlessingSection from "@/components/building2/BlessingSection";
 import GiftRows from "@/components/building2/GiftRows";
 import PackGrid from "@/components/building2/PackGrid";
 import ThemePackSelectModal from "@/components/building2/ThemePackSelectModal";
+import Building2Canvas from "@/components/building2/Building2Canvas";
+
+const HELP_ICON_MASK = "/assets/building2/help-mask.png";
 
 export default function Build2Page() {
+  const router = useRouter();
   const storedUuid = useSyncExternalStore(
     () => () => {},
     () => localStorage.getItem("deckUuid"),
@@ -31,12 +36,17 @@ export default function Build2Page() {
   );
   const [deckCode, setDeckCode] = useState("");
   const [isCopied, setIsCopied] = useState(false);
-  const [isBlessingDetailsVisible, setIsBlessingDetailsVisible] = useState(false);
-  const [selectedKeywordIndex, setSelectedKeywordIndex] = useState<number | null>(null);
-  const [selectedThemePacks, setSelectedThemePacks] = useState<(PackDto | null)[]>(
-    () => Array.from({ length: 15 }, () => null)
-  );
-  const [editingThemePackFloor, setEditingThemePackFloor] = useState<number | null>(null);
+  const [isBlessingDetailsVisible, setIsBlessingDetailsVisible] =
+    useState(false);
+  const [selectedKeywordIndex, setSelectedKeywordIndex] = useState<
+    number | null
+  >(null);
+  const [selectedThemePacks, setSelectedThemePacks] = useState<
+    (PackDto | null)[]
+  >(() => Array.from({ length: 15 }, () => null));
+  const [editingThemePackFloor, setEditingThemePackFloor] = useState<
+    number | null
+  >(null);
 
   const { data: packs = [] } = useQuery({
     queryKey: ["packs"],
@@ -80,7 +90,9 @@ export default function Build2Page() {
       return identities.map((identity: IdentityListInfoDto, index: number) =>
         toDeckSlot(
           identity,
-          egos.filter((ego: EgoInfoDto) => ego.character === identity.sinnerName),
+          egos.filter(
+            (ego: EgoInfoDto) => ego.character === identity.sinnerName
+          ),
           index
         )
       );
@@ -108,7 +120,10 @@ export default function Build2Page() {
   const resourceCounts = useMemo(
     () =>
       RESOURCE_ITEMS.map((_, index) =>
-        activeCards.reduce((sum, card) => sum + (card.resources?.[index] ?? 0), 0)
+        activeCards.reduce(
+          (sum, card) => sum + (card.resources?.[index] ?? 0),
+          0
+        )
       ),
     [activeCards]
   );
@@ -125,22 +140,34 @@ export default function Build2Page() {
     () =>
       starterBuffs.reduce(
         (sum, buff, index) =>
-          sum + Number(buff.cost) * blessingStateWeight(resolvedBlessingLevels[index]),
+          sum +
+          Number(buff.cost) *
+            blessingStateWeight(resolvedBlessingLevels[index]),
         0
       ),
     [starterBuffs, resolvedBlessingLevels]
   );
 
+  const createDeckPayload = () => ({
+    name: "덱 빌드",
+    deckList: [
+      {
+        name: "덱 빌드",
+        identityList: cards.map((card) => card.id),
+        egoList: cards.flatMap((card) => card.ego),
+      },
+    ],
+  });
+
   const handleExtract = () => {
-    saveDeck({
-      name: "덱 빌드",
-      deckList: [
-        {
-          name: "덱 빌드",
-          identityList: cards.map((card) => card.id),
-          egoList: cards.flatMap((card) => card.ego),
-        },
-      ],
+    saveDeck(createDeckPayload());
+  };
+
+  const handleSaveDeck = () => {
+    saveDeck(createDeckPayload(), {
+      onSuccess: (res) => {
+        if (res.uuid) router.push(`/building2/${res.uuid}`);
+      },
     });
   };
 
@@ -162,9 +189,10 @@ export default function Build2Page() {
 
   const setBlessing = (index: number, state: BlessingState) => {
     setBlessingLevels((prev) => {
-      const levels = prev.length === starterBuffs.length
-        ? prev
-        : starterBuffs.map((): BlessingState => "inactive");
+      const levels =
+        prev.length === starterBuffs.length
+          ? prev
+          : starterBuffs.map((): BlessingState => "inactive");
       const next = [...levels];
       next[index] = levels[index] === state ? "inactive" : state;
       return next;
@@ -173,9 +201,10 @@ export default function Build2Page() {
 
   const setAllBlessings = (state: BlessingState) => {
     setBlessingLevels((prev) => {
-      const levels = prev.length === starterBuffs.length
-        ? prev
-        : starterBuffs.map((): BlessingState => "inactive");
+      const levels =
+        prev.length === starterBuffs.length
+          ? prev
+          : starterBuffs.map((): BlessingState => "inactive");
       const nextState = levels.every((level) => level === state)
         ? "inactive"
         : state;
@@ -184,30 +213,35 @@ export default function Build2Page() {
   };
 
   return (
-    <main className="-mx-[53px] min-h-screen w-[1258px] max-w-[1258px] px-0 pb-[130px] pt-[52px] font-pretendard text-[#ffd7ac]">
-      <section className="relative">
-        <h1 className="font-title text-[45px] leading-[50px] text-[#ffd7ac]">
-          덱 빌딩
-        </h1>
-        <div className="mt-[14px] space-y-[5px] pl-4 text-[19px] leading-[23px] text-[#996633]">
-          <p>※PC 환경에서만 이용이 가능합니다.</p>
-          <p>※미사용 수감자는 합산에 포함되지 않습니다.</p>
-          <p>※덱 빌드 저장을 통해 에고기프트 체크리스트를 이용할 수 있습니다.</p>
-        </div>
+    <main className="mx-0 mt-4 min-h-screen w-full max-w-full overflow-hidden px-0 pb-16 pt-0 font-pretendard text-primary-100">
+      <Building2Canvas>
+        <section className="relative h-[211px]">
+          <h1 className="absolute left-[16px] top-0 font-title text-pc-headline leading-[50px] text-primary-100">
+            덱 빌딩
+          </h1>
+          <div className="absolute left-[16px] top-[68px] space-y-[5px] text-pc-body leading-[23px] text-primary-200">
+            <p>※덱빌딩 페이지는 PC 환경에 최적화되어 있습니다.</p>
+            <p>※미사용 수감자는 합산에 포함되지 않습니다.</p>
+            <p>
+              ※덱 빌드 저장을 통해 에고기프트 체크리스트를 이용할 수 있습니다.
+            </p>
+          </div>
 
-        <div className="mt-[53px] flex h-[34px] items-center justify-between gap-[18px]">
-          <div className="flex h-full w-[724px] overflow-hidden rounded-[3px] bg-[#6d421a]">
+          <div className="absolute left-[16px] top-[177px] h-[34px] w-[724px]">
+            <div className="absolute inset-y-0 left-0 w-[714px] rounded-[2px] bg-primary-300" />
+            <div className="absolute inset-y-0 left-[464px] w-[130px] bg-primary-200" />
+            <div className="absolute inset-y-0 left-[594px] w-[130px] rounded-r-[3px] bg-primary-400" />
             <input
               aria-label="덱 코드"
               value={deckCode}
               onChange={(event) => setDeckCode(event.currentTarget.value)}
               placeholder="ABYGKL0053MNO456PQ컬러 미변경"
-              className="h-full min-w-0 flex-1 bg-[#6d421a] px-[10px] text-[19px] text-[#281910] outline-none placeholder:text-[#281910]"
+              className="absolute left-[10px] top-0 h-full w-[350px] bg-transparent text-pc-body text-primary-450 outline-none placeholder:text-primary-450"
             />
             <button
               type="button"
               onClick={handleExtract}
-              className="h-full w-[130px] bg-[#996633] text-[19px] text-[#ffd7ac]"
+              className="absolute inset-y-0 left-[464px] w-[130px] text-pc-body text-primary-100"
             >
               {isPostingDeck ? "생성 중" : "코드 생성"}
             </button>
@@ -215,7 +249,7 @@ export default function Build2Page() {
               type="button"
               onClick={handleCopy}
               disabled={!deckCode}
-              className="h-full w-[130px] bg-[#3a2716] text-[19px] text-[#ffd7ac] disabled:opacity-45"
+              className="absolute inset-y-0 left-[594px] w-[130px] text-pc-body text-primary-100 disabled:opacity-45"
             >
               {isCopied ? "복사 완료" : "코드 복사"}
             </button>
@@ -223,44 +257,62 @@ export default function Build2Page() {
           <button
             type="button"
             aria-label="도움말"
-            className="ml-auto flex h-[34px] w-[35px] items-center justify-center rounded-[3px] bg-[#3a2716] text-[18px] font-bold text-[#996633]"
+            className="absolute left-[991px] top-[177px] flex h-[34px] w-[35px] items-center justify-center rounded-[3px] bg-primary-200"
           >
-            !
+            <span
+              aria-hidden="true"
+              className="block size-[31px] bg-primary-100"
+              style={{
+                WebkitMaskImage: `url(${HELP_ICON_MASK})`,
+                maskImage: `url(${HELP_ICON_MASK})`,
+                WebkitMaskPosition: "center",
+                maskPosition: "center",
+                WebkitMaskRepeat: "no-repeat",
+                maskRepeat: "no-repeat",
+                WebkitMaskSize: "31px 31px",
+                maskSize: "31px 31px",
+              }}
+            />
           </button>
           <button
             type="button"
-            onClick={handleExtract}
-            className="h-[34px] w-[200px] rounded-[3px] bg-[#996633] text-[19px] font-bold text-[#ffd7ac]"
+            onClick={handleSaveDeck}
+            className="absolute left-[1046px] top-[177px] h-[34px] w-[200px] rounded-[3px] bg-primary-200 text-pc-body font-bold text-primary-100"
           >
             덱 빌드 저장하기
           </button>
-        </div>
-      </section>
+        </section>
 
-      <DeckNamePanel />
-      <SinnerStrip cards={cards} isLoading={isLoadingDeck} />
-      <SummaryBar resourceCounts={resourceCounts} attackCounts={attackCounts} />
-      <BlessingSection
-        starterBuffs={starterBuffs}
-        levels={resolvedBlessingLevels}
-        isShowingDetails={isBlessingDetailsVisible}
-        starTotal={starTotal}
-        onToggleDetails={() => setIsBlessingDetailsVisible((value) => !value)}
-        onSetLevel={setBlessing}
-        onSetAll={setAllBlessings}
-      />
-      <GiftRows
-        egoGifts={egoGifts}
-        selectedKeywordIndex={selectedKeywordIndex}
-        onSelectKeyword={(index) =>
-          setSelectedKeywordIndex((current) => (current === index ? null : index))
-        }
-        onResetKeyword={() => setSelectedKeywordIndex(null)}
-      />
-      <PackGrid
-        selectedPacks={selectedThemePacks}
-        onOpenPack={(floorIndex) => setEditingThemePackFloor(floorIndex)}
-      />
+        <DeckNamePanel />
+        <SinnerStrip cards={cards} isLoading={isLoadingDeck} />
+        <SummaryBar
+          resourceCounts={resourceCounts}
+          attackCounts={attackCounts}
+        />
+        <BlessingSection
+          starterBuffs={starterBuffs}
+          levels={resolvedBlessingLevels}
+          isShowingDetails={isBlessingDetailsVisible}
+          starTotal={starTotal}
+          onToggleDetails={() => setIsBlessingDetailsVisible((value) => !value)}
+          onSetLevel={setBlessing}
+          onSetAll={setAllBlessings}
+        />
+        <GiftRows
+          egoGifts={egoGifts}
+          selectedKeywordIndex={selectedKeywordIndex}
+          onSelectKeyword={(index) =>
+            setSelectedKeywordIndex((current) =>
+              current === index ? null : index
+            )
+          }
+          onResetKeyword={() => setSelectedKeywordIndex(null)}
+        />
+        <PackGrid
+          selectedPacks={selectedThemePacks}
+          onOpenPack={(floorIndex) => setEditingThemePackFloor(floorIndex)}
+        />
+      </Building2Canvas>
       {editingThemePackFloor !== null && packs.length > 0 && (
         <ThemePackSelectModal
           floorIndex={editingThemePackFloor}
