@@ -19,6 +19,8 @@ export default function ThemePackSelectModal({
   onClose: () => void;
   onSelect: (pack: PackDto) => void;
 }) {
+  void floorIndex;
+
   const selectedIndex = selectedPack
     ? Math.max(
         0,
@@ -97,7 +99,6 @@ export default function ThemePackSelectModal({
                 {filteredPacks.map(({ pack, index }) => (
                   <PackSelectCard
                     key={pack.id}
-                    floorIndex={floorIndex}
                     pack={pack}
                     order={index + 1}
                     isActive={index === activeIndex}
@@ -142,7 +143,6 @@ export default function ThemePackSelectModal({
 }
 
 function PackSelectCard({
-  floorIndex,
   pack,
   order,
   isActive,
@@ -150,7 +150,6 @@ function PackSelectCard({
   onFocus,
   onSelect,
 }: {
-  floorIndex: number;
   pack: PackDto;
   order: number;
   isActive: boolean;
@@ -158,7 +157,7 @@ function PackSelectCard({
   onFocus: () => void;
   onSelect: () => void;
 }) {
-  const isLimitedFloor = pack.depth !== null && pack.depth !== floorIndex + 1;
+  const floorLimitLabel = formatFloorLimit(pack.depth);
   const difficultyLabel = order % 7 === 0 ? "HARD" : order % 5 === 0 ? "EX" : "";
 
   return (
@@ -207,13 +206,53 @@ function PackSelectCard({
         </span>
       )}
 
-      {isLimitedFloor && (
+      {floorLimitLabel && (
         <span className="absolute bottom-2.5 left-1/2 z-20 h-6 w-[119px] -translate-x-1/2 rounded-full bg-primary-100 text-center text-pc-body font-bold leading-6 text-primary-500 shadow-pack-guide">
-          {pack.depth}F 한정
+          {floorLimitLabel}
         </span>
       )}
     </button>
   );
+}
+
+function formatFloorLimit(depth: unknown) {
+  const floors = normalizeFloors(depth);
+  if (!floors.length) return "";
+  if (floors.length === 1) return `${floors[0]}F`;
+
+  const isConsecutive = floors.every(
+    (floor, index) => index === 0 || floor === floors[index - 1] + 1
+  );
+
+  if (isConsecutive) {
+    return `${floors[0]}~${floors[floors.length - 1]}F`;
+  }
+
+  return `${floors.join(", ")}F`;
+}
+
+function normalizeFloors(depth: unknown) {
+  if (depth === null || depth === undefined) return [];
+
+  const values = Array.isArray(depth) ? depth : [depth];
+
+  return [
+    ...new Set(
+      values.flatMap((value) => {
+        if (typeof value === "number") return [value];
+        if (typeof value === "string") {
+          return value.match(/\d+/g)?.map(Number) ?? [];
+        }
+        return [];
+      })
+    ),
+  ]
+    .filter(isValidFloor)
+    .sort((a, b) => a - b);
+}
+
+function isValidFloor(value: unknown): value is number {
+  return Number.isInteger(value) && Number(value) > 0;
 }
 
 function ThemeGiftIcon({ image, name }: { image: string; name: string }) {

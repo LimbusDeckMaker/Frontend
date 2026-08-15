@@ -67,6 +67,10 @@ export interface EgoGiftDto {
   nameEn: string;
   image: string;
   keyword: string[];
+  grade?: number | string;
+  tier?: number | string;
+  cost?: number | string;
+  starlight?: number | string;
 }
 
 export interface StarterBuffEffectDto {

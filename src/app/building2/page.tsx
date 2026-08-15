@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import {
@@ -10,7 +10,7 @@ import {
   getEgoGifts,
   getStarterBuffs,
 } from "@/api/deckBuildingApi";
-import type { PackDto } from "@/api/deckBuildingApi";
+import type { PackDto, StarterBuffDto } from "@/api/deckBuildingApi";
 import defaultUrl from "@/components/building/defaultUrl";
 import type { EgoInfoDto, IdentityListInfoDto } from "@/interfaces/search";
 import { RESOURCE_ITEMS, ATTACK_ITEMS } from "@/components/building2/constants";
@@ -41,6 +41,8 @@ export default function Build2Page() {
   const [selectedKeywordIndex, setSelectedKeywordIndex] = useState<
     number | null
   >(null);
+  const [selectedStartGiftStarlight, setSelectedStartGiftStarlight] =
+    useState(0);
   const [selectedThemePacks, setSelectedThemePacks] = useState<
     (PackDto | null)[]
   >(() => Array.from({ length: 15 }, () => null));
@@ -136,7 +138,7 @@ export default function Build2Page() {
     [activeCards]
   );
 
-  const starTotal = useMemo(
+  const blessingStarTotal = useMemo(
     () =>
       starterBuffs.reduce(
         (sum, buff, index) =>
@@ -147,6 +149,17 @@ export default function Build2Page() {
       ),
     [starterBuffs, resolvedBlessingLevels]
   );
+  const starTotal = blessingStarTotal + selectedStartGiftStarlight;
+  const startKeywordGiftSelectionLimit = useMemo(() => {
+    const bonusCount = starterBuffs.reduce((total, buff, index) => {
+      return (
+        total +
+        getStartKeywordGiftBonus(buff, resolvedBlessingLevels[index])
+      );
+    }, 0);
+
+    return Math.min(3, 1 + bonusCount);
+  }, [starterBuffs, resolvedBlessingLevels]);
 
   const createDeckPayload = () => ({
     name: "덱 빌드",
@@ -211,6 +224,9 @@ export default function Build2Page() {
       return Array.from({ length: starterBuffs.length }, () => nextState);
     });
   };
+  const handleChangeStartGiftStarlight = useCallback((starlight: number) => {
+    setSelectedStartGiftStarlight(starlight);
+  }, []);
 
   return (
     <main className="mx-0 mt-4 min-h-screen w-full max-w-full overflow-hidden px-0 pb-16 pt-0 font-pretendard text-primary-100">
@@ -301,6 +317,8 @@ export default function Build2Page() {
         <GiftRows
           egoGifts={egoGifts}
           selectedKeywordIndex={selectedKeywordIndex}
+          startKeywordGiftSelectionLimit={startKeywordGiftSelectionLimit}
+          onChangeStartGiftStarlight={handleChangeStartGiftStarlight}
           onSelectKeyword={(index) =>
             setSelectedKeywordIndex((current) =>
               current === index ? null : index
@@ -331,4 +349,14 @@ export default function Build2Page() {
       )}
     </main>
   );
+}
+
+function getStartKeywordGiftBonus(
+  buff: StarterBuffDto,
+  level: BlessingState
+) {
+  if (level === "inactive") return 0;
+  if (!/쏟아지는 유성우|완전한 가능성/.test(buff.name)) return 0;
+
+  return 1;
 }

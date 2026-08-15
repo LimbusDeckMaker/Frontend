@@ -42,6 +42,52 @@ export const KEYWORD_ICONS = [
   "/assets/attackType/infoAttackType/blunt_small.webp",
 ];
 
+export const START_GIFT_KEYWORD_NAMES = [
+  "화상",
+  "출혈",
+  "진동",
+  "파열",
+  "침잠",
+  "호흡",
+  "충전",
+  "참격",
+  "관통",
+  "타격",
+] as const;
+
+export const START_GIFT_NAMES_BY_KEYWORD = [
+  ["지옥나비의 꿈", "작열우모", "울화통"],
+  ["상처붙이", "작고 나쁠 인형", "경외심"],
+  ["진동형 팔찌", "잔향", "시큼한 주향"],
+  ["가시 올가미", "형광색 램프", "유연 화약"],
+  ["적색 지령", "녹아내린 시계태엽", "장엄"],
+  ["물부리", "돌무덤", "낡은 목각 인형"],
+  ["사원증", "휴대용 전지 소켓", "순찰용 손전등"],
+  ["꿈을 꾸는 전기양", "재단용 가위", "결의"],
+  ["수집하는 해골", "축복이었던", "찢어진 밴돌리어"],
+  ["오늘의 표정", "압박 붕대", "시간 굴레"],
+] as const;
+
+export const START_GIFT_METADATA_BY_NAME = Object.fromEntries(
+  START_GIFT_NAMES_BY_KEYWORD.flatMap((giftNames, keywordIndex) =>
+    giftNames.map((giftName) => [
+      giftName,
+      {
+        grade: "Ⅱ",
+        keyword: START_GIFT_KEYWORD_NAMES[keywordIndex],
+        starlight: 200,
+      },
+    ])
+  )
+) as Record<
+  string,
+  {
+    grade: "Ⅱ";
+    keyword: (typeof START_GIFT_KEYWORD_NAMES)[number];
+    starlight: number;
+  }
+>;
+
 export const GIFT_ICON = "/assets/keyword/가호.webp";
 
 export const CARD_KEYWORD_ICONS = [
