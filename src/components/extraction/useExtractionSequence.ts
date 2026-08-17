@@ -1,0 +1,138 @@
+"use client";
+
+import { useAnimation } from "framer-motion";
+import { useCallback, useRef } from "react";
+
+/** `useAnimation()` 반환 타입 (framer 버전 무관) */
+export type ExtractionControls = ReturnType<typeof useAnimation>;
+
+/**
+ * 추출 스테이지 클릭 연출 시퀀스.
+ * 모든 애니메이션 컨트롤과 재생 함수(`play`)를 소유한다.
+ */
+export const useExtractionSequence = () => {
+  const stageControls = useAnimation();
+  const upControls = useAnimation();
+  const downControls = useAnimation();
+  const bgControls = useAnimation();
+  const oldBgControls = useAnimation();
+  const newBgControls = useAnimation();
+  const wallControls = useAnimation();
+  const whiteControls = useAnimation();
+  const cardsControls = useAnimation();
+  const playedRef = useRef(false);
+
+  const play = useCallback(async () => {
+    if (playedRef.current) return;
+    playedRef.current = true;
+
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+
+    // 데스크탑: 이빨이 닫힘(scaleY 1.7)에서 열림(1)으로 축소 후 이동.
+    // 모바일: 축소 모션 생략 — 덜컹(흔들림) 후 이동만.
+    if (!isMobile) {
+      await Promise.all([
+        upControls.start({
+          scaleY: 1,
+          transition: { duration: 0.5, ease: "easeOut" },
+        }),
+        downControls.start({
+          scaleY: 1,
+          transition: { duration: 0.5, ease: "easeOut" },
+        }),
+      ]);
+    }
+
+    await stageControls.start({
+      x: [0, -10, 10, -8, 8, -4, 4, 0],
+      y: [0, -4, 4, -3, 3, -2, 2, 0],
+      transition: { duration: 0.4, ease: "linear" },
+    });
+
+    const whiteInPromise = whiteControls.start({
+      opacity: 1,
+      transition: { duration: 2.6, ease: "easeInOut" },
+    });
+
+    await Promise.all([
+      upControls.start({
+        y: "-100vh",
+        transition: { duration: 0.6, ease: "easeIn" },
+      }),
+      downControls.start({
+        y: "100vh",
+        transition: { duration: 0.6, ease: "easeIn" },
+      }),
+    ]);
+
+    await stageControls.start({
+      x: [0, -12, 12, -8, 8, 0],
+      y: [0, -5, 5, -3, 3, 0],
+      transition: { duration: 0.35, ease: "linear" },
+    });
+
+    await Promise.all([
+      stageControls.start({
+        x: [0, -16, 16, -12, 12, -6, 6, 0],
+        y: [0, -7, 7, -4, 4, -2, 2, 0],
+        transition: { duration: 0.6, ease: "linear" },
+      }),
+      bgControls.start({
+        scale: 1.5,
+        transition: { duration: 0.6, ease: "easeOut" },
+      }),
+    ]);
+
+    await whiteInPromise;
+
+    await Promise.all([
+      oldBgControls.start({
+        opacity: 0,
+        transition: { duration: 0.01 },
+      }),
+      newBgControls.start({
+        opacity: 1,
+        transition: { duration: 0.01 },
+      }),
+      wallControls.start({
+        opacity: 0,
+        transition: { duration: 0.01 },
+      }),
+      bgControls.start({
+        scale: 1,
+        transition: { duration: 0.01 },
+      }),
+    ]);
+
+    await whiteControls.start({
+      opacity: 0,
+      transition: { duration: 1, ease: "easeOut" },
+    });
+
+    // 최종화면: 카드 하나씩 제자리 pop in (0.2s 간격)
+    await cardsControls.start("visible");
+  }, [
+    stageControls,
+    upControls,
+    downControls,
+    bgControls,
+    oldBgControls,
+    newBgControls,
+    wallControls,
+    whiteControls,
+    cardsControls,
+  ]);
+
+  return {
+    play,
+    stageControls,
+    upControls,
+    downControls,
+    bgControls,
+    oldBgControls,
+    newBgControls,
+    wallControls,
+    whiteControls,
+    cardsControls,
+  };
+};
