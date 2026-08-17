@@ -168,7 +168,7 @@ const ExtractionStage = () => {
         </motion.div>
       </motion.div>
 
-      <div className="pointer-events-none absolute left-1/2 top-1/2 z-20 w-[172%] -translate-x-1/2 -translate-y-full md:left-0 md:top-0 md:w-full md:translate-x-0 md:translate-y-0">
+      <div className="pointer-events-none absolute left-1/2 top-[56%] z-20 w-[172%] -translate-x-1/2 -translate-y-full md:left-0 md:top-0 md:w-full md:translate-x-0 md:translate-y-0">
         <motion.img
           src={`${ASSET_BASE}/tooth_up_bld.png`}
           alt="상단 이빨"
@@ -178,7 +178,7 @@ const ExtractionStage = () => {
         />
       </div>
 
-      <div className="pointer-events-none absolute bottom-1/2 left-1/2 z-20 w-[184%] -translate-x-1/2 translate-y-full md:bottom-0 md:left-0 md:w-full md:translate-x-0 md:translate-y-0">
+      <div className="pointer-events-none absolute bottom-[56%] left-1/2 z-20 w-[184%] -translate-x-1/2 translate-y-full md:bottom-0 md:left-0 md:w-full md:translate-x-0 md:translate-y-0">
         <motion.img
           src={`${ASSET_BASE}/tooth_down_bld.png`}
           alt="하단 이빨"
