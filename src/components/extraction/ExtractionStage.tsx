@@ -22,16 +22,22 @@ const ExtractionStage = () => {
     if (playedRef.current) return;
     playedRef.current = true;
 
-    await Promise.all([
-      upControls.start({
-        scaleY: 1,
-        transition: { duration: 0.5, ease: "easeOut" },
-      }),
-      downControls.start({
-        scaleY: 1,
-        transition: { duration: 0.5, ease: "easeOut" },
-      }),
-    ]);
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+
+    // 데스크탑: 이빨이 닫힘(scaleY 1.7)에서 열림(1)으로 축소 후 이동.
+    // 모바일: 축소 모션 생략 — 덜컹(흔들림) 후 이동만.
+    if (!isMobile) {
+      await Promise.all([
+        upControls.start({
+          scaleY: 1,
+          transition: { duration: 0.5, ease: "easeOut" },
+        }),
+        downControls.start({
+          scaleY: 1,
+          transition: { duration: 0.5, ease: "easeOut" },
+        }),
+      ]);
+    }
 
     await stageControls.start({
       x: [0, -10, 10, -8, 8, -4, 4, 0],
@@ -46,11 +52,11 @@ const ExtractionStage = () => {
 
     await Promise.all([
       upControls.start({
-        y: "-100%",
+        y: "-100vh",
         transition: { duration: 0.6, ease: "easeIn" },
       }),
       downControls.start({
-        y: "100%",
+        y: "100vh",
         transition: { duration: 0.6, ease: "easeIn" },
       }),
     ]);
@@ -113,11 +119,11 @@ const ExtractionStage = () => {
     <motion.div
       animate={stageControls}
       onClick={play}
-      className="relative aspect-video w-full cursor-pointer overflow-hidden rounded-lg bg-black"
+      className="relative h-[100dvh] w-full cursor-pointer overflow-hidden rounded-none bg-black md:aspect-video md:h-auto md:rounded-lg"
     >
       <motion.div className="absolute inset-0" animate={bgControls}>
         <motion.div
-          className="absolute inset-0 z-0"
+          className="absolute inset-[-25%] z-0 md:inset-0"
           initial={{ opacity: 1 }}
           animate={oldBgControls}
         >
@@ -127,7 +133,7 @@ const ExtractionStage = () => {
             fill
             priority
             sizes="100vw"
-            className="pointer-events-none select-none object-cover"
+            className="pointer-events-none select-none object-contain md:object-cover"
           />
         </motion.div>
 
@@ -142,7 +148,7 @@ const ExtractionStage = () => {
             fill
             priority
             sizes="100vw"
-            className="pointer-events-none select-none object-cover"
+            className="pointer-events-none select-none object-cover object-center"
           />
         </motion.div>
 
@@ -162,21 +168,25 @@ const ExtractionStage = () => {
         </motion.div>
       </motion.div>
 
-      <motion.img
-        src={`${ASSET_BASE}/tooth_up_bld.png`}
-        alt="상단 이빨"
-        className="pointer-events-none absolute left-0 top-0 z-20 w-full origin-top select-none"
-        initial={{ scaleY: TOOTH_INITIAL_SCALE, y: 0 }}
-        animate={upControls}
-      />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 z-20 w-[172%] -translate-x-1/2 -translate-y-full md:left-0 md:top-0 md:w-full md:translate-x-0 md:translate-y-0">
+        <motion.img
+          src={`${ASSET_BASE}/tooth_up_bld.png`}
+          alt="상단 이빨"
+          className="w-full origin-bottom select-none md:origin-top"
+          initial={{ scaleY: TOOTH_INITIAL_SCALE, y: 0 }}
+          animate={upControls}
+        />
+      </div>
 
-      <motion.img
-        src={`${ASSET_BASE}/tooth_down_bld.png`}
-        alt="하단 이빨"
-        className="pointer-events-none absolute bottom-0 left-0 z-20 w-full origin-bottom select-none"
-        initial={{ scaleY: TOOTH_INITIAL_SCALE, y: 0 }}
-        animate={downControls}
-      />
+      <div className="pointer-events-none absolute bottom-1/2 left-1/2 z-20 w-[184%] -translate-x-1/2 translate-y-full md:bottom-0 md:left-0 md:w-full md:translate-x-0 md:translate-y-0">
+        <motion.img
+          src={`${ASSET_BASE}/tooth_down_bld.png`}
+          alt="하단 이빨"
+          className="w-full origin-top select-none md:origin-bottom"
+          initial={{ scaleY: TOOTH_INITIAL_SCALE, y: 0 }}
+          animate={downControls}
+        />
+      </div>
 
       <motion.div
         className="pointer-events-none absolute inset-0 z-[25] bg-white"
