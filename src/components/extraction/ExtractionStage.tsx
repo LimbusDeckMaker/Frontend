@@ -12,6 +12,10 @@ const ExtractionStage = () => {
   const upControls = useAnimation();
   const downControls = useAnimation();
   const bgControls = useAnimation();
+  const oldBgControls = useAnimation();
+  const newBgControls = useAnimation();
+  const wallControls = useAnimation();
+  const whiteControls = useAnimation();
   const playedRef = useRef(false);
 
   const play = useCallback(async () => {
@@ -33,6 +37,11 @@ const ExtractionStage = () => {
       x: [0, -10, 10, -8, 8, -4, 4, 0],
       y: [0, -4, 4, -3, 3, -2, 2, 0],
       transition: { duration: 0.4, ease: "linear" },
+    });
+
+    const whiteInPromise = whiteControls.start({
+      opacity: 1,
+      transition: { duration: 2.6, ease: "easeInOut" },
     });
 
     await Promise.all([
@@ -63,7 +72,42 @@ const ExtractionStage = () => {
         transition: { duration: 0.6, ease: "easeOut" },
       }),
     ]);
-  }, [stageControls, upControls, downControls, bgControls]);
+
+    await whiteInPromise;
+
+    await Promise.all([
+      oldBgControls.start({
+        opacity: 0,
+        transition: { duration: 0.01 },
+      }),
+      newBgControls.start({
+        opacity: 1,
+        transition: { duration: 0.01 },
+      }),
+      wallControls.start({
+        opacity: 0,
+        transition: { duration: 0.01 },
+      }),
+      bgControls.start({
+        scale: 1,
+        transition: { duration: 0.01 },
+      }),
+    ]);
+
+    await whiteControls.start({
+      opacity: 0,
+      transition: { duration: 1, ease: "easeOut" },
+    });
+  }, [
+    stageControls,
+    upControls,
+    downControls,
+    bgControls,
+    oldBgControls,
+    newBgControls,
+    wallControls,
+    whiteControls,
+  ]);
 
   return (
     <motion.div
@@ -72,23 +116,50 @@ const ExtractionStage = () => {
       className="relative aspect-video w-full cursor-pointer overflow-hidden rounded-lg bg-black"
     >
       <motion.div className="absolute inset-0" animate={bgControls}>
-        <Image
-          src={`${ASSET_BASE}/backGround.png`}
-          alt="배경"
-          fill
-          priority
-          sizes="100vw"
-          className="pointer-events-none z-0 select-none object-cover"
-        />
+        <motion.div
+          className="absolute inset-0 z-0"
+          initial={{ opacity: 1 }}
+          animate={oldBgControls}
+        >
+          <Image
+            src={`${ASSET_BASE}/background_sphere.webp`}
+            alt="배경"
+            fill
+            priority
+            sizes="100vw"
+            className="pointer-events-none select-none object-cover"
+          />
+        </motion.div>
 
-        <Image
-          src={`${ASSET_BASE}/wall.png`}
-          alt="벽"
-          fill
-          priority
-          sizes="100vw"
-          className="pointer-events-none z-10 select-none object-cover"
-        />
+        <motion.div
+          className="absolute inset-0 z-[1]"
+          initial={{ opacity: 0 }}
+          animate={newBgControls}
+        >
+          <Image
+            src={`${ASSET_BASE}/FX_Tex_UI_Gacha_BGSpace_Normal.png`}
+            alt="공간 배경"
+            fill
+            priority
+            sizes="100vw"
+            className="pointer-events-none select-none object-cover"
+          />
+        </motion.div>
+
+        <motion.div
+          className="absolute inset-0 z-10"
+          initial={{ opacity: 1 }}
+          animate={wallControls}
+        >
+          <Image
+            src={`${ASSET_BASE}/wall.png`}
+            alt="벽"
+            fill
+            priority
+            sizes="100vw"
+            className="pointer-events-none select-none object-cover"
+          />
+        </motion.div>
       </motion.div>
 
       <motion.img
@@ -105,6 +176,12 @@ const ExtractionStage = () => {
         className="pointer-events-none absolute bottom-0 left-0 z-20 w-full origin-bottom select-none"
         initial={{ scaleY: TOOTH_INITIAL_SCALE, y: 0 }}
         animate={downControls}
+      />
+
+      <motion.div
+        className="pointer-events-none absolute inset-0 z-[25] bg-white"
+        initial={{ opacity: 0 }}
+        animate={whiteControls}
       />
     </motion.div>
   );
