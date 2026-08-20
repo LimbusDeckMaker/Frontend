@@ -1,128 +1,95 @@
-====# LCE E.G.O::차원찢개 #====
-[include(틀:Limbus Company/인격/추가스킬,
-수감자=이상,
-인격=LCE E.G.O::차원찢개,
+====# 동부 섕크 협회 3과 #====
+[include(틀:Limbus Company/인격,
+수감자=홍루,
+인격=동부 섕크 협회 3과,
 
-획득대사=아… 고맙소. 잘 먹으리다.
-…혹 일전에 낯간지럽다며 거절하였던 부서 회식… 염치 불구하고 함께해도… 되겠소?,
-동기화대사=무수히 많은 차원을 파헤쳐\, 마침내 돌아왔건만…,
+체력=251, 속도=4 - 7, 방어력=62(+2),
+참격=보통, 관통=내성, 타격=취약,
+획득대사=,
+동기화대사=,
 
-체력=242, 속도=3 - 7, 방어력=58(-2),
-참격=내성, 관통=보통, 타격=취약,
-등급=3성, 시즌=7, 출시시기=2026.07.23,
-
-첫번째흐트러짐=70,
-두번째흐트러짐=40,
-세번째흐트러짐=20,
-
+등급=3성, 출시시기=2026.08.20,
 티켓인사말="[]",
-획득방법=추출 (시즌 7 이후) / 자아 파편 400 교환 (시즌 7 (2026.07.30 이후)\, 시즌 9 이후),
-특성키워드=림버스 컴퍼니\, LCE\, E.G.O 장비,
+획득방법=추출(상시) / 자아 파편 400 교환 (상시),
+특성키워드=섕크 협회\, 해결사,
 
-스킬1이름=차원 베기,
+스킬1이름=발경,
+스킬1공격레벨=62(+2),
 스킬1코인=1,
-스킬1공격레벨=63(+3),
-스킬1공격유형=참격,
-스킬1죄악속성=오만,
+스킬1공격유형=관통,
+스킬1죄악속성=우울,
 스킬1스킬위력=6,
 스킬1코인위력=+7,
-스킬1코인효과=<span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:Yellow">충전</span> 횟수와 대상의 <span style="color:red">파열</span>\, <span style="color:red">차원 균열</span>의 합 6당 최종 위력 +1 (최대 3)
-<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:Yellow">충전</span> 횟수를 2 소모하여\, 코인 위력 +1,
-스킬1코인1효과=<span style="color: LightGreen">[적중시]</span> 자신의 <span style="color:Yellow">충전</span> 횟수 6 증가 (스킬당 1회)
-<br><span style="color: LightGreen">[적중시]</span> <span style="color:red">파열</span> 2 부여
-<br><span style="color: LightGreen">[적중시]</span> <span style="color:Yellow">차원 표류</span>를 1 소모하여 이 코인 재사용 (스킬당 1회),
+스킬1코인효과=자신의 속도가 대상보다 2 이상 높으면 코인 위력 +1
+<br><span style="color:SkyBlue">[사용시]</span> 자신의 <span style="color: yellow">호흡</span>과 대상의 <span style="color: Red">화상</span>의 합 6당\, 합 위력 +1 (최대 2)
+<br><span style="color:SkyBlue">[사용시]</span> 대상에게 <span style="color: Red">점혈 - 홍루</span>가 없으면\. 합 위력 +1
+<br><span style="color:SkyBlue">[사용시]</span> 자신의 <span style="color: yellow">호흡</span> 횟수 3 증가,
+스킬1코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">화상</span> 1 부여
+<br><span style="color: LightGreen">[적중시]</span> 대상의 <span style="color: Red">점혈 - 홍루</span>가 3 이상이면\, 이 코인 재사용 (스킬당 1회)
+<br><span style="color: LightGreen">[재사용 적중시]</span> <span style="color: Red">화상</span> 1 부여,
 
-스킬2이름=연속 차원 베기,
+스킬2이름=초염장,
+스킬2공격레벨=62(+2),
 스킬2코인=2,
-스킬2공격레벨=63(+3),
-스킬2공격유형=참격,
-스킬2죄악속성=탐식,
-스킬2스킬위력=4,
-스킬2코인위력=+6,
-스킬2코인효과=<span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color:red">파열</span>\, <span style="color:red">차원 균열</span>의 합 6당 최종 위력 +1 (최대 3)
-<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:Yellow">충전</span> 횟수를 5 소모하여\, 최종 위력 +2
-<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:Yellow">충전</span> 위력이 3 이상이면\, 코인 위력 +1,
-스킬2코인1효과=<span style="color: LightGreen">[적중시]</span> 자신의 <span style="color:Yellow">충전</span> 횟수 6 증가
-<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">파열</span> 1 부여,
-스킬2코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">파열</span> 2 부여
-<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">차원 균열</span> 1 부여
-<br><span style="color: LightGreen">[적중시]</span> 이 코인 최종 피해량의 (<span style="color:Yellow">충전</span> 위력 × 4)%만큼 참격 피해 (최대 20%),
+스킬2공격유형=관통,
+스킬2죄악속성=분노,
+스킬2스킬위력=6,
+스킬2코인위력=+5,
+스킬2코인효과=자신의 속도가 대상보다 높을수록 코인 위력 +1 (속도 차이 2당 코인 위력 +1\, 최대 2)
+<br><span style="color:SkyBlue">[사용시]</span> 자신의 <span style="color: yellow">호흡</span>과 대상의 <span style="color: Red">화상</span>의 합이 6 이상이면\, 최종 위력 +1
+<br><span style="color:orange">[합 승리시]</span> <span style="color: yellow">호흡</span> 3 얻음
+<br>- 대상의 <span style="color: Red">점혈 - 홍루</span>만큼 추가로 자신의 <span style="color: yellow">호흡</span> 횟수 증가,
+스킬2코인1효과=<span style="color: LightGreen">[적중시]</span> 자신의 <span style="color: yellow">호흡</span> 횟수 2 증가
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">화상</span> 2 부여,
+스킬2코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">화상</span> 횟수 1 증가
+<br><span style="color: LightGreen">[적중시]</span> 대상의 <span style="color: Red">점혈 - 홍루</span>가 2 이상이면\, 이 코인 재사용 (스킬당 1회)
+<br><span style="color: LightGreen">[재사용 적중시]</span> <span style="color: Red">점혈 - 홍루</span>만큼 <span style="color: Red">방어 레벨 감소</span> 부여 (턴당 1회),
 
-스킬3이름=공간 절단,
+스킬3이름=마지막 수까지 받아주시겠어요?,
+스킬3공격레벨=63(+3),
 스킬3코인=3,
-스킬3공격레벨=64(+4),
-스킬3공격유형=참격,
-스킬3죄악속성=질투,
+스킬3공격유형=관통,
+스킬3죄악속성=오만,
 스킬3스킬위력=5,
 스킬3코인위력=+4,
-스킬3코인효과=<span style="color: LightGreen">[사용 전]</span> 자신의 <span style="color:Yellow">충전</span> 횟수가 15 이상이면\, '사차각 왜곡 시계열 절단'으로 발동
-<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:Yellow">충전</span> 횟수가 7 이상\, 15 미만이면\,
-<br>- <span style="color:Yellow">충전</span> 횟수를 전부 소모하고\, 소모한 <span style="color:Yellow">충전</span> 횟수 7당 코인 위력 +1 (최대 2)
-<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color:red">파열</span>\, <span style="color:red">차원 균열</span>의 합 6당 최종 위력 +1 (최대 4)
-<br><span style="color: SkyBlue">[사용시]</span> <span style="color:Yellow">차원 표류</span> 1\, <span style="color:Yellow">사색 차원</span> 1 얻음,
-스킬3코인1효과=<span style="color: LightGreen">[적중시]</span> 자신의 <span style="color:Yellow">충전</span> 횟수 1 증가
-<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">파열</span> 1 부여,
-스킬3코인2효과=<span style="color: LightGreen">[적중시]</span> 자신의 <span style="color:Yellow">충전</span> 횟수 1 증가
-<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">파열</span> 1 부여,
-스킬3코인3효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">파열</span> 1 부여
-<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">차원 균열</span> 2 부여
-<br><span style="color: LightGreen">[적중시]</span> 이 코인 최종 피해량의 (<span style="color:Yellow">충전</span> 위력 × 4)%만큼 참격 피해 (최대 20%),
+스킬3코인효과=자신의 속도가 대상보다 2 이상 높으면 코인 위력 +1
+<br><span style="color:SkyBlue">[사용시]</span> 자신의 <span style="color: yellow">호흡</span>과 대상의 <span style="color: Red">화상</span>의 합이 6 이상이면\, 코인 위력 +1
+<br><span style="color:orange">[합 승리시]</span> <span style="color: yellow">호흡</span> 5 얻음
+<br>- 대상의 <span style="color: Red">점혈 - 홍루</span>만큼 추가로 자신의 <span style="color: yellow">호흡</span> 횟수 증가,
+스킬3코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">화상</span> 2 부여,
+스킬3코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">화상</span> 2 부여,
+스킬3코인3효과=크리티컬 피해량 +(자신의 <span style="color: yellow">호흡</span> + 대상의 <span style="color: Red">화상</span>)% (최대 30%)
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">화상</span> 횟수 1 증가
+<br><span style="color: LightGreen">[크리티컬 적중 시]</span> <span style="color: Red">방어 레벨 감소</span> 2 부여
+<br><span style="color: LightGreen">[적중시]</span> 대상에게 <span style="color: Red">점혈 - 홍루</span>가 있으면\, 이 코인 재사용 (스킬당 1회)
+<br><span style="color: LightGreen">[재사용 적중시]</span> 이 코인 최종 피해량의 (대상의 <span style="color: Red">화상</span> × 2)%만큼 분노 피해 (최대 40),
 
-스킬3추가1이름=사차각 왜곡 시계열 절단,
-스킬3추가1순서=1,
-스킬3추가1코인=4,
-스킬3추가1공격레벨=65(+5),
-스킬3추가1공격유형=참격,
-스킬3추가1죄악속성=질투,
-스킬3추가1스킬수량=스킬 3 참조,
-스킬3추가1스킬위력=5,
-스킬3추가1코인위력=+3,
-스킬3추가1공격가중치=4,
-스킬3추가1코인효과=<span style="color:brown">광역 난사</span>
-<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color:red">파열</span>\, <span style="color:red">차원 균열</span>의 합 6당 최종 위력 +1 (최대 3)
-<br><span style="color: SkyBlue">[사용시]</span> <span style="color:Yellow">차원 표류</span> 1\, <span style="color:Yellow">사색 차원</span> 1 얻음
-<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:Yellow">충전</span> 횟수를 15 소모하여\, 최종 위력 +1\, 코인 위력 +2,
-스킬3추가1코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color:Yellow">사색 차원</span> 1 얻음
-<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">파열</span> 1 부여
-<br><span style="color: LightGreen">[적중시]</span> 이 코인 최종 피해량의 5%만큼 모든 공격 대상에게 참격 피해,
-스킬3추가1코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color:Yellow">사색 차원</span> 1 얻음
-<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">파열</span> 1 부여
-<br><span style="color: LightGreen">[적중시]</span> 이 코인 최종 피해량의 5%만큼 모든 공격 대상에게 참격 피해,
-스킬3추가1코인3효과=<span style="color: LightGreen">[적중시]</span> <span style="color:Yellow">사색 차원</span> 1 얻음
-<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">파열</span> 1 부여
-<br><span style="color: LightGreen">[적중시]</span> 이 코인 최종 피해량의 5%만큼 모든 공격 대상에게 참격 피해,
-스킬3추가1코인4효과=<span style="color: LightGreen">[적중시]</span> 자신의 <span style="color:Yellow">충전</span> 횟수 1 증가
-<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">파열</span> 2 부여
-<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">차원 균열</span> 2 부여
-<br><span style="color: LightGreen">[적중시]</span> 이 코인 최종 피해량의 5%만큼 모든 공격 대상에게 참격 피해
-<br><span style="color: LightGreen">[적중시]</span> 자신의 <span style="color:Yellow">충전</span> 위력이 5 이상이면\, 이 코인 재사용 (스킬당 1회),
-
-수비스킬이름=회피,
+수비스킬이름=구름처렴 가벼이,
 수비스킬방어레벨=62(+2),
+수비스킬죄악속성=분노,
 수비스킬유형=회피,
-수비스킬죄악속성=질투,
 수비스킬스킬위력=4,
 수비스킬코인위력=+10,
-수비스킬코인효과=<span style="color: LightGreen">[전투 시작시]</span> 자신의 <span style="color:Yellow">충전</span> 위력만큼 <span style="color:Yellow">충전 역장</span> 얻음 (턴당 1회\, 최대 5)
-<br><span style="color: LightGreen">[전투 시작시]</span> <span style="color:Yellow">차원 표류</span> 1\, <span style="color:Yellow">사색 차원</span> 1 얻음 (턴당 1회)
-<br>- 자신의 <span style="color:Yellow">충전</span> 위력이 3 이상이면 추가로 1 얻음
-<br><span style="color: LightGreen">[전투 시작시]</span> 자신의 <span style="color:Yellow">충전</span> 횟수가 7 미만이면\, 최대 체력의 (부족한 <span style="color:Yellow">충전</span> 횟수)%만큼 체력을 소모하여 <span style="color:Yellow">충전</span> 횟수를 7까지 얻음 (이 피해로 체력이 0이 되지 않음\, 소수점 버림)
-<br><span style="color: LightGreen">[전투 시작시]</span> 자신의 <span style="color:Yellow">충전</span> 횟수가 15를 초과하면\, 초과하는 <span style="color:Yellow">충전</span> 횟수를 최대 10 소모하고\, 아래 효과 적용
-<br>- (소모값)%만큼 체력 회복
-<br>- (소모값 / 3)만큼 다음 턴에 <span style="color:Yellow">신속</span> 얻음 (소수점 버림),
+수비스킬코인효과=자신의 속도가 공격자보다 2 이상 높으면\, 코인 위력 +1
+<br><span style="color: LightGreen">[전투 시작시]</span> 자신의 <span style="color: yellow">호흡</span> 횟수 3 증가 (턴당 1회),
 
-패시브스킬이름=속도와좌표와속도,
-패시브질투=,
-패시브조건=4 보유,
-패시브설명=자신의 속도가 대상보다 빠르면\, (대상과의 속도 차이 × 자신의 <span style="color:Yellow">충전</span> 위력)%만큼 피해량이 증가 (최대 20%)
-<br><br>턴 종료 시\, (자신의 <span style="color:Yellow">충전</span> 위력 / 2)만큼 다음 턴에 <span style="color:Yellow">신속</span> 얻음 (최대 2\, 소수점 버림),
+패시브스킬이름=초염옥구,
+패시브분노=2,
+패시브오만=2,
+패시브조건=보유,
+패시브설명=합 승리 시 대상에게 <span style="color: Red">점혈</span>이 있으면\, <span style="color: Red">점혈 - 홍루</span> 1 부여 (턴당 1회)
+<br><br>턴 종료 시 자신의 <span style="color: yellow">호흡</span> 위력 3당\, 다음 턴에 <span style="color: yellow">신속</span> 1 얻음 (최대 2)
+<br><br>크리티컬 피해량 +(대상의 <span style="color: Red">화상</span> 위력)% (최대 15%)
+<br>- 대상의 <span style="color: Red">점혈 - 홍루</span> 1당\, 최댓값 +5% 증가,
 
-추가패시브1스킬이름=뚫린 골목,
-추가패시브1설명=전투 중 누적으로 자신의 <span style="color:Yellow">충전</span> 횟수 10 소모할 때마다 <span style="color:Yellow">충전</span> 위력 1 얻음
-<br><br>자신을 제외한 아군의 스킬이 적에게 적중하면\, 해당 공격 종료시 <span style="color:Yellow">차원 표류</span>를 1 소모하여 대상에게 '차원 베기'를 발동한 후\, <span style="color:Yellow">사색 차원</span> 1 얻음,
+추가패시브1스킬이름=입회하의 결투,
+추가패시브1설명=스테이지 첫 등장 시 대기 인원 또는 서포트 인원으로 편성된 섕크 협회 소속 아군 인격 수만큼 <span style="color: yellow">입회 - 동부 섕크</span> 얻음 (최대 3\, 사망자 포함)
+<br><br>기본 공격 스킬로 마지막에 적중한 대상에게 다음 턴에 <span style="color: Red">점혈 - 홍루</span> 부여 (턴당 1회\, 집중 전투면\, 부위에 부여),
 
-서포트패시브스킬이름=사람은광선보다도빠르게달아나라,
-서포트패시브질투=,
-서포트패시브조건=3 보유,
-서포트패시브설명=속도가 가장 빠른 아군 1명이 <span style="color:Yellow">충전</span> 횟수를 소모하거나 얻는 스킬 사용시\, 다음 턴에 <span style="color:Yellow">신속</span> 1 얻음 (턴당 1회),
+서포트패시브스킬이름=퇴로를 녹여둘게요,
+서포트패시브분노=3,
+서포트패시브조건=공명,
+서포트패시브설명=속도가 가장 빠른 아군이 <span style="color: Red">화상</span> 또는 특수 화상을 보유한 적에게 합 승리 시\, 다음 턴에 <span style="color: Red">속박</span> 1 부여 (턴당 1회)
+<br>- 대상의 <span style="color: Red">화상</span> 횟수가 4 이하면\, 추가로 이번 턴에 대상의 <span style="color: Red">화상</span> 횟수 1 증가
+<br>- 대상의 <span style="color: Red">화상</span> 횟수가 5 이상이면\, 추가로 이번 턴에 <span style="color: Red">화상</span> 3 부여,
 )]

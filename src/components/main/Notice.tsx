@@ -58,7 +58,7 @@ const Notice = () => {
             <div className="text-sm text-gray-400">공지가 없습니다.</div>
           </div>
         ) : (
-          notices.slice(0, 2).map((notice: NoticeItem, idx: number) => (
+          notices.slice(0, 3).map((notice: NoticeItem, idx: number) => (
             <div
               key={`${notice.id}-${idx}`}
               onClick={() => handleNoticeClick(notice)}
