@@ -21,7 +21,7 @@ allowed-tools: Read, Edit, Write, Grep, Glob, Bash
 3. **§1 identityData.json 갱신 (교체 규칙)**
    - 대상: `src/constants/identityData.json`.
    - **기존 배열 전체 삭제 후, 신규 인격 1개만 배열에 포함**한다. append 아님. 최종 배열은 `[신규객체]` 형태.
-   - 최상위 필드: `birth`, `name`, `character`, `sync=3`, `rank`, `resistance[참격,관통,타격]`, `get`, `position`, `season`, `sync3`, `sync4`, `keyword`.
+   - 최상위 필드: `birth`, `name`, `character`, `sync=3`, `rank`, `resistance[참격,관통,타격]`, `get`, `position`(**문자열 배열**, 단일 소속도 `["섕크 협회"]`), `season`, `sync3`, `sync4`, `keyword`.
    - `sync3 == sync4` 복제, `coinpower` 숫자.
    - 스킬/패시브 객체 스키마는 §1-3 ~ §1-5.
    - `keyword` 배열: `yellow`/`Red` span 수집 → `src/constants/keyword.json`에 `name` 등재된 항목만 유지. 미등재 → `/keyword` 커맨드 워크플로 먼저.
@@ -34,7 +34,7 @@ allowed-tools: Read, Edit, Write, Grep, Glob, Bash
 
 5. **§3 affiliation.json 추가**
    - 대상: `src/constants/affiliation.json`.
-   - `position` 값이 없으면 `{ "value", "label" }` 추가. 있으면 skip.
+   - `position` 배열의 **원소마다** 검사: 없으면 `{ "value", "label" }` 추가, 있으면 skip.
    - 직업 분류(해결사 등)는 제외.
 
 6. **완료 리포트**
