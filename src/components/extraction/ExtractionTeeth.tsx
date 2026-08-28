@@ -2,10 +2,7 @@
 
 import { motion } from "framer-motion";
 import { EXTRACTION_ASSET_BASE } from "@/constants/extractionAssets";
-import type { ExtractionControls } from "@/hooks/useExtractionSequence";
-
-/** 닫힘 상태(scaleY) 초기값 */
-const TOOTH_INITIAL_SCALE = 1.7;
+import { TOOTH_INITIAL_SCALE, type ExtractionControls } from "@/hooks/useExtractionSequence";
 
 interface ExtractionTeethProps {
   upControls: ExtractionControls;

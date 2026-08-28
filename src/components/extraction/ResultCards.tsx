@@ -8,8 +8,7 @@ import type { ExtractionControls } from "@/hooks/useExtractionSequence";
 // 카드 연출 타이밍
 const CARD_STAGGER = 0.2; // 카드당 등장 간격
 const POP_DURATION = 0.2; // pop in 시간
-const MOBILE_ROWS = [2, 3, 3, 2]; // 모바일 행별 카드 수 (합계 10)
-const TOTAL_CARDS = 10;
+const MOBILE_ROWS = [2, 3, 3, 2]; // 10장일 때 모바일 행별 카드 수 (합계 10)
 
 // 제자리 pop in (scale)
 const CARD_VARIANTS: Variants = {
@@ -67,44 +66,61 @@ const ResultCard = ({ index, sizeClass, glowClass }: ResultCardProps) => (
 
 interface ResultCardsProps {
   cardsControls: ExtractionControls;
+  /** 결과 카드 수 (1 또는 10) */
+  count: number;
 }
 
-/** 최종 결과 카드 10장 — 데스크탑 2×5 / 모바일 2·3·3·2 */
-export const ResultCards = ({ cardsControls }: ResultCardsProps) => (
-  <motion.div
-    className="pointer-events-none absolute inset-0 z-[15] flex items-center justify-center"
-    initial="hidden"
-    animate={cardsControls}
-  >
-    {/* 모바일: 2·3·3·2 */}
-    <div className="flex h-full w-full flex-col items-center justify-center gap-5 px-3 md:hidden">
-      {MOBILE_ROWS.map((count, rowIdx) => {
-        const startIdx = MOBILE_ROWS.slice(0, rowIdx).reduce((a, b) => a + b, 0);
-        return (
-          <div key={rowIdx} className="flex justify-center gap-5">
-            {Array.from({ length: count }).map((_, i) => (
-              <ResultCard
-                key={i}
-                index={startIdx + i}
-                sizeClass="w-[24vw] max-w-[110px]"
-                glowClass="shadow-[0_0_18px_6px_rgba(255,255,255,0.85)]"
-              />
-            ))}
-          </div>
-        );
-      })}
-    </div>
+/** 최종 결과 카드 — 1장이면 중앙 단일, 10장이면 데스크탑 2×5 / 모바일 2·3·3·2 */
+export const ResultCards = ({ cardsControls, count }: ResultCardsProps) => {
+  const isSingle = count === 1;
+  const mobileRows = isSingle ? [1] : MOBILE_ROWS;
 
-    {/* 데스크탑: 2×5 */}
-    <div className="hidden h-full w-full place-items-center gap-3 px-8 py-6 md:grid md:grid-cols-5 md:grid-rows-2">
-      {Array.from({ length: TOTAL_CARDS }).map((_, i) => (
-        <ResultCard
-          key={i}
-          index={i}
-          sizeClass="w-[12vw] max-w-[150px]"
-          glowClass="shadow-[0_0_22px_7px_rgba(255,255,255,0.85)]"
-        />
-      ))}
-    </div>
-  </motion.div>
-);
+  return (
+    <motion.div
+      className="pointer-events-none absolute inset-0 z-[15] flex items-center justify-center"
+      initial="hidden"
+      animate={cardsControls}
+    >
+      {/* 모바일 */}
+      <div className="flex h-full w-full flex-col items-center justify-center gap-5 px-3 md:hidden">
+        {mobileRows.map((rowCount, rowIdx) => {
+          const startIdx = mobileRows.slice(0, rowIdx).reduce((a, b) => a + b, 0);
+          return (
+            <div key={rowIdx} className="flex justify-center gap-5">
+              {Array.from({ length: rowCount }).map((_, i) => (
+                <ResultCard
+                  key={i}
+                  index={startIdx + i}
+                  sizeClass={isSingle ? "w-[40vw] max-w-[180px]" : "w-[24vw] max-w-[110px]"}
+                  glowClass="shadow-[0_0_18px_6px_rgba(255,255,255,0.85)]"
+                />
+              ))}
+            </div>
+          );
+        })}
+      </div>
+
+      {/* 데스크탑 */}
+      <div
+        className={
+          isSingle
+            ? "hidden h-full w-full items-center justify-center md:flex"
+            : "hidden h-full w-full place-items-center gap-3 px-8 py-6 md:grid md:grid-cols-5 md:grid-rows-2"
+        }
+      >
+        {Array.from({ length: count }).map((_, i) => (
+          <ResultCard
+            key={i}
+            index={i}
+            sizeClass={isSingle ? "w-[16vw] max-w-[220px]" : "w-[12vw] max-w-[150px]"}
+            glowClass={
+              isSingle
+                ? "shadow-[0_0_28px_9px_rgba(255,255,255,0.85)]"
+                : "shadow-[0_0_22px_7px_rgba(255,255,255,0.85)]"
+            }
+          />
+        ))}
+      </div>
+    </motion.div>
+  );
+};

@@ -11,10 +11,12 @@ const EXTRACTION_SUBTEXTS = [
 interface ExtractionHeaderProps {
   /** 추출 완료 여부 — 추출 전엔 HOME 버튼만 노출 */
   hasExtracted: boolean;
+  /** 추출 버튼 클릭 시 실행 — count(1 또는 10) 전달 */
+  onExtract: (count: number) => void;
 }
 
 /** 추출 페이지 상단 — 타이틀 + 안내 문구/추출 액션 버튼 */
-export const ExtractionHeader = ({ hasExtracted }: ExtractionHeaderProps) => {
+export const ExtractionHeader = ({ hasExtracted, onExtract }: ExtractionHeaderProps) => {
   const router = useRouter();
 
   return (
@@ -35,6 +37,7 @@ export const ExtractionHeader = ({ hasExtracted }: ExtractionHeaderProps) => {
                 size="mb-tiny"
                 radius="5"
                 colorVariation="default"
+                onClick={() => onExtract(1)}
                 className="font-pretendard-regular px-[13px] text-lg"
               >
                 1회 추출
@@ -43,6 +46,7 @@ export const ExtractionHeader = ({ hasExtracted }: ExtractionHeaderProps) => {
                 size="mb-tiny"
                 radius="5"
                 colorVariation="default"
+                onClick={() => onExtract(10)}
                 className="font-pretendard-regular px-[13px] text-lg"
               >
                 10회 추출

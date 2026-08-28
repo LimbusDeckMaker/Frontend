@@ -6,6 +6,9 @@ import { useCallback, useRef, useState } from "react";
 /** `useAnimation()` 반환 타입 (framer 버전 무관) */
 export type ExtractionControls = ReturnType<typeof useAnimation>;
 
+/** 이빨 닫힘 상태(scaleY) 초기값 */
+export const TOOTH_INITIAL_SCALE = 1.7;
+
 /**
  * 추출 스테이지 클릭 연출 시퀀스.
  * 모든 애니메이션 컨트롤과 재생 함수(`play`)를 소유한다.
@@ -125,8 +128,44 @@ export const useExtractionSequence = () => {
     cardsControls,
   ]);
 
+  // 결과 화면에서 재추출: 연출을 처음 상태로 되돌린 뒤 다시 재생
+  const replay = useCallback(async () => {
+    playedRef.current = false;
+    setHasExtracted(false);
+
+    stageControls.set({ x: 0, y: 0 });
+    upControls.set({ scaleY: TOOTH_INITIAL_SCALE, y: 0 });
+    downControls.set({ scaleY: TOOTH_INITIAL_SCALE, y: 0 });
+    bgControls.set({ scale: 1 });
+    oldBgControls.set({ opacity: 1 });
+    newBgControls.set({ opacity: 0 });
+    wallControls.set({ opacity: 1 });
+    whiteControls.set({ opacity: 0 });
+    cardsControls.start("hidden", { duration: 0 });
+
+    await play();
+  }, [
+    play,
+    stageControls,
+    upControls,
+    downControls,
+    bgControls,
+    oldBgControls,
+    newBgControls,
+    wallControls,
+    whiteControls,
+    cardsControls,
+  ]);
+
+  // 카드 pop-in 스태거를 건너뛰고 최종 상태로 즉시 전환
+  const skipCards = useCallback(() => {
+    cardsControls.start("visible", { duration: 0 });
+  }, [cardsControls]);
+
   return {
     play,
+    replay,
+    skipCards,
     hasExtracted,
     stageControls,
     upControls,

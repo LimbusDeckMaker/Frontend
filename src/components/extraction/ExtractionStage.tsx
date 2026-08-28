@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import type { MouseEvent } from "react";
 import type { ExtractionSequence } from "@/hooks/useExtractionSequence";
 import { ExtractionBackground } from "./ExtractionBackground";
 import { ExtractionTeeth } from "./ExtractionTeeth";
@@ -8,11 +9,14 @@ import { ResultCards } from "./ResultCards";
 
 interface ExtractionStageProps {
   sequence: ExtractionSequence;
+  count: number;
 }
 
-export const ExtractionStage = ({ sequence }: ExtractionStageProps) => {
+export const ExtractionStage = ({ sequence, count }: ExtractionStageProps) => {
   const {
     play,
+    skipCards,
+    hasExtracted,
     stageControls,
     upControls,
     downControls,
@@ -23,6 +27,11 @@ export const ExtractionStage = ({ sequence }: ExtractionStageProps) => {
     whiteControls,
     cardsControls,
   } = sequence;
+
+  const handleSkip = (e: MouseEvent) => {
+    e.stopPropagation();
+    skipCards();
+  };
 
   return (
     <motion.div
@@ -37,7 +46,17 @@ export const ExtractionStage = ({ sequence }: ExtractionStageProps) => {
         wallControls={wallControls}
       />
 
-      <ResultCards cardsControls={cardsControls} />
+      <ResultCards cardsControls={cardsControls} count={count} />
+
+      {hasExtracted && (
+        <button
+          type="button"
+          onClick={handleSkip}
+          className="absolute right-4 top-4 z-30 text-lg text-primary-100"
+        >
+          SKIP
+        </button>
+      )}
 
       <ExtractionTeeth upControls={upControls} downControls={downControls} />
 
