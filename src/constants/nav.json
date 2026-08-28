@@ -20,5 +20,9 @@
       { "title": "내 인격 분류", "link": "/deck" },
       { "title": "키워드별 인격", "link": "/keyword" }
     ]
+  },
+  {
+    "category": "단테 오락관",
+    "links": [{ "title": "빵칭코", "link": "/extraction" }]
   }
 ]

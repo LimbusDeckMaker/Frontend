@@ -120,7 +120,7 @@ const menu = [
   {
     name: "빵칭코",
     isNew: true,
-    disabled: true,
+    link: "/extraction",
   },
   {
     name: "리세마라 티어표",
