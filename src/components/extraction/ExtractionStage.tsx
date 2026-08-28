@@ -10,11 +10,12 @@ import { ResultCards } from "./ResultCards";
 interface ExtractionStageProps {
   sequence: ExtractionSequence;
   count: number;
+  /** 추출전 화면(스테이지) 클릭 시 실행 */
+  onStageClick: () => void;
 }
 
-export const ExtractionStage = ({ sequence, count }: ExtractionStageProps) => {
+export const ExtractionStage = ({ sequence, count, onStageClick }: ExtractionStageProps) => {
   const {
-    play,
     skipCards,
     hasExtracted,
     stageControls,
@@ -36,7 +37,7 @@ export const ExtractionStage = ({ sequence, count }: ExtractionStageProps) => {
   return (
     <motion.div
       animate={stageControls}
-      onClick={play}
+      onClick={onStageClick}
       className="relative h-[100dvh] w-full cursor-pointer overflow-hidden rounded-none bg-black md:aspect-video md:h-auto md:rounded-lg"
     >
       <ExtractionBackground

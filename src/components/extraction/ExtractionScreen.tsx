@@ -28,8 +28,17 @@ export const ExtractionScreen = () => {
 
   return (
     <>
-      <ExtractionHeader hasExtracted={sequence.hasExtracted} onExtract={handleExtract} />
-      <ExtractionStage sequence={sequence} count={count} />
+      <ExtractionHeader
+        hasExtracted={sequence.hasExtracted}
+        onExtract={handleExtract}
+        onHome={sequence.resetToIdle}
+        isPlaying={sequence.isPlaying}
+      />
+      <ExtractionStage
+        sequence={sequence}
+        count={count}
+        onStageClick={() => handleExtract(10)}
+      />
     </>
   );
 };

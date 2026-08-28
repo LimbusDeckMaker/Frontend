@@ -25,10 +25,12 @@ export const useExtractionSequence = () => {
   const cardsControls = useAnimation();
   const playedRef = useRef(false);
   const [hasExtracted, setHasExtracted] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   const play = useCallback(async () => {
     if (playedRef.current) return;
     playedRef.current = true;
+    setIsPlaying(true);
 
     const isMobile = window.matchMedia("(max-width: 767px)").matches;
 
@@ -116,6 +118,33 @@ export const useExtractionSequence = () => {
     // 최종화면 진입 즉시 추출 버튼 노출, 카드는 하나씩 제자리 pop in (0.2s 간격)
     setHasExtracted(true);
     await cardsControls.start("visible");
+    setIsPlaying(false);
+  }, [
+    stageControls,
+    upControls,
+    downControls,
+    bgControls,
+    oldBgControls,
+    newBgControls,
+    wallControls,
+    whiteControls,
+    cardsControls,
+  ]);
+
+  // 연출을 추출전(초기) 상태로 즉시 되돌림
+  const resetToIdle = useCallback(() => {
+    playedRef.current = false;
+    setHasExtracted(false);
+
+    stageControls.set({ x: 0, y: 0 });
+    upControls.set({ scaleY: TOOTH_INITIAL_SCALE, y: 0 });
+    downControls.set({ scaleY: TOOTH_INITIAL_SCALE, y: 0 });
+    bgControls.set({ scale: 1 });
+    oldBgControls.set({ opacity: 1 });
+    newBgControls.set({ opacity: 0 });
+    wallControls.set({ opacity: 1 });
+    whiteControls.set({ opacity: 0 });
+    cardsControls.start("hidden", { duration: 0 });
   }, [
     stageControls,
     upControls,
@@ -130,43 +159,23 @@ export const useExtractionSequence = () => {
 
   // 결과 화면에서 재추출: 연출을 처음 상태로 되돌린 뒤 다시 재생
   const replay = useCallback(async () => {
-    playedRef.current = false;
-    setHasExtracted(false);
-
-    stageControls.set({ x: 0, y: 0 });
-    upControls.set({ scaleY: TOOTH_INITIAL_SCALE, y: 0 });
-    downControls.set({ scaleY: TOOTH_INITIAL_SCALE, y: 0 });
-    bgControls.set({ scale: 1 });
-    oldBgControls.set({ opacity: 1 });
-    newBgControls.set({ opacity: 0 });
-    wallControls.set({ opacity: 1 });
-    whiteControls.set({ opacity: 0 });
-    cardsControls.start("hidden", { duration: 0 });
-
+    resetToIdle();
     await play();
-  }, [
-    play,
-    stageControls,
-    upControls,
-    downControls,
-    bgControls,
-    oldBgControls,
-    newBgControls,
-    wallControls,
-    whiteControls,
-    cardsControls,
-  ]);
+  }, [resetToIdle, play]);
 
   // 카드 pop-in 스태거를 건너뛰고 최종 상태로 즉시 전환
   const skipCards = useCallback(() => {
     cardsControls.start("visible", { duration: 0 });
+    setIsPlaying(false);
   }, [cardsControls]);
 
   return {
     play,
     replay,
+    resetToIdle,
     skipCards,
     hasExtracted,
+    isPlaying,
     stageControls,
     upControls,
     downControls,

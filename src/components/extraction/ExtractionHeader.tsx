@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { Button } from "@/ui/button/Button";
 
 const EXTRACTION_SUBTEXTS = [
@@ -13,12 +12,19 @@ interface ExtractionHeaderProps {
   hasExtracted: boolean;
   /** 추출 버튼 클릭 시 실행 — count(1 또는 10) 전달 */
   onExtract: (count: number) => void;
+  /** HOME 버튼 클릭 시 실행 — 추출전 화면으로 이동 */
+  onHome: () => void;
+  /** 모션 재생 중 여부 — true면 추출/HOME 버튼 비활성화 */
+  isPlaying: boolean;
 }
 
 /** 추출 페이지 상단 — 타이틀 + 안내 문구/추출 액션 버튼 */
-export const ExtractionHeader = ({ hasExtracted, onExtract }: ExtractionHeaderProps) => {
-  const router = useRouter();
-
+export const ExtractionHeader = ({
+  hasExtracted,
+  onExtract,
+  onHome,
+  isPlaying,
+}: ExtractionHeaderProps) => {
   return (
     <div className="mb-4">
       <h1 className="font-sansBold text-lg font-bold text-primary-100 md:text-2xl">
@@ -38,6 +44,7 @@ export const ExtractionHeader = ({ hasExtracted, onExtract }: ExtractionHeaderPr
                 radius="5"
                 colorVariation="default"
                 onClick={() => onExtract(1)}
+                disabled={isPlaying}
                 className="font-pretendard-regular px-[13px] text-lg"
               >
                 1회 추출
@@ -47,6 +54,7 @@ export const ExtractionHeader = ({ hasExtracted, onExtract }: ExtractionHeaderPr
                 radius="5"
                 colorVariation="default"
                 onClick={() => onExtract(10)}
+                disabled={isPlaying}
                 className="font-pretendard-regular px-[13px] text-lg"
               >
                 10회 추출
@@ -56,7 +64,8 @@ export const ExtractionHeader = ({ hasExtracted, onExtract }: ExtractionHeaderPr
           <Button
             size="mb-tiny"
             radius="5"
-            onClick={() => router.push("/")}
+            onClick={onHome}
+            disabled={isPlaying}
             className="bg-primary-500 px-[13px] font-pretendard-regular text-lg text-primary-200 active:bg-primary-500 active:text-primary-200"
           >
             HOME
