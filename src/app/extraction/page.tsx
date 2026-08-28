@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import ExtractionStage from "@/components/extraction/ExtractionStage";
+import { ExtractionStage } from "@/components/extraction/ExtractionStage";
 
 export const metadata: Metadata = {
   title: "빵칭코 - 단빵숲",

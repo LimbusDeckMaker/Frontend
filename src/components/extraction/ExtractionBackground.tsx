@@ -2,8 +2,8 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { ASSET_BASE } from "./constants";
-import type { ExtractionControls } from "./useExtractionSequence";
+import { EXTRACTION_ASSET_BASE } from "@/constants/extractionAssets";
+import type { ExtractionControls } from "@/hooks/useExtractionSequence";
 
 interface ExtractionBackgroundProps {
   /** 전체 배경 줌(scale) 래퍼 */
@@ -17,7 +17,7 @@ interface ExtractionBackgroundProps {
 }
 
 /** 추출 스테이지 배경 3레이어 — 구체 → 공간 전환 + 벽 */
-const ExtractionBackground = ({
+export const ExtractionBackground = ({
   bgControls,
   oldBgControls,
   newBgControls,
@@ -30,7 +30,7 @@ const ExtractionBackground = ({
       animate={oldBgControls}
     >
       <Image
-        src={`${ASSET_BASE}/background_sphere.webp`}
+        src={`${EXTRACTION_ASSET_BASE}/background_sphere.webp`}
         alt="배경"
         fill
         priority
@@ -45,7 +45,7 @@ const ExtractionBackground = ({
       animate={newBgControls}
     >
       <Image
-        src={`${ASSET_BASE}/FX_Tex_UI_Gacha_BGSpace_Normal.png`}
+        src={`${EXTRACTION_ASSET_BASE}/FX_Tex_UI_Gacha_BGSpace_Normal.png`}
         alt="공간 배경"
         fill
         priority
@@ -60,7 +60,7 @@ const ExtractionBackground = ({
       animate={wallControls}
     >
       <Image
-        src={`${ASSET_BASE}/wall.png`}
+        src={`${EXTRACTION_ASSET_BASE}/wall.png`}
         alt="벽"
         fill
         priority
@@ -70,5 +70,3 @@ const ExtractionBackground = ({
     </motion.div>
   </motion.div>
 );
-
-export default ExtractionBackground;

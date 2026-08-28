@@ -51,7 +51,7 @@ export const useExtractionSequence = () => {
 
     const whiteInPromise = whiteControls.start({
       opacity: 1,
-      transition: { duration: 2.6, ease: "easeInOut" },
+      transition: { duration: 1.3, ease: "easeInOut" },
     });
 
     await Promise.all([
@@ -106,7 +106,7 @@ export const useExtractionSequence = () => {
 
     await whiteControls.start({
       opacity: 0,
-      transition: { duration: 1, ease: "easeOut" },
+      transition: { duration: 0.5, ease: "easeOut" },
     });
 
     // 최종화면: 카드 하나씩 제자리 pop in (0.2s 간격)

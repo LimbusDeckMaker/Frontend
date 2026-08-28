@@ -2,8 +2,8 @@
 
 import { motion, type Variants } from "framer-motion";
 import Image from "next/image";
-import { ASSET_BASE } from "./constants";
-import type { ExtractionControls } from "./useExtractionSequence";
+import { EXTRACTION_ASSET_BASE } from "@/constants/extractionAssets";
+import type { ExtractionControls } from "@/hooks/useExtractionSequence";
 
 // 카드 연출 타이밍
 const CARD_STAGGER = 0.2; // 카드당 등장 간격
@@ -51,7 +51,7 @@ const ResultCard = ({ index, sizeClass, glowClass }: ResultCardProps) => (
     className={`relative ${sizeClass}`}
   >
     <Image
-      src={`${ASSET_BASE}/card/identity_1.png`}
+      src={`${EXTRACTION_ASSET_BASE}/card/identity_1.png`}
       alt="추출 결과"
       width={174}
       height={268}
@@ -70,7 +70,7 @@ interface ResultCardsProps {
 }
 
 /** 최종 결과 카드 10장 — 데스크탑 2×5 / 모바일 2·3·3·2 */
-const ResultCards = ({ cardsControls }: ResultCardsProps) => (
+export const ResultCards = ({ cardsControls }: ResultCardsProps) => (
   <motion.div
     className="pointer-events-none absolute inset-0 z-[15] flex items-center justify-center"
     initial="hidden"
@@ -108,5 +108,3 @@ const ResultCards = ({ cardsControls }: ResultCardsProps) => (
     </div>
   </motion.div>
 );
-
-export default ResultCards;

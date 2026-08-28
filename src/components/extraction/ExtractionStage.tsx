@@ -1,12 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import ExtractionBackground from "./ExtractionBackground";
-import ExtractionTeeth from "./ExtractionTeeth";
-import ResultCards from "./ResultCards";
-import { useExtractionSequence } from "./useExtractionSequence";
+import { useExtractionSequence } from "@/hooks/useExtractionSequence";
+import { ExtractionBackground } from "./ExtractionBackground";
+import { ExtractionTeeth } from "./ExtractionTeeth";
+import { ResultCards } from "./ResultCards";
 
-const ExtractionStage = () => {
+export const ExtractionStage = () => {
   const {
     play,
     stageControls,
@@ -45,5 +45,3 @@ const ExtractionStage = () => {
     </motion.div>
   );
 };
-
-export default ExtractionStage;
