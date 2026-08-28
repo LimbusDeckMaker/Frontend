@@ -15,6 +15,10 @@ const getCardImagePath = (result?: DrawResultItem): string => {
   return `${EXTRACTION_ASSET_BASE}/card/identity_1.png`;
 };
 
+/** flip 시 노출할 API 추출 결과 이미지 (미도착 시 앞면과 동일 이미지로 대체) */
+const getFlipImagePath = (result?: DrawResultItem): string =>
+  result?.image ?? getCardImagePath(result);
+
 // 카드 연출 타이밍
 const CARD_STAGGER = 0.2; // 카드당 등장 간격
 const POP_DURATION = 0.2; // pop in 시간
@@ -31,43 +35,111 @@ const CARD_VARIANTS: Variants = {
 };
 
 // 흰색 카드 오버레이 — pop 직후 페이드아웃하며 실제 이미지 노출
+const FLASH_DELAY_OFFSET = POP_DURATION + 0.15;
+const FLASH_DURATION = 0.25;
 const CARD_FLASH_VARIANTS: Variants = {
   hidden: { opacity: 1 },
   visible: (i: number) => ({
     opacity: 0,
     transition: {
-      duration: 0.25,
-      delay: i * CARD_STAGGER + POP_DURATION + 0.15,
+      duration: FLASH_DURATION,
+      delay: i * CARD_STAGGER + FLASH_DELAY_OFFSET,
       ease: "easeOut",
     },
   }),
 };
 
+// 카드 flip — 클릭(개별) 또는 SKIP(전체) 시 뒤집혀 API 결과 이미지 노출
+const FLIP_DURATION = 0.3;
+const CARD_FLIP_VARIANTS: Variants = {
+  hidden: { rotateY: 0 },
+  visible: { rotateY: 180, transition: { duration: FLIP_DURATION, ease: "easeInOut" } },
+};
+
 interface ResultCardProps {
   /** 전체 순번 (stagger delay 계산용) */
   index: number;
-  /** 카드 이미지 경로 */
+  /** 카드 앞면 이미지 경로 (등급별 로컬 에셋) */
   imageSrc: string;
+  /** 카드 뒷면 이미지 경로 (API 추출 결과 이미지) */
+  flipImageSrc: string;
+  /** flip 여부 */
+  isFlipped: boolean;
+  /** ego 타입 여부 — true면 앞면(identity_3)에 노란 드롭섀도 표시 */
+  isEgo: boolean;
+  /** 카드 클릭 시 실행 (개별 flip) */
+  onFlip: () => void;
   /** 반응형 카드 크기 클래스 */
   sizeClass: string;
   /** 흰색 카드 후광(glow) 클래스 */
   glowClass: string;
 }
 
-/** 결과 카드 1장 — 흰색 카드(후광) → 실제 이미지 전환 */
-const ResultCard = ({ index, imageSrc, sizeClass, glowClass }: ResultCardProps) => (
+/** 결과 카드 1장 — 흰색 카드(후광) → 실제 이미지 전환, 클릭 시 flip으로 API 결과 이미지 노출 */
+const ResultCard = ({
+  index,
+  imageSrc,
+  flipImageSrc,
+  isFlipped,
+  isEgo,
+  onFlip,
+  sizeClass,
+  glowClass,
+}: ResultCardProps) => (
   <motion.div
     custom={index}
     variants={CARD_VARIANTS}
-    className={`relative ${sizeClass}`}
+    className={`pointer-events-auto relative cursor-pointer ${sizeClass}`}
+    style={{ perspective: 1000 }}
+    onClick={(e) => {
+      e.stopPropagation();
+      onFlip();
+    }}
   >
-    <Image
-      src={imageSrc}
-      alt="추출 결과"
-      width={174}
-      height={268}
-      className="h-auto w-full select-none rounded-md"
-    />
+    <motion.div
+      animate={isFlipped ? "visible" : "hidden"}
+      variants={CARD_FLIP_VARIANTS}
+      className="relative [transform-style:preserve-3d]"
+    >
+      {/* 앞면 — 등급별 로컬 카드 이미지 (ego는 노란 드롭섀도) */}
+      <div
+        className="relative [backface-visibility:hidden]"
+        style={
+          isEgo
+            ? { boxShadow: "0 0 30px 5px rgba(255, 229, 30, 0.7)" }
+            : undefined
+        }
+      >
+        <Image
+          src={imageSrc}
+          alt="추출 결과"
+          width={174}
+          height={268}
+          className="h-auto w-full select-none rounded-md"
+        />
+      </div>
+
+      {/* 뒷면 — API 추출 결과 이미지, 10px 그라디언트 테두리 */}
+      <div
+        className="absolute inset-0 p-[5px] [backface-visibility:hidden] [transform:rotateY(180deg)]"
+        style={{
+          background:
+            "linear-gradient(135deg, #6F4329 75%, #4C311A 90%, #6B4A36 100%)",
+        }}
+      >
+        <div className="relative h-full w-full overflow-hidden">
+          <Image
+            src={flipImageSrc}
+            alt="추출 결과 상세"
+            fill
+            sizes="200px"
+            className="select-none object-cover"
+          />
+        </div>
+      </div>
+    </motion.div>
+
+    {/* 흰색 카드 오버레이 — 원래 등장 연출 타이밍을 그대로 상속 (flip 상태와 무관) */}
     <motion.div
       custom={index}
       variants={CARD_FLASH_VARIANTS}
@@ -82,10 +154,20 @@ interface ResultCardsProps {
   count: number;
   /** API 추출 결과 (카드별 이미지 결정용) */
   results: DrawResultItem[];
+  /** flip된 카드 인덱스 집합 */
+  flippedIndices: Set<number>;
+  /** 카드 클릭 시 실행 (개별 flip) */
+  onCardFlip: (index: number) => void;
 }
 
 /** 최종 결과 카드 — 1장이면 중앙 단일, 10장이면 데스크탑 2×5 / 모바일 2·3·3·2 */
-export const ResultCards = ({ cardsControls, count, results }: ResultCardsProps) => {
+export const ResultCards = ({
+  cardsControls,
+  count,
+  results,
+  flippedIndices,
+  onCardFlip,
+}: ResultCardsProps) => {
   const isSingle = count === 1;
   const mobileRows = isSingle ? [1] : MOBILE_ROWS;
 
@@ -106,6 +188,10 @@ export const ResultCards = ({ cardsControls, count, results }: ResultCardsProps)
                   key={i}
                   index={startIdx + i}
                   imageSrc={getCardImagePath(results[startIdx + i])}
+                  flipImageSrc={getFlipImagePath(results[startIdx + i])}
+                  isFlipped={flippedIndices.has(startIdx + i)}
+                  isEgo={results[startIdx + i]?.type === "ego"}
+                  onFlip={() => onCardFlip(startIdx + i)}
                   sizeClass={isSingle ? "w-[40vw] max-w-[180px]" : "w-[24vw] max-w-[110px]"}
                   glowClass="shadow-[0_0_18px_6px_rgba(255,255,255,0.85)]"
                 />
@@ -128,6 +214,10 @@ export const ResultCards = ({ cardsControls, count, results }: ResultCardsProps)
             key={i}
             index={i}
             imageSrc={getCardImagePath(results[i])}
+            flipImageSrc={getFlipImagePath(results[i])}
+            isFlipped={flippedIndices.has(i)}
+            isEgo={results[i]?.type === "ego"}
+            onFlip={() => onCardFlip(i)}
             sizeClass={isSingle ? "w-[16vw] max-w-[220px]" : "w-[12vw] max-w-[150px]"}
             glowClass={
               isSingle

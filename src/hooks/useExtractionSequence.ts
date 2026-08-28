@@ -26,6 +26,7 @@ export const useExtractionSequence = () => {
   const playedRef = useRef(false);
   const [hasExtracted, setHasExtracted] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [flippedIndices, setFlippedIndices] = useState<Set<number>>(new Set());
 
   const play = useCallback(async () => {
     if (playedRef.current) return;
@@ -135,6 +136,7 @@ export const useExtractionSequence = () => {
   const resetToIdle = useCallback(() => {
     playedRef.current = false;
     setHasExtracted(false);
+    setFlippedIndices(new Set());
 
     stageControls.set({ x: 0, y: 0 });
     upControls.set({ scaleY: TOOTH_INITIAL_SCALE, y: 0 });
@@ -163,17 +165,29 @@ export const useExtractionSequence = () => {
     await play();
   }, [resetToIdle, play]);
 
-  // 카드 pop-in 스태거를 건너뛰고 최종 상태로 즉시 전환
-  const skipCards = useCallback(() => {
-    cardsControls.start("visible", { duration: 0 });
-    setIsPlaying(false);
-  }, [cardsControls]);
+  // 카드 1장 클릭 시 개별 flip
+  const flipCard = useCallback((index: number) => {
+    setFlippedIndices((prev) => (prev.has(index) ? prev : new Set(prev).add(index)));
+  }, []);
+
+  // SKIP: 등장 스태거를 즉시 완료시키고 전체 카드를 한 번에 flip
+  const flipAllCards = useCallback(
+    (count: number) => {
+      cardsControls.start("visible", { duration: 0 });
+      setFlippedIndices(new Set(Array.from({ length: count }, (_, i) => i)));
+      // play()가 기다리던 카드 등장 애니메이션을 가로챘으므로 재생 상태를 직접 해제
+      setIsPlaying(false);
+    },
+    [cardsControls]
+  );
 
   return {
     play,
     replay,
     resetToIdle,
-    skipCards,
+    flipCard,
+    flipAllCards,
+    flippedIndices,
     hasExtracted,
     isPlaying,
     stageControls,

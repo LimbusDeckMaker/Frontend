@@ -23,7 +23,9 @@ export const ExtractionStage = ({
   onStageClick,
 }: ExtractionStageProps) => {
   const {
-    skipCards,
+    flipCard,
+    flipAllCards,
+    flippedIndices,
     hasExtracted,
     stageControls,
     upControls,
@@ -38,7 +40,7 @@ export const ExtractionStage = ({
 
   const handleSkip = (e: MouseEvent) => {
     e.stopPropagation();
-    skipCards();
+    flipAllCards(count);
   };
 
   return (
@@ -54,7 +56,13 @@ export const ExtractionStage = ({
         wallControls={wallControls}
       />
 
-      <ResultCards cardsControls={cardsControls} count={count} results={results} />
+      <ResultCards
+        cardsControls={cardsControls}
+        count={count}
+        results={results}
+        flippedIndices={flippedIndices}
+        onCardFlip={flipCard}
+      />
 
       {hasExtracted && (
         <button
