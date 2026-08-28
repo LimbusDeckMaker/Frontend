@@ -29,12 +29,12 @@ const MainCarousel = () => {
       ] as const)
     : ([
         {
-          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Don_Quixote/EGO/I_ll_Go_fer_Scissors._How%20_Bout_You/20310_cg.webp`,
+          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Hong_Lu/Identities/Cinq_Assoc._East_Section_3/10616_gacksung.webp`,
           spanText: "",
-          headingText: "그대의 패배! 규칙은 규칙이니… 자, 그 팔 이리 내시게!",
-          realeasedText: "난 가위를 낼게, 너는? 돈키호테 추가",
-          linkPath: "/ego/127",
-          linkText: "에고 정보 바로가기",
+          headingText: "[의뢰]의 초과 예약은 금지되어 있어서요~",
+          realeasedText: "동부 섕크 협회 3과 홍루 추가",
+          linkPath: "/identity/200",
+          linkText: "인격 정보 바로가기",
         },
       ] as const);
 
