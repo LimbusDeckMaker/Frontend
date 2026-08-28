@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import type { MouseEvent } from "react";
+import type { DrawResultItem } from "@/api/extractionApi";
 import type { ExtractionSequence } from "@/hooks/useExtractionSequence";
 import { ExtractionBackground } from "./ExtractionBackground";
 import { ExtractionTeeth } from "./ExtractionTeeth";
@@ -10,11 +11,17 @@ import { ResultCards } from "./ResultCards";
 interface ExtractionStageProps {
   sequence: ExtractionSequence;
   count: number;
+  results: DrawResultItem[];
   /** 추출전 화면(스테이지) 클릭 시 실행 */
   onStageClick: () => void;
 }
 
-export const ExtractionStage = ({ sequence, count, onStageClick }: ExtractionStageProps) => {
+export const ExtractionStage = ({
+  sequence,
+  count,
+  results,
+  onStageClick,
+}: ExtractionStageProps) => {
   const {
     skipCards,
     hasExtracted,
@@ -47,7 +54,7 @@ export const ExtractionStage = ({ sequence, count, onStageClick }: ExtractionSta
         wallControls={wallControls}
       />
 
-      <ResultCards cardsControls={cardsControls} count={count} />
+      <ResultCards cardsControls={cardsControls} count={count} results={results} />
 
       {hasExtracted && (
         <button

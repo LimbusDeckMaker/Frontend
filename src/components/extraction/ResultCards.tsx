@@ -2,8 +2,18 @@
 
 import { motion, type Variants } from "framer-motion";
 import Image from "next/image";
+import type { DrawResultItem } from "@/api/extractionApi";
 import { EXTRACTION_ASSET_BASE } from "@/constants/extractionAssets";
 import type { ExtractionControls } from "@/hooks/useExtractionSequence";
+
+/** 추출 결과 타입/등급에 맞는 카드 이미지 경로 */
+const getCardImagePath = (result?: DrawResultItem): string => {
+  if (result?.type === "ego") return `${EXTRACTION_ASSET_BASE}/card/identity_3.png`;
+  if (result?.type === "identity") {
+    return `${EXTRACTION_ASSET_BASE}/card/identity_${result.grade}.png`;
+  }
+  return `${EXTRACTION_ASSET_BASE}/card/identity_1.png`;
+};
 
 // 카드 연출 타이밍
 const CARD_STAGGER = 0.2; // 카드당 등장 간격
@@ -36,6 +46,8 @@ const CARD_FLASH_VARIANTS: Variants = {
 interface ResultCardProps {
   /** 전체 순번 (stagger delay 계산용) */
   index: number;
+  /** 카드 이미지 경로 */
+  imageSrc: string;
   /** 반응형 카드 크기 클래스 */
   sizeClass: string;
   /** 흰색 카드 후광(glow) 클래스 */
@@ -43,14 +55,14 @@ interface ResultCardProps {
 }
 
 /** 결과 카드 1장 — 흰색 카드(후광) → 실제 이미지 전환 */
-const ResultCard = ({ index, sizeClass, glowClass }: ResultCardProps) => (
+const ResultCard = ({ index, imageSrc, sizeClass, glowClass }: ResultCardProps) => (
   <motion.div
     custom={index}
     variants={CARD_VARIANTS}
     className={`relative ${sizeClass}`}
   >
     <Image
-      src={`${EXTRACTION_ASSET_BASE}/card/identity_1.png`}
+      src={imageSrc}
       alt="추출 결과"
       width={174}
       height={268}
@@ -68,10 +80,12 @@ interface ResultCardsProps {
   cardsControls: ExtractionControls;
   /** 결과 카드 수 (1 또는 10) */
   count: number;
+  /** API 추출 결과 (카드별 이미지 결정용) */
+  results: DrawResultItem[];
 }
 
 /** 최종 결과 카드 — 1장이면 중앙 단일, 10장이면 데스크탑 2×5 / 모바일 2·3·3·2 */
-export const ResultCards = ({ cardsControls, count }: ResultCardsProps) => {
+export const ResultCards = ({ cardsControls, count, results }: ResultCardsProps) => {
   const isSingle = count === 1;
   const mobileRows = isSingle ? [1] : MOBILE_ROWS;
 
@@ -91,6 +105,7 @@ export const ResultCards = ({ cardsControls, count }: ResultCardsProps) => {
                 <ResultCard
                   key={i}
                   index={startIdx + i}
+                  imageSrc={getCardImagePath(results[startIdx + i])}
                   sizeClass={isSingle ? "w-[40vw] max-w-[180px]" : "w-[24vw] max-w-[110px]"}
                   glowClass="shadow-[0_0_18px_6px_rgba(255,255,255,0.85)]"
                 />
@@ -112,6 +127,7 @@ export const ResultCards = ({ cardsControls, count }: ResultCardsProps) => {
           <ResultCard
             key={i}
             index={i}
+            imageSrc={getCardImagePath(results[i])}
             sizeClass={isSingle ? "w-[16vw] max-w-[220px]" : "w-[12vw] max-w-[150px]"}
             glowClass={
               isSingle
