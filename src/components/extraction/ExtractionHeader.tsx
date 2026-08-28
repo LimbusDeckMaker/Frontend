@@ -1,0 +1,64 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { Button } from "@/ui/button/Button";
+
+const EXTRACTION_SUBTEXTS = [
+  "※추출팩 클릭 시 추출창으로 이동합니다.",
+  "※우측 슬라이드 또는 좌우의 추출팩을 클릭하여 이동할 수 있습니다.",
+];
+
+interface ExtractionHeaderProps {
+  /** 추출 완료 여부 — 추출 전엔 HOME 버튼만 노출 */
+  hasExtracted: boolean;
+}
+
+/** 추출 페이지 상단 — 타이틀 + 안내 문구/추출 액션 버튼 */
+export const ExtractionHeader = ({ hasExtracted }: ExtractionHeaderProps) => {
+  const router = useRouter();
+
+  return (
+    <div className="mb-4">
+      <h1 className="font-sansBold text-lg font-bold text-primary-100 md:text-2xl">
+        빵칭코
+      </h1>
+      <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+        <div className="font-sans text-sm text-primary-200 md:text-base">
+          {EXTRACTION_SUBTEXTS.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+        </div>
+        <div className="flex shrink-0 justify-end gap-2">
+          {hasExtracted && (
+            <>
+              <Button
+                size="mb-tiny"
+                radius="5"
+                colorVariation="default"
+                className="font-pretendard-regular px-[13px] text-lg"
+              >
+                1회 추출
+              </Button>
+              <Button
+                size="mb-tiny"
+                radius="5"
+                colorVariation="default"
+                className="font-pretendard-regular px-[13px] text-lg"
+              >
+                10회 추출
+              </Button>
+            </>
+          )}
+          <Button
+            size="mb-tiny"
+            radius="5"
+            onClick={() => router.push("/")}
+            className="bg-primary-500 px-[13px] font-pretendard-regular text-lg text-primary-200 active:bg-primary-500 active:text-primary-200"
+          >
+            HOME
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+};

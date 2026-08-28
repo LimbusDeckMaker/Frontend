@@ -1,7 +1,7 @@
 "use client";
 
 import { useAnimation } from "framer-motion";
-import { useCallback, useRef } from "react";
+import { useCallback, useRef, useState } from "react";
 
 /** `useAnimation()` 반환 타입 (framer 버전 무관) */
 export type ExtractionControls = ReturnType<typeof useAnimation>;
@@ -21,6 +21,7 @@ export const useExtractionSequence = () => {
   const whiteControls = useAnimation();
   const cardsControls = useAnimation();
   const playedRef = useRef(false);
+  const [hasExtracted, setHasExtracted] = useState(false);
 
   const play = useCallback(async () => {
     if (playedRef.current) return;
@@ -109,7 +110,8 @@ export const useExtractionSequence = () => {
       transition: { duration: 0.5, ease: "easeOut" },
     });
 
-    // 최종화면: 카드 하나씩 제자리 pop in (0.2s 간격)
+    // 최종화면 진입 즉시 추출 버튼 노출, 카드는 하나씩 제자리 pop in (0.2s 간격)
+    setHasExtracted(true);
     await cardsControls.start("visible");
   }, [
     stageControls,
@@ -125,6 +127,7 @@ export const useExtractionSequence = () => {
 
   return {
     play,
+    hasExtracted,
     stageControls,
     upControls,
     downControls,
@@ -136,3 +139,5 @@ export const useExtractionSequence = () => {
     cardsControls,
   };
 };
+
+export type ExtractionSequence = ReturnType<typeof useExtractionSequence>;

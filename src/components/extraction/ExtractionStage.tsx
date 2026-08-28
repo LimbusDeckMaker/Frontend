@@ -1,12 +1,16 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useExtractionSequence } from "@/hooks/useExtractionSequence";
+import type { ExtractionSequence } from "@/hooks/useExtractionSequence";
 import { ExtractionBackground } from "./ExtractionBackground";
 import { ExtractionTeeth } from "./ExtractionTeeth";
 import { ResultCards } from "./ResultCards";
 
-export const ExtractionStage = () => {
+interface ExtractionStageProps {
+  sequence: ExtractionSequence;
+}
+
+export const ExtractionStage = ({ sequence }: ExtractionStageProps) => {
   const {
     play,
     stageControls,
@@ -18,7 +22,7 @@ export const ExtractionStage = () => {
     wallControls,
     whiteControls,
     cardsControls,
-  } = useExtractionSequence();
+  } = sequence;
 
   return (
     <motion.div
