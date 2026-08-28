@@ -30,7 +30,7 @@ export const ExtractionBackground = ({
       animate={oldBgControls}
     >
       <Image
-        src={`${EXTRACTION_ASSET_BASE}/background_sphere.webp`}
+        src={`${EXTRACTION_ASSET_BASE}/stage/background_sphere.webp`}
         alt="배경"
         fill
         priority
@@ -45,7 +45,7 @@ export const ExtractionBackground = ({
       animate={newBgControls}
     >
       <Image
-        src={`${EXTRACTION_ASSET_BASE}/FX_Tex_UI_Gacha_BGSpace_Normal.png`}
+        src={`${EXTRACTION_ASSET_BASE}/stage/FX_Tex_UI_Gacha_BGSpace_Normal.png`}
         alt="공간 배경"
         fill
         priority
@@ -60,7 +60,7 @@ export const ExtractionBackground = ({
       animate={wallControls}
     >
       <Image
-        src={`${EXTRACTION_ASSET_BASE}/wall.png`}
+        src={`${EXTRACTION_ASSET_BASE}/stage/wall.png`}
         alt="벽"
         fill
         priority
