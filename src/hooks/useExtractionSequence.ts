@@ -2,6 +2,7 @@
 
 import { useAnimation } from "framer-motion";
 import { useCallback, useRef, useState } from "react";
+import { EXTRACTION_CHAIN_SOUND, EXTRACTION_OPEN_SOUND } from "@/constants/extractionAssets";
 
 /** `useAnimation()` 반환 타입 (framer 버전 무관) */
 export type ExtractionControls = ReturnType<typeof useAnimation>;
@@ -24,9 +25,22 @@ export const useExtractionSequence = () => {
   const whiteControls = useAnimation();
   const cardsControls = useAnimation();
   const playedRef = useRef(false);
+  const openSoundRef = useRef<HTMLAudioElement | null>(null);
+  const chainSoundRef = useRef<HTMLAudioElement | null>(null);
   const [hasExtracted, setHasExtracted] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [flippedIndices, setFlippedIndices] = useState<Set<number>>(new Set());
+
+  const playSound = (
+    ref: React.MutableRefObject<HTMLAudioElement | null>,
+    src: string,
+    onEnded?: () => void
+  ) => {
+    if (!ref.current) ref.current = new Audio(src);
+    ref.current.currentTime = 0;
+    if (onEnded) ref.current.addEventListener("ended", onEnded, { once: true });
+    void ref.current.play().catch(() => {});
+  };
 
   const play = useCallback(async () => {
     if (playedRef.current) return;
@@ -50,6 +64,9 @@ export const useExtractionSequence = () => {
       ]);
     }
 
+    playSound(openSoundRef, EXTRACTION_OPEN_SOUND, () =>
+      playSound(chainSoundRef, EXTRACTION_CHAIN_SOUND)
+    );
     await stageControls.start({
       x: [0, -10, 10, -8, 8, -4, 4, 0],
       y: [0, -4, 4, -3, 3, -2, 2, 0],
@@ -137,6 +154,11 @@ export const useExtractionSequence = () => {
     playedRef.current = false;
     setHasExtracted(false);
     setFlippedIndices(new Set());
+
+    [openSoundRef, chainSoundRef].forEach((ref) => {
+      ref.current?.pause();
+      if (ref.current) ref.current.currentTime = 0;
+    });
 
     stageControls.set({ x: 0, y: 0 });
     upControls.set({ scaleY: TOOTH_INITIAL_SCALE, y: 0 });
