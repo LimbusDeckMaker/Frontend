@@ -43,10 +43,16 @@ export const ExtractionStage = ({
     flipAllCards(count);
   };
 
+  // 추출 완료 후엔 배경(카드 외 영역) 클릭이 재추출을 트리거하지 않도록 차단
+  const handleStageClick = () => {
+    if (hasExtracted) return;
+    onStageClick();
+  };
+
   return (
     <motion.div
       animate={stageControls}
-      onClick={onStageClick}
+      onClick={handleStageClick}
       className="relative h-[100dvh] w-full cursor-pointer overflow-hidden rounded-none bg-black md:aspect-video md:h-auto md:rounded-lg"
     >
       <ExtractionBackground
