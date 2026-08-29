@@ -3,6 +3,7 @@
 import { motion, type Variants } from "framer-motion";
 import Image from "next/image";
 import type { DrawResultItem } from "@/api/extractionApi";
+import egoGrade from "@/constants/egoGrade.json";
 import { EXTRACTION_ASSET_BASE } from "@/constants/extractionAssets";
 import type { ExtractionControls } from "@/hooks/useExtractionSequence";
 
@@ -18,6 +19,16 @@ const getCardImagePath = (result?: DrawResultItem): string => {
 /** flip 시 노출할 API 추출 결과 이미지 (미도착 시 앞면과 동일 이미지로 대체) */
 const getFlipImagePath = (result?: DrawResultItem): string =>
   result?.image ?? getCardImagePath(result);
+
+/** flip 뒷면 좌측 상단 등급 배지 — identity는 숫자, ego는 grade(1~5) → 알파벳명 */
+const getGradeBadgePath = (result?: DrawResultItem): string | undefined => {
+  if (result?.type === "identity") return `/assets/common/${result.grade}.webp`;
+  if (result?.type === "ego") {
+    const name = egoGrade[result.grade - 1]?.name;
+    return name ? `/assets/common/${name}.webp` : undefined;
+  }
+  return undefined;
+};
 
 // 카드 연출 타이밍
 const CARD_STAGGER = 0.2; // 카드당 등장 간격
@@ -63,10 +74,14 @@ interface ResultCardProps {
   imageSrc: string;
   /** 카드 뒷면 이미지 경로 (API 추출 결과 이미지) */
   flipImageSrc: string;
+  /** 뒷면 좌측 상단 등급 배지 이미지 경로 */
+  gradeBadgeSrc?: string;
   /** flip 여부 */
   isFlipped: boolean;
-  /** ego 타입 여부 — true면 앞면(identity_3)에 노란 드롭섀도 표시 */
+  /** ego 타입 여부 — true면 앞면에 노란 섀도(hover 시 더 진해짐), 뒷면 등급 배지 20px */
   isEgo: boolean;
+  /** identity grade 3 여부 — true면 flip 전 hover 시 노란 섀도 표시 */
+  isGrade3: boolean;
   /** 카드 클릭 시 실행 (개별 flip) */
   onFlip: () => void;
   /** 반응형 카드 크기 클래스 */
@@ -80,8 +95,10 @@ const ResultCard = ({
   index,
   imageSrc,
   flipImageSrc,
+  gradeBadgeSrc,
   isFlipped,
   isEgo,
+  isGrade3,
   onFlip,
   sizeClass,
   glowClass,
@@ -101,21 +118,22 @@ const ResultCard = ({
       variants={CARD_FLIP_VARIANTS}
       className="relative [transform-style:preserve-3d]"
     >
-      {/* 앞면 — 등급별 로컬 카드 이미지 (ego는 노란 드롭섀도) */}
+      {/* 앞면 — ego는 노란 섀도(hover 시 색상만 진해짐), identity grade3은 hover 시에만 노란 섀도 */}
       <div
-        className="relative [backface-visibility:hidden]"
-        style={
+        className={`relative [backface-visibility:hidden] ${
           isEgo
-            ? { boxShadow: "0 0 30px 5px rgba(255, 229, 30, 0.7)" }
-            : undefined
-        }
+            ? "shadow-[0_0_30px_5px_rgba(255,229,30,0.7)] transition-shadow duration-200 hover:shadow-[0_0_30px_5px_rgba(255,229,30,1)]"
+            : isGrade3
+              ? "transition-shadow duration-200 hover:shadow-[0_0_30px_5px_rgba(255,229,30,0.7)]"
+              : ""
+        }`}
       >
         <Image
           src={imageSrc}
           alt="추출 결과"
           width={174}
           height={268}
-          className="h-auto w-full select-none rounded-md"
+          className="h-auto w-full select-none"
         />
       </div>
 
@@ -135,6 +153,19 @@ const ResultCard = ({
             sizes="200px"
             className="select-none object-cover"
           />
+          {gradeBadgeSrc && (
+            <div
+              className={`absolute left-1 top-1 z-10 ${isEgo ? "h-[20px]" : "h-[25px]"}`}
+            >
+              <Image
+                src={gradeBadgeSrc}
+                alt="등급"
+                width={40}
+                height={40}
+                className={`w-auto select-none ${isEgo ? "h-[20px]" : "h-[25px]"}`}
+              />
+            </div>
+          )}
         </div>
       </div>
     </motion.div>
@@ -143,7 +174,7 @@ const ResultCard = ({
     <motion.div
       custom={index}
       variants={CARD_FLASH_VARIANTS}
-      className={`pointer-events-none absolute inset-0 rounded-md bg-white ring-2 ring-white ${glowClass}`}
+      className={`pointer-events-none absolute inset-0 bg-white ring-2 ring-white ${glowClass}`}
     />
   </motion.div>
 );
@@ -189,8 +220,13 @@ export const ResultCards = ({
                   index={startIdx + i}
                   imageSrc={getCardImagePath(results[startIdx + i])}
                   flipImageSrc={getFlipImagePath(results[startIdx + i])}
+                  gradeBadgeSrc={getGradeBadgePath(results[startIdx + i])}
                   isFlipped={flippedIndices.has(startIdx + i)}
                   isEgo={results[startIdx + i]?.type === "ego"}
+                  isGrade3={
+                    results[startIdx + i]?.type === "identity" &&
+                    results[startIdx + i]?.grade === 3
+                  }
                   onFlip={() => onCardFlip(startIdx + i)}
                   sizeClass={isSingle ? "w-[40vw] max-w-[180px]" : "w-[24vw] max-w-[110px]"}
                   glowClass="shadow-[0_0_18px_6px_rgba(255,255,255,0.85)]"
@@ -215,8 +251,10 @@ export const ResultCards = ({
             index={i}
             imageSrc={getCardImagePath(results[i])}
             flipImageSrc={getFlipImagePath(results[i])}
+            gradeBadgeSrc={getGradeBadgePath(results[i])}
             isFlipped={flippedIndices.has(i)}
             isEgo={results[i]?.type === "ego"}
+            isGrade3={results[i]?.type === "identity" && results[i]?.grade === 3}
             onFlip={() => onCardFlip(i)}
             sizeClass={isSingle ? "w-[16vw] max-w-[220px]" : "w-[12vw] max-w-[150px]"}
             glowClass={
