@@ -49,15 +49,48 @@ export const useExtractionSequence = () => {
     void ref.current.play().catch(() => {});
   };
 
+  // 재생 종료 leadSeconds 전에 콜백 실행 (currentTime을 rAF로 감시)
+  const playSoundWithLeadCallback = (
+    ref: React.MutableRefObject<HTMLAudioElement | null>,
+    src: string,
+    leadSeconds: number,
+    onNearEnd: () => void
+  ) => {
+    playSound(ref, src);
+    const audio = ref.current;
+    if (!audio) return;
+    let fired = false;
+    const watch = () => {
+      if (audio.paused || audio.ended) return;
+      if (
+        !fired &&
+        audio.duration > 0 &&
+        audio.currentTime >= audio.duration - leadSeconds
+      ) {
+        fired = true;
+        onNearEnd();
+        return;
+      }
+      requestAnimationFrame(watch);
+    };
+    requestAnimationFrame(watch);
+  };
+
   // 재생 내내 볼륨을 1→0으로 선형 감소시켜 점점 소리가 줄어들며 끝나도록 재생
-  const playSoundWithFadeOut = (ref: React.MutableRefObject<HTMLAudioElement | null>, src: string) => {
+  const playSoundWithFadeOut = (
+    ref: React.MutableRefObject<HTMLAudioElement | null>,
+    src: string
+  ) => {
     playSound(ref, src);
     const audio = ref.current;
     if (!audio) return;
     const fade = () => {
       if (audio.paused || audio.ended) return;
       if (audio.duration > 0) {
-        audio.volume = Math.max(0, Math.min(1, 1 - audio.currentTime / audio.duration));
+        audio.volume = Math.max(
+          0,
+          Math.min(1, 1 - audio.currentTime / audio.duration)
+        );
       }
       requestAnimationFrame(fade);
     };
@@ -86,7 +119,7 @@ export const useExtractionSequence = () => {
       ]);
     }
 
-    playSound(openSoundRef, EXTRACTION_OPEN_SOUND, () =>
+    playSoundWithLeadCallback(openSoundRef, EXTRACTION_OPEN_SOUND, 0.4, () =>
       playSoundWithFadeOut(chainSoundRef, EXTRACTION_CHAIN_SOUND)
     );
     await stageControls.start({
