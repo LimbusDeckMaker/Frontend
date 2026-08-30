@@ -7,6 +7,8 @@ export interface DrawResultItem {
   id: number;
   image: string;
   grade: string;
+  name: string;
+  sinnerName: string;
 }
 
 /** 추출 실행 — type(추출 종류) + count(횟수) */
