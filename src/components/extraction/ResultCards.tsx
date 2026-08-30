@@ -4,7 +4,6 @@ import { motion, type Variants } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import type { DrawResultItem } from "@/api/extractionApi";
-import egoGrade from "@/constants/egoGrade.json";
 import { EXTRACTION_ASSET_BASE } from "@/constants/extractionAssets";
 import type { ExtractionControls } from "@/hooks/useExtractionSequence";
 
@@ -21,12 +20,10 @@ const getCardImagePath = (result?: DrawResultItem): string => {
 const getFlipImagePath = (result?: DrawResultItem): string =>
   result?.image ?? getCardImagePath(result);
 
-/** flip 뒷면 좌측 상단 등급 배지 — identity는 숫자, ego는 grade(1~5) → 알파벳명 */
+/** flip 뒷면 좌측 상단 등급 배지 — identity는 숫자, ego는 ZAYIN/TETH/HE/WAW/ALEPH 문자열 */
 const getGradeBadgePath = (result?: DrawResultItem): string | undefined => {
-  if (result?.type === "identity") return `/assets/common/${result.grade}.webp`;
-  if (result?.type === "ego") {
-    const name = egoGrade[result.grade - 1]?.name;
-    return name ? `/assets/common/${name}.webp` : undefined;
+  if (result?.type === "identity" || result?.type === "ego") {
+    return `/assets/common/${result.grade}.webp`;
   }
   return undefined;
 };
@@ -260,7 +257,7 @@ export const ResultCards = ({
                   isEgo={results[startIdx + i]?.type === "ego"}
                   isGrade3={
                     results[startIdx + i]?.type === "identity" &&
-                    results[startIdx + i]?.grade === 3
+                    results[startIdx + i]?.grade === "3"
                   }
                   onFlip={() => onCardFlip(startIdx + i)}
                   sizeClass={isSingle ? "w-[40vw] max-w-[180px]" : "w-[24vw] max-w-[110px]"}
@@ -289,7 +286,7 @@ export const ResultCards = ({
             gradeBadgeSrc={getGradeBadgePath(results[i])}
             isFlipped={flippedIndices.has(i)}
             isEgo={results[i]?.type === "ego"}
-            isGrade3={results[i]?.type === "identity" && results[i]?.grade === 3}
+            isGrade3={results[i]?.type === "identity" && results[i]?.grade === "3"}
             onFlip={() => onCardFlip(i)}
             sizeClass={isSingle ? "w-[16vw] max-w-[220px]" : "w-[12vw] max-w-[150px]"}
             glowClass={

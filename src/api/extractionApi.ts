@@ -6,7 +6,7 @@ export interface DrawResultItem {
   type: "identity" | "ego";
   id: number;
   image: string;
-  grade: number;
+  grade: string;
 }
 
 /** 추출 실행 — type(추출 종류) + count(횟수) */
