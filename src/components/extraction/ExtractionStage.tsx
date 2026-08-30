@@ -1,10 +1,16 @@
 "use client";
 
 import { motion } from "framer-motion";
-import type { MouseEvent } from "react";
+import { useState, type MouseEvent } from "react";
 import type { DrawResultItem } from "@/api/extractionApi";
+import {
+  EXTRACTION_CEILING_SOUND,
+  EXTRACTION_CEILING_VOLUME,
+} from "@/constants/extractionAssets";
 import type { ExtractionSequence } from "@/hooks/useExtractionSequence";
+import { useExtractionLogStore } from "@/zustand/useExtractionLogStore";
 import { ExtractionBackground } from "./ExtractionBackground";
+import { ExtractionLogPanel } from "./ExtractionLogPanel";
 import { ExtractionTeeth } from "./ExtractionTeeth";
 import { ResultCards } from "./ResultCards";
 
@@ -39,8 +45,33 @@ export const ExtractionStage = ({
     cardsControls,
   } = sequence;
 
-  const handleSkip = (e: MouseEvent) => {
+  const { logItems, drawCount, crossedCeiling } = useExtractionLogStore();
+  const [isLogOpen, setIsLogOpen] = useState(false);
+  // 재추출 시작(hasExtracted false로 전환) 시 이전 LOG 패널 열림 상태가 남지 않도록 렌더 중 초기화
+  const [prevHasExtracted, setPrevHasExtracted] = useState(hasExtracted);
+  if (hasExtracted !== prevHasExtracted) {
+    setPrevHasExtracted(hasExtracted);
+    if (!hasExtracted) setIsLogOpen(false);
+  }
+
+  const isAllFlipped = flippedIndices.size === count;
+  // 모든 카드가 flip 완료되는 순간 & 이번 추출로 200의 배수 지점을 넘겼으면 ceiling 사운드 재생
+  const [prevIsAllFlipped, setPrevIsAllFlipped] = useState(isAllFlipped);
+  if (isAllFlipped !== prevIsAllFlipped) {
+    setPrevIsAllFlipped(isAllFlipped);
+    if (isAllFlipped && crossedCeiling) {
+      const ceilingAudio = new Audio(EXTRACTION_CEILING_SOUND);
+      ceilingAudio.volume = EXTRACTION_CEILING_VOLUME;
+      void ceilingAudio.play().catch(() => {});
+    }
+  }
+
+  const handleActionButtonClick = (e: MouseEvent) => {
     e.stopPropagation();
+    if (isAllFlipped) {
+      setIsLogOpen((prev) => !prev);
+      return;
+    }
     flipAllCards(count);
   };
 
@@ -73,13 +104,20 @@ export const ExtractionStage = ({
       />
 
       {hasExtracted && (
-        <button
-          type="button"
-          onClick={handleSkip}
-          className="absolute right-4 top-4 z-30 text-lg text-primary-100"
-        >
-          SKIP
-        </button>
+        <>
+          <ExtractionLogPanel
+            isOpen={isLogOpen}
+            drawCount={drawCount}
+            logItems={logItems}
+          />
+          <button
+            type="button"
+            onClick={handleActionButtonClick}
+            className="absolute right-4 top-4 z-30 text-lg text-primary-100"
+          >
+            {isAllFlipped ? "LOG" : "SKIP"}
+          </button>
+        </>
       )}
 
       <ExtractionTeeth upControls={upControls} downControls={downControls} />

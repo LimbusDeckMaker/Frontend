@@ -2,55 +2,16 @@
 
 import { motion, type Variants } from "framer-motion";
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import type { DrawResultItem } from "@/api/extractionApi";
-import { EXTRACTION_ASSET_BASE } from "@/constants/extractionAssets";
-import sinners from "@/constants/sinners.json";
 import type { ExtractionControls } from "@/hooks/useExtractionSequence";
-
-/** 추출 결과 타입/등급에 맞는 카드 이미지 경로 */
-const getCardImagePath = (result?: DrawResultItem): string => {
-  if (result?.type === "ego")
-    return `${EXTRACTION_ASSET_BASE}/card/identity_3.png`;
-  if (result?.type === "identity") {
-    return `${EXTRACTION_ASSET_BASE}/card/identity_${result.grade}.png`;
-  }
-  return `${EXTRACTION_ASSET_BASE}/card/identity_1.png`;
-};
-
-/** 뒷면 테두리 그라디언트 — 등급별 주 색상 (2: 다크 레드, 3: 골드) */
-const CARD_GRADIENTS: Record<string, string> = {
-  "1": "linear-gradient(135deg, #6F4329 75%, #4C311A 90%, #6B4A36 100%)",
-  "2": "linear-gradient(135deg, #682828 75%, #3D1414 90%, #8B3D3D 100%)",
-  "3": "linear-gradient(135deg, #8C6B1F 75%, #4C3410 90%, #D89818 100%)",
-};
-
-/** 뒷면 테두리 그라디언트 결정 — ego는 identity_3 자산을 공유하므로 grade 3과 동일 색상 */
-const getCardGradient = (result?: DrawResultItem): string => {
-  if (result?.type === "ego") return CARD_GRADIENTS["3"];
-  return CARD_GRADIENTS[result?.grade ?? "1"] ?? CARD_GRADIENTS["1"];
-};
-
-/** flip 시 노출할 API 추출 결과 이미지 (미도착 시 앞면과 동일 이미지로 대체) */
-const getFlipImagePath = (result?: DrawResultItem): string =>
-  result?.image ?? getCardImagePath(result);
-
-/** flip 뒷면 좌측 상단 등급 배지 — identity는 숫자, ego는 ZAYIN/TETH/HE/WAW/ALEPH 문자열 */
-const getGradeBadgePath = (result?: DrawResultItem): string | undefined => {
-  if (result?.type === "identity" || result?.type === "ego") {
-    return `/assets/common/${result.grade}.webp`;
-  }
-  return undefined;
-};
-
-/** 우측 상단 서클에 표시할 죄인 로고 이미지 — sinners.json 순번(1-base)에 대응하는 로고 사용 */
-const getSinnerImagePath = (result?: DrawResultItem): string | undefined => {
-  if (!result?.sinnerName) return undefined;
-  const sinnerIndex = sinners.findIndex((s) => s.name === result.sinnerName);
-  return sinnerIndex === -1
-    ? undefined
-    : `/assets/profile/logo/${sinnerIndex + 1}.webp`;
-};
+import {
+  getCardGradient,
+  getCardImagePath,
+  getFlipImagePath,
+  getGradeBadgePath,
+  getSinnerImagePath,
+} from "@/utils/extractionResultAssets";
 
 // 카드 연출 타이밍
 const CARD_STAGGER = 0.2; // 카드당 등장 간격
@@ -140,7 +101,11 @@ const ResultCard = ({
   onFlip,
   sizeClass,
   glowClass,
-}: ResultCardProps) => (
+}: ResultCardProps) => {
+  // 모바일/데스크탑 그리드가 동시에 렌더되므로 index 재사용 시 그라디언트 id 충돌 방지
+  const gradientId = useId();
+
+  return (
   <motion.div
     custom={index}
     variants={CARD_VARIANTS}
@@ -220,18 +185,13 @@ const ResultCard = ({
         <div className="pointer-events-none absolute right-0 top-0 z-10 aspect-square w-[29%] -translate-y-1/3 translate-x-1/3">
           <svg viewBox="0 0 50 50" className="absolute inset-0 h-full w-full">
             <defs>
-              <radialGradient id={`corner-circle-gradient-${index}`}>
+              <radialGradient id={gradientId}>
                 <stop offset="65%" stopColor="#2A1E17" />
                 <stop offset="91%" stopColor="#6B4A36" />
                 <stop offset="100%" stopColor="#4C311A" />
               </radialGradient>
             </defs>
-            <circle
-              cx="25"
-              cy="25"
-              r="25"
-              fill={`url(#corner-circle-gradient-${index})`}
-            />
+            <circle cx="25" cy="25" r="25" fill={`url(#${gradientId})`} />
           </svg>
           {sinnerImageSrc && (
             <div className="absolute inset-[15%] overflow-hidden rounded-full">
@@ -255,7 +215,8 @@ const ResultCard = ({
       className={`pointer-events-none absolute inset-0 bg-white ring-2 ring-white ${glowClass}`}
     />
   </motion.div>
-);
+  );
+};
 
 interface ResultCardsProps {
   cardsControls: ExtractionControls;
@@ -313,7 +274,11 @@ export const ResultCards = ({
       initial="hidden"
       onAnimationStart={(definition) => {
         if (definition === "visible") {
-          if (hasScheduledExposureRef.current) return;
+          if (hasScheduledExposureRef.current) {
+            // SKIP 등으로 "visible"이 중복 트리거된 경우 — 남아있던 노출 예정 사운드 전체 취소
+            clearExposureTimeouts();
+            return;
+          }
           hasScheduledExposureRef.current = true;
           scheduleExposureSounds();
         } else {

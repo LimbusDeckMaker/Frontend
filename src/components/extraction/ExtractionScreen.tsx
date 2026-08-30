@@ -5,12 +5,14 @@ import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { drawExtraction, type DrawResultItem } from "@/api/extractionApi";
 import { useExtractionSequence } from "@/hooks/useExtractionSequence";
+import { useExtractionLogStore } from "@/zustand/useExtractionLogStore";
 import { ExtractionHeader } from "./ExtractionHeader";
 import { ExtractionStage } from "./ExtractionStage";
 
 /** 추출 페이지 — 헤더와 스테이지가 추출 완료 상태·결과 카드를 공유 */
 export const ExtractionScreen = () => {
   const sequence = useExtractionSequence();
+  const addDrawResults = useExtractionLogStore((state) => state.addDrawResults);
   const [count, setCount] = useState(10);
   const [results, setResults] = useState<DrawResultItem[]>([]);
 
@@ -18,6 +20,7 @@ export const ExtractionScreen = () => {
     mutationFn: (drawCount: number) => drawExtraction("normal", drawCount),
     onSuccess: (data) => {
       setResults(data);
+      addDrawResults(data);
     },
     onError: () => {
       toast.error("추출에 실패했습니다.");

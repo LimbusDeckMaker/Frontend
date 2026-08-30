@@ -9,3 +9,6 @@ export const EXTRACTION_CHAIN_SOUND = `${EXTRACTION_ASSET_BASE}/chain_sound.mp3`
 export const EXTRACTION_FLIP_SOUND = `${EXTRACTION_ASSET_BASE}/card_flip.mp3`;
 /** 결과 카드 등장 사운드 */
 export const EXTRACTION_EXPOSURE_SOUND = `${EXTRACTION_ASSET_BASE}/exposure.mp3`;
+/** 누적 추출 횟수 200 돌파 사운드 */
+export const EXTRACTION_CEILING_SOUND = `${EXTRACTION_ASSET_BASE}/ceiling.mp3`;
+export const EXTRACTION_CEILING_VOLUME = 0.1;
