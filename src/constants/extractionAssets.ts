@@ -5,3 +5,7 @@ export const EXTRACTION_ASSET_BASE = "/assets/extraction";
 export const EXTRACTION_OPEN_SOUND = `${EXTRACTION_ASSET_BASE}/open_sound.mp3`;
 /** 발광 연출 사운드 */
 export const EXTRACTION_CHAIN_SOUND = `${EXTRACTION_ASSET_BASE}/chain_sound.mp3`;
+/** 결과 카드 flip 사운드 */
+export const EXTRACTION_FLIP_SOUND = `${EXTRACTION_ASSET_BASE}/card_flip.mp3`;
+/** 결과 카드 등장 사운드 */
+export const EXTRACTION_EXPOSURE_SOUND = `${EXTRACTION_ASSET_BASE}/exposure.mp3`;

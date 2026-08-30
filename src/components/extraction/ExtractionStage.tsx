@@ -25,6 +25,7 @@ export const ExtractionStage = ({
   const {
     flipCard,
     flipAllCards,
+    playCardExposureSound,
     flippedIndices,
     hasExtracted,
     stageControls,
@@ -68,6 +69,7 @@ export const ExtractionStage = ({
         results={results}
         flippedIndices={flippedIndices}
         onCardFlip={flipCard}
+        onCardAppear={playCardExposureSound}
       />
 
       {hasExtracted && (

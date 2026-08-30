@@ -2,6 +2,7 @@
 
 import { motion, type Variants } from "framer-motion";
 import Image from "next/image";
+import { useEffect, useRef } from "react";
 import type { DrawResultItem } from "@/api/extractionApi";
 import egoGrade from "@/constants/egoGrade.json";
 import { EXTRACTION_ASSET_BASE } from "@/constants/extractionAssets";
@@ -189,7 +190,12 @@ interface ResultCardsProps {
   flippedIndices: Set<number>;
   /** 카드 클릭 시 실행 (개별 flip) */
   onCardFlip: (index: number) => void;
+  /** 카드 노출 0.2초 전 실행 */
+  onCardAppear: () => void;
 }
+
+// 카드 노출 몇 초 전에 사운드를 재생할지
+const EXPOSURE_LEAD = 0.2;
 
 /** 최종 결과 카드 — 1장이면 중앙 단일, 10장이면 데스크탑 2×5 / 모바일 2·3·3·2 */
 export const ResultCards = ({
@@ -198,14 +204,43 @@ export const ResultCards = ({
   results,
   flippedIndices,
   onCardFlip,
+  onCardAppear,
 }: ResultCardsProps) => {
   const isSingle = count === 1;
   const mobileRows = isSingle ? [1] : MOBILE_ROWS;
+  const exposureTimeoutsRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+  // SKIP 등 "visible"이 중복 트리거돼도 이미 예약된 노출 사운드를 재예약하지 않도록 방지
+  const hasScheduledExposureRef = useRef(false);
+
+  const clearExposureTimeouts = () => {
+    exposureTimeoutsRef.current.forEach(clearTimeout);
+    exposureTimeoutsRef.current = [];
+  };
+
+  // 카드별 노출 시각(index * CARD_STAGGER)보다 0.2초 앞서 사운드 예약
+  const scheduleExposureSounds = () => {
+    clearExposureTimeouts();
+    exposureTimeoutsRef.current = Array.from({ length: count }, (_, i) =>
+      setTimeout(onCardAppear, Math.max(0, i * CARD_STAGGER - EXPOSURE_LEAD) * 1000)
+    );
+  };
+
+  useEffect(() => clearExposureTimeouts, []);
 
   return (
     <motion.div
       className="pointer-events-none absolute inset-0 z-[15] flex items-center justify-center"
       initial="hidden"
+      onAnimationStart={(definition) => {
+        if (definition === "visible") {
+          if (hasScheduledExposureRef.current) return;
+          hasScheduledExposureRef.current = true;
+          scheduleExposureSounds();
+        } else {
+          hasScheduledExposureRef.current = false;
+          clearExposureTimeouts();
+        }
+      }}
       animate={cardsControls}
     >
       {/* 모바일 */}

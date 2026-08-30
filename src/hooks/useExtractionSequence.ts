@@ -2,13 +2,18 @@
 
 import { useAnimation } from "framer-motion";
 import { useCallback, useRef, useState } from "react";
-import { EXTRACTION_CHAIN_SOUND, EXTRACTION_OPEN_SOUND } from "@/constants/extractionAssets";
+import {
+  EXTRACTION_CHAIN_SOUND,
+  EXTRACTION_EXPOSURE_SOUND,
+  EXTRACTION_FLIP_SOUND,
+  EXTRACTION_OPEN_SOUND,
+} from "@/constants/extractionAssets";
 
 /** `useAnimation()` 반환 타입 (framer 버전 무관) */
 export type ExtractionControls = ReturnType<typeof useAnimation>;
 
 /** 이빨 닫힘 상태(scaleY) 초기값 */
-export const TOOTH_INITIAL_SCALE = 1.7;
+export const TOOTH_INITIAL_SCALE = 1.8;
 
 /**
  * 추출 스테이지 클릭 연출 시퀀스.
@@ -27,6 +32,7 @@ export const useExtractionSequence = () => {
   const playedRef = useRef(false);
   const openSoundRef = useRef<HTMLAudioElement | null>(null);
   const chainSoundRef = useRef<HTMLAudioElement | null>(null);
+  const flipSoundRef = useRef<HTMLAudioElement | null>(null);
   const [hasExtracted, setHasExtracted] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [flippedIndices, setFlippedIndices] = useState<Set<number>>(new Set());
@@ -38,8 +44,24 @@ export const useExtractionSequence = () => {
   ) => {
     if (!ref.current) ref.current = new Audio(src);
     ref.current.currentTime = 0;
+    ref.current.volume = 1;
     if (onEnded) ref.current.addEventListener("ended", onEnded, { once: true });
     void ref.current.play().catch(() => {});
+  };
+
+  // 재생 내내 볼륨을 1→0으로 선형 감소시켜 점점 소리가 줄어들며 끝나도록 재생
+  const playSoundWithFadeOut = (ref: React.MutableRefObject<HTMLAudioElement | null>, src: string) => {
+    playSound(ref, src);
+    const audio = ref.current;
+    if (!audio) return;
+    const fade = () => {
+      if (audio.paused || audio.ended) return;
+      if (audio.duration > 0) {
+        audio.volume = Math.max(0, Math.min(1, 1 - audio.currentTime / audio.duration));
+      }
+      requestAnimationFrame(fade);
+    };
+    requestAnimationFrame(fade);
   };
 
   const play = useCallback(async () => {
@@ -65,7 +87,7 @@ export const useExtractionSequence = () => {
     }
 
     playSound(openSoundRef, EXTRACTION_OPEN_SOUND, () =>
-      playSound(chainSoundRef, EXTRACTION_CHAIN_SOUND)
+      playSoundWithFadeOut(chainSoundRef, EXTRACTION_CHAIN_SOUND)
     );
     await stageControls.start({
       x: [0, -10, 10, -8, 8, -4, 4, 0],
@@ -155,9 +177,12 @@ export const useExtractionSequence = () => {
     setHasExtracted(false);
     setFlippedIndices(new Set());
 
-    [openSoundRef, chainSoundRef].forEach((ref) => {
+    [openSoundRef, chainSoundRef, flipSoundRef].forEach((ref) => {
       ref.current?.pause();
-      if (ref.current) ref.current.currentTime = 0;
+      if (ref.current) {
+        ref.current.currentTime = 0;
+        ref.current.volume = 1;
+      }
     });
 
     stageControls.set({ x: 0, y: 0 });
@@ -187,15 +212,26 @@ export const useExtractionSequence = () => {
     await play();
   }, [resetToIdle, play]);
 
+  // 결과 카드 등장(pop in) 시 사운드 재생
+  // 카드마다 독립 재생되도록 매번 새 Audio 인스턴스 사용 (스태거로 겹쳐도 서로 끊기지 않음)
+  const playCardExposureSound = useCallback(() => {
+    void new Audio(EXTRACTION_EXPOSURE_SOUND).play().catch(() => {});
+  }, []);
+
   // 카드 1장 클릭 시 개별 flip
   const flipCard = useCallback((index: number) => {
-    setFlippedIndices((prev) => (prev.has(index) ? prev : new Set(prev).add(index)));
+    setFlippedIndices((prev) => {
+      if (prev.has(index)) return prev;
+      playSound(flipSoundRef, EXTRACTION_FLIP_SOUND);
+      return new Set(prev).add(index);
+    });
   }, []);
 
   // SKIP: 등장 스태거를 즉시 완료시키고 전체 카드를 한 번에 flip
   const flipAllCards = useCallback(
     (count: number) => {
       cardsControls.start("visible", { duration: 0 });
+      playSound(flipSoundRef, EXTRACTION_FLIP_SOUND);
       setFlippedIndices(new Set(Array.from({ length: count }, (_, i) => i)));
       // play()가 기다리던 카드 등장 애니메이션을 가로챘으므로 재생 상태를 직접 해제
       setIsPlaying(false);
@@ -209,6 +245,7 @@ export const useExtractionSequence = () => {
     resetToIdle,
     flipCard,
     flipAllCards,
+    playCardExposureSound,
     flippedIndices,
     hasExtracted,
     isPlaying,
