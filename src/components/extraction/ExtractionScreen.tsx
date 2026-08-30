@@ -25,6 +25,8 @@ export const ExtractionScreen = () => {
   });
 
   const handleExtract = (nextCount: number) => {
+    // 모션 재생 중엔 연속 클릭으로 drawExtraction 중복 호출 방지
+    if (sequence.isPlaying) return;
     setCount(nextCount);
     setResults([]);
     draw(nextCount);
