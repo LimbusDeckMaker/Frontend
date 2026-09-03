@@ -31,7 +31,6 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
   const visibleResultRef = useRef<HTMLDivElement | null>(null);
   const [isLargeView, setIsLargeView] = useState(true);
   const [isGroupedBySinner, setIsGroupedBySinner] = useState(false);
-  const [isThreeStarOnly, setIsThreeStarOnly] = useState(false);
   const [isCapturing, setIsCapturing] = useState(false);
 
   const myRed = RED.filter((item) => mine.includes(item));
@@ -47,48 +46,20 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
     ids: number[],
     colorArray: readonly number[]
   ) => {
-    let filteredIdentities = identities.filter((identity) =>
+    const filteredIdentities = identities.filter((identity) =>
       ids.includes(identity.id)
     );
 
-    if (isThreeStarOnly) {
-      filteredIdentities = filteredIdentities.filter(
-        (identity) => identity.grade == "3"
-      );
-    }
-
-    return filteredIdentities.sort((a, b) => {
-      const gradeOrder: { [key: string]: number } = { "3": 1, "2": 2, "1": 3 };
-      const gradeA = gradeOrder[String(a.grade)] || 4;
-      const gradeB = gradeOrder[String(b.grade)] || 4;
-
-      if (gradeA !== gradeB) {
-        return gradeA - gradeB;
-      }
-      // Secondary sort: original order within the color array
-      return colorArray.indexOf(a.id) - colorArray.indexOf(b.id);
-    });
+    return filteredIdentities.sort(
+      (a, b) => colorArray.indexOf(a.id) - colorArray.indexOf(b.id)
+    );
   };
 
-  const getSinnerIdentities = (sinnerName: string) => {
-    let sinnerIdentities = identities.filter(
+  const getSinnerIdentities = (sinnerName: string) =>
+    identities.filter(
       (identity) =>
         mine.includes(identity.id) && identity.character === sinnerName
     );
-
-    if (isThreeStarOnly) {
-      sinnerIdentities = sinnerIdentities.filter(
-        (identity) => identity.grade == "3"
-      );
-    }
-
-    return sinnerIdentities.sort((a, b) => {
-      const gradeOrder: { [key: string]: number } = { "3": 1, "2": 2, "1": 3 };
-      const gradeA = gradeOrder[String(a.grade)] || 4;
-      const gradeB = gradeOrder[String(b.grade)] || 4;
-      return gradeA - gradeB;
-    });
-  };
 
   const filteredRed = getFilteredIdentities(myRed, RED);
   const filteredOrange = getFilteredIdentities(myOrange, ORANGE);
@@ -324,20 +295,6 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
           <p className="text-center font-sansLight text-sm text-primary-100">
             <span>{isCapturing ? "저장 중" : "스크린샷"}</span>
           </p>
-        </Button>
-        <Button
-          className="flex min-w-[80px] items-center justify-center gap-2 rounded bg-primary-300 px-1 py-1 font-sansLight text-sm text-primary-100 hover:bg-primary-200 md:px-2 md:text-base"
-          placeholder={undefined}
-          onClick={() => setIsThreeStarOnly((cur) => !cur)}
-        >
-          <p className="text-center font-sansLight text-sm text-primary-100">
-            <span>3성만 보기</span>
-          </p>
-          {isThreeStarOnly ? (
-            <FaCheckCircle className="text-primary-100" />
-          ) : (
-            <FaRegCircle className="text-primary-100" />
-          )}
         </Button>
         <Button
           className="flex min-w-[80px] items-center justify-center gap-2 rounded bg-primary-300 px-1 py-1 font-sansLight text-sm text-primary-100 hover:bg-primary-200 md:px-2 md:text-base"

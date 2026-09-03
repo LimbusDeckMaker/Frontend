@@ -14,7 +14,7 @@ interface SkillCardProps {
   synchronization: number;
   skill: EgoSkill[];
   keywords: string[];
-  profileBaseImageUrl: string;
+  profileBaseImageUrl: string | null;
 }
 
 const EgoSkillCard = ({

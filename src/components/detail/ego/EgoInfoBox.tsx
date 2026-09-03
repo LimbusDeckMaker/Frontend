@@ -43,15 +43,21 @@ function EgoDetailCircularArt({
             isModal ? "bg-transparent" : "bg-black"
           )}
         >
-          <Image
-            src={src}
-            alt={alt}
-            fill
-            sizes="(max-width: 1024px) 45vw, min(70vw, 640px)"
-            quality={quality}
-            priority={priority}
-            className="scale-[1.15] object-cover object-center"
-          />
+          {src ? (
+            <Image
+              src={src}
+              alt={alt}
+              fill
+              sizes="(max-width: 1024px) 45vw, min(70vw, 640px)"
+              quality={quality}
+              priority={priority}
+              className="scale-[1.15] object-cover object-center"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center text-center font-sans text-2xs text-primary-100 sm:text-sm">
+              이미지 준비중
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -61,8 +67,8 @@ function EgoDetailCircularArt({
 interface EgoInfoBoxProps {
   character: string;
   name: string;
-  zoomImage: string;
-  corImage: string;
+  zoomImage: string | null;
+  corImage: string | null;
   grade: string;
   season: number;
   resistance: string[];

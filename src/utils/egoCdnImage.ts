@@ -3,10 +3,10 @@
  * Query string is preserved.
  */
 export function resolveEgoArtImageUrl(
-  url: string,
+  url: string | null | undefined,
   synchronizationIsIV: boolean
 ): string {
-  const trimmed = url.trim();
+  const trimmed = url?.trim() ?? "";
   if (!trimmed) return trimmed;
 
   const qIdx = trimmed.indexOf("?");
@@ -17,12 +17,18 @@ export function resolveEgoArtImageUrl(
 
   let newPath = path;
 
+  // "_e_cg.webp"가 "_cg.webp"로 끝나는 더 긴 접미사이므로 반드시 먼저 검사
+  // (순서를 바꾸면 "_e_cg.webp"가 "_cg.webp$"에도 매치되어 "_e_e_cg.webp"로 이중 치환됨)
   if (/_awaken_profile\.webp$/i.test(newPath)) {
     newPath = newPath.replace(/_awaken_profile\.webp$/i, targetSuffix);
-  } else if (/_e_cg\.webp$/i.test(newPath) && !synchronizationIsIV) {
-    newPath = newPath.replace(/_e_cg\.webp$/i, "_cg.webp");
-  } else if (/_cg\.webp$/i.test(newPath) && synchronizationIsIV) {
-    newPath = newPath.replace(/_cg\.webp$/i, "_e_cg.webp");
+  } else if (/_e_cg\.webp$/i.test(newPath)) {
+    if (!synchronizationIsIV) {
+      newPath = newPath.replace(/_e_cg\.webp$/i, "_cg.webp");
+    }
+  } else if (/_cg\.webp$/i.test(newPath)) {
+    if (synchronizationIsIV) {
+      newPath = newPath.replace(/_cg\.webp$/i, "_e_cg.webp");
+    }
   }
 
   return newPath + query;
@@ -35,10 +41,10 @@ const EGO_PROFILE_EROSION_SUFFIX = "_erosion_profile.webp";
  * `zoomImage` 등 에고 이미지 URL과 같은 디렉터리·코드를 쓴다.
  */
 export function resolveEgoSkillCardProfileBgUrl(
-  baseImageUrl: string,
+  baseImageUrl: string | null | undefined,
   kind: "awaken" | "erosion"
 ): string | null {
-  const trimmed = baseImageUrl.trim();
+  const trimmed = baseImageUrl?.trim() ?? "";
   if (!trimmed) return null;
 
   const qIdx = trimmed.indexOf("?");

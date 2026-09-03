@@ -4,9 +4,9 @@ export interface EgoDetail {
   characterEn?: string;
   name: string;
   nameEn?: string;
-  image: string;
-  zoomImage: string;
-  corImage: string;
+  image: string | null;
+  zoomImage: string | null;
+  corImage: string | null;
   grade: string;
   season: number;
   resistance: string[];
