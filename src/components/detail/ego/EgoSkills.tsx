@@ -8,7 +8,7 @@ interface Props {
     EgoSkill2s: EgoSkill[][];
   };
   /** 에고 `zoomImage` — 스킬 카드 우측 `_awaken_profile` / `_erosion_profile` 경로 생성 */
-  profileBaseImageUrl: string;
+  profileBaseImageUrl: string | null;
   keywords: string[];
 }
 
