@@ -133,6 +133,8 @@ const ResultCard = ({
       variants={CARD_VARIANTS}
       className={`pointer-events-auto relative cursor-pointer ${sizeClass}`}
       style={{ perspective: 1000 }}
+      whileHover={{ y: -6, zIndex: 20 }}
+      transition={{ duration: 0.2, ease: "easeOut" }}
       onClick={(e) => {
         e.stopPropagation();
         onFlip();
@@ -143,9 +145,9 @@ const ResultCard = ({
         variants={CARD_FLIP_VARIANTS}
         className="relative [transform-style:preserve-3d]"
       >
-        {/* 앞면 — ego는 노란 섀도(hover 시 색상만 진해짐), walpurgis/grade3은 hover 시에만 섀도 */}
+        {/* 앞면 — ego는 노란 섀도(hover 시 색상만 진해짐), walpurgis/grade3은 hover 시에만 섀도, 입체감(rim light + drop shadow) */}
         <div
-          className={`relative [backface-visibility:hidden] ${getHoverShadowClass(isEgo, isGrade3, isWalpurgis)}`}
+          className={`relative overflow-hidden rounded-[4px] ring-1 ring-inset ring-white/15 [backface-visibility:hidden] drop-shadow-[0_10px_14px_rgba(0,0,0,0.55)] ${getHoverShadowClass(isEgo, isGrade3, isWalpurgis)}`}
         >
           <Image
             src={imageSrc}
@@ -154,11 +156,12 @@ const ResultCard = ({
             height={268}
             className="h-auto w-full select-none"
           />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/25 via-transparent to-black/25 mix-blend-overlay" />
         </div>
 
-        {/* 뒷면 — API 추출 결과 이미지, 10px 그라디언트 테두리, 앞면과 동일한 섀도 */}
+        {/* 뒷면 — API 추출 결과 이미지, 10px 그라디언트 테두리, 앞면과 동일한 섀도, 입체감(rim light + drop shadow) */}
         <div
-          className={`absolute inset-0 p-[5px] [backface-visibility:hidden] [transform:rotateY(180deg)] ${getHoverShadowClass(isEgo, isGrade3, isWalpurgis)}`}
+          className={`absolute inset-0 rounded-[4px] p-[5px] ring-1 ring-inset ring-white/15 [backface-visibility:hidden] [transform:rotateY(180deg)] drop-shadow-[0_10px_14px_rgba(0,0,0,0.55)] ${getHoverShadowClass(isEgo, isGrade3, isWalpurgis)}`}
           style={{
             background: gradient,
           }}
@@ -171,6 +174,7 @@ const ResultCard = ({
               sizes="200px"
               className="select-none object-cover"
             />
+            <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-br from-white/20 via-transparent to-black/25 mix-blend-overlay" />
             {gradeBadgeSrc && (
               <div
                 className={`absolute left-1 top-1 z-10 ${isEgo ? "h-[11.25%]" : "h-[13.5%]"}`}
