@@ -1,33 +1,62 @@
 "use client";
 
 import Image from "next/image";
-import type { DrawResultItem } from "@/api/extractionApi";
+import type { LogEntry } from "@/zustand/useExtractionLogStore";
 import {
   getGradeBadgePath,
   getSinnerImagePath,
 } from "@/utils/extractionResultAssets";
 
 interface LogCardProps {
-  item: DrawResultItem;
+  item: LogEntry;
 }
 
-/** LOG 패널의 항목 1개 — 프로필 이미지(없으면 검은 배경) 위에 등급 배지 · 이름 · 죄인 로고를 표시 */
+const formatDrawnAt = (timestamp: number): string => {
+  const date = new Date(timestamp);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}.${pad(date.getMonth() + 1)}.${pad(date.getDate())}. ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+};
+
+/** LOG 패널의 항목 1개 — 좌측 프로필 이미지(정사각, 없으면 검은 배경), 우측은 이름(전경) 아래 뽑은 시각·죄인 로고(배경) */
 export const LogCard = ({ item }: LogCardProps) => {
   const gradeBadgeSrc = getGradeBadgePath(item);
   const sinnerImageSrc = getSinnerImagePath(item);
 
   return (
-    <div className="relative flex h-[64px] items-end overflow-hidden rounded border border-primary-200 bg-black md:h-[90px]">
-      {item.profileImage && (
-        <Image
-          src={item.profileImage}
-          alt={item.name}
-          fill
-          sizes="400px"
-          className="select-none object-cover"
-        />
-      )}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-transparent" />
+    <div className="relative flex h-[64px] overflow-hidden rounded-[5px] border border-primary-200 bg-primary-500 md:h-[90px]">
+      <div className="relative aspect-square h-full shrink-0 bg-black">
+        {item.profileImage && (
+          <Image
+            src={item.profileImage}
+            alt={item.name}
+            fill
+            sizes="90px"
+            className="select-none object-cover"
+          />
+        )}
+      </div>
+
+      <div className="relative min-w-0 flex-1 px-3 py-2">
+        {sinnerImageSrc && (
+          <div className="pointer-events-none absolute right-1 top-1 z-0 h-12 w-12 opacity-25">
+            <Image
+              src={sinnerImageSrc}
+              alt=""
+              fill
+              sizes="60px"
+              className="select-none object-contain"
+            />
+          </div>
+        )}
+
+        <span className="font-pretendard-bold pointer-events-none absolute bottom-1.5 z-0 text-lg text-primary-400">
+          {formatDrawnAt(item.drawnAt)}
+        </span>
+
+        <span className="font-pretendard-bold relative z-10 block break-keep text-lg leading-[20px] text-amber-400 [text-shadow:1px_1px_0_rgba(0,0,0,1)]">
+          {item.name}
+        </span>
+      </div>
 
       {gradeBadgeSrc && (
         <div className="absolute left-2 top-2 z-10 h-[20px] md:h-[26px]">
@@ -37,22 +66,6 @@ export const LogCard = ({ item }: LogCardProps) => {
             width={60}
             height={20}
             className="h-full w-auto select-none"
-          />
-        </div>
-      )}
-
-      <span className="relative z-10 mb-2 ml-3 mr-12 max-w-[65%] break-keep font-pretendard-bold text-sm leading-tight text-amber-400 md:text-lg">
-        {item.name}
-      </span>
-
-      {sinnerImageSrc && (
-        <div className="absolute right-2 top-1/2 z-10 h-9 w-9 -translate-y-1/2 md:h-12 md:w-12">
-          <Image
-            src={sinnerImageSrc}
-            alt={item.sinnerName}
-            fill
-            sizes="60px"
-            className="select-none object-contain"
           />
         </div>
       )}

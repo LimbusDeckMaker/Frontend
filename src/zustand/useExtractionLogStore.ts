@@ -4,9 +4,14 @@ import type { DrawResultItem } from "@/api/extractionApi";
 /** LOG 패널 상단 카운터 분모 — drawCount는 이 값을 넘어갈 수 있음 */
 export const DRAW_COUNT_CEILING = 200;
 
+/** 로그 항목 — 뽑은 시각(drawnAt)은 API에 없어 로그 적재 시점에 클라이언트에서 스탬프 */
+export interface LogEntry extends DrawResultItem {
+  drawnAt: number;
+}
+
 interface ExtractionLogState {
   /** ego 또는 identity grade 3 결과만 누적된 로그 목록 (최신순) */
-  logItems: DrawResultItem[];
+  logItems: LogEntry[];
   /** 누적 추출 횟수 (LOG 패널 상단 카운터) */
   drawCount: number;
   /** 이번 추출로 200의 배수 지점을 넘겼는지 여부 — ceiling 사운드 트리거용 */
@@ -26,8 +31,12 @@ export const useExtractionLogStore = create<ExtractionLogState>((set) => ({
   addDrawResults: (results) =>
     set((state) => {
       const drawCount = state.drawCount + results.length;
+      const drawnAt = Date.now();
       return {
-        logItems: [...results.filter(isLogTarget), ...state.logItems],
+        logItems: [
+          ...results.filter(isLogTarget).map((item) => ({ ...item, drawnAt })),
+          ...state.logItems,
+        ],
         drawCount,
         crossedCeiling:
           Math.floor(drawCount / DRAW_COUNT_CEILING) >

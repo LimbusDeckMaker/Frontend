@@ -1,13 +1,15 @@
 "use client";
 
-import type { DrawResultItem } from "@/api/extractionApi";
-import { DRAW_COUNT_CEILING } from "@/zustand/useExtractionLogStore";
+import {
+  DRAW_COUNT_CEILING,
+  type LogEntry,
+} from "@/zustand/useExtractionLogStore";
 import { LogCard } from "./LogCard";
 
 interface ExtractionLogPanelProps {
   isOpen: boolean;
   drawCount: number;
-  logItems: DrawResultItem[];
+  logItems: LogEntry[];
 }
 
 /** LOG 버튼으로 표시/숨김 토글되는 우측 뽑기 기록 패널 */
