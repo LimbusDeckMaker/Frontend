@@ -3,7 +3,6 @@
 import Image from "next/image";
 import type { DrawResultItem } from "@/api/extractionApi";
 import {
-  getFlipImagePath,
   getGradeBadgePath,
   getSinnerImagePath,
 } from "@/utils/extractionResultAssets";
@@ -12,20 +11,22 @@ interface LogCardProps {
   item: DrawResultItem;
 }
 
-/** LOG 패널의 항목 1개 — 결과 이미지 배경 위에 등급 배지 · 이름 · 죄인 로고를 표시 */
+/** LOG 패널의 항목 1개 — 프로필 이미지(없으면 검은 배경) 위에 등급 배지 · 이름 · 죄인 로고를 표시 */
 export const LogCard = ({ item }: LogCardProps) => {
   const gradeBadgeSrc = getGradeBadgePath(item);
   const sinnerImageSrc = getSinnerImagePath(item);
 
   return (
-    <div className="relative flex h-[64px] items-end overflow-hidden rounded border border-primary-200 md:h-[90px]">
-      <Image
-        src={getFlipImagePath(item)}
-        alt={item.name}
-        fill
-        sizes="400px"
-        className="select-none object-cover"
-      />
+    <div className="relative flex h-[64px] items-end overflow-hidden rounded border border-primary-200 bg-black md:h-[90px]">
+      {item.profileImage && (
+        <Image
+          src={item.profileImage}
+          alt={item.name}
+          fill
+          sizes="400px"
+          className="select-none object-cover"
+        />
+      )}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-transparent" />
 
       {gradeBadgeSrc && (

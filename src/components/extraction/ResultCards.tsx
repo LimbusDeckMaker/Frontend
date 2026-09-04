@@ -6,6 +6,7 @@ import { useEffect, useId, useRef } from "react";
 import type { DrawResultItem } from "@/api/extractionApi";
 import type { ExtractionControls } from "@/hooks/useExtractionSequence";
 import {
+  getCardCircleColors,
   getCardGradient,
   getCardImagePath,
   getFlipImagePath,
@@ -57,6 +58,21 @@ const CARD_FLIP_VARIANTS: Variants = {
   },
 };
 
+/** ego(노란, static+hover) / walpurgis(초록, hover만) / grade3(노란, hover만) 섀도 클래스 — 앞/뒷면 공용 */
+const getHoverShadowClass = (
+  isEgo: boolean,
+  isGrade3: boolean,
+  isWalpurgis: boolean
+): string => {
+  if (isEgo)
+    return "shadow-[0_0_30px_5px_rgba(255,229,30,0.7)] transition-shadow duration-200 hover:shadow-[0_0_30px_5px_rgba(255,229,30,1)]";
+  if (isWalpurgis)
+    return "transition-shadow duration-200 hover:shadow-[0_0_30px_5px_rgba(99,199,36,0.7)]";
+  if (isGrade3)
+    return "transition-shadow duration-200 hover:shadow-[0_0_30px_5px_rgba(255,229,30,0.7)]";
+  return "";
+};
+
 interface ResultCardProps {
   /** 전체 순번 (stagger delay 계산용) */
   index: number;
@@ -72,12 +88,16 @@ interface ResultCardProps {
   sinnerImageSrc?: string;
   /** 뒷면 테두리 그라디언트 (등급별 색상) */
   gradient: string;
+  /** 우측 상단 장식 서클 색상 3단계 (등급별 색상, 60/80/100%) */
+  circleColors: [string, string, string];
   /** flip 여부 */
   isFlipped: boolean;
   /** ego 타입 여부 — true면 앞면에 노란 섀도(hover 시 더 진해짐), 뒷면 등급 배지 20px */
   isEgo: boolean;
   /** identity grade 3 여부 — true면 flip 전 hover 시 노란 섀도 표시 */
   isGrade3: boolean;
+  /** walpurgis 여부 — true면 hover 시 초록 섀도 표시 (grade3 노란 섀도보다 우선) */
+  isWalpurgis: boolean;
   /** 카드 클릭 시 실행 (개별 flip) */
   onFlip: () => void;
   /** 반응형 카드 크기 클래스 */
@@ -95,9 +115,11 @@ const ResultCard = ({
   name,
   sinnerImageSrc,
   gradient,
+  circleColors,
   isFlipped,
   isEgo,
   isGrade3,
+  isWalpurgis,
   onFlip,
   sizeClass,
   glowClass,
@@ -106,115 +128,109 @@ const ResultCard = ({
   const gradientId = useId();
 
   return (
-  <motion.div
-    custom={index}
-    variants={CARD_VARIANTS}
-    className={`pointer-events-auto relative cursor-pointer ${sizeClass}`}
-    style={{ perspective: 1000 }}
-    onClick={(e) => {
-      e.stopPropagation();
-      onFlip();
-    }}
-  >
-    <motion.div
-      animate={isFlipped ? "visible" : "hidden"}
-      variants={CARD_FLIP_VARIANTS}
-      className="relative [transform-style:preserve-3d]"
-    >
-      {/* 앞면 — ego는 노란 섀도(hover 시 색상만 진해짐), identity grade3은 hover 시에만 노란 섀도 */}
-      <div
-        className={`relative [backface-visibility:hidden] ${
-          isEgo
-            ? "shadow-[0_0_30px_5px_rgba(255,229,30,0.7)] transition-shadow duration-200 hover:shadow-[0_0_30px_5px_rgba(255,229,30,1)]"
-            : isGrade3
-              ? "transition-shadow duration-200 hover:shadow-[0_0_30px_5px_rgba(255,229,30,0.7)]"
-              : ""
-        }`}
-      >
-        <Image
-          src={imageSrc}
-          alt="추출 결과"
-          width={174}
-          height={268}
-          className="h-auto w-full select-none"
-        />
-      </div>
-
-      {/* 뒷면 — API 추출 결과 이미지, 10px 그라디언트 테두리 */}
-      <div
-        className="absolute inset-0 p-[5px] [backface-visibility:hidden] [transform:rotateY(180deg)]"
-        style={{
-          background: gradient,
-        }}
-      >
-        <div className="relative h-full w-full overflow-hidden [container-type:inline-size]">
-          <Image
-            src={flipImageSrc}
-            alt="추출 결과 상세"
-            fill
-            sizes="200px"
-            className="select-none object-cover"
-          />
-          {gradeBadgeSrc && (
-            <div
-              className={`absolute left-1 top-1 z-10 ${isEgo ? "h-[11.25%]" : "h-[13.5%]"}`}
-            >
-              <Image
-                src={gradeBadgeSrc}
-                alt="등급"
-                width={40}
-                height={40}
-                className="h-full w-auto select-none"
-              />
-            </div>
-          )}
-
-          {name && (
-            <>
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-3/5 bg-gradient-to-t from-black via-black/70 to-transparent" />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-1 pb-1">
-                <span className="font-pretendard-bold block break-keep text-right text-[15cqw] leading-tight text-amber-400">
-                  {name}
-                </span>
-              </div>
-            </>
-          )}
-        </div>
-
-        {/* 우측 상단 꼭짓점 장식 서클 — 카드 모서리에 걸치도록 배치, 카드 크기에 따라 동적 스케일 */}
-        <div className="pointer-events-none absolute right-0 top-0 z-10 aspect-square w-[29%] -translate-y-1/3 translate-x-1/3">
-          <svg viewBox="0 0 50 50" className="absolute inset-0 h-full w-full">
-            <defs>
-              <radialGradient id={gradientId}>
-                <stop offset="65%" stopColor="#2A1E17" />
-                <stop offset="91%" stopColor="#6B4A36" />
-                <stop offset="100%" stopColor="#4C311A" />
-              </radialGradient>
-            </defs>
-            <circle cx="25" cy="25" r="25" fill={`url(#${gradientId})`} />
-          </svg>
-          {sinnerImageSrc && (
-            <div className="absolute inset-[15%] overflow-hidden rounded-full">
-              <Image
-                src={sinnerImageSrc}
-                alt="죄인"
-                fill
-                sizes="100px"
-                className="select-none object-cover"
-              />
-            </div>
-          )}
-        </div>
-      </div>
-    </motion.div>
-
-    {/* 흰색 카드 오버레이 — 원래 등장 연출 타이밍을 그대로 상속 (flip 상태와 무관) */}
     <motion.div
       custom={index}
-      variants={CARD_FLASH_VARIANTS}
-      className={`pointer-events-none absolute inset-0 bg-white ring-2 ring-white ${glowClass}`}
-    />
-  </motion.div>
+      variants={CARD_VARIANTS}
+      className={`pointer-events-auto relative cursor-pointer ${sizeClass}`}
+      style={{ perspective: 1000 }}
+      onClick={(e) => {
+        e.stopPropagation();
+        onFlip();
+      }}
+    >
+      <motion.div
+        animate={isFlipped ? "visible" : "hidden"}
+        variants={CARD_FLIP_VARIANTS}
+        className="relative [transform-style:preserve-3d]"
+      >
+        {/* 앞면 — ego는 노란 섀도(hover 시 색상만 진해짐), walpurgis/grade3은 hover 시에만 섀도 */}
+        <div
+          className={`relative [backface-visibility:hidden] ${getHoverShadowClass(isEgo, isGrade3, isWalpurgis)}`}
+        >
+          <Image
+            src={imageSrc}
+            alt="추출 결과"
+            width={174}
+            height={268}
+            className="h-auto w-full select-none"
+          />
+        </div>
+
+        {/* 뒷면 — API 추출 결과 이미지, 10px 그라디언트 테두리, 앞면과 동일한 섀도 */}
+        <div
+          className={`absolute inset-0 p-[5px] [backface-visibility:hidden] [transform:rotateY(180deg)] ${getHoverShadowClass(isEgo, isGrade3, isWalpurgis)}`}
+          style={{
+            background: gradient,
+          }}
+        >
+          <div className="relative h-full w-full overflow-hidden [container-type:inline-size]">
+            <Image
+              src={flipImageSrc}
+              alt="추출 결과 상세"
+              fill
+              sizes="200px"
+              className="select-none object-cover"
+            />
+            {gradeBadgeSrc && (
+              <div
+                className={`absolute left-1 top-1 z-10 ${isEgo ? "h-[11.25%]" : "h-[13.5%]"}`}
+              >
+                <Image
+                  src={gradeBadgeSrc}
+                  alt="등급"
+                  width={40}
+                  height={40}
+                  className="h-full w-auto select-none"
+                />
+              </div>
+            )}
+
+            {name && (
+              <>
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-3/5 bg-gradient-to-t from-black via-black/70 to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-1 pb-1">
+                  <span className="font-pretendard-bold block break-keep text-right text-[15cqw] leading-tight text-amber-400">
+                    {name}
+                  </span>
+                </div>
+              </>
+            )}
+          </div>
+
+          {/* 우측 상단 꼭짓점 장식 서클 — 카드 모서리에 걸치도록 배치, 카드 크기에 따라 동적 스케일 */}
+          <div className="pointer-events-none absolute right-0 top-0 z-10 aspect-square w-[29%] -translate-y-1/3 translate-x-1/3">
+            <svg viewBox="0 0 50 50" className="absolute inset-0 h-full w-full">
+              <defs>
+                <radialGradient id={gradientId}>
+                  <stop offset="60%" stopColor={circleColors[0]} />
+                  <stop offset="80%" stopColor={circleColors[1]} />
+                  <stop offset="100%" stopColor={circleColors[2]} />
+                </radialGradient>
+              </defs>
+              <circle cx="25" cy="25" r="25" fill={`url(#${gradientId})`} />
+            </svg>
+            {sinnerImageSrc && (
+              <div className="absolute inset-[15%] overflow-hidden rounded-full opacity-85">
+                <Image
+                  src={sinnerImageSrc}
+                  alt="죄인"
+                  fill
+                  sizes="100px"
+                  className="select-none object-cover"
+                />
+              </div>
+            )}
+          </div>
+        </div>
+      </motion.div>
+
+      {/* 흰색 카드 오버레이 — 원래 등장 연출 타이밍을 그대로 상속 (flip 상태와 무관) */}
+      <motion.div
+        custom={index}
+        variants={CARD_FLASH_VARIANTS}
+        className={`pointer-events-none absolute inset-0 bg-white ring-2 ring-white ${glowClass}`}
+      />
+    </motion.div>
   );
 };
 
@@ -306,11 +322,16 @@ export const ResultCards = ({
                   name={results[startIdx + i]?.name}
                   sinnerImageSrc={getSinnerImagePath(results[startIdx + i])}
                   gradient={getCardGradient(results[startIdx + i])}
+                  circleColors={getCardCircleColors(results[startIdx + i])}
                   isFlipped={flippedIndices.has(startIdx + i)}
                   isEgo={results[startIdx + i]?.type === "ego"}
                   isGrade3={
                     results[startIdx + i]?.type === "identity" &&
                     results[startIdx + i]?.grade === "3"
+                  }
+                  isWalpurgis={
+                    results[startIdx + i]?.type === "identity" &&
+                    !!results[startIdx + i]?.isWalpurgis
                   }
                   onFlip={() => onCardFlip(startIdx + i)}
                   sizeClass={
@@ -344,10 +365,14 @@ export const ResultCards = ({
             name={results[i]?.name}
             sinnerImageSrc={getSinnerImagePath(results[i])}
             gradient={getCardGradient(results[i])}
+            circleColors={getCardCircleColors(results[i])}
             isFlipped={flippedIndices.has(i)}
             isEgo={results[i]?.type === "ego"}
             isGrade3={
               results[i]?.type === "identity" && results[i]?.grade === "3"
+            }
+            isWalpurgis={
+              results[i]?.type === "identity" && !!results[i]?.isWalpurgis
             }
             onFlip={() => onCardFlip(i)}
             sizeClass={

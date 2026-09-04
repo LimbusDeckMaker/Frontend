@@ -39,15 +39,30 @@ export const getSinnerImagePath = (
     : `/assets/profile/logo/${sinnerIndex + 1}.webp`;
 };
 
-/** 카드 테두리 그라디언트 — 등급별 주 색상 (2: 다크 레드, 3: 골드) */
-const CARD_GRADIENTS: Record<string, string> = {
-  "1": "linear-gradient(135deg, #6F4329 75%, #4C311A 90%, #6B4A36 100%)",
-  "2": "linear-gradient(135deg, #682828 75%, #3D1414 90%, #8B3D3D 100%)",
-  "3": "linear-gradient(135deg, #8C6B1F 75%, #4C3410 90%, #D89818 100%)",
+/** 등급/타입별 주 색상 3단계 (2: 다크 레드, 3: 골드, ego: 오렌지, walpurgis: 그린) — 테두리·서클 공용 */
+const CARD_COLORS: Record<string, [string, string, string]> = {
+  "1": ["#6F4329", "#4C311A", "#6B4A36"],
+  "2": ["#6F2929", "#4C1A1A", "#6B3636"],
+  "3": ["#D09011", "#BF6E22", "#BD8B16"],
+  ego: ["#E89315", "#CE711A", "#D59A11"],
+  walpurgis: ["#63C724", "#18A239", "#17C23A"],
 };
 
-/** 카드 테두리 그라디언트 결정 — ego는 grade 3(골드)과 동일 색상 */
-export const getCardGradient = (result?: DrawResultItem): string => {
-  if (result?.type === "ego") return CARD_GRADIENTS["3"];
-  return CARD_GRADIENTS[result?.grade ?? "1"] ?? CARD_GRADIENTS["1"];
+/** 결과에 해당하는 색상 키 — ego(오렌지) > walpurgis(그린) > grade별 순 */
+const getCardColorKey = (result?: DrawResultItem): string => {
+  if (result?.type === "ego") return "ego";
+  if (result?.type === "identity" && result.isWalpurgis) return "walpurgis";
+  return result?.grade ?? "1";
 };
+
+/** 카드 테두리 그라디언트 */
+export const getCardGradient = (result?: DrawResultItem): string => {
+  const [a, b, c] = CARD_COLORS[getCardColorKey(result)] ?? CARD_COLORS["1"];
+  return `linear-gradient(135deg, ${a} 75%, ${b} 90%, ${c} 100%)`;
+};
+
+/** 우측 상단 장식 서클 색상 3단계 — 테두리와 동일 색상을 60/80/100% 지점에 배치 */
+export const getCardCircleColors = (
+  result?: DrawResultItem
+): [string, string, string] =>
+  CARD_COLORS[getCardColorKey(result)] ?? CARD_COLORS["1"];

@@ -10,6 +10,7 @@ export interface DrawResultItem {
   name: string;
   sinnerName: string;
   isWalpurgis?: boolean;
+  profileImage?: string;
 }
 
 /** 추출 실행 — type(추출 종류) + count(횟수) */
