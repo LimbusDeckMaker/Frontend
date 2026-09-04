@@ -9,6 +9,7 @@ export interface DrawResultItem {
   grade: string;
   name: string;
   sinnerName: string;
+  isWalpurgis?: boolean;
 }
 
 /** 추출 실행 — type(추출 종류) + count(횟수) */

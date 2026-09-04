@@ -5,11 +5,13 @@ import sinners from "@/constants/sinners.json";
 /** 추출 결과 타입/등급에 맞는 카드 이미지 경로 */
 export const getCardImagePath = (result?: DrawResultItem): string => {
   if (result?.type === "ego")
-    return `${EXTRACTION_ASSET_BASE}/card/identity_3.png`;
+    return `${EXTRACTION_ASSET_BASE}/card/ego.webp`;
   if (result?.type === "identity") {
-    return `${EXTRACTION_ASSET_BASE}/card/identity_${result.grade}.png`;
+    if (result.isWalpurgis)
+      return `${EXTRACTION_ASSET_BASE}/card/identity_walpurgis.webp`;
+    return `${EXTRACTION_ASSET_BASE}/card/identity_${result.grade}.webp`;
   }
-  return `${EXTRACTION_ASSET_BASE}/card/identity_1.png`;
+  return `${EXTRACTION_ASSET_BASE}/card/identity_1.webp`;
 };
 
 /** 노출할 API 추출 결과 이미지 (미도착 시 카드 이미지로 대체) */
@@ -44,7 +46,7 @@ const CARD_GRADIENTS: Record<string, string> = {
   "3": "linear-gradient(135deg, #8C6B1F 75%, #4C3410 90%, #D89818 100%)",
 };
 
-/** 카드 테두리 그라디언트 결정 — ego는 identity_3 자산을 공유하므로 grade 3과 동일 색상 */
+/** 카드 테두리 그라디언트 결정 — ego는 grade 3(골드)과 동일 색상 */
 export const getCardGradient = (result?: DrawResultItem): string => {
   if (result?.type === "ego") return CARD_GRADIENTS["3"];
   return CARD_GRADIENTS[result?.grade ?? "1"] ?? CARD_GRADIENTS["1"];
