@@ -34,6 +34,7 @@ export const LogCard = ({ item }: LogCardProps) => {
             className="select-none object-cover"
           />
         )}
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,transparent_75%,#170c0a_100%)]" />
       </div>
 
       <div className="relative min-w-0 flex-1 px-3 py-2">

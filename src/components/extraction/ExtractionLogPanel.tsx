@@ -26,7 +26,7 @@ export const ExtractionLogPanel = ({
 
   return (
     <div
-      className="absolute inset-0 z-20 overflow-y-auto bg-primary-500/80 p-4 md:inset-y-0 md:left-auto md:right-0 md:w-[45%] md:bg-transparent md:bg-[linear-gradient(to_left,rgba(0,0,0,1)_0%,rgba(0,0,0,1)_65%,rgba(0,0,0,0)_100%)] md:p-6"
+      className="scrollbar-primary absolute inset-0 z-20 overflow-y-auto bg-primary-500/80 p-4 md:inset-y-0 md:left-auto md:right-0 md:w-[45%] md:bg-transparent md:bg-[linear-gradient(to_left,rgba(0,0,0,1)_0%,rgba(0,0,0,1)_65%,rgba(0,0,0,0)_100%)] md:p-6"
       onClick={(e) => e.stopPropagation()}
     >
       <div className="ml-auto max-w-[320px]">
