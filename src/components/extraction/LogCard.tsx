@@ -54,7 +54,7 @@ export const LogCard = ({ item }: LogCardProps) => {
           {formatDrawnAt(item.drawnAt)}
         </span>
 
-        <span className="font-pretendard-bold relative z-10 block break-keep text-lg leading-[20px] text-amber-400 [text-shadow:1px_1px_0_rgba(0,0,0,1)]">
+        <span className="font-pretendard-bold relative z-10 mt-1 block break-keep text-lg leading-[20px] text-amber-400 [text-shadow:1px_1px_0_rgba(0,0,0,1)]">
           {item.name}
         </span>
       </div>

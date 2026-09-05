@@ -147,7 +147,7 @@ const ResultCard = ({
       >
         {/* 앞면 — ego는 노란 섀도(hover 시 색상만 진해짐), walpurgis/grade3은 hover 시에만 섀도, 입체감(rim light + drop shadow) */}
         <div
-          className={`relative overflow-hidden rounded-[4px] ring-1 ring-inset ring-white/15 [backface-visibility:hidden] drop-shadow-[0_10px_14px_rgba(0,0,0,0.55)] ${getHoverShadowClass(isEgo, isGrade3, isWalpurgis)}`}
+          className={`relative overflow-hidden rounded-[4px] ring-1 ring-inset ring-white/15 drop-shadow-[0_10px_14px_rgba(0,0,0,0.55)] [backface-visibility:hidden] ${getHoverShadowClass(isEgo, isGrade3, isWalpurgis)}`}
         >
           <Image
             src={imageSrc}
@@ -161,7 +161,7 @@ const ResultCard = ({
 
         {/* 뒷면 — API 추출 결과 이미지, 10px 그라디언트 테두리, 앞면과 동일한 섀도, 입체감(rim light + drop shadow) */}
         <div
-          className={`absolute inset-0 rounded-[4px] p-[5px] ring-1 ring-inset ring-white/15 [backface-visibility:hidden] [transform:rotateY(180deg)] drop-shadow-[0_10px_14px_rgba(0,0,0,0.55)] ${getHoverShadowClass(isEgo, isGrade3, isWalpurgis)}`}
+          className={`absolute inset-0 rounded-[4px] p-[5px] ring-1 ring-inset ring-white/15 drop-shadow-[0_10px_14px_rgba(0,0,0,0.55)] [backface-visibility:hidden] [transform:rotateY(180deg)] ${getHoverShadowClass(isEgo, isGrade3, isWalpurgis)}`}
           style={{
             background: gradient,
           }}
@@ -214,7 +214,7 @@ const ResultCard = ({
               <circle cx="25" cy="25" r="25" fill={`url(#${gradientId})`} />
             </svg>
             {sinnerImageSrc && (
-              <div className="absolute inset-[15%] overflow-hidden rounded-full opacity-85">
+              <div className="absolute inset-[15%] overflow-hidden rounded-full opacity-100">
                 <Image
                   src={sinnerImageSrc}
                   alt="죄인"
