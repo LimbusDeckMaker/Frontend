@@ -29,9 +29,9 @@ const MainCarousel = () => {
       ] as const)
     : ([
         {
-          imageUrl: "/assets/extraction/stage/FX_Tex_UI_Gacha_BGSpace_Up.png",
+          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Ishmael/Identities/Jeong_s_Office_Rep/10813_normal.webp`,
           spanText: "",
-          headingText: "단빵숲 추출 시뮬레이터 빵칭코 업데이트 🎰🎰🎰",
+          headingText: "단빵숲 추출 시뮬레이터 빵칭코 업데이트 🎰",
           realeasedText: "",
           linkPath: "/extraction",
           linkText: "빵칭코 바로가기",
