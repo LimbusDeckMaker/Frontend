@@ -29,13 +29,12 @@ const MainCarousel = () => {
       ] as const)
     : ([
         {
-          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Gregor/EGO/Move-in_Reg/21210_cg.webp`,
+          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Ishmael/Identities/Jeong_s_Office_Rep/10813_normal.webp`,
           spanText: "",
-          headingText:
-            "…하! 좋아, 제대로 뽑혔군! 협조하지 않는 견학생은…! 규칙 A62GBFE1을 집행한다!",
-          realeasedText: "입주 신고 그레고르 추가",
-          linkPath: "/ego/128",
-          linkText: "에고 정보 바로가기",
+          headingText: "단빵숲 추출 시뮬레이터 빵칭코 업데이트 🎰",
+          realeasedText: "",
+          linkPath: "/extraction",
+          linkText: "빵칭코 바로가기",
         },
       ] as const);
 
