@@ -29,12 +29,12 @@ const MainCarousel = () => {
       ] as const)
     : ([
         {
-          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Hong_Lu/Identities/Cinq_Assoc._East_Section_3/10616_gacksung.webp`,
+          imageUrl: "/assets/extraction/stage/FX_Tex_UI_Gacha_BGSpace_Up.png",
           spanText: "",
-          headingText: "[의뢰]의 초과 예약은 금지되어 있어서요~",
-          realeasedText: "동부 섕크 협회 3과 홍루 추가",
-          linkPath: "/identity/200",
-          linkText: "인격 정보 바로가기",
+          headingText: "단빵숲 추출 시뮬레이터 빵칭코 업데이트 🎰🎰🎰",
+          realeasedText: "",
+          linkPath: "/extraction",
+          linkText: "빵칭코 바로가기",
         },
       ] as const);
 

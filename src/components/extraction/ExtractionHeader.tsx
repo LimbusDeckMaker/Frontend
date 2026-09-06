@@ -4,8 +4,10 @@ import { Tooltip } from "@material-tailwind/react";
 import { Button } from "@/ui/button/Button";
 
 const EXTRACTION_SUBTEXTS = [
-  "※추출팩 클릭 시 추출창으로 이동합니다.",
-  "※우측 슬라이드 또는 좌우의 추출팩을 클릭하여 이동할 수 있습니다.",
+  "※화면 클릭 시 추출창으로 이동합니다.",
+  "※추출 시 효과음이 나오니 참고 바랍니다.",
+  // "※추출팩 클릭 시 추출창으로 이동합니다.",
+  // "※우측 슬라이드 또는 좌우의 추출팩을 클릭하여 이동할 수 있습니다.",
 ];
 
 interface ExtractionHeaderProps {
@@ -68,7 +70,7 @@ export const ExtractionHeader = ({
           {hasExtracted ? (
             <Tooltip
               offset={10}
-              className="relative bg-primary-500 text-primary-100 text-xs after:absolute after:left-1/2 after:top-full after:-translate-x-1/2 after:border-8 after:border-transparent after:border-t-primary-500 after:content-['']"
+              className="relative bg-primary-500 text-xs text-primary-100 after:absolute after:left-1/2 after:top-full after:-translate-x-1/2 after:border-8 after:border-transparent after:border-t-primary-500 after:content-['']"
               content={<span>추출 홈으로 이동 시 로그가 초기화 됩니다!</span>}
             >
               <Button
@@ -76,7 +78,7 @@ export const ExtractionHeader = ({
                 radius="5"
                 onClick={onHome}
                 disabled={isPlaying}
-                className="bg-primary-500 px-[13px] font-pretendard-regular text-lg text-primary-200 active:bg-primary-500 active:text-primary-200"
+                className="font-pretendard-regular bg-primary-500 px-[13px] text-lg text-primary-200 active:bg-primary-500 active:text-primary-200"
               >
                 HOME
               </Button>
