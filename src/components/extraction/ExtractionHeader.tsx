@@ -89,6 +89,7 @@ export const ExtractionHeader = ({
               radius="5"
               colorVariation="default"
               onClick={onToggleProbability}
+              disabled={isPlaying}
               className="font-pretendard-regular px-[13px] text-lg"
             >
               확률표

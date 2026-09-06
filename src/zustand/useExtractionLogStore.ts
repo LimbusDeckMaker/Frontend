@@ -18,6 +18,8 @@ interface ExtractionLogState {
   crossedCeiling: boolean;
   /** 추출 결과 반영 — 로그 대상만 필터링해 누적, 카운터는 전체 결과 수만큼 증가 */
   addDrawResults: (results: DrawResultItem[]) => void;
+  /** 로그·카운터 초기화 — HOME 이동 시 호출 */
+  resetLog: () => void;
 }
 
 const isLogTarget = (item: DrawResultItem) =>
@@ -43,4 +45,5 @@ export const useExtractionLogStore = create<ExtractionLogState>((set) => ({
           Math.floor(state.drawCount / DRAW_COUNT_CEILING),
       };
     }),
+  resetLog: () => set({ logItems: [], drawCount: 0, crossedCeiling: false }),
 }));
