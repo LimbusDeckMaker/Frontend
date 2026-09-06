@@ -23,7 +23,7 @@ export const LogCard = ({ item }: LogCardProps) => {
   const sinnerImageSrc = getSinnerImagePath(item);
 
   return (
-    <div className="relative flex h-[64px] overflow-hidden rounded-[5px] border border-primary-200 bg-primary-500 md:h-[90px]">
+    <div className="relative flex h-[64px] overflow-hidden rounded-[5px] bg-primary-500 md:h-[90px]">
       <div className="relative aspect-square h-full shrink-0 bg-black">
         {item.profileImage && (
           <Image
@@ -39,7 +39,7 @@ export const LogCard = ({ item }: LogCardProps) => {
 
       <div className="relative min-w-0 flex-1 px-3 py-2">
         {sinnerImageSrc && (
-          <div className="pointer-events-none absolute right-1 top-1 z-0 h-12 w-12 opacity-25">
+          <div className="pointer-events-none absolute right-1 top-1/2 z-0 h-14 w-14 -translate-y-1/2 opacity-25">
             <Image
               src={sinnerImageSrc}
               alt=""
@@ -50,7 +50,7 @@ export const LogCard = ({ item }: LogCardProps) => {
           </div>
         )}
 
-        <span className="font-pretendard-bold pointer-events-none absolute bottom-1.5 z-0 text-lg text-primary-400">
+        <span className="font-pretendard-bold pointer-events-none absolute bottom-1.5 z-0 text-lg text-primary-400 [text-shadow:1px_1px_0_rgba(0,0,0,1)]">
           {formatDrawnAt(item.drawnAt)}
         </span>
 
@@ -60,7 +60,7 @@ export const LogCard = ({ item }: LogCardProps) => {
       </div>
 
       {gradeBadgeSrc && (
-        <div className="absolute left-2 top-2 z-10 h-[20px] md:h-[26px]">
+        <div className="absolute left-0.5 top-0.5 z-10 h-[20px] md:h-[26px]">
           <Image
             src={gradeBadgeSrc}
             alt="등급"

@@ -113,9 +113,9 @@ export const ExtractionStage = ({
           <button
             type="button"
             onClick={handleActionButtonClick}
-            className="absolute right-4 top-4 z-30 text-lg text-primary-100"
+            className="text-pretendard-regular absolute right-4 top-4 z-30 text-lg text-primary-200"
           >
-            {isAllFlipped ? "LOG" : "SKIP"}
+            {isAllFlipped ? "log" : "SKIP"}
           </button>
         </>
       )}

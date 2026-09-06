@@ -30,7 +30,7 @@ export const ExtractionLogPanel = ({
       onClick={(e) => e.stopPropagation()}
     >
       <div className="ml-auto max-w-[320px]">
-        <p className="font-pretendard-bold mb-4 text-lg text-amber-400 md:text-2xl">
+        <p className="font-pretendard-bold mb-4 text-lg text-primary-200 md:text-2xl">
           {drawCount}/{DRAW_COUNT_CEILING}
         </p>
 
