@@ -1,5 +1,6 @@
 "use client";
 
+import { Tooltip } from "@material-tailwind/react";
 import { Button } from "@/ui/button/Button";
 
 const EXTRACTION_SUBTEXTS = [
@@ -14,6 +15,8 @@ interface ExtractionHeaderProps {
   onExtract: (count: number) => void;
   /** HOME 버튼 클릭 시 실행 — 추출전 화면으로 이동 */
   onHome: () => void;
+  /** 확률표 버튼 클릭 시 실행 — 추출전 화면에서 확률표 오버레이 토글 */
+  onToggleProbability: () => void;
   /** 모션 재생 중 여부 — true면 추출/HOME 버튼 비활성화 */
   isPlaying: boolean;
 }
@@ -23,6 +26,7 @@ export const ExtractionHeader = ({
   hasExtracted,
   onExtract,
   onHome,
+  onToggleProbability,
   isPlaying,
 }: ExtractionHeaderProps) => {
   return (
@@ -61,15 +65,33 @@ export const ExtractionHeader = ({
               </Button>
             </>
           )}
-          <Button
-            size="mb-tiny"
-            radius="5"
-            onClick={onHome}
-            disabled={isPlaying}
-            className="bg-primary-500 px-[13px] font-pretendard-regular text-lg text-primary-200 active:bg-primary-500 active:text-primary-200"
-          >
-            HOME
-          </Button>
+          {hasExtracted ? (
+            <Tooltip
+              offset={10}
+              className="relative bg-primary-500 text-primary-100 text-xs after:absolute after:left-1/2 after:top-full after:-translate-x-1/2 after:border-8 after:border-transparent after:border-t-primary-500 after:content-['']"
+              content={<span>추출 홈으로 이동 시 로그가 초기화 됩니다!</span>}
+            >
+              <Button
+                size="mb-tiny"
+                radius="5"
+                onClick={onHome}
+                disabled={isPlaying}
+                className="bg-primary-500 px-[13px] font-pretendard-regular text-lg text-primary-200 active:bg-primary-500 active:text-primary-200"
+              >
+                HOME
+              </Button>
+            </Tooltip>
+          ) : (
+            <Button
+              size="mb-tiny"
+              radius="5"
+              colorVariation="default"
+              onClick={onToggleProbability}
+              className="font-pretendard-regular px-[13px] text-lg"
+            >
+              확률표
+            </Button>
+          )}
         </div>
       </div>
     </div>

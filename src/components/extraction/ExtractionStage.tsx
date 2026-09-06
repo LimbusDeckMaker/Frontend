@@ -11,6 +11,7 @@ import type { ExtractionSequence } from "@/hooks/useExtractionSequence";
 import { useExtractionLogStore } from "@/zustand/useExtractionLogStore";
 import { ExtractionBackground } from "./ExtractionBackground";
 import { ExtractionLogPanel } from "./ExtractionLogPanel";
+import { ExtractionProbabilityOverlay } from "./ExtractionProbabilityOverlay";
 import { ExtractionTeeth } from "./ExtractionTeeth";
 import { ResultCards } from "./ResultCards";
 
@@ -20,6 +21,10 @@ interface ExtractionStageProps {
   results: DrawResultItem[];
   /** 추출전 화면(스테이지) 클릭 시 실행 */
   onStageClick: () => void;
+  /** 확률표 오버레이 노출 여부 */
+  isProbabilityOpen: boolean;
+  /** 확률표 오버레이 닫기 */
+  onCloseProbability: () => void;
 }
 
 export const ExtractionStage = ({
@@ -27,6 +32,8 @@ export const ExtractionStage = ({
   count,
   results,
   onStageClick,
+  isProbabilityOpen,
+  onCloseProbability,
 }: ExtractionStageProps) => {
   const {
     flipCard,
@@ -121,6 +128,10 @@ export const ExtractionStage = ({
       )}
 
       <ExtractionTeeth upControls={upControls} downControls={downControls} />
+
+      {!hasExtracted && isProbabilityOpen && (
+        <ExtractionProbabilityOverlay onClose={onCloseProbability} />
+      )}
 
       <motion.div
         className="pointer-events-none absolute inset-0 z-[25] bg-white"

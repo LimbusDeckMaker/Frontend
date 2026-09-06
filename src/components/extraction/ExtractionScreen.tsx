@@ -15,6 +15,7 @@ export const ExtractionScreen = () => {
   const addDrawResults = useExtractionLogStore((state) => state.addDrawResults);
   const [count, setCount] = useState(10);
   const [results, setResults] = useState<DrawResultItem[]>([]);
+  const [isProbabilityOpen, setIsProbabilityOpen] = useState(false);
 
   const { mutate: draw } = useMutation({
     mutationFn: (drawCount: number) => drawExtraction("normal", drawCount),
@@ -42,6 +43,7 @@ export const ExtractionScreen = () => {
         hasExtracted={sequence.hasExtracted}
         onExtract={handleExtract}
         onHome={sequence.resetToIdle}
+        onToggleProbability={() => setIsProbabilityOpen((prev) => !prev)}
         isPlaying={sequence.isPlaying}
       />
       <ExtractionStage
@@ -49,6 +51,8 @@ export const ExtractionScreen = () => {
         count={count}
         results={results}
         onStageClick={() => handleExtract(10)}
+        isProbabilityOpen={isProbabilityOpen}
+        onCloseProbability={() => setIsProbabilityOpen(false)}
       />
     </>
   );
