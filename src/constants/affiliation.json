@@ -210,5 +210,17 @@
   {
     "value": "LCD",
     "label": "LCD"
+  },
+  {
+    "value": "시지프",
+    "label": "시지프"
+  },
+  {
+    "value": "르루주",
+    "label": "르루주"
+  },
+  {
+    "value": "르누아르",
+    "label": "르누아르"
   }
 ]
