@@ -29,12 +29,22 @@ const MainCarousel = () => {
       ] as const)
     : ([
         {
-          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Ishmael/Identities/Jeong_s_Office_Rep/10813_normal.webp`,
+          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Ishmael/Identities/Haute%20Couture%20Boutique%20du%20Rouge/10816_gacksung.webp`,
           spanText: "",
-          headingText: "단빵숲 추출 시뮬레이터 빵칭코 업데이트 🎰",
-          realeasedText: "",
-          linkPath: "/extraction",
-          linkText: "빵칭코 바로가기",
+          headingText:
+            "갈망하라! 섭취하라! 르누아르가 낭비해온 황금가죽을 모두 뜯어내, 남김없이!",
+          realeasedText: "오트쿠튀르::르루주 부티크 이스마엘 추가",
+          linkPath: "/identity/201",
+          linkText: "인격 정보 바로가기",
+        },
+        {
+          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Ryoshu/Identities/Haute%20Couture%20Le%20Noir%20Footwear%20Hall/10416_gacksung.webp`,
+          spanText: "",
+          headingText:
+            "오직 한 다리로 몸을 지탱해본 적 있나? 이 고귀한 걸음을 이해하지 못했다면, 추락은 당연한 운명이지.",
+          realeasedText: "오트쿠튀르::르누아르 신발관 료슈 추가",
+          linkPath: "/identity/202",
+          linkText: "인격 정보 바로가기",
         },
       ] as const);
 
