@@ -99,13 +99,21 @@ for i, p in enumerate(files, 1):
                     if hit: passive_static = hit[0]
                 except: pass
     # images via container paths
+    # 스킬/패시브 아이콘(파일명이 숫자 전용, 예: 1081601.png, 1081605_4.png)은 png 그대로 저장
+    # (getSkillImagePath.ts가 .png 고정 조회). 그 외 초상화류(_normal/_gacksung 등)는 webp로 저장
+    # (identityCdnImage.ts가 CDN에서 .webp 고정 조회).
     try:
         for path, obj in env.container.items():
             low = path.lower()
             if ID in low and low.endswith(".png"):
                 try:
-                    webp_name = os.path.splitext(os.path.basename(path))[0] + ".webp"
-                    obj.read().image.save(os.path.join(OUT, webp_name))
+                    base = os.path.basename(path)
+                    stem = os.path.splitext(base)[0]
+                    if re.fullmatch(r"\d+(_\d+)?", stem):
+                        out_name = base
+                    else:
+                        out_name = stem + ".webp"
+                    obj.read().image.save(os.path.join(OUT, out_name))
                     img_saved += 1
                 except: pass
     except: pass
