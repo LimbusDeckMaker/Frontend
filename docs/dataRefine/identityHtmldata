@@ -1,214 +1,134 @@
-====# 오트쿠튀르::르누아르 신발관 #==== [include(틀:Limbus
-Company/인격/추가스킬, 수감자=료슈, 인격=오트쿠튀르::르누아르 신발관,
-획득대사=지면에 닿는 발의 개수는 곧 신발관에서 내려오는 은총의 상징.<br />원레그인
-내가\, 아라모드(à la mode) 따위에 휘둘리는 고결하지 못한 고객을 응대할 이유가
-있나?, 동기화대사=오직 한 다리로 몸을 지탱해본 적 있나? 이 고귀한 걸음을
-이해하지 못했다면\, 추락은 당연한 운명이지., 체력=282, 속도=3 - 7,
-방어력=67(+2), 참격=내성, 관통=보통, 타격=취약, 등급=3성, 시즌=8,
-출시시기=2026.09.17, 티켓인사말="[르누아르]의 미학은 절제에서 시작된다.",
-획득방법=추출 (시즌 8 이후) / 자아 파편 400 교환 (시즌 8 (2026.09.24 이후)\,
-시즌 10 이후), 특성키워드=시지프\, 르누와르, 첫번째흐트러짐=60,
-두번째흐트러짐=30, 스킬1이름=불결하군, 스킬1코인=2, 스킬1공격레벨=67(+2),
-스킬1공격유형=타격, 스킬1죄악속성=질투, 스킬1스킬위력=3, 스킬1코인위력=+4,
-스킬1코인효과=<span style="color: LightGreen">[전투 시작시]</span> 자신의
-<span style="color: yellow">보존</span> 위력이 3\,
-<span style="color: yellow">보존</span> 횟수가 12 이상이면\,
-<span style="color: yellow">보존</span> 횟수를 6 소모하여 최대 체력의 5%만큼
-보호막 얻음 (턴당 2회) <br /><span style="color: SkyBlue">[사용시]</span> 자신의
-<span style="color: yellow">보존</span> 횟수가 12 미만이면\, 자신의
-<span style="color: yellow">보존</span> 횟수 2 증가 <br /><span
-  style="color: SkyBlue"
-  >[사용시]</span
->
-<span style="color: yellow">르누아르 개버딘 원단 코트</span>가 50 이상이면\, 합
-위력 +1\, 피해량 +30% <br /><span style="color: SkyBlue">[사용시]</span>
-<span style="color: yellow">아르뮈르 에비이예</span> 최대 15 소모 <br />- 최종
-위력 +1 <br />- 피해량 +(소모한
-<span style="color: yellow">아르뮈르 에비이예</span> × 3)% (최대 45%),
-스킬1코인1효과=<span style="color: LightGreen">[적중시]</span>
-<span style="color: Red">진동</span> 2 부여, 스킬1코인2효과=<span
-  style="color: LightGreen"
-  >[적중시]</span
->
-자신의 <span style="color: yellow">보존</span> 횟수 5 증가, 스킬2이름=와서
-시착해봐라, 스킬2코인=3, 스킬2공격레벨=67(+2), 스킬2공격유형=타격,
-스킬2죄악속성=오만, 스킬2스킬위력=4, 스킬2코인위력=+4, 스킬2코인효과=<span
-  style="color: SkyBlue"
-  >[사용시]</span
->
-<br />- 자신의 <span style="color: yellow">보존</span> 횟수가 12 이상이면\, 6
-소모하여 최종 위력 +1\, 피해량 +20% <br />- 자신의
-<span style="color: yellow">보존</span> 횟수 4 증가 <br /><span
-  style="color: SkyBlue"
-  >[사용시]</span
->
-<span style="color: yellow">르누아르 개버딘 원단 코트</span>가 50 이상이면\,
-피해량 +15% <br /><span style="color: SkyBlue">[사용시]</span>
-<span style="color: yellow">아르뮈르 에비이예</span> 최대 20 소모 <br />- 최종
-위력 +1 <br />- 피해량 +(소모한
-<span style="color: yellow">아르뮈르 에비이예</span>)% (최대 20%),
-스킬2코인1효과=<span style="color: LightGreen">[적중시]</span> (자신의
-<span style="color: yellow">보존</span> 위력 + 3)만큼 자신의
-<span style="color: yellow">보존</span> 횟수 증가 (최대 6), 스킬2코인2효과=<span
-  style="color: LightGreen"
-  >[적중시]</span
->
-<span style="color: Red">진동</span> 2 부여\,
-<span style="color: Red">진동</span> 횟수 2 증가, 스킬2코인3효과=<span
-  style="color: LightGreen"
-  >[적중시]</span
->
-자신의 <span style="color: yellow">보존</span> 위력이 3 이상이면\,
-<span style="color: Red">진동 폭발</span>. 대상의
-<span style="color: Red">진동</span> 횟수 1 감소, 스킬3이름=트리플 스탬피드
-스티칭, 스킬3코인=3, 스킬3공격레벨=68(+3), 스킬3공격유형=타격,
-스킬3죄악속성=나태, 스킬3스킬위력=5, 스킬3코인위력=+4, 스킬3코인효과=<span
-  style="color: LightGreen"
-  >[전투 시작시]</span
->
-<span style="color: yellow">르누아르 개버딘 원단 코트</span> 20 얻음(턴당 1회)
-<br /><span style="color: SkyBlue">[사용시]</span> <br />- 자신의
-<span style="color: yellow">보존</span> 횟수가 10 이상이면\, 최대 20까지
-소모하여 피해량 +(소모한 <span style="color: yellow">보존</span> 횟수)% (최대
-20%) <br />- 자신의 <span style="color: yellow">보존</span> 횟수 5 증가
-<br /><span style="color: SkyBlue">[사용시]</span>
-<span style="color: yellow">르누아르 개버딘 원단 코트</span> 30당\, 합 위력 +1\,
-피해량 +20% (각각 최대 3\, 60%), 스킬3코인1효과=<span style="color: LightGreen"
-  >[적중시]</span
->
-자신의 <span style="color: yellow">보존</span> 횟수 5 증가, 스킬3코인2효과=<span
-  style="color: LightGreen"
-  >[적중시]</span
->
-<span style="color: Red">진동</span> 3 부여\,
-<span style="color: Red">진동</span> 횟수 3 증가, 스킬3코인3효과=피해량 +(<span
-  style="color: yellow"
-  >르누아르 개버딘 원단 코트</span
->
-수치)% (최대 100%) <br /><span style="color: LightGreen">[적중시]</span>
-<span style="color: Red">진동 폭발</span>. 대상의
-<span style="color: Red">진동</span> 횟수 1 감소 <br /><span
-  style="color: LightGreen"
-  >[적중시]</span
->
-자신의 <span style="color: yellow">보존</span> 위력이 3 이상이면\,
-<span style="color: Red">진동 폭발</span> 2. 대상의
-<span style="color: Red">진동</span> 횟수 2 감소, 스킬3추가1이름=원 킥 - 쿠튀르
-멀티플, 스킬3추가1순서=1, 스킬3추가1코인=4, 스킬3추가1공격레벨=68(+3),
-스킬3추가1공격유형=타격, 스킬3추가1죄악속성=나태, 스킬3추가1스킬수량=패시브
-참조, 스킬3추가1스킬위력=4, 스킬3추가1코인위력=+4, 스킬3추가1코인효과=<span
-  style="color: SkyBlue"
-  >[사용시]</span
->
-<br />- 자신의 <span style="color: yellow">보존</span> 횟수를 최대 20까지
-소모하여 피해량 +(소모한 <span style="color: yellow">보존</span> 횟수)% (최대
-20%) <br />- 자신의 <span style="color: yellow">보존</span> 횟수 5 증가
-<br /><span style="color: SkyBlue">[사용시]</span>
-<span style="color: yellow">아르뮈르 에비이예</span> 최대 60 소모 <br />- 소모한
-<span style="color: yellow">아르뮈르 에비이예</span> 30당\, 최종 위력 +1 (최대
-2) <br />- 피해량 +(소모한
-<span style="color: yellow">아르뮈르 에비이예</span>/3)% (최대 20%),
-스킬3추가1코인1효과=<span style="color: LightGreen">[적중시]</span> 자신의
-<span style="color: yellow">보존</span> 횟수 5 증가, 스킬3추가1코인2효과=<span
-  style="color: LightGreen"
-  >[적중시]</span
->
-<span style="color: Red">진동</span> 3 부여\,
-<span style="color: Red">진동</span> 횟수 3 증가 <br /><span
-  style="color: LightGreen"
-  >[적중시]</span
->
-자신의 <span style="color: yellow">보존</span> 위력이 3 이상이면\,
-<span style="color: Red">진동 폭발</span>. 대상의
-<span style="color: Red">진동</span> 횟수 1 감소, 스킬3추가1코인3효과=<span
-  style="color: LightGreen"
-  >[적중시]</span
->
-자신의 <span style="color: yellow">보존</span> 위력이 2 이상이면\,
-<span style="color: Red">진동 폭발</span>. 대상의
-<span style="color: Red">진동</span> 횟수 1 감소 <br /><span
-  style="color: LightGreen"
-  >[적중시]</span
->
-이 코인 최종 피해량의 10%만큼 관통 피해, 스킬3추가1코인4효과=<span
-  style="color: LightGreen"
-  >[적중시]</span
->
-<span style="color: Red">진동 폭발</span>. 대상의
-<span style="color: Red">진동</span> 횟수 1 감소 <br /><span
-  style="color: LightGreen"
-  >[적중시]</span
->
-이 코인 최종 피해량의 15%만큼 관통 피해, 수비스킬이름=고객 자식! 상품에 주름이
-잡히고 있지 않나!, 수비스킬코인=2, 수비스킬파괴불가코인=2,
-수비스킬방어레벨=67(+2), 수비스킬유형=반격, 수비스킬죄악속성=나태,
-수비스킬반격유형=타격, 수비스킬스킬위력=5, 수비스킬코인위력=+4,
-수비스킬공격가중치=1, 수비스킬코인효과=<span style="color: #f1670e"
-  >[합 가능 반격]</span
->
-<br /><span style="color: LightGreen">[전투 시작시]</span> <br />- 자신의
-<span style="color: yellow">르누아르 개버딘 원단 코트</span>가 60 이상이면\,
-해당 효과가 다음 턴에 <span style="color: yellow">아르뮈르 에비이예</span>로
-변경됨 <br />- 자신의 <span style="color: yellow">아르뮈르 에비이예</span>가 60
-미만이면\, 해당 효과가 다음 턴에
-<span style="color: yellow">르누아르 개버딘 원단 코트</span>로 변경됨
-<br /><span style="color: LightGreen">[사용전]</span> 자신의
-<span style="color: yellow">아르뮈르 에비이예</span>가 60 이상이면\, '원 킥 -
-쿠튀르 멀티플'로 발동됨 (턴당 1회) <br />- 이 효과가 발동했으면\, 공격 종료시
-<span style="color: yellow">아르뮈르 에비이예</span> 전부 소모 <br /><span
-  style="color: SkyBlue"
-  >[사용시]</span
->
-자신의 <span style="color: yellow">보존</span> 위력이 3/5 이상이면\, 코인 위력
-+1/+2 <br /><span style="color: SkyBlue">[사용시]</span> 자신의
-<span style="color: yellow">보존</span> 횟수 2 증가 (턴당 2회),
-수비스킬코인2효과=<span style="color: brown">파괴 불가 코인</span> <br /><span
-  style="color: LightGreen"
-  >[적중시]</span
->
-<span style="color: Red">진동</span> 2 부여 (턴당 2회), 패시브스킬이름=되먹임,
-패시브나태=1, 패시브오만=1, 패시브질투=2, 패시브조건=보유, 패시브설명=적에게
-<span style="color: Red">진동 폭발</span> 시\,
-<span style="color: Red">진동 폭발</span>의 흐트러짐 피해량 +15% <br />자신의
-<span style="color: yellow">보존</span> 횟수가 12 이상이면\, 대신
-<span style="color: Red">진동 폭발</span> 시 자신의
-<span style="color: yellow">보존</span> 횟수를 1 소모하여
-<span style="color: Red">진동 폭발</span>의 흐트러짐 피해량 +30% (대상별로 적용)
-<br /><br />자신에게 보호막이 있을 때 피격 시\, 대상 적에게
-<span style="color: Red">진동</span> 위력 2 부여 <br /><br /><i
-  ><span style="color: #b47f53"
-    >르누아르는 강한 진동으로 상대를 흔들리게 함으로써\, 상대의 가치를 붕괴시킬
-    수 있다고 믿는다. 이는 격렬하게 진동할수록 매 순간 변화를 겪는다고 생각하기
-    때문으로\, 르누아르의 전투 기술들은 이러한 방향성 위에서 구성되었다.<br /><br />그리고
-    이들은 기억하지도\, 경험하지도 못했겠지만\, 시지프 백화점 밖에도 같은 원리로
-    작동하고\, 발전한 전투 기술들이 존재한다.</span
-  ></i
->, 추가패시브1스킬이름=르누아르 개버딘 원단, 추가패시브1설명=전장에 등장 시\,
-<span style="color: yellow">르누아르 개버딘 원단 코트</span> 25 얻음
-<br /><br />턴 시작 시\, <br />- 자신의 최대 체력의 (<span style="color: yellow"
-  >르누아르 개버딘 원단 코트</span
->
-+ <span style="color: yellow">아르뮈르 에비이예</span>)/5%만큼 보호막 얻음
-<br />- <span style="color: yellow">아르뮈르 에비이예</span>가 있으면\, '트리플
-스탬피드 스티칭'이 '원 킥 - 쿠튀르 멀티플'로 적용됨, 추가패시브2스킬이름=보존,
-추가패시브2설명=전투 중 누적으로 자신의
-<span style="color: yellow">보존</span> 횟수를 10 소모할 때마다
-<span style="color: yellow">보존</span> 위력 1 얻음 <br /><br />턴 종료 시
-자신의 <span style="color: yellow">보존</span> 위력이 3 미만이면\,
-<span style="color: yellow">보존</span> 횟수를 전부 소모하여 (소모한 수치 ×
-5)만큼 다음 턴에 보호막을 얻음 <br /><br />자신의
-<span style="color: yellow">보존</span> 위력이 3 이상이면\,
-<span style="color: yellow">보존</span> 횟수가 12 미만일 때 자신의 기본 스킬로
-획득하는 <span style="color: yellow">보존</span> 횟수 획득량 +1 <br /><br />기본
-공격 스킬 사용 시\, <br />- 대상의 <span style="color: Red">진동</span> 위력이 6
-이상이면\, 코인 위력 +1 <br />- 자신의
-<span style="color: yellow">보존</span> 위력이 3 이상이면\, 코인 위력 +1 <br />-
-피해량 +(자신의 <span style="color: yellow">보존</span> 위력 × 2)% (최대 10%)
-<br />
-'트리플 스탬피드 스티칭'\, '원 킥 - 쿠튀르 멀티플'이면\, 대신 피해량 +(자신의
-<span style="color: yellow">보존</span> 위력 × 4)% (최대 20%),
-서포트패시브스킬이름=르누아르의 미덕과 가치, 서포트패시브나태=6,
-서포트패시브조건=보유, 서포트패시브설명=<span style="color: yellow">충전</span
->\, 특수 <span style="color: yellow">충전</span>을 보유한 아군 중 편성 순서가
-가장 빠른 아군이 기본 스킬을 사용하여
-<span style="color: Red">진동 폭발</span>로 입히는 흐트러짐 피해량 +12.5%, )]
+====# 오트쿠튀르::수선실 #====
+[include(틀:Limbus Company/인격/추가스킬,
+수감자=로쟈,
+인격=오트쿠튀르::수선실,
+획득대사=어깨선이 조금 처졌고\, 소매는 한 뼘쯤 짧아. 옷깃에 튀어나온 올은 자르는 편이 깔끔할 테고.
+후후\, 손볼 데가 참 많은 고객님이네. 어디부터 고쳐줄까?,
+동기화대사=나는 무엇이든 지어. 찢어진 것도\, 타버린 것도\, 아직 태어나지 않은 것도\, 이제 곧 잠에 들 것까지도.,
+
+체력=269, 속도=4 - 7, 방어력=68(+3),
+참격=내성, 관통=취약, 타격=보통,
+
+등급=3성, 시즌=8, 출시시기=2026.09.24,
+특성키워드=시지프,
+티켓인사말=,
+획득방법=추출 (시즌 8 이후) / 자아 파편 400 교환 (시즌 8 (2026.10.01 이후)\, 시즌 10 이후),
+
+첫번째흐트러짐=,
+
+스킬1이름=르투슈(Retouche),
+스킬1코인=1,
+스킬1공격레벨=63(-2),
+스킬1공격유형=참격,
+스킬1죄악속성=오만,
+스킬1스킬위력=6,
+스킬1코인위력=+6,
+스킬1코인효과=<span style="color: Red">[합 불가능]</span>
+<br><span style="color: LightGreen">[대상 변경 불가]</span>
+<br><span style="color: brown">양극성</span>
+<br><span style="color: LightGreen">[공격 종료시]</span> 대상이 아군이면\, <span style="color:yellow">충전</span> 횟수 4\, <span style="color:yellow">공격 레벨 증가</span> 1 부여
+<br><span style="color: LightGreen">[공격 종료시]</span> 대상이 아군이면\, 아래 효과 발동(턴당 2회)
+<br>-자신의 최대 체력의 10%만큼 보호막 부여(최소 1)
+<br>-<span style="color:yellow">두 가위</span> 1 부여
+<br>-대상이 <span style="color: brown">충전 인격</span>이면\, <span style="color:yellow">공격 위력 증가</span> 2 부여,
+
+스킬1추가1이름=패턴 따기,
+스킬1추가1순서=1,
+스킬1추가1코인=1,
+스킬1추가1공격레벨=66(+1),
+스킬1추가1공격유형=참격,
+스킬1추가1죄악속성=나태,
+스킬1추가1스킬수량=패시브 참조,
+스킬1추가1스킬위력=6,
+스킬1추가1코인위력=+3,
+스킬1추가1코인효과=<span style="color:red">[합 불가능]</span>
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:yellow">표류 관성</span> 횟수 3 증가,
+스킬1추가1코인1효과=<span style="color: LightGreen">[적중시]</span> 자신의 <span style="color:yellow">표류 관성</span> 위력이 3 이상이면\, 이 코인 재사용(스킬당 1회)
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">진동</span> 횟수 1 증가
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">마름질 표식</span> 1 부여,
+
+스킬2이름=고정 그리고 패턴 따라 재단,
+스킬2코인=3,
+스킬2공격레벨=67(+2),
+스킬2공격유형=참격,
+스킬2죄악속성=질투,
+스킬2스킬위력=4,
+스킬2코인위력=+4,
+스킬2코인효과=<span style="color: LightGreen">[전투 시작시]</span> 자신과 자신을 제외한 편성 순서가 가장 빠른 아군 (<span style="color: brown">충전 인격</span> 우선) 1명\, 현재 체력 비율이 가장 낮은 아군에게 <span style="color:yellow">공격 레벨 증가</span> 2\, 자신의 최대 체력의 5%만큼 보호막 부여(최소 1\, 턴당 1회)
+<br>-<span style="color: brown">충전 인격</span>이면 <span style="color:yellow">공격 레벨 증가</span> 1\, 자신의 최대 체력의 5%만큼 보호막 추가 부여
+<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color: Red">진동</span> 위력 6당 코인 위력 +1 (최대 2)
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:yellow">표류 관성</span> 횟수를 5 소모하여\, 최종 위력 +2,
+스킬2코인1효과=<span style="color: LightGreen">[적중시]</span> 자신의 <span style="color:yellow">표류 관성</span> 횟수 6 증가,
+스킬2코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">진동</span> 횟수 2 증가,
+스킬2코인3효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">진동 폭발</span>. 대상의 <span style="color: Red">진동</span> 횟수 1 감소
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">나태 내성 약화</span>1 부여,
+
+스킬2추가1이름=오려내기,
+스킬2추가1순서=2,
+스킬2추가1코인=2,
+스킬2추가2공격레벨=68(+3),
+스킬2추가1공격유형=참격,
+스킬2추가1죄악속성=나태,
+스킬2추가1스킬수량=패시브 참조,
+스킬2추가1스킬위력=7,
+스킬2추가1코인위력=+4,
+스킬2추가1코인효과=<span style="color:red">[합 불가능]</span>
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:yellow">표류 관성</span> 위력 3당 최종 위력 +1 (최대 2)
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:yellow">표류 관성</span> 횟수 5 증가
+<br><span style="color: LightGreen">[공격 종료시]</span> 대상의 <span style="color: Red">마름질 표식</span> 2 소모
+<br><span style="color: LightGreen">[공격 종료시]</span> <span style="color:yellow">꽃가위</span> 1 얻음,
+스킬2추가1코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">진동</span> 3 부여,
+스킬2추가1코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">진동 폭발</span>. 대상의 <span style="color: Red">진동</span> 횟수 1 감소,
+
+스킬3이름=쿠페 당 르 비에,
+스킬3코인=3,
+스킬3공격레벨=68(+3),
+스킬3공격유형=참격,
+스킬3죄악속성=나태,
+스킬3스킬위력=5,
+스킬3코인위력=+4,
+스킬3코인효과=자신의 <span style="color:yellow">꽃가위</span> 1당 피해량 +30%
+<br><span style="color: LightGreen">[전투 시작시]</span> 자신과 자신을 제외한 편성 순서가 가장 빠른 아군 (<span style="color: brown">충전 인격</span> 우선) 1명\, 현재 체력 비율이 가장 낮은 아군 1명에게 <span style="color:yellow">두 가위</span>를 부여하고\, 자신의 최대 체력의 10%만큼 보호막을 부여(최소 1\, 턴당 1회)
+<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color: Red">진동</span> 위력 6당 코인 위력 +1 (최대 2)
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:yellow">표류 관성</span> 위력 3당 최종 위력 +1 (최대 2)
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:yellow">표류 관성</span> 횟수를 5 소모하여\, 최종 위력 +2
+<br><span style="color: LightGreen">[공격 종료시]</span> 자신의 <span style="color:yellow">표류 관성</span> 횟수 5 증가,
+스킬3코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">진동</span> 횟수 3 증가
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">마름질 표식</span> 1 부여,
+스킬3코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">진동</span> 3 부여,
+스킬3코인3효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">마름질 표식</span> 1 부여
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">진동 폭발</span>. 대상의 <span style="color: Red">진동</span> 횟수 1 감소
+<br><span style="color: LightGreen">[적중시]</span> 자신의 <span style="color:yellow">표류 관성</span> 횟수가 5 이상이면\, <span style="color:yellow">표류 관성</span> 횟수를 5 소모하여 <span style="color: Red">진동 폭발</span>. 대상의 <span style="color: Red">진동</span> 횟수 1 감소,
+
+수비스킬이름=트리밍,
+수비스킬코인=1,
+수비스킬방어레벨=68(+3),
+수비스킬죄악속성=나태,
+수비스킬유형=강화 반격,
+수비스킬반격유형=참격,
+수비스킬스킬위력=7,
+수비스킬코인위력=+4,
+수비스킬코인효과=<span style="color:#F1670E">[합 가능 반격]</span>
+<br><span style="color: LightGreen">[전투 시작시]</span> 자신의 <span style="color:yellow">표류 관성</span> 횟수 5 증가(턴당 2회)
+<br><span style="color: LightGreen">[전투 시작시]</span> 자신과 자신을 제외한 현재 체력 비율이 가장 낮은 아군 2명에게 자신의 최대 체력의 10%만큼 보호막을 부여(최소 1\, 턴당 1회)
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:yellow">표류 관성</span> 횟수 5당 합 위력 +1(최대 4),
+수비스킬코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">진동</span> 2 부여,
+
+패시브스킬이름=수선실의 꽃가위 소리,
+패시브나태=2,
+패시브질투=1,
+패시브조건=보유,
+패시브설명=턴 종료시 자신의 <span style="color:yellow">표류 관성</span> 횟수만큼 다음 턴에
+ 보호막 얻음
+<br><br>자신의 <span style="color:yellow">표류 관성</span> 위력이 2/3/5 이상이면\, 최종 위력 +1/+2/+3,
+
+추가패시브1스킬이름=표류 관성,
+추가패시브1설명=전투 중 누적으로 자신의 <span style="color:yellow">표류 관성</span> 횟수를 10 소모할 때마다 <span style="color:yellow">표류 관성</span> 위력 1 얻음
+<br><br>자신을 제외한 <span style="color:yellow">두 가위</span>를 보유한 아군의 공격 종료시 대상에게 '패턴 따기' 발동(턴당 1회)
+<br>-[사용전] 발동 대상의 <span style="color: Red">마름질 표식</span>이 2 이상이면 대신 '오려내기'로 발동(턴당 1회),
+
+서포트패시브스킬이름=한 가위,
+서포트패시브나태=4,
+서포트패시브조건=보유,
+서포트패시브설명=속도가 가장 빠른 아군 1명의 참격 기본 스킬 피해량 +10%,
+)]
