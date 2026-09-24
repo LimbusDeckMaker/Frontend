@@ -51,7 +51,7 @@ const Filter = () => {
   };
 
   return (
-    <div className="bg-primary-500 w-full rounded p-4 flex flex-col gap-2">
+    <div className="flex w-full flex-col gap-2 rounded bg-primary-500 p-4">
       <FilterButtonGroup
         title="수감자"
         content={sinners}
@@ -110,6 +110,7 @@ const Filter = () => {
           { name: "5" },
           { name: "6" },
           { name: "7" },
+          { name: "8" },
         ]}
         src=""
         buttonType="text"

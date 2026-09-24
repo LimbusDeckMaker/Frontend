@@ -29,23 +29,23 @@ const MainCarousel = () => {
       ] as const)
     : ([
         {
-          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Ishmael/Identities/Haute%20Couture%20Boutique%20du%20Rouge/10816_gacksung.webp`,
+          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Rodion/Identities/Haute_Couture%3A%3AAlteration_Shop/10917_gacksung.webp`,
           spanText: "",
           headingText:
-            "갈망하라! 섭취하라! 르누아르가 낭비해온 황금가죽을 모두 뜯어내, 남김없이!",
-          realeasedText: "오트쿠튀르::르루주 부티크 이스마엘 추가",
-          linkPath: "/identity/201",
+            "나는 무엇이든 지어. 찢어진 것도, 타버린 것도, 아직 태어나지 않은 것도, 이제 곧 잠에 들 것까지도.",
+          realeasedText: "오트쿠튀르::수선실 로쟈 추가",
+          linkPath: "/identity/203",
           linkText: "인격 정보 바로가기",
         },
-        {
-          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Ryoshu/Identities/Haute%20Couture%20Le%20Noir%20Footwear%20Hall/10416_gacksung.webp`,
-          spanText: "",
-          headingText:
-            "오직 한 다리로 몸을 지탱해본 적 있나? 이 고귀한 걸음을 이해하지 못했다면, 추락은 당연한 운명이지.",
-          realeasedText: "오트쿠튀르::르누아르 신발관 료슈 추가",
-          linkPath: "/identity/202",
-          linkText: "인격 정보 바로가기",
-        },
+        // {
+        //   imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Ryoshu/Identities/Haute%20Couture%20Le%20Noir%20Footwear%20Hall/10416_gacksung.webp`,
+        //   spanText: "",
+        //   headingText:
+        //     "오직 한 다리로 몸을 지탱해본 적 있나? 이 고귀한 걸음을 이해하지 못했다면, 추락은 당연한 운명이지.",
+        //   realeasedText: "오트쿠튀르::르누아르 신발관 료슈 추가",
+        //   linkPath: "/identity/202",
+        //   linkText: "인격 정보 바로가기",
+        // },
       ] as const);
 
   useEffect(() => {
