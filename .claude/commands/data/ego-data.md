@@ -1,6 +1,6 @@
 ---
-description: 나무위키 E.G.O HTML을 egoData.json / keyword.json / 에셋에 반영
-argument-hint: [HTML 경로 또는 E.G.O 이름 힌트]
+description: E.G.O ID로 게임 데이터 추출 + 나무위키 HTML 대조 → egoData.json / keyword.json / 에셋 반영
+argument-hint: [E.G.O ID(예: 20610) 또는 E.G.O 이름 힌트]
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash
 ---
 
@@ -14,42 +14,45 @@ allowed-tools: Read, Edit, Write, Grep, Glob, Bash
    - `docs/dataRefine/ego-data-workflow.md` Read.
    - 평문 변환·키워드 규칙은 identity 워크플로(`docs/dataRefine/identity-data-workflow.md` §1-1)와 공유.
 
-2. **입력 확인**
-   - HTML 소스: `docs/dataRefine/egoHtmlData/` 아래 파일 또는 `$ARGUMENTS`.
-   - 에셋 작업이 필요하면 E.G.O 영문명 + 수감자 영문명 + Drive 폴더 URL 확인. 없으면 §3 건너뜀.
+2. **ID 확정 (§0-0)**
+   - `$ARGUMENTS`에 5자리 ID(`2` + 캐릭터ID 2자리 + 순번 2자리)가 있으면 사용.
+   - 이름만 있으면 게임 설치폴더 `Localize\kr\KR_Egos.json`에서 `name`으로 `id` 검색. 동명 E.G.O가 여럿이면 `desc`의 수감자명으로 구분, 그래도 모호하면 `AskUserQuestion`.
+   - 둘 다 없으면 `docs/dataRefine/egoHtmlData`의 `EGO=` / `수감자=`로 검색.
 
-3. **§1 egoData.json 갱신 (교체 규칙)**
-   - 대상: `src/constants/egoData.json`.
-   - **기존 배열 전체 삭제 후, 신규 E.G.O 1개만 배열에 포함**한다. append 아님. 최종 배열은 `[신규객체]` 형태.
-   - 최상위: `birth`, `name`(한글만, 한자 부기 제거), `character`, `egorank`(ZAYIN/TETH/HE/WAW/ALEPH), `resistance[7]`(분노/색욕/나태/탐식/우울/오만/질투), `get`, `season`(숫자 문자열만), `sync3`, `sync4`, `keyword`.
-   - sync 블록: `cost[7]`(죄악 순서 고정), `skill1`(각성), `skill2`(침식), `pass1`(단일 객체).
-   - `sync3 == sync4` 복제하되 `attack` 필드는 좌/우 분리 (`63(+3)` vs `64(+4)`).
-   - 스킬 스키마 §1-4. `mental` 명시 없으면 20 (§1-7 표).
-   - 파괴 불가 코인: `<스킬>파괴불가코인K=` 플래그 있으면 해당 코인 텍스트 앞에 `파괴 불가 코인\n` 접두.
-   - `power`/`coinpower`/`coin`/`weight`/`mental` 숫자형.
-   - `keyword` 배열: 색상 span(yellow/Red/brown 등, case insensitive) + 명시적 시스템 키워드 수집 → `keyword.json` 등재된 것만 유지. 미등재는 §2 먼저.
-   - 순서: 스킬1 → 스킬2 → 패시브. 자원+횟수 함께면 자원→횟수.
-   - JSON 파싱 검증.
+3. **게임 데이터 추출**
+   - `cd docs/dataRefine && python extract_ego.py <ID>` (캐시 스캔 약 2~3분).
+   - 결과: `C:\Users\Jiho Park\OneDrive - pusan.ac.kr\바탕 화면\업데이트\output_<ID>\<ID>_전체데이터.txt` + 이미지(webp) Read.
 
-4. **§2 keyword.json 추가 (필요 시)**
-   - 트리거 "keyword 추가 내용" + 정의 텍스트가 있으면 `/keyword` 커맨드 워크플로 위임 또는 인라인 수행.
-   - `name` 중복 검사 후 미등재만 배열 끝에 append.
-   - 사이드 이펙트 키워드(예: `한 서린 검집` 안의 `본국검 - 진전 전수`)도 정의 주어졌으면 함께 등재.
+4. **나무위키 HTML 대조**
+   - `docs/dataRefine/egoHtmlData` Read. `EGO=`가 추출한 E.G.O와 다르면 중단하고 확인 요청.
+   - HTML에서만 가져오는 값: `birth`(출시시기), `get`(획득방법, 게임 데이터 없을 때), `character`(수감자), `attack`(공격레벨 — **A / B = 각성 / 침식**, txt `attack(추정)`과 대조).
+   - 텍스트·이름이 HTML과 다르면 **게임 데이터 우선**, 차이는 리포트에 기록.
 
-5. **§3 에셋 다운로드/변환/저장 (선택)**
-   - 대상 폴더: `public/assets/drive/sinners/<Sinner>/ego/<EgoEn>/` (없으면 생성).
-   - Drive 하위 폴더 진입 → PNG 전부 다운 → webp 변환 → 저장.
-   - SIG / corrupted 이미지 폴더 있으면 동일 처리.
-   - 도구: `gdown` / Drive API / 브라우저 자동화 + `cwebp` 또는 Pillow.
+5. **§1 egoData.json 갱신 (append)**
+   - 대상: `src/constants/egoData.json`. **기존 항목 유지**, 배열 끝에 신규 객체 추가. 같은 `name`+`character` 항목이 이미 있으면 교체 여부 `AskUserQuestion`.
+   - 최상위: `birth`, `name`(한글만), `character`, `egorank`, `resistance[7]`, `get`, `season`(숫자 문자열), `sync3`, `sync4`, `keyword`.
+   - sync 블록: `cost[7]`, `skill1`(각성), `skill2`(침식), `pass1`(단일 객체).
+   - **txt Lv3 → sync3, Lv4 → sync4** (텍스트·수치 모두, §0-1). 나무위키 틀은 Lv4 한 벌뿐이므로 sync3에 복제하지 않는다.
+   - `prop`/`type`/`power`/`coinpower`/`coin`/`weight`/`mental`은 txt 수치 줄 사용(§1-4 표). 숫자형.
+   - 파괴 불가 코인: txt `[코인K] 파괴 불가 코인` 줄 → `hK` 첫 줄.
+   - `keyword` 배열: HTML 색상 span(yellow/Red/brown 등, case insensitive) + 명시적 시스템 키워드 → `keyword.json` 등재된 것만. 미등재는 §2 먼저.
+   - JSON 파싱 검증: `node -e "JSON.parse(require('fs').readFileSync('src/constants/egoData.json','utf8'))"`.
 
-6. **완료 리포트**
-   - 변경 파일, 등급, 저장된 에셋 개수.
+6. **§2 keyword.json 추가 (필요 시)**
+   - `/data:keyword` 워크플로 위임 또는 인라인. `name` 중복 검사 후 미등재만 append. 정의 텍스트 없으면 추측 금지, 요청.
+
+7. **§3 에셋 (선택)**
+   - 추출 이미지는 CDN 업로드용 webp(`egoCdnImage.ts`). 로컬 `public/assets/drive/sinners/<Sinner>/ego/` 폴더는 요청 시에만.
+
+8. **완료 리포트**
+   - 변경 파일, ID/등급, HTML↔게임 데이터 차이, `attack` 대조 결과, 저장된 이미지 개수.
 
 ## 주의
 
 - 부제/한자(`[着影揮刀]`) 제거, 한글만.
-- 대괄호 태그 유지(`[적중시]`, `[피아식별불가]`, `[사용 효과]` 등).
-- `\,` → `,`. `<br><br>` → `\n\n`.
-- `cost`/`resistance`는 항상 길이 7.
+- 대괄호 태그 유지(`[적중시]`, `[피아식별불가]`, `[코인 시작 시]` 등).
+- `\,` → `,`. 패시브 빈 줄 → `\n\n`.
+- `cost`/`resistance`는 항상 길이 7, 순서 [분노, 색욕, 나태, 탐식, 우울, 오만, 질투].
+- `birth`에 캐시 `updatedDate` 사용 금지(패치 날짜).
 
 인자: $ARGUMENTS

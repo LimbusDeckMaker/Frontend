@@ -1,74 +1,65 @@
-====# 입주 신고 #====
-[include(틀:Limbus Company/E.G.O,
-EGO=입주 신고,
-수감자=그레고르,
-죄악=질투,
-질투=,
-시즌=7,
-
-획득대사=…하! 좋아\, 제대로 뽑혔군! 협조하지 않는 견학생은…! 규칙 A62GBFE1을 집행한다!,
-환상체=Kqe-1j-23,
-등급=TETH,
-
-시즌=7,
-출시시기=2026.09.03,
-티켓인사말="[포획 절차]을(를) 계속\, 계속! 계속 수행해!!!",
-획득방법=추출 (시즌 7 이후) / 자아 파편 400 교환 (시즌 7 (2026.09.10 이후)\, 9 이후),
-
-분노내성=보통,
-색욕내성=취약,
-나태내성=취약,
-탐식내성=보통,
-우울내성=보통,
-오만내성=보통,
-질투내성=내성,
-
-각성스킬공격유형=타격,
-각성스킬스킬위력=9,
-각성스킬코인위력=+6,
-각성스킬코인=2,
-각성스킬공격가중치=3,
-각성스킬코인효과=아래 조건 만족 시 코인 위력 +1 (최대 3)
-<br>- 메인 타겟의 <span style="color: Red">화상</span> 위력 6당
-<br>- (자신의 <span style="color:Yellow">충전</span> 위력 - 1)만큼
-<br><span style="color: LightGreen">[공격 시작 전]</span> (자신의 <span style="color:Yellow">충전</span> 위력 - 1)만큼 이 스킬로 부여하는 <span style="color: Red">화상</span> 위력 증가 (최대 2)
-<br><span style="color: LightGreen">[공격 시작 전]</span> (최대 공명 수 + 1)만큼 자신의 <span style="color:Yellow">충전</span> 횟수 증가 (최대 7)
-<br>- 자신의 <span style="color:Yellow">충전</span> 횟수가 3 이하면\, 추가로 3 증가
-<br><span style="color: LightGreen">[공격 시작 전]</span> 자신의 <span style="color:Yellow">충전</span> 횟수를 최대 15 소모하여\, 소모한 <span style="color:Yellow">충전</span> 횟수당 피해량 +3% (최대 45%)
-<br><span style="color: LightGreen">[공격 시작 전]</span> 공격 시작 전 효과로 <span style="color:Yellow">충전</span> 횟수를 15 소모했으면\, 자신의 <span style="color:Yellow">충전</span> 횟수 5 증가,
-각성스킬코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">화상</span> 3 부여
-<br><span style="color: LightGreen">[적중시]</span> 대상에게 <span style="color: Red">주민등록 마이크로칩</span>이나 <span style="color: Red">속박</span>이 있으면\, <span style="color: Red">화상</span> 횟수 2 증가,
-각성스킬코인2효과=<span style="color: LightGreen">[적중시]</span> 자신의 <span style="color:Yellow">충전</span> 횟수 2 증가
-<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">주민등록 마이크로칩</span> 2 부여
-<br><span style="color: LightGreen">[적중시]</span> 다음 턴에 <span style="color: Red">속박</span> 2 부여,
-
-침식스킬공격유형=타격,
-침식스킬스킬위력=7,
-침식스킬코인위력=+7,
-침식스킬코인=2,
-침식스킬공격가중치=3,
-침식스킬코인효과=<span style="color: Red">[피아식별불가]</span><br>무작위 대상 공격
-<br>아래 조건 만족 시 코인 위력 +1 (최대 3)
-<br>- 메인 타겟의 <span style="color: Red">화상</span> 위력 6당
-<br>- (자신의 <span style="color:Yellow">충전</span> 위력 - 1)만큼
-<br><span style="color: LightGreen">[공격 시작 전]</span> (최대 공명 수 + 3)만큼 자신의 <span style="color:Yellow">충전</span> 횟수 증가 (최대 10)
-<br><span style="color: LightGreen">[공격 시작 전]</span> 피해량 +(자신의 <span style="color:Yellow">충전</span> 위력 + 횟수 - 1) × 3% (최대 60%)
-<br><span style="color: LightGreen">[적 처치 시]</span>
-<br>- 자신의 <span style="color:Yellow">충전</span> 횟수 4 증가
-<br>- 다음 턴에 <span style="color:Yellow">피해량 증가</span> 1 얻음 (턴당 1회),
-침식스킬코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">화상</span> 횟수 3 증가
-<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">주민등록 마이크로칩</span> 2 부여
-<br><span style="color: LightGreen">[적중시]</span> 다음 턴에 <span style="color: Red">속박</span> 1 부여,
-침식스킬코인2효과=<span style="color: LightGreen">[코인 시작 시]</span> 자신의 <span style="color:Yellow">충전</span> 횟수 최대 8 소모
-<br><span style="color: LightGreen">[적중시]</span> 이 코인에서 <span style="color:Yellow">충전</span> 횟수를 소모했으면\, 이 코인 최종 피해량의 (소모한 <span style="color:Yellow">충전</span> 횟수 × 5)%만큼 질투 피해 (최소 5%\, 최대 40%),
-
-패시브이름=전입 신고 처리,
-패시브설명=최대 공명 수가 3 이상이면\, 스킬 적중 시 메인 타겟에게 다음 턴에 <span style="color: Red">속박</span> 1 부여 (턴당 1회)
-<br><br>자신의 <span style="color:Yellow">충전</span> 위력이 3 이상이면\, 자신이 <span style="color:Yellow">충전</span> 횟수를 얻거나 소모하는 기본 스킬 및 적에게 <span style="color: Red">화상</span> 위력 또는 횟수를 부여하는 기본 스킬의 피해량 +10%,
-
-공격레벨=63(+3),
-정신소모력=20,
-
-분노코스트=1,
-질투코스트=5,
-)]
+====# 거절선포 #==== [include(틀:Limbus Company/E.G.O, EGO=거절선포,
+수감자=홍루, 죄악=질투, 질투=, 획득대사=당신도 언젠가 그리워질 거예요. 우리의
+세상이. 아─ 아아─!, 환상체=매트로폴라리스의 주민, 등급=ZAYIN, 시즌=8,
+출시시기=2026.09.24, 티켓인사말="다가오지마\, 내게 [손]을 내밀지 마!!",
+획득방법=시즌 8 무료 배틀 패스 30레벨 / 자아 파편 400 교환 (시즌 9 이후),
+분노내성=취약, 색욕내성=보통, 나태내성=보통, 탐식내성=보통, 우울내성=보통,
+오만내성=취약, 질투내성=견딤, 각성스킬공격유형=타격, 각성스킬스킬위력=10,
+각성스킬코인위력=+6, 각성스킬코인=2, 각성스킬공격가중치=3,
+각성스킬코인효과=<span style="color: skyblue">[사용시]</span> 자신의
+<span style="color: yellow">충전</span> 위력만큼 합 위력 증가 (최대 3)
+<br /><span style="color: lightgreen">[공격 시작 전]</span> 자신의
+<span style="color: yellow">충전</span> 횟수 5 증가 <br /><span
+  style="color: lightgreen"
+  >[공격 시작 전]</span
+>
+자신의 <span style="color: yellow">충전</span> 횟수를 최대 10까지 소모하고\,
+자신과 자신을 제외한 아군 최대 (1 + 소모한
+<span style="color: yellow">충전</span> 횟수/2)명에게
+<span style="color: yellow">충전 역장</span> 5 부여 (최대 7명\, 소수점 버림),
+각성스킬코인1효과=<span style="color: lightgreen">[적중시]</span> 자신의
+<span style="color: yellow">충전</span> 횟수 2 증가, 각성스킬코인2효과=<span
+  style="color: lightgreen"
+  >[적중시]</span
+>
+<span style="color: Red">광전</span> 2 부여, 침식스킬공격유형=타격,
+침식스킬스킬위력=22, 침식스킬코인위력=-6, 침식스킬코인=2,
+침식스킬파괴불가코인=12, 침식스킬공격가중치=3, 침식스킬코인효과=<span
+  style="color: Red"
+  >[피아식별불가]</span
+><br />무작위 대상 공격 <br />보호막을 보유한 대상에게 가하는 피해량 +25%
+<br /><span style="color: lightgreen">[공격 시작 전]</span> 파괴된 코인 수당
+기본 위력 -6 (최대 -12) <br /><span style="color: lightgreen"
+  >[공격 시작 전]</span
+>
+자신의 <span style="color: yellow">충전</span> 위력만큼 최종 위력 증가 (최대 3)
+<br /><span style="color: lightgreen">[공격 시작 전]</span> 자신의
+<span style="color: yellow">충전</span> 횟수 5 증가 <br /><span
+  style="color: lightgreen"
+  >[공격 시작 전]</span
+>
+자신의 <span style="color: yellow">충전</span> 횟수를 최대 10까지 소모하고\,
+자신과 자신을 제외한 아군 최대 (1 + 소모한
+<span style="color: yellow">충전</span> 횟수/2)명에게
+<span style="color: yellow">충전 역장</span> 7 부여 (최대 7명\, 소수점 버림),
+침식스킬코인1효과=<span style="color: brown">파괴 불가 코인</span> <br /><span
+  style="color: lightgreen"
+  >[적중시]</span
+>
+자신의 <span style="color: yellow">충전</span> 횟수 2 증가,
+침식스킬코인2효과=<span style="color: brown">파괴 불가 코인</span> <br /><span
+  style="color: lightgreen"
+  >[코인 시작 시]</span
+>
+자신의 <span style="color: yellow">충전</span> 횟수를 최대 10까지 소모하고\,
+소모한 수치만큼 이 코인의 최종 위력 증가 <br /><span style="color: lightgreen"
+  >[적중시]</span
+>
+<span style="color: Red">광전</span> 2 부여, 패시브이름=아무도 상처받지 않는
+도시, 패시브설명=<span style="color: yellow">충전</span> 횟수 최대치 +5
+<br /><br /><span style="color: yellow">충전</span> 횟수 또는 특수
+<span style="color: yellow">충전</span>을 소모하는 스킬 3(E.G.O 스킬 제외)의
+피해량 +10% <br /><br />턴 종료시 이번 턴에 피격되지 않았으면\, 정신력 4 회복
+<br />- 자신이 빼기 코인 기본 공격 스킬을 장착하고 있었으면\, 대신 정신력 4 감소
+(이 효과로 정신력이 -40 미만이 되지 않음), 공격레벨=62(-3) / 63(-2),
+정신소모력=15 / 20, 색욕코스트=2, 오만코스트=1, 질투코스트=2, )]
