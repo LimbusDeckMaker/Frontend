@@ -4,87 +4,38 @@
 
 @font-face {
   font-family: "KOTRA_BOLD";
-  src: url("../../public/fonts/KOTRA_BOLD.ttf") format("truetype");
+  src: url("../../public/fonts/KOTRA_BOLD.woff2") format("woff2");
+  font-display: swap;
 }
 
 @font-face {
   font-family: "GmarketSansBold";
-  src: url("../../public/fonts/GmarketSansTTFBold.ttf") format("truetype");
+  src: url("../../public/fonts/GmarketSansTTFBold.woff2") format("woff2");
+  font-display: swap;
 }
 
 @font-face {
   font-family: "GmarketSansMedium";
-  src: url("../../public/fonts/GmarketSansTTFMedium.ttf") format("truetype");
+  src: url("../../public/fonts/GmarketSansTTFMedium.woff2") format("woff2");
+  font-display: swap;
 }
 
 @font-face {
   font-family: "GmarketSansLight";
-  src: url("../../public/fonts/GmarketSansTTFLight.ttf") format("truetype");
+  src: url("../../public/fonts/GmarketSansTTFLight.woff2") format("woff2");
+  font-display: swap;
 }
 
 @font-face {
   font-family: "HSSaemaul-Regular";
-  src: url("../../public/fonts/HSSaemaul-Regular.ttf") format("truetype");
+  src: url("../../public/fonts/HSSaemaul-Regular.woff2") format("woff2");
+  font-display: swap;
 }
 
 @font-face {
   font-family: "SEBANG Gothic";
-  src: url("../../public/fonts/SEBANG Gothic.ttf") format("truetype");
-}
-
-@font-face {
-  font-family: 'Pretendard';
-  font-weight: 100;
-  font-style: normal;
-  src: url('../../public/fonts/Pretendard-Thin.otf') format('opentype');
-}
-@font-face {
-    font-family: 'Pretendard';
-    font-weight: 200;
-    font-style: normal;
-    src: url('../../public/fonts/Pretendard-ExtraLight.otf') format('opentype');
-}
-@font-face {
-    font-family: 'Pretendard';
-    font-weight: 300;
-    font-style: normal;
-    src: url('../../public/fonts/Pretendard-Light.otf') format('opentype');
-}
-@font-face {
-    font-family: 'Pretendard';
-    font-weight: 400;
-    font-style: normal;
-    src: url('../../public/fonts/Pretendard-Regular.otf') format('opentype');
-}
-@font-face {
-    font-family: 'Pretendard';
-    font-weight: 500;
-    font-style: normal;
-    src: url('../../public/fonts/Pretendard-Medium.otf') format('opentype');
-}
-@font-face {
-    font-family: 'Pretendard';
-    font-weight: 600;
-    font-style: normal;
-    src: url('../../public/fonts/Pretendard-SemiBold.otf') format('opentype');
-}
-@font-face {
-    font-family: 'Pretendard';
-    font-weight: 700;
-    font-style: normal;
-    src: url('../../public/fonts/Pretendard-Bold.otf') format('opentype');
-}
-@font-face {
-    font-family: 'Pretendard';
-    font-weight: 800;
-    font-style: normal;
-    src: url('../../public/fonts/Pretendard-ExtraBold.otf') format('opentype');
-}
-@font-face {
-    font-family: 'Pretendard';
-    font-weight: 900;
-    font-style: normal;
-    src: url('../../public/fonts/Pretendard-Black.otf') format('opentype');
+  src: url("../../public/fonts/SEBANG Gothic.woff2") format("woff2");
+  font-display: swap;
 }
 
 /* @font-face {
@@ -99,7 +50,8 @@
 
 @font-face {
   font-family: "SCDream5";
-  src: url("../../public/fonts/SCDream5.otf");
+  src: url("../../public/fonts/SCDream5.woff2") format("woff2");
+  font-display: swap;
 }
 
 .range-slider {

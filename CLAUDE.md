@@ -109,6 +109,8 @@ src/
   - 예: Pretendard Bold → `font-pretendard-bold` (❌ `font-pretendard font-bold`)
 - 그 외 폰트 패밀리는 `tailwind.config.ts` `fontFamily`: `font-sans`(GmarketMedium) · `font-sansBold` · `font-sansLight` · `font-title`(KOTRA) · `font-content`(SCDream5) 등.
 - 새 폰트/굵기 필요 시 globals.css `@font-face` + `@layer` 클래스 먼저 추가 후 사용.
+- **Pretendard**: jsDelivr dynamic-subset CDN (`layout.tsx` `<head>` 참조) — 로컬 OTF 파일 불필요.
+- **그 외 7종 폰트**: `public/fonts/*.woff2` subset 파일 사용. 새 글리프 필요 시 `python src/scripts/subset-fonts.py` 재실행.
 
 ---
 
