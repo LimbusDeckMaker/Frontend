@@ -3,7 +3,8 @@ npm-debug.log
 .git
 .gitignore
 README.md
-# .env
+MIGRATION.md
+.env*
 .nyc_output
 coverage
 .DS_Store
@@ -11,4 +12,13 @@ coverage
 .vscode
 .idea
 # build
-# .next
+.next
+storybook-static
+.storybook-static
+# woff2/webp로 교체된 원본 (subset-fonts.py 재실행용으로 repo에만 보관)
+public/fonts/*.ttf
+public/fonts/*.otf
+public/assets/extraction/stage/FX_Tex_UI_Gacha_BGSpace_Normal.png
+public/assets/extraction/stage/wall.png
+public/assets/extraction/stage/tooth_up_bld.png
+public/assets/extraction/stage/tooth_down_bld.png

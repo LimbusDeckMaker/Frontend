@@ -14,7 +14,7 @@ export const ExtractionTeeth = ({ upControls, downControls }: ExtractionTeethPro
   <>
     <div className="pointer-events-none absolute left-1/2 top-[56%] z-20 w-[172%] -translate-x-1/2 -translate-y-full md:left-0 md:top-0 md:w-full md:translate-x-0 md:translate-y-0">
       <motion.img
-        src={`${EXTRACTION_ASSET_BASE}/stage/tooth_up_bld.png`}
+        src={`${EXTRACTION_ASSET_BASE}/stage/tooth_up_bld.webp`}
         alt="상단 이빨"
         className="w-full origin-bottom select-none md:origin-top"
         initial={{ scaleY: TOOTH_INITIAL_SCALE, y: 0 }}
@@ -24,7 +24,7 @@ export const ExtractionTeeth = ({ upControls, downControls }: ExtractionTeethPro
 
     <div className="pointer-events-none absolute bottom-[56%] left-1/2 z-20 w-[184%] -translate-x-1/2 translate-y-full md:bottom-0 md:left-0 md:w-full md:translate-x-0 md:translate-y-0">
       <motion.img
-        src={`${EXTRACTION_ASSET_BASE}/stage/tooth_down_bld.png`}
+        src={`${EXTRACTION_ASSET_BASE}/stage/tooth_down_bld.webp`}
         alt="하단 이빨"
         className="w-full origin-top select-none md:origin-bottom"
         initial={{ scaleY: TOOTH_INITIAL_SCALE, y: 0 }}
