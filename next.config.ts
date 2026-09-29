@@ -1,6 +1,21 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // standalone 출력 모드 — Railway 배포용
+  output: "standalone",
+
+  // www → apex 도메인 영구 리다이렉트
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.baslimbus.info" }],
+        destination: "https://baslimbus.info/:path*",
+        permanent: true,
+      },
+    ];
+  },
+
   // 이미지 설정 (unoptimized — 최적화 없이 원본 서빙)
   images: {
     unoptimized: true,

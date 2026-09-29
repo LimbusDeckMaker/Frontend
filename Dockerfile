@@ -1,23 +1,46 @@
-# Node.js 18.19.0 공식 이미지 사용
-FROM node:18.19.0-alpine
-
-# 작업 디렉토리 설정
+# ---- 의존성 설치 ----
+FROM node:22-alpine AS deps
 WORKDIR /app
 
-# package.json과 package-lock.json 복사
-COPY package*.json ./
+# Alpine glibc 호환 레이어 (네이티브 바인딩 대응)
+RUN apk add --no-cache libc6-compat
 
-# 의존성 설치
+# puppeteer Chromium 자동 다운로드 방지
+ENV PUPPETEER_SKIP_DOWNLOAD=1
+
+COPY package*.json ./
 RUN npm ci
 
-# 소스 코드 복사
+# ---- 빌드 ----
+FROM node:22-alpine AS builder
+WORKDIR /app
+
+# Railway가 build args로 전달하는 퍼블릭 환경변수 (빌드 시 번들에 인라인)
+ARG NEXT_PUBLIC_CDN_URL
+ARG NEXT_PUBLIC_API_URL
+ENV NEXT_PUBLIC_CDN_URL=$NEXT_PUBLIC_CDN_URL
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+ENV NEXT_TELEMETRY_DISABLED=1
+
+COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-# 빌드 (필요한 경우)
 RUN npm run build
 
-# 포트 노출
+# ---- 런타임 ----
+FROM node:22-alpine AS runner
+WORKDIR /app
+
+ENV NODE_ENV=production
+ENV HOSTNAME=0.0.0.0
+ENV NEXT_TELEMETRY_DISABLED=1
+
+# standalone 결과물 복사
+COPY --from=builder /app/public ./public
+COPY --from=builder /app/.next/standalone ./
+COPY --from=builder /app/.next/static ./.next/static
+
 EXPOSE 3000
 
-# 애플리케이션 시작
-CMD ["npx", "next", "start", "-H", "0.0.0.0"]
+# Railway가 PORT 환경변수를 주입 — server.js가 자동으로 읽음
+CMD ["node", "server.js"]
