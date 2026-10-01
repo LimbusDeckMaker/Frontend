@@ -147,9 +147,11 @@ docker run -p 3000:3000 -e DATABASE_URL="<값>" basl
    - Replicas: **1** (ISR 캐시와 `revalidateTag`가 인스턴스별로 따로 동작하므로 2개 이상은 금지)
    - Healthcheck Path: `/` (무중단 배포용)
 4. Variables: Vercel → Project → Settings → Environment Variables (Production) 값을 복사한다.
-   - `NEXT_PUBLIC_CDN_URL`
-   - `NEXT_PUBLIC_API_URL`
-   - `DATABASE_URL` (→ ⑤의 DB 확인 항목 참고)
+   - `NEXT_PUBLIC_CDN_URL`, `NEXT_PUBLIC_API_URL`
+   - `DATABASE_URL` (Supabase 도쿄 pooler)
+   - `AUTH_SECRET`, `AUTH_DISCORD_ID`, `AUTH_DISCORD_SECRET` (next-auth v5 + Discord 로그인)
+   - **`AUTH_TRUST_HOST=true`**: Vercel에서는 자동으로 처리되지만 Railway에서는 직접 넣어야 한다. 없으면 로그인이 `UntrustedHost` 에러로 실패한다.
+   - 선택: `*.up.railway.app`에서 로그인까지 테스트하려면 Discord Developer Portal → OAuth2 → Redirects에 `https://<railway 주소>/api/auth/callback/discord`를 추가한다.
 5. 배포한 뒤 Build Logs에서 성공 여부를 확인한다.
 6. Settings → Networking → **Generate Domain** → 발급된 `xxx.up.railway.app`에서 다음을 점검한다.
    - [ ] `/`, `/identity`, `/identity/[id]`, `/ego`, `/ego/[id]`, `/tier`, `/keyword`, `/passive`
@@ -197,9 +199,7 @@ hosting.kr은 **변경하지 않는다** (네임서버는 Cloudflare 그대로 �
 ## ⑤ 정리 (1주일 안정화 후)
 
 1. Railway → Usage에서 실제 비용이 예상치($8~11)와 맞는지 확인한다.
-2. **DB 확인 (Vercel 해지 전에 필수)**
-   - Vercel → Storage / Integrations에서 `DATABASE_URL`의 DB가 Vercel Marketplace(Neon 등)로 만들어졌는지 확인한다.
-   - Vercel을 통해 만든 DB라면, Vercel 팀을 삭제할 때 DB도 함께 사라질 수 있다. 먼저 해당 DB 제공자 계정으로 이전(transfer)한다.
+2. **DB 확인**: `DATABASE_URL`은 Supabase(`aws-1-ap-northeast-1.pooler.supabase.com`)라 Vercel을 해지해도 영향이 없다. 단, Vercel → Integrations에서 Supabase를 Vercel Marketplace로 연결했다면 먼저 연결을 해제한다.
 3. Vercel: Project → Domains에서 도메인 제거 → 프로젝트 삭제 → Team Settings → Billing에서 Pro를 해지한다.
 4. Cloudflare DNS: `_vercel` TXT 2개를 삭제한다. `google-site-verification`은 유지한다.
 
