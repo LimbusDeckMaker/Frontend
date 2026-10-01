@@ -31,7 +31,7 @@ const MainCarousel = () => {
         {
           imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Don_Quixote/Identities/Haute_Couture%3A%3ALe_Noir_Brand_Manager/10315_gacksung.webp`,
           spanText: "",
-          headingText: "더 많은 고객들이 LE_NOIR의 패션에 열광하도록!",
+          headingText: "더 많은 고객들이 르누아르의 패션에 열광하도록!",
           realeasedText: "오트쿠튀르::르누아르 브랜드 매니저 돈키호테 추가",
           linkPath: "/identity/204",
           linkText: "인격 정보 바로가기",
