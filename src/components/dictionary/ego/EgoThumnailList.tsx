@@ -8,6 +8,7 @@ import { useEgoFilterStore } from "@/zustand/useEgoFilterStore";
 import EgoThumbnailCard from "./EgoThumbnailCard";
 import EgoThumbnailCardSkeleton from "./EgoThumbnailCardSkeleton";
 import { buildPageFetchKey } from "@/lib/pageFetchKey";
+import { insertListInfeedAds } from "@/components/main/ListInfeedAd";
 import ErrorMessage from "@/ui/ErrorMessage";
 import Filter from "./EgoFilter";
 import { EgoData } from "@/interfaces/ego";
@@ -216,17 +217,20 @@ const TopTitleAndThumnailList = () => {
       <FilterModal openFilter={openFilter} setOpenFilter={setOpenFilter} />
 
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 my-8">
-        {filteredData.map((item: EgoData, index: number) => (
-          <EgoThumbnailCard
-            key={`${item.id}-${index}`}
-            id={item.id}
-            grade={item.grade}
-            name={item.name}
-            character={item.character}
-            imageZoomIn={item.zoomImage}
-            imageZoomOut={item.image}
-          />
-        ))}
+        {insertListInfeedAds(
+          filteredData.map((item: EgoData, index: number) => (
+            <EgoThumbnailCard
+              key={`${item.id}-${index}`}
+              id={item.id}
+              grade={item.grade}
+              name={item.name}
+              character={item.character}
+              imageZoomIn={item.zoomImage}
+              imageZoomOut={item.image}
+            />
+          )),
+          "col-span-2"
+        )}
         {isPending &&
           Array.from({ length: SKELETON_COUNT }, (_, index) => (
             <EgoThumbnailCardSkeleton key={`skeleton-${index}`} />

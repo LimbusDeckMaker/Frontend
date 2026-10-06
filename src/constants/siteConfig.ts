@@ -10,4 +10,6 @@ export const ADSENSE_SLOT = {
   LAYOUT_SIDE: "3333251018",
   LAYOUT_WIDTH: "3595909230",
   DETAIL_MULTIPLEX: "7245536323",
+  /** 목록 인피드 — 인피드 전용 광고 단위 발급 전까지 가로형(LAYOUT_WIDTH) 슬롯 임시 사용 */
+  LIST_FEED: "3595909230",
 } as const;

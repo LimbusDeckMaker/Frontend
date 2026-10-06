@@ -9,6 +9,7 @@ import { useIdentityFilterStore } from "@/zustand/useIdentityFilterStore";
 import IdentityThumbnailCard from "./IdentityThumbnailCard";
 import IdentityThumbnailCardSkeleton from "./IdentityThumbnailCardSkeleton";
 import { buildPageFetchKey } from "@/lib/pageFetchKey";
+import { insertListInfeedAds } from "@/components/main/ListInfeedAd";
 import ErrorMessage from "@/ui/ErrorMessage";
 import nicknamesData from "@/constants/nicknames.json";
 import Filter from "./IdentityFilter";
@@ -260,18 +261,21 @@ const TopTitleAndThumnailList = () => {
       
       {/* 리스트 렌더링 */}
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 my-8">
-        {filteredData.map((item: IdentityData, index: number) => (
-          <IdentityThumbnailCard
-            key={`${item.id}-${index}`}
-            id={item.id}
-            grade={item.grade}
-            name={item.name}
-            character={item.character}
-            imageBefore={item.beforeImage}
-            imageAfter={item.afterImage}
-            isSync={isSync}
-          />
-        ))}
+        {insertListInfeedAds(
+          filteredData.map((item: IdentityData, index: number) => (
+            <IdentityThumbnailCard
+              key={`${item.id}-${index}`}
+              id={item.id}
+              grade={item.grade}
+              name={item.name}
+              character={item.character}
+              imageBefore={item.beforeImage}
+              imageAfter={item.afterImage}
+              isSync={isSync}
+            />
+          )),
+          "col-span-2"
+        )}
         {isPending &&
           Array.from({ length: SKELETON_COUNT }, (_, index) => (
             <IdentityThumbnailCardSkeleton key={`skeleton-${index}`} />
