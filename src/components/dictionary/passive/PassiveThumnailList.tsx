@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback } from "react";
-import { Button, Tooltip, Spinner } from "@material-tailwind/react";
+import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import { Button, Tooltip } from "@material-tailwind/react";
 import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
 import { LuSearch } from "react-icons/lu";
 import { getPassivePaginated } from "@/api/dictionaryPaginatedApi";
@@ -11,9 +11,12 @@ import Filter from "./PassiveFilter";
 import { PassiveData } from "@/interfaces/passive";
 import { ApiError } from "@/api/fetchClient";
 import PassiveThumbnailCard from "./PassiveThumnailCard";
+import PassiveThumbnailCardSkeleton from "./PassiveThumbnailCardSkeleton";
+import { buildPageFetchKey } from "@/lib/pageFetchKey";
 import { Input } from "@/ui/input/Input";
 
 const PAGE_SIZE = 8;
+const SKELETON_COUNT = 4;
 
 interface FilterModalProps {
   openFilter: boolean;
@@ -57,10 +60,11 @@ const FilterModal: React.FC<FilterModalProps> = ({
 const PassiveThumbnailList: React.FC = () => {
   const [data, setData] = useState<PassiveData[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  /** 마지막으로 응답(성공·실패)이 끝난 (옵션, 페이지) 키 — 현재 키와 다르면 옵션 변경 직후 */
+  const [settledKey, setSettledKey] = useState<string | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
   const [isSync, setIsSync] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
-  const [filteredData, setFilteredData] = useState<PassiveData[]>([]);
   const [page, setPage] = useState(0);
   const [isLastPage, setIsLastPage] = useState(false);
   const [openFilter, setOpenFilter] = useState(false);
@@ -68,6 +72,8 @@ const PassiveThumbnailList: React.FC = () => {
 
   // zustand에서 패시브 필터 옵션 가져오기
   const options = usePassiveFilterStore((state) => state.options);
+  // 응답 대기 중(옵션 변경 직후 포함)에는 "검색 결과가 없습니다" 대신 스켈레톤 표시
+  const isPending = isLoading || settledKey !== buildPageFetchKey(options, page);
 
   // 무한 스크롤 옵저버 콜백
 
@@ -110,7 +116,7 @@ const PassiveThumbnailList: React.FC = () => {
   // API 호출
   const lastFetchKeyRef = useRef<string>(""); // 중복 호출 방지용 키
   useEffect(() => {
-    const fetchKey = JSON.stringify(options) + "|" + page;
+    const fetchKey = buildPageFetchKey(options, page);
     if (lastFetchKeyRef.current === fetchKey) {
       return; // 동일한 (options, page)이면 fetch 중복 금지
     }
@@ -150,17 +156,16 @@ const PassiveThumbnailList: React.FC = () => {
         }
       } finally {
         setIsLoading(false);
+        setSettledKey(fetchKey);
       }
     };
 
     fetchPage();
   }, [options, page]);
   // 검색 & 페이징 처리
-  useEffect(() => {
-    if (!data || data.length === 0) {
-      setFilteredData([]);
-      return;
-    }
+  // effect+state로 두면 data 반영 직후 한 렌더 동안 빈 목록이 보이므로 렌더 중 계산
+  const filteredData = useMemo(() => {
+    if (!data || data.length === 0) return [];
 
     const term = searchTerm.trim().toLowerCase();
     const filtered = data.filter((item) => {
@@ -173,8 +178,7 @@ const PassiveThumbnailList: React.FC = () => {
       return matchSinner || matchIdentity || matchKeyword;
     });
 
-    const paginated = filtered.slice(0, (page + 1) * 15);
-    setFilteredData(paginated);
+    return filtered.slice(0, (page + 1) * 15);
   }, [data, searchTerm, page]);
 
   return (
@@ -235,9 +239,11 @@ const PassiveThumbnailList: React.FC = () => {
       <FilterModal openFilter={openFilter} setOpenFilter={setOpenFilter} />
 
       {/* 로딩 / 에러 / 그리드 */}
-      {isLoading && data.length === 0 ? (
-        <div className="flex h-64 items-center justify-center">
-          <Spinner className="h-8 w-8 text-primary-200" />
+      {isPending && data.length === 0 ? (
+        <div className="my-8 grid grid-cols-1 gap-4">
+          {Array.from({ length: SKELETON_COUNT }, (_, index) => (
+            <PassiveThumbnailCardSkeleton key={index} />
+          ))}
         </div>
       ) : error ? (
         <div className="my-8 text-center">

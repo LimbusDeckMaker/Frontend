@@ -1,10 +1,15 @@
 import React from "react";
 import { cn } from "@/lib/utils";
+import { AdUnit } from "@/components/main/AdUnit";
+import { LayoutBottomAd } from "@/components/main/WideAd";
+import { ADSENSE_SLOT, SIDE_AD_MIN_WIDTH } from "@/constants/siteConfig";
 
 interface LayoutProps {
   children: React.ReactNode;
   isMobile?: boolean;
 }
+
+const SIDE_AD_POSITION_CLASSES = ["right-1/2 mr-[656px]", "left-1/2 ml-[656px]"];
 
 const Layout = ({ children, isMobile = false }: LayoutProps) => {
   return (
@@ -14,7 +19,17 @@ const Layout = ({ children, isMobile = false }: LayoutProps) => {
         isMobile ? "px-3" : "px-3 md:px-16"
       )}
     >
+      {SIDE_AD_POSITION_CLASSES.map((positionClass) => (
+        <aside key={positionClass} className={cn("fixed top-24 w-[160px]", positionClass)}>
+          <AdUnit
+            slot={ADSENSE_SLOT.LAYOUT_SIDE}
+            media={`(min-width: ${SIDE_AD_MIN_WIDTH}px)`}
+            className="min-h-[600px]"
+          />
+        </aside>
+      ))}
       {children}
+      <LayoutBottomAd />
     </div>
   );
 };

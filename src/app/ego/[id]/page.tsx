@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import EgoTabs from "@/components/detail/ego/EgoTabs";
 import { getEgoDetail } from "@/api/detailApi";
-import { SITE_URL, SITE_NAME } from "@/constants/siteConfig";
+import { AdUnit } from "@/components/main/AdUnit";
+import { WideAd } from "@/components/main/WideAd";
+import { SITE_URL, SITE_NAME, ADSENSE_SLOT } from "@/constants/siteConfig";
 
 export async function generateMetadata({
   params,
@@ -70,7 +72,9 @@ export async function generateMetadata({
 export default function EgoDetailPage() {
   return (
     <div className="w-full mb-8 overflow-visible">
+      <WideAd className="mb-6" />
       <EgoTabs />
+      <AdUnit slot={ADSENSE_SLOT.DETAIL_MULTIPLEX} format="autorelaxed" className="mt-8 min-h-[250px]" />
     </div>
   );
 }

@@ -1,11 +1,13 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback } from "react";
-import { Button, Spinner } from "@material-tailwind/react";
+import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import { Button } from "@material-tailwind/react";
 import { LuSearch } from "react-icons/lu";
 import { getEgoPaginated } from "@/api/dictionaryPaginatedApi";
 import { useEgoFilterStore } from "@/zustand/useEgoFilterStore";
 import EgoThumbnailCard from "./EgoThumbnailCard";
+import EgoThumbnailCardSkeleton from "./EgoThumbnailCardSkeleton";
+import { buildPageFetchKey } from "@/lib/pageFetchKey";
 import ErrorMessage from "@/ui/ErrorMessage";
 import Filter from "./EgoFilter";
 import { EgoData } from "@/interfaces/ego";
@@ -56,18 +58,22 @@ const FilterModal: React.FC<FilterModalProps> = ({
 };
 
 const PAGE_SIZE = 15;
+const SKELETON_COUNT = 6;
 
 const TopTitleAndThumnailList = () => {
   const [data, setData] = useState<EgoData[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  /** 마지막으로 응답(성공·실패)이 끝난 (옵션, 페이지) 키 — 현재 키와 다르면 첫 fetch 시작 전·옵션 변경 직후 */
+  const [settledKey, setSettledKey] = useState<string | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [openFilter, setOpenFilter] = useState(false);
   const options = useEgoFilterStore((state) => state.options);
 
-  const [filteredData, setFilteredData] = useState<EgoData[]>([]);
   const [page, setPage] = useState(0);
   const [isLastPage, setIsLastPage] = useState(false);
+  // 응답 대기 중(첫 렌더·옵션 변경 직후 포함)에는 "결과 없음" 대신 스켈레톤 표시
+  const isPending = isLoading || settledKey !== buildPageFetchKey(options, page);
   const observerElem = useRef<HTMLDivElement | null>(null);
 
   // Ref로 최신 상태를 추적하여 Observer 콜백이 항상 최신 값을 참조
@@ -122,7 +128,7 @@ const TopTitleAndThumnailList = () => {
 
   const lastFetchKeyRef = useRef<string>("");
   useEffect(() => {
-    const fetchKey = JSON.stringify(options) + "|" + page;
+    const fetchKey = buildPageFetchKey(options, page);
     if (lastFetchKeyRef.current === fetchKey) return;
     lastFetchKeyRef.current = fetchKey;
 
@@ -159,18 +165,21 @@ const TopTitleAndThumnailList = () => {
         );
       } finally {
         setIsLoading(false);
+        setSettledKey(fetchKey);
       }
     };
 
     fetchPage();
   }, [options, page]);
 
-  useEffect(() => {
-    const filtered = data.filter((item: EgoData) =>
-      item.name.toLowerCase().includes(searchTerm.toLowerCase())
-    );
-    setFilteredData(filtered);
-  }, [data, searchTerm]);
+  // effect+state로 두면 data 반영 직후 한 렌더 동안 빈 목록이 보이므로 렌더 중 계산
+  const filteredData = useMemo(
+    () =>
+      data.filter((item: EgoData) =>
+        item.name.toLowerCase().includes(searchTerm.toLowerCase())
+      ),
+    [data, searchTerm]
+  );
 
   return (
     <>
@@ -218,15 +227,13 @@ const TopTitleAndThumnailList = () => {
             imageZoomOut={item.image}
           />
         ))}
+        {isPending &&
+          Array.from({ length: SKELETON_COUNT }, (_, index) => (
+            <EgoThumbnailCardSkeleton key={`skeleton-${index}`} />
+          ))}
       </div>
 
-      {isLoading && (
-        <div className="flex justify-center items-center py-10">
-          <Spinner className="w-8 h-8 text-primary-200" />
-        </div>
-      )}
-
-      {!isLoading && filteredData.length === 0 && !error && (
+      {!isPending && filteredData.length === 0 && !error && (
         <div className="text-primary-200 text-center w-full my-8">
           결과가 없습니다.
         </div>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { SkeletonImage } from "@/ui/SkeletonImage";
 
 interface IdentityThumbnailCardProps {
   id: number;
@@ -54,27 +55,16 @@ const IdentityThumbnailCard = ({
           </div>
         </div>
         {hasImages ? (
-          !isSync ? (
-            <Image
-              src={imageBefore}
-              alt="beforeImage"
-              className="rounded-lg w-full"
-              width={1024}
-              height={1024}
-              loading="lazy"
-              quality={10}
-            />
-          ) : (
-            <Image
-              src={imageAfter ? imageAfter : imageBefore}
-              alt="afterImage"
-              className="rounded-lg"
-              width={1024}
-              height={1024}
-              loading="lazy"
-              quality={10}
-            />
-          )
+          <SkeletonImage
+            src={isSync && imageAfter ? imageAfter : imageBefore}
+            alt={isSync ? "afterImage" : "beforeImage"}
+            wrapperClassName="aspect-video w-full overflow-hidden rounded-lg"
+            className="object-cover"
+            fill
+            sizes="(min-width: 1024px) 33vw, 50vw"
+            loading="lazy"
+            quality={10}
+          />
         ) : (
           <div className="py-6 text-center text-sm">이미지 준비중</div>
         )}

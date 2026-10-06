@@ -1,12 +1,14 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
-import { Button, Tooltip, Spinner } from "@material-tailwind/react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import { Button, Tooltip } from "@material-tailwind/react";
 import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
 import { LuSearch } from "react-icons/lu";
 import { getIdentityPaginated } from "@/api/dictionaryPaginatedApi";
 import { useIdentityFilterStore } from "@/zustand/useIdentityFilterStore";
 import IdentityThumbnailCard from "./IdentityThumbnailCard";
+import IdentityThumbnailCardSkeleton from "./IdentityThumbnailCardSkeleton";
+import { buildPageFetchKey } from "@/lib/pageFetchKey";
 import ErrorMessage from "@/ui/ErrorMessage";
 import nicknamesData from "@/constants/nicknames.json";
 import Filter from "./IdentityFilter";
@@ -58,6 +60,7 @@ const FilterModal: React.FC<FilterModalProps> = ({
 };
 
 const PAGE_SIZE = 15;
+const SKELETON_COUNT = 6;
 
 const NICKNAMES_BY_ID: Record<string, string[]> = (
   nicknamesData as { id: string; nicknames: string[] }[]
@@ -69,15 +72,18 @@ const NICKNAMES_BY_ID: Record<string, string[]> = (
 const TopTitleAndThumnailList = () => {
   const [data, setData] = useState<IdentityData[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  /** 마지막으로 응답(성공·실패)이 끝난 (옵션, 페이지) 키 — 현재 키와 다르면 첫 fetch 시작 전·옵션 변경 직후 */
+  const [settledKey, setSettledKey] = useState<string | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
   const [isSync, setIsSync] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [openFilter, setOpenFilter] = useState(false);
   const options = useIdentityFilterStore((state) => state.options);
 
-  const [filteredData, setFilteredData] = useState<IdentityData[]>([]);
   const [page, setPage] = useState(0);
   const [isLastPage, setIsLastPage] = useState(false);
+  // 응답 대기 중(첫 렌더·옵션 변경 직후 포함)에는 "결과 없음" 대신 스켈레톤 표시
+  const isPending = isLoading || settledKey !== buildPageFetchKey(options, page);
   const observerElem = useRef<HTMLDivElement | null>(null);
 
   // Ref로 최신 상태를 추적하여 Observer 콜백이 항상 최신 값을 참조
@@ -137,7 +143,7 @@ const TopTitleAndThumnailList = () => {
 
   // 데이터 페칭
   useEffect(() => {
-    const fetchKey = JSON.stringify(options) + "|" + page;
+    const fetchKey = buildPageFetchKey(options, page);
     if (lastFetchKeyRef.current === fetchKey) return;
     lastFetchKeyRef.current = fetchKey;
 
@@ -174,28 +180,29 @@ const TopTitleAndThumnailList = () => {
         );
       } finally {
         setIsLoading(false);
+        setSettledKey(fetchKey);
       }
     };
 
     fetchPage();
   }, [options, page]);
 
-  // 검색 필터링
-  useEffect(() => {
-    const filtered = data.filter((item) => {
-      const nameMatch = item.name
-        .toLowerCase()
-        .includes(searchTerm.toLowerCase());
-      const nicknameMatch =
-        NICKNAMES_BY_ID[item.id]?.some((nickname) =>
-          nickname.toLowerCase().includes(searchTerm.toLowerCase())
-        ) ?? false;
+  // 검색 필터링 — effect+state로 두면 data 반영 직후 한 렌더 동안 빈 목록이 보이므로 렌더 중 계산
+  const filteredData = useMemo(
+    () =>
+      data.filter((item) => {
+        const nameMatch = item.name
+          .toLowerCase()
+          .includes(searchTerm.toLowerCase());
+        const nicknameMatch =
+          NICKNAMES_BY_ID[item.id]?.some((nickname) =>
+            nickname.toLowerCase().includes(searchTerm.toLowerCase())
+          ) ?? false;
 
-      return nameMatch || nicknameMatch;
-    });
-
-    setFilteredData(filtered);
-  }, [data, searchTerm]);
+        return nameMatch || nicknameMatch;
+      }),
+    [data, searchTerm]
+  );
 
   return (
     <>
@@ -265,16 +272,14 @@ const TopTitleAndThumnailList = () => {
             isSync={isSync}
           />
         ))}
+        {isPending &&
+          Array.from({ length: SKELETON_COUNT }, (_, index) => (
+            <IdentityThumbnailCardSkeleton key={`skeleton-${index}`} />
+          ))}
       </div>
 
       {/* 상태 메시지 */}
-      {isLoading && (
-        <div className="flex justify-center items-center py-10">
-          <Spinner className="w-8 h-8 text-primary-200" />
-        </div>
-      )}
-
-      {!isLoading && filteredData.length === 0 && !error && (
+      {!isPending && filteredData.length === 0 && !error && (
         <div className="text-primary-200 text-center w-full my-8">
           결과가 없습니다.
         </div>
