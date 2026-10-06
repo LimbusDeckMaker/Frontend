@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { SkeletonImage } from "@/ui/SkeletonImage";
 
 interface EgoThumbnailCardProps {
   id: number;
@@ -53,23 +54,25 @@ const EgoThumbnailCard = ({
         <div className="flex justify-center w-full">
           {hasImages ? (
             <>
-              <Image
+              <SkeletonImage
                 src={imageZoomOut}
                 alt="imageZoomOut"
-                width={1024}
-                height={1024}
+                wrapperClassName="aspect-square w-1/2 -mr-5 z-10 overflow-hidden rounded-full"
+                className="object-cover"
+                fill
+                sizes="(min-width: 1024px) 15vw, 25vw"
                 quality={10}
                 loading="lazy"
-                className="rounded-full w-1/2 relative -mr-5 z-10"
               />
-              <Image
+              <SkeletonImage
                 src={imageZoomIn}
                 alt="imageZoomIn"
-                width={1024}
-                height={1024}
+                wrapperClassName="aspect-square w-1/2 z-20 overflow-hidden rounded-full"
+                className="object-cover"
+                fill
+                sizes="(min-width: 1024px) 15vw, 25vw"
                 quality={10}
                 loading="lazy"
-                className="rounded-full w-1/2 relative z-20"
               />
             </>
           ) : (

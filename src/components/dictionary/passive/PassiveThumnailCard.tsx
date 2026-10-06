@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SkeletonImage } from "@/ui/SkeletonImage";
 import KeywordHighlighted from "@/components/detail/KeywordHighlighted";
 import useGetEngName from "@/hooks/useGetEngName";
 import { IdentitySkillLevelInfo } from "@/interfaces/passive";
@@ -89,12 +90,13 @@ const PassiveThumbnailCard = ({
               );
             })}
           </div>
-          <Image
+          <SkeletonImage
             src={afterProfileImage}
             alt={identityName}
             width={60}
             height={60}
-            className="rounded-full object-cover flex-shrink-0"
+            wrapperClassName="size-[60px] flex-shrink-0 overflow-hidden rounded-full"
+            className="h-full w-full object-cover"
           />
         </div>
       </div>
