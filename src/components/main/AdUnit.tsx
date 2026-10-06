@@ -9,6 +9,8 @@ interface AdUnitProps {
   className?: string;
   /** CSS media query. 일치할 때만 마운트 (숨김 컨테이너에 push하면 availableWidth=0 에러) */
   media?: string;
+  /** auto: 디스플레이(반응형) / autorelaxed: 멀티플렉스 */
+  format?: "auto" | "autorelaxed";
 }
 
 declare global {
@@ -34,7 +36,7 @@ const useMediaMatch = (media?: string) => {
   return media ? isMatched : true;
 };
 
-const AdSlot = ({ slot, className }: Pick<AdUnitProps, "slot" | "className">) => {
+const AdSlot = ({ slot, className, format = "auto" }: Pick<AdUnitProps, "slot" | "className" | "format">) => {
   useEffect(() => {
     if (!IS_PRODUCTION) return;
     try {
@@ -53,7 +55,7 @@ const AdSlot = ({ slot, className }: Pick<AdUnitProps, "slot" | "className">) =>
           className
         )}
       >
-        AD · {slot}
+        AD · {format} · {slot}
       </div>
     );
   }
@@ -64,13 +66,13 @@ const AdSlot = ({ slot, className }: Pick<AdUnitProps, "slot" | "className">) =>
       style={{ display: "block" }}
       data-ad-client={ADSENSE_CLIENT_ID}
       data-ad-slot={slot}
-      data-ad-format="auto"
-      data-full-width-responsive="true"
+      data-ad-format={format}
+      {...(format === "auto" && { "data-full-width-responsive": "true" })}
     />
   );
 };
 
-export const AdUnit = ({ slot, className, media }: AdUnitProps) => {
+export const AdUnit = ({ slot, className, media, format }: AdUnitProps) => {
   const isVisible = useMediaMatch(media);
-  return isVisible ? <AdSlot slot={slot} className={className} /> : null;
+  return isVisible ? <AdSlot slot={slot} className={className} format={format} /> : null;
 };
