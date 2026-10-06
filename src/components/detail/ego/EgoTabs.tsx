@@ -2,7 +2,6 @@
 
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/ui/Tabs";
 import { motion } from "framer-motion";
-import { Loader2 } from "lucide-react";
 import Image from "next/image";
 import { notFound, useParams } from "next/navigation";
 import { useEffect, useState, type CSSProperties } from "react";
@@ -12,6 +11,7 @@ import EgoInfoBox from "@/components/detail/ego/EgoInfoBox";
 import EgoSkills from "@/components/detail/ego/EgoSkills";
 import EgoPassive from "@/components/detail/ego/EgoPassive";
 import Keyword from "@/components/detail/Keyword";
+import DetailTabsSkeleton from "@/components/detail/DetailTabsSkeleton";
 import { useSyncStore } from "@/zustand/useSyncStore";
 import keyword_data from "@/constants/keyword.json";
 import sinnersData from "@/constants/sinners.json";
@@ -24,6 +24,7 @@ import UserReviewSection from "@/components/detail/review/UserReviewSection";
 import { normalizeKeyword } from "@/utils/keywordHighlight";
 
 const STALE_MS = 5 * 60 * 1000;
+const EGO_SKILL_CARD_COUNT = 2; // 일반 + 침식
 
 const menu = ["스킬", "패시브", "키워드", "유저 평가"] as const;
 
@@ -64,11 +65,7 @@ const EgoTabs = () => {
   }
 
   if (isLoading) {
-    return (
-      <div className="flex h-96 items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-primary-200" />
-      </div>
-    );
+    return <DetailTabsSkeleton skillCardCount={EGO_SKILL_CARD_COUNT} />;
   }
 
   if (isError || !egoData) {

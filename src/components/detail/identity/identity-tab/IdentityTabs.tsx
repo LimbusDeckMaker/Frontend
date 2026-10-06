@@ -2,7 +2,6 @@
 
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/ui/Tabs";
 import { motion } from "framer-motion";
-import { Loader2 } from "lucide-react";
 import Image from "next/image";
 import { notFound, useParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -16,6 +15,7 @@ import IdentityInfoBox from "@/components/detail/identity/identity-box/IdentityI
 import IdentitySkills from "@/components/detail/identity/IdentitySkills";
 import IdentityPassive from "@/components/detail/identity/IdentityPassive";
 import Keyword from "@/components/detail/Keyword";
+import DetailTabsSkeleton from "@/components/detail/DetailTabsSkeleton";
 // import DetailImage from "@/components/detail/DetailImage";
 import keyword_data from "@/constants/keyword.json";
 import sinnersData from "@/constants/sinners.json";
@@ -23,6 +23,7 @@ import { cn } from "@/lib/utils";
 import { normalizeKeyword } from "@/utils/keywordHighlight";
 
 const STALE_MS = 24 * 60 * 60 * 1000; // 24시간
+const IDENTITY_SKILL_CARD_COUNT = 4; // 스킬 1~3 + 수비
 
 const IdentityTabs = () => {
   const setSynchronization = useSyncStore((state) => state.setSynchronization);
@@ -61,11 +62,7 @@ const IdentityTabs = () => {
   }
 
   if (isLoading) {
-    return (
-      <div className="flex justify-center items-center h-96">
-        <Loader2 className="w-8 h-8 animate-spin text-primary-200" />
-      </div>
-    );
+    return <DetailTabsSkeleton skillCardCount={IDENTITY_SKILL_CARD_COUNT} />;
   }
 
   if (isError) {
