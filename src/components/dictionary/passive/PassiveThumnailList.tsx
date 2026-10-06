@@ -13,6 +13,7 @@ import { ApiError } from "@/api/fetchClient";
 import PassiveThumbnailCard from "./PassiveThumnailCard";
 import PassiveThumbnailCardSkeleton from "./PassiveThumbnailCardSkeleton";
 import { buildPageFetchKey } from "@/lib/pageFetchKey";
+import { insertListInfeedAds } from "@/components/main/ListInfeedAd";
 import { Input } from "@/ui/input/Input";
 
 const PAGE_SIZE = 8;
@@ -256,19 +257,21 @@ const PassiveThumbnailList: React.FC = () => {
       ) : (
         <div className="my-8 grid grid-cols-1 gap-4">
           {filteredData.length > 0 ? (
-            filteredData.map((item: PassiveData, index: number) => (
-              <PassiveThumbnailCard
-                key={index}
-                sinnerName={item.sinnerName}
-                identityName={item.identityName}
-                season={item.season}
-                grade={item.grade}
-                keyword={item.keyword}
-                afterProfileImage={item.afterProfileImage}
-                isSync={isSync}
-                identitySkillLevelInfos={item.identitySkillLevelInfos}
-              />
-            ))
+            insertListInfeedAds(
+              filteredData.map((item: PassiveData, index: number) => (
+                <PassiveThumbnailCard
+                  key={index}
+                  sinnerName={item.sinnerName}
+                  identityName={item.identityName}
+                  season={item.season}
+                  grade={item.grade}
+                  keyword={item.keyword}
+                  afterProfileImage={item.afterProfileImage}
+                  isSync={isSync}
+                  identitySkillLevelInfos={item.identitySkillLevelInfos}
+                />
+              ))
+            )
           ) : (
             <p className="w-full text-center text-primary-200">
               검색 결과가 없습니다.
