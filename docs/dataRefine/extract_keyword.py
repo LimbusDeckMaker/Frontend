@@ -68,6 +68,8 @@ for i, p in enumerate(files, 1):
                 t = raw if isinstance(raw, str) else bytes(raw).decode("utf-8", "replace")
                 data = json.loads(t)
             except: continue
+            if isinstance(data, dict) and isinstance(data.get("list"), list):
+                data = data["list"]   # 버프 static-data는 {"list": [...]} 래퍼
             lst = data if isinstance(data, list) else [data]
             for item in lst:
                 bid = item.get("id")
