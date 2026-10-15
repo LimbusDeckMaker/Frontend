@@ -29,11 +29,12 @@ const MainCarousel = () => {
       ] as const)
     : ([
         {
-          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Don_Quixote/Identities/Haute_Couture%3A%3ALe_Noir_Brand_Manager/10315_gacksung.webp`,
+          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Sinclair/Identities/Haute_Couture%3A%3AThe_Crimson_God_of_Le_Rouge/11016_gacksung.webp`,
           spanText: "",
-          headingText: "더 많은 고객들이 르누아르의 패션에 열광하도록!",
-          realeasedText: "오트쿠튀르::르누아르 브랜드 매니저 돈키호테 추가",
-          linkPath: "/identity/204",
+          headingText:
+            "우리는, 나는, [백화점]의 모든 것을 먹어치울 거다. 더 이상 그 누구도 굶주리지 않도록",
+          realeasedText: "오트쿠튀르::르루주 붉은 신 싱클레어 추가",
+          linkPath: "/identity/205",
           linkText: "인격 정보 바로가기",
         },
         // {
