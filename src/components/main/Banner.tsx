@@ -1,73 +1,77 @@
 import Link from "next/link";
 import Image from "next/image";
 
-interface BannerProps {
+export interface BannerData {
+  /** 배경 이미지 (16:9) */
   imageUrl: string;
-  spanText: string;
-  headingText: string;
-  realeasedText: string;
+  /** 자간을 넓힌 하단 타이틀 */
+  title: string;
   linkPath: string;
   linkText: string;
+  /** 우측 하단에 옅게 깔리는 수감자 엠블럼 */
+  emblemUrl?: string;
 }
 
+interface BannerProps extends BannerData {
+  /** 첫 슬라이드 — LCP 이미지라 즉시 로드 */
+  isPriority?: boolean;
+}
+
+/**
+ * 메인 배너 한 장. 크기·위치는 시안(1920×1080) 기준 px에 `--u`(= 배너 폭 / 1920)를 곱해 사용.
+ * `--u`와 container는 MainCarousel 루트에서 정의.
+ */
 const Banner = ({
   imageUrl,
-  spanText,
-  headingText,
-  realeasedText,
+  title,
   linkPath,
   linkText,
+  emblemUrl,
+  isPriority = false,
 }: BannerProps) => {
   return (
-    <div className="relative h-96 md:h-[434px] lg:h-96 w-full font-sans md:font-sansBold">
-      {/* 배경 이미지 대체 */}
-      <div
-        className={`absolute inset-0 -z-10 ${!imageUrl ? "bg-primary-500" : ""}`}
-      >
-        {imageUrl && (
+    <div className="relative aspect-video w-full overflow-hidden bg-primary-500">
+      <Image
+        src={imageUrl}
+        alt={title}
+        fill
+        className="object-cover"
+        sizes="(min-width: 1280px) 1152px, 100vw"
+        loading={isPriority ? "eager" : "lazy"}
+        fetchPriority={isPriority ? "high" : "auto"}
+      />
+
+      {/* 하단 그라데이션 */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_50%,rgba(0,0,0,0.6)_70%,rgba(0,0,0,0.9)_90%,#000)]" />
+
+      {/* 엠블럼 — 시안 mask(1198,550 674×528 r30) 안에 이미지(1167,526 687×621) */}
+      {emblemUrl && (
+        <div className="absolute right-[calc(var(--u)*48)] top-[50.93%] h-[calc(var(--u)*528)] w-[calc(var(--u)*674)] overflow-hidden rounded-[calc(var(--u)*30)]">
           <Image
-            src={imageUrl}
-            alt="Banner background"
-            fill
-            className="object-cover"
-            quality={50}
-            loading="lazy"
-            sizes="100vw"
+            src={emblemUrl}
+            alt=""
+            width={455}
+            height={455}
+            className="absolute left-[calc(var(--u)*-31)] top-[calc(var(--u)*-24)] h-[calc(var(--u)*621)] w-[calc(var(--u)*687)] max-w-none object-fill opacity-15"
           />
-        )}
-      </div>
-      {/* 오버레이 */}
-      <div
-        className={`absolute inset-0 ${imageUrl ? "bg-black bg-opacity-50" : ""}`}
-      >
-        <div className="z-10 flex items-start justify-start position-relative h-full pt-20 pl-10 pr-10 md:pl-24 md:pr-24">
-          <div className="text-white w-full min-w-0 max-w-full">
-            {/* 기존 spanTEXT 줄바꿈을 유동적으로 하기위해 아래처럼 split사용 pre 태그로 하려했으나 잘 안되네요;; */}
-            {spanText && (
-              <div className="text-sm mb-3 font-sans font-medium md:text-sm leading-snug">
-                {spanText.split("\\n").map((line, index) => (
-                  <div key={index}>{line}</div>
-                ))}
-              </div>
-            )}
-            <h1 className="text-3xl md:text-3xl font-sansBold mb-3 md:mb-8 leading-tight line-clamp-2 whitespace-pre-line">
-              {headingText}
-            </h1>
-            <div className="text-xl md:text-2xl font-sansBold font-medium mb-20 md:mb-8 leading-snug">
-              {realeasedText}
-            </div>
-            {linkText && linkPath && (
-              <div className="text-right">
-                <Link
-                  href={linkPath}
-                  className="px-6 bg-white py-4 bg-opacity-15 md:px-4 md:pt-3 md:pb-2 border border-white text-[19px] md:text-sm font-sans rounded-xl hover:bg-white hover:text-primary-300 transition-all duration-200 text-white whitespace-nowrap"
-                >
-                  {linkText}
-                </Link>
-              </div>
-            )}
-          </div>
         </div>
+      )}
+
+      <div className="absolute bottom-[12%] left-4 md:bottom-[calc(var(--u)*78.5)] md:left-[calc(var(--u)*343)]">
+        {/* 모바일은 배너 아트 속 글자와 겹쳐 스크린리더 전용 */}
+        <h1 className="sr-only leading-none text-primary-200 md:not-sr-only md:text-[calc(var(--u)*24)] md:tracking-[1.55em]">
+          {title}
+        </h1>
+        {linkText && linkPath && (
+          <Link
+            href={linkPath}
+            className="group block h-[calc(var(--u)*76)] w-[calc(var(--u)*309)] border border-primary-100/70 bg-primary-200/30 p-[calc(var(--u)*4)] md:mt-[calc(var(--u)*45)]"
+          >
+            <span className="flex h-full w-full items-center justify-center whitespace-nowrap border border-primary-100 bg-[#070402] text-[calc(var(--u)*34)] text-primary-100 transition-colors duration-200 group-hover:bg-primary-300">
+              {linkText}
+            </span>
+          </Link>
+        )}
       </div>
     </div>
   );
