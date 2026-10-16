@@ -5,6 +5,7 @@ import MenuCard from "@/components/main/MenuCard";
 import Notice from "@/components/main/Notice";
 import SiteButton from "@/components/main/SiteButton";
 import Donation from "@/components/main/Donation";
+import Shape from "@/components/main/Shape";
 import { FaSquareXTwitter, FaSquareYoutube } from "react-icons/fa6";
 import Image from "next/image";
 // import Skeleton from "@/components/main/Skeleton";
@@ -25,19 +26,19 @@ export default function Home() {
     );
   } else {
     return (
-      <div className="py-1 md:py-10 flex flex-col gap-3">
-        <div className="w-full mx-auto overflow-hidden rounded-md">
+      <div className="flex flex-col gap-3 py-1 md:py-10">
+        <div className="mx-auto w-full overflow-hidden rounded-md">
           <MainCarousel />
         </div>
         {/* 메뉴 카드 */}
-        <div className="my-6 grid grid-cols-2 h-28 sm:flex sm:justify-between w-full sm:h-14 md:h-14 lg:h-20 gap-2 md:gap-4">
+        <div className="my-6 grid h-28 w-full grid-cols-2 gap-2 sm:flex sm:h-14 sm:justify-between md:h-14 md:gap-4 lg:h-20">
           {menu.map((menu, index) => {
             const isNew = menu.isNew;
             return isNew && <MenuCard menu={menu} key={index} />;
           })}
         </div>
         {/* 공지사항 */}
-        <div className="w-full mx-auto flex flex-col sm:flex-row gap-3 mb-8">
+        <div className="mx-auto mb-8 flex w-full flex-col gap-3 sm:flex-row">
           <div className="w-full sm:w-1/2">
             <Notice />
           </div>
@@ -45,30 +46,14 @@ export default function Home() {
             <MenuCard menu={menu[6]} />
           </div>
         </div>
-        <div className="relative p-8 pt-16 mb-8 flex overflow-hidden flex-col sm:flex-row gap-3 bg-[#E5AB48] rounded-md">
-          {/* 빵 데코레이션 3 줄 */}
-          <div className="absolute -top-4 sm:-top-2 left-0 w-2/5 md:h-16 h-12 opacity-50 rounded-2xl bg-primary-100 z-10 -rotate-[30deg]"></div>
-          <div className="absolute -top-4 sm:-top-2 left-1/3 w-2/5 md:h-16 h-12 opacity-50 rounded-2xl bg-primary-100 z-10 -rotate-[30deg]"></div>
-          <div className="absolute -top-4 sm:-top-2 left-2/3 w-2/5 md:h-16 h-12 opacity-50 rounded-2xl bg-primary-100 z-10 -rotate-[30deg]"></div>
-          <h3 className="absolute whitespace-nowrap z-20 top-4 left-1/2 -translate-x-1/2 text-lg md:text-xl font-semibold text-primary-300">
-            단빵숲 도와주기
-          </h3>
-          <div className="flex-1  z-20">
-            <Donation type="Bread" />
-          </div>
-          <div className="flex-1 z-20">
-            <Donation type="Toss" />
-          </div>
+
+        {/* shape */}
+        {/* Layout의 max-width·padding을 벗어나 뷰포트 전체 너비로 확장 */}
+        <div className="relative left-1/2 w-screen -translate-x-[70%]">
+          <Shape className="mx-auto h-auto w-1/2" />
         </div>
 
-        <div className="flex flex-col-reverse md:flex-row justify-between gap-3 md:gap-10">
-          {/* YoutubePlay가 화면의 60%를 차지하게 설정 */}
-          <div className="w-full p-8 bg-primary-300 rounded-md">
-            <YoutubePlay />
-          </div>
-          {/* NewsCard가 나머지 40%를 차지하게 설정 */}
-        </div>
-        <div className="flex gap-6 mx-auto">
+        <div className="mx-auto flex gap-6">
           <SiteButton
             name={"공식 홈페이지"}
             link={"https://limbuscompany.kr"}
