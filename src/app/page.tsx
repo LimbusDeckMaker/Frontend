@@ -1,13 +1,11 @@
 import React from "react";
 import HotfixNotice from "@/components/main/HotfixNotice";
 import MainCarousel from "@/components/main/MainCarousel";
-import MenuCard from "@/components/main/MenuCard";
 import Notice from "@/components/main/Notice";
 import SiteButton from "@/components/main/SiteButton";
 import Donation from "@/components/main/Donation";
 import DonationBanner from "@/components/main/DonationBanner";
 import Shape from "@/components/main/Shape";
-import { MAIN_MENU } from "@/constants/mainMenu";
 import { FaSquareXTwitter, FaSquareYoutube } from "react-icons/fa6";
 import Image from "next/image";
 // import Skeleton from "@/components/main/Skeleton";
@@ -19,6 +17,28 @@ const YoutubePlay = lazy(() => import("@/components/main/YoutubePlay"));
 
 const isHotfix = false; // 핫픽스 여부를 나타내는 변수 (true로 설정하면 핫픽스 공지 표시)
 
+/*
+ * 메인 요소별 크기 배율 — 1 = 원래 크기, 0.5 = 1/2.
+ * md 이상에만 적용. 모바일은 배너·공지 전체 폭, shape·후원은 화면 폭에 맞춤.
+ * 각 컴포넌트의 최소 크기(배너 --u 0.45px, 공지 0.4px, 후원 120px)에 걸리면 배율보다 커질 수 있음.
+ */
+/** 배너(MainCarousel) — 콘텐츠 폭 기준 */
+const BANNER_SCALE = 1;
+/** shape — 시안(1920px) 기준. 공지 시작 위치도 따라감 */
+const SHAPE_SCALE = 0.75;
+/** 후원 — 시안(1920px) 기준. 문구 줄은 항상 shape 가로선 높이에 맞춤 */
+const DONATION_SCALE = 0.75;
+/** 공지 — 콘텐츠 폭 기준 */
+const NOTICE_SCALE = 0.85;
+
+/** CSS 변수로 Tailwind 클래스에 배율 전달 (CSSProperties는 커스텀 속성 타입이 없어 단언) */
+const SCALE_STYLE = {
+  "--banner-scale": BANNER_SCALE,
+  "--shape-scale": SHAPE_SCALE,
+  "--donation-scale": DONATION_SCALE,
+  "--notice-scale": NOTICE_SCALE,
+} as React.CSSProperties;
+
 export default function Home() {
   if (isHotfix) {
     return (
@@ -28,31 +48,26 @@ export default function Home() {
     );
   } else {
     return (
-      <div className="flex flex-col gap-3 py-1 md:py-10">
-        <div className="mx-auto w-full overflow-hidden rounded-md">
+      <div className="flex flex-col gap-3 py-1 md:py-10" style={SCALE_STYLE}>
+        {/* 배너 — md 이상에서 콘텐츠 폭 × BANNER_SCALE */}
+        <div className="mx-auto w-full overflow-hidden rounded-md md:w-[calc(var(--banner-scale)*100%)]">
           <MainCarousel />
         </div>
-        {/* 공지사항 */}
-        <div className="mx-auto mb-8 mt-6 flex w-full flex-col gap-3 sm:flex-row">
-          <div className="w-full sm:w-1/2">
-            <Notice />
-          </div>
-          <div className="w-full sm:w-1/2">
-            <MenuCard menu={MAIN_MENU[6]} />
-          </div>
+        {/* shape + 후원 — 시안(1920px) 좌표 기준. --u(shape) / --ud(후원) = 뷰포트 폭 / 1920 × 각 배율. 모바일은 묶음이 화면 폭에 가깝게 / 1800 */}
+        {/* 묶음 폭 = 가로선 끝까지 shape 1257 + 간격 27.5 (=1284.5, shape 배율) + 후원 460 (후원 배율). left-1/2 기준 가운데 정렬(콘텐츠 폭보다 넓어질 수 있음) */}
+        {/* 높이 755 = 공지 시작점(shape 하단과 60 겹침). -mb-3: 부모 gap-3 상쇄 */}
+        <div className="pointer-events-none relative left-1/2 -mb-3 h-[calc(var(--u)*755)] w-[calc(var(--u)*1284.5+var(--ud)*460)] -translate-x-1/2 [--u:calc(100vw/1800)] [--ud:calc(100vw/1800)] md:[--u:calc(100vw/1920*var(--shape-scale))] md:[--ud:calc(100vw/1920*var(--donation-scale))]">
+          <Shape className="absolute left-0 top-0 h-auto w-[calc(var(--u)*1257)]" />
+          {/* 후원 — 묶음 오른쪽 끝에 고정(최소 폭이 커져도 화면 밖으로 안 나감). 문구 줄 중앙(박스 높이의 13.2%)을 shape 가로선(y 406.5)에 맞춤. 모바일 가독성 위해 최소 120px — 이때 shape 가로선 끝과 겹치므로 페이지 배경색으로 가림 */}
+          <DonationBanner className="pointer-events-auto absolute right-0 top-[calc(var(--u)*406.5)] w-[max(calc(var(--ud)*460),120px)] max-w-none -translate-y-[13.2%] bg-primary-450 md:bg-transparent" />
         </div>
 
-        {/* shape */}
-        {/* Layout의 max-width·padding을 벗어나 뷰포트 전체 너비로 확장 */}
-        <div className="relative left-1/2 w-screen -translate-x-[70%]">
-          <div className="relative mx-auto w-1/2">
-            <Shape className="h-auto w-full" />
-            {/* 후원 — shape 가로선 끝(우측 100%, 세로 406.5/815)에 문구 줄 중앙을 맞춤 */}
-            <DonationBanner className="absolute left-[102.2%] top-[49.88%] w-[140px] -translate-y-[12.9%] sm:w-[230px]" />
-          </div>
+        {/* 공지사항 — md 이상에서 콘텐츠 폭 × NOTICE_SCALE */}
+        <div className="mx-auto mb-8 flex w-full flex-col gap-3 sm:flex-row md:w-[calc(var(--notice-scale)*100%)]">
+          <Notice />
         </div>
 
-        <div className="mx-auto flex gap-6">
+        {/* <div className="mx-auto flex gap-6">
           <SiteButton
             name={"공식 홈페이지"}
             link={"https://limbuscompany.kr"}
@@ -75,7 +90,7 @@ export default function Home() {
             link={"https://www.youtube.com/channel/UCpqyr6h4RCXCEswHlkSjykA"}
             icon={<FaSquareYoutube size={25} className="text-primary-500" />}
           />
-        </div>
+        </div> */}
       </div>
     );
   }
