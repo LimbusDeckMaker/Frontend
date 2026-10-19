@@ -13,6 +13,11 @@ export interface RecentPost {
   created_at: string;
 }
 
+/** 전체 대상 추천 많은 리뷰 항목 (GET /api/posts/popular) — 메인 리뷰 말풍선 */
+export interface PopularPost extends Omit<RecentPost, "created_at"> {
+  likes: number;
+}
+
 export interface Post {
   id: string;
   content: string;

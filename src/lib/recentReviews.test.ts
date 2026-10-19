@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  DEFAULT_POPULAR_LIMIT,
   DEFAULT_RECENT_LIMIT,
   MAX_RECENT_LIMIT,
   parseRecentLimit,
+  toPopularPost,
   toRecentPost,
 } from "./recentReviews";
 
@@ -25,6 +27,44 @@ describe("parseRecentLimit", () => {
 
   it("최대값을 넘으면 최대값으로 제한", () => {
     expect(parseRecentLimit("1000")).toBe(MAX_RECENT_LIMIT);
+  });
+
+  it("기본값을 지정하면 잘못된 값일 때 그 값을 쓴다", () => {
+    expect(parseRecentLimit(null, DEFAULT_POPULAR_LIMIT)).toBe(DEFAULT_POPULAR_LIMIT);
+    expect(parseRecentLimit("abc", DEFAULT_POPULAR_LIMIT)).toBe(DEFAULT_POPULAR_LIMIT);
+    expect(parseRecentLimit("3", DEFAULT_POPULAR_LIMIT)).toBe(3);
+  });
+});
+
+describe("toPopularPost", () => {
+  it("DB 행을 응답 형태로 변환한다 (pg BIGINT 문자열 → 숫자)", () => {
+    expect(
+      toPopularPost({
+        id: "124",
+        target_type: "identity",
+        identity_id: "192",
+        content: "모든 결과들은 파우스트가 알아요.",
+        like_count: "4",
+      })
+    ).toEqual({
+      id: "124",
+      targetType: "identity",
+      targetId: 192,
+      content: "모든 결과들은 파우스트가 알아요.",
+      likes: 4,
+    });
+  });
+
+  it("숫자로 받은 like_count 도 그대로 변환", () => {
+    expect(
+      toPopularPost({
+        id: 1,
+        target_type: "ego",
+        identity_id: 125,
+        content: "검계를 다시 위대하게",
+        like_count: 0,
+      }).likes
+    ).toBe(0);
   });
 });
 

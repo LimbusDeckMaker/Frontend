@@ -5,10 +5,10 @@
 export type ReviewTargetType = "identity" | "ego";
 
 /**
- * 전체 대상 최신 리뷰 목록(GET /api/posts/recent) 캐시 태그.
- * 목록이 바뀌는 작성/수정(본문 표시)/삭제/신고(블라인드) 시 함께 무효화한다. (좋아요는 목록 항목에 영향 없음)
+ * 메인 전체 대상 리뷰 목록 캐시 태그 — 최신(GET /api/posts/recent) + 추천 많은(GET /api/posts/popular).
+ * 작성/수정/삭제/신고(블라인드)/좋아요 시 함께 무효화한다.
  */
-export const RECENT_REVIEW_BOARD_TAG = "review-board:recent";
+export const MAIN_REVIEW_BOARD_TAG = "review-board:main";
 
 export const reviewBoardTag = (
   targetType: ReviewTargetType | string,

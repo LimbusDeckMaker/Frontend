@@ -1,8 +1,10 @@
 import type { ReviewTargetType } from "@/lib/boardCache";
-import type { RecentPost } from "@/types/index";
+import type { PopularPost, RecentPost } from "@/types/index";
 
 /** 메인 "New Review" 기본 노출 수 */
 export const DEFAULT_RECENT_LIMIT = 7;
+/** 메인 추천 많은 리뷰(말풍선) 기본 노출 수 */
+export const DEFAULT_POPULAR_LIMIT = 6;
 /** 한 번에 조회 가능한 최대 수 */
 export const MAX_RECENT_LIMIT = 20;
 
@@ -15,10 +17,18 @@ export interface RecentReviewRow {
   created_dt: string | Date;
 }
 
-/** ?limit 쿼리 → 1 ~ MAX_RECENT_LIMIT 정수 (없거나 잘못되면 기본값) */
-export const parseRecentLimit = (raw: string | null): number => {
+/** review_board 추천 많은 리뷰 조회 행 */
+export interface PopularReviewRow extends Omit<RecentReviewRow, "created_dt"> {
+  like_count: string | number;
+}
+
+/** ?limit 쿼리 → 1 ~ MAX_RECENT_LIMIT 정수 (없거나 잘못되면 fallback) */
+export const parseRecentLimit = (
+  raw: string | null,
+  fallback: number = DEFAULT_RECENT_LIMIT
+): number => {
   const limit = Math.floor(Number(raw));
-  if (!raw || !Number.isFinite(limit) || limit < 1) return DEFAULT_RECENT_LIMIT;
+  if (!raw || !Number.isFinite(limit) || limit < 1) return fallback;
   return Math.min(limit, MAX_RECENT_LIMIT);
 };
 
@@ -28,4 +38,12 @@ export const toRecentPost = (row: RecentReviewRow): RecentPost => ({
   targetId: Number(row.identity_id),
   content: row.content,
   created_at: new Date(row.created_dt).toISOString(),
+});
+
+export const toPopularPost = (row: PopularReviewRow): PopularPost => ({
+  id: String(row.id),
+  targetType: row.target_type,
+  targetId: Number(row.identity_id),
+  content: row.content,
+  likes: Number(row.like_count),
 });

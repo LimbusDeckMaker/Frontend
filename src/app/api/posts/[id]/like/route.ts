@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
-import { reviewBoardTag } from "@/lib/boardCache";
+import { MAIN_REVIEW_BOARD_TAG, reviewBoardTag } from "@/lib/boardCache";
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -50,8 +50,9 @@ export async function POST(req: NextRequest, { params }: Params) {
       return NextResponse.json({ message: "리뷰를 찾을 수 없습니다." }, { status: 404 });
     }
 
-    // 좋아요 수가 바뀌었으므로 목록 캐시 무효화
+    // 좋아요 수가 바뀌었으므로 목록(대상별 + 메인 추천 많은 리뷰) 캐시 무효화
     revalidateTag(reviewBoardTag(rows[0].target_type, rows[0].identity_id), "max");
+    revalidateTag(MAIN_REVIEW_BOARD_TAG, "max");
 
     return NextResponse.json(
       { likes: Number(rows[0].like_count), isLiked: like },
