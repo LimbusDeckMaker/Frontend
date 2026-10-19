@@ -5,6 +5,8 @@ import type { PopularPost, RecentPost } from "@/types/index";
 export const DEFAULT_RECENT_LIMIT = 7;
 /** 메인 추천 많은 리뷰(말풍선) 기본 노출 수 */
 export const DEFAULT_POPULAR_LIMIT = 6;
+/** 모바일(md 미만) 노출 수 — 최신·추천 모두. 조회는 기본 수 그대로 하고 나머지는 CSS로 숨김 */
+export const MOBILE_REVIEW_COUNT = 3;
 /** 한 번에 조회 가능한 최대 수 */
 export const MAX_RECENT_LIMIT = 20;
 

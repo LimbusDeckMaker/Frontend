@@ -97,7 +97,33 @@ interface SubNavLinkProps {
   icon: SubNavIcon;
 }
 
-/** 시안의 바깥쪽 1px 외곽선 = stroke 2px를 fill 아래에 그림(paint-order) */
+type SubNavVariant = "floating" | "inline";
+
+/**
+ * - floating(md 이상): 배너 우측 세로 메뉴. `--u`(배너 폭 / 1920)와 위치 기준(`relative`)은 BannerSection이 제공 — 배너와 함께 고정·흐려짐.
+ *   top = 배너 높이 × 30.74%(시안 332 / 1080)
+ * - inline(모바일): 리뷰 위 가로 메뉴 — 시안(390px, 콘텐츠 폭 350) 기준 `--u`를 직접 정의.
+ *   알약 278×55 안에 아이콘 34, 오른쪽 끝에 림북 아이콘. 아이콘은 시안 높이(52 기준)를 34로 축소(`--icon-u`).
+ */
+const VARIANT_CLASS: Record<
+  SubNavVariant,
+  { nav: string; pill: string; item: string; limbooks: string }
+> = {
+  floating: {
+    nav: "absolute right-[calc(var(--u)*170)] top-[30.74%] z-10 hidden flex-col items-center md:flex",
+    pill: "flex w-[calc(var(--u)*70)] flex-col py-[calc(var(--u)*19)]",
+    item: "flex h-[calc(var(--u)*80)] items-center justify-center",
+    limbooks: "mt-[calc(var(--u)*23)]",
+  },
+  inline: {
+    nav: "flex items-center [--icon-u:calc(var(--u)*34/52)] [--u:calc(100cqw/350)] [container-type:inline-size] md:hidden",
+    pill: "flex h-[calc(var(--u)*55)] flex-1 items-center justify-between px-[calc(var(--u)*20.5)]",
+    item: "flex w-[calc(var(--u)*34)] justify-center",
+    limbooks: "ml-[calc(var(--u)*37.5)] flex w-[calc(var(--u)*34)] justify-center",
+  },
+};
+
+/** 시안의 바깥쪽 1px 외곽선 = stroke 2px를 fill 아래에 그림(paint-order). 아이콘 크기는 `--icon-u`(없으면 `--u`) 기준 */
 const SubNavLink = ({ name, link, icon }: SubNavLinkProps) => (
   <Link
     href={link}
@@ -114,39 +140,37 @@ const SubNavLink = ({ name, link, icon }: SubNavLinkProps) => (
       aria-hidden="true"
       focusable="false"
       className="w-auto"
-      style={{ height: `calc(var(--u) * ${icon.height})` }}
+      style={{ height: `calc(var(--icon-u, var(--u)) * ${icon.height})` }}
     >
       {icon.paths}
     </svg>
   </Link>
 );
 
-/**
- * 배너 우측 플로팅 세로 메뉴 — 메뉴 카드(MAIN_MENU)와 동일 링크.
- * 배너 폭 기준 `--u`와 위치 기준(`relative`)은 BannerSection이 제공 — 배너와 함께 고정·흐려짐. top = 배너 높이 × 30.74%(시안 332 / 1080)
- */
-const MainSubNav = () => {
+interface MainSubNavProps {
+  variant?: SubNavVariant;
+}
+
+/** 메인 메뉴 — 메뉴 카드(MAIN_MENU)와 동일 링크. 배치는 VARIANT_CLASS 참고 */
+const MainSubNav = ({ variant = "floating" }: MainSubNavProps) => {
+  const classes = VARIANT_CLASS[variant];
   return (
-    <nav
-      aria-label="주요 메뉴"
-      className="absolute right-[calc(var(--u)*170)] top-[30.74%] z-10 hidden flex-col items-center md:flex"
-    >
-      <div className="flex w-[calc(var(--u)*70)] flex-col rounded-full border border-primary-100/70 bg-primary-200/30 py-[calc(var(--u)*19)]">
+    <nav aria-label="주요 메뉴" className={classes.nav}>
+      <div
+        className={`rounded-full border border-primary-100/70 bg-primary-200/30 ${classes.pill}`}
+      >
         {PILL_MENUS.map((menu) => {
           const icon = ICON_BY_LINK[menu.link];
           if (!icon) return null;
           return (
-            <div
-              key={menu.link}
-              className="flex h-[calc(var(--u)*80)] items-center justify-center"
-            >
+            <div key={menu.link} className={classes.item}>
               <SubNavLink name={menu.name} link={menu.link} icon={icon} />
             </div>
           );
         })}
       </div>
       {LIMBOOKS_MENU && (
-        <div className="mt-[calc(var(--u)*23)]">
+        <div className={classes.limbooks}>
           <SubNavLink
             name={LIMBOOKS_MENU.name}
             link={LIMBOOKS_MENU.link}

@@ -96,8 +96,8 @@ const MainCarousel = () => {
         ))}
       </Flicking>
 
-      {/* 네비게이션 도트 */}
-      <div className="absolute bottom-[calc(var(--u)*33)] left-1/2 z-10 flex -translate-x-1/2 items-center gap-[calc(var(--u)*10)]">
+      {/* 네비게이션 도트 — 모바일은 배너 버튼 줄과 겹치지 않게 하단 가까이 */}
+      <div className="absolute bottom-[calc(var(--u)*8)] left-1/2 md:bottom-[calc(var(--u)*33)] z-10 flex -translate-x-1/2 items-center gap-[calc(var(--u)*10)]">
         {banners.map((_, i) => (
           <button
             key={i}

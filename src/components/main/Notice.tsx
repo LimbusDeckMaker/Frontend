@@ -14,13 +14,13 @@ const MAX_NOTICE_COUNT = 4;
 const formatNoticeDate = (date?: string) =>
   date ? `${date.split("-").map(Number).join(".")}.` : "";
 
-/** 시안의 사선 구분선 — 1440px 폭에서 오른쪽이 8px 내려감(≈0.32°) */
+/** 구분선 — md 이상 시안은 사선(1440px 폭에서 오른쪽이 8px 내려감 ≈0.32°), 모바일은 수평 */
 const NoticeDivider = () => (
-  <div aria-hidden="true" className="h-px w-full rotate-[0.32deg] bg-primary-100/50" />
+  <div aria-hidden="true" className="h-px w-full bg-primary-100/50 md:rotate-[0.32deg]" />
 );
 
 const NoticeStatus = ({ children }: { children: React.ReactNode }) => (
-  <li className="flex h-[calc(var(--u)*132)] items-center pl-[calc(var(--u)*20)] font-pretendard-light text-[calc(var(--u)*32)] text-primary-100/70">
+  <li className="flex h-[calc(var(--u)*82)] items-center font-pretendard-light text-[calc(var(--u)*16)] text-primary-100/70 md:h-[calc(var(--u)*132)] md:pl-[calc(var(--u)*20)] md:text-[calc(var(--u)*32)]">
     {children}
   </li>
 );
@@ -50,10 +50,10 @@ const Notice = () => {
     setSelectedNotice(null);
   };
   return (
-    // --u: 시안(1440px) 1px → 컴포넌트 폭 기준 길이. 좁은 화면 하한 0.4px
-    <div className="mb-4 w-full text-primary-100 [--u:max(calc(100cqw/1440),0.4px)] [container-type:inline-size]">
+    // --u: 시안 1px → 컴포넌트 폭 기준 길이. 모바일 시안(390px)의 콘텐츠 폭 350 기준 / md 이상 시안 1440px 기준(좁은 화면 하한 0.4px)
+    <div className="mb-4 w-full text-primary-100 [--u:calc(100cqw/350)] [container-type:inline-size] md:[--u:max(calc(100cqw/1440),0.4px)]">
       {/* 헤더 */}
-      <h2 className="flex h-[calc(var(--u)*132)] items-center font-pretendard-light text-[calc(var(--u)*108)] leading-none tracking-[0.6em] text-primary-200">
+      <h2 className="flex items-center pb-[calc(var(--u)*62)] font-pretendard-light text-[calc(var(--u)*48)] leading-none text-primary-200 md:h-[calc(var(--u)*132)] md:pb-0 md:text-[calc(var(--u)*108)] md:tracking-[0.6em]">
         Notice
       </h2>
       <NoticeDivider />
@@ -72,12 +72,12 @@ const Notice = () => {
               <button
                 type="button"
                 onClick={() => handleNoticeClick(notice)}
-                className="flex h-[calc(var(--u)*132)] w-full items-center gap-[calc(var(--u)*40)] pl-[calc(var(--u)*20)] pr-[calc(var(--u)*10)] text-left transition-colors hover:bg-primary-100/5"
+                className="flex h-[calc(var(--u)*82)] w-full items-center gap-[calc(var(--u)*16)] text-left transition-colors hover:bg-primary-100/5 md:h-[calc(var(--u)*132)] md:gap-[calc(var(--u)*40)] md:pl-[calc(var(--u)*20)] md:pr-[calc(var(--u)*10)]"
               >
-                <span className="min-w-0 flex-1 truncate font-pretendard-light text-[calc(var(--u)*32)]">
+                <span className="min-w-0 flex-1 truncate font-pretendard-light text-[calc(var(--u)*16)] md:text-[calc(var(--u)*32)]">
                   {notice.title}
                 </span>
-                <span className="shrink-0 font-pretendard-regular text-[calc(var(--u)*36)]">
+                <span className="shrink-0 font-pretendard-regular text-[calc(var(--u)*16)] md:text-[calc(var(--u)*36)]">
                   {formatNoticeDate(notice.date)}
                 </span>
               </button>

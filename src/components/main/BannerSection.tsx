@@ -21,14 +21,15 @@ const SCALE_STYLE = {
  * 배너 + 플로팅 nav (sticky·스크롤 변형은 MainStickyScroll이 담당).
  * 폭: 레이아웃 컨테이너(max-w-7xl + 패딩)를 벗어나 화면 기준으로 확장.
  *   margin-left = 컨테이너 폭 50% − 배너 폭 50% (넓어진 블록은 mx-auto로 가운데 정렬되지 않음)
- * 높이: 화면 높이 − header(--main-header-h, globals.css). 주소창 변화로 흔들리지 않게 svh 사용.
- * --u: 시안(1920px) 1px → 배너 폭 기준 길이. 좁은 화면에서 너무 작아지지 않도록 하한 0.45px.
- *   사용처에서 가장 가까운 container(이 요소)의 cqw로 계산됨.
+ * 높이: md 이상 화면 높이 − header(--main-header-h, globals.css). 주소창 변화로 흔들리지 않게 svh 사용.
+ *   모바일은 시안(390×475) 비율, 화면 높이 − header를 넘지 않음.
+ * --u: 시안 1px → 배너 폭 기준 길이. 사용처에서 가장 가까운 container(이 요소)의 cqw로 계산됨.
+ *   모바일 시안 390px 기준 / md 이상 시안 1920px 기준(좁은 화면 하한 0.45px).
  */
 export default function BannerSection() {
   return (
     <div
-      className="relative h-[calc(100svh-var(--main-header-h))] ml-[calc(50%-var(--banner-frame)/2)] w-[var(--banner-frame)] overflow-hidden [--u:max(calc(100cqw/1920),0.45px)] [container-type:inline-size] md:ml-[calc(50%-var(--banner-scale)*var(--banner-frame)/2)] md:w-[calc(var(--banner-scale)*var(--banner-frame))]"
+      className="relative h-[min(calc(var(--banner-frame)*475/390),calc(100svh-var(--main-header-h)))] ml-[calc(50%-var(--banner-frame)/2)] w-[var(--banner-frame)] overflow-hidden [--u:calc(100cqw/390)] [container-type:inline-size] md:h-[calc(100svh-var(--main-header-h))] md:ml-[calc(50%-var(--banner-scale)*var(--banner-frame)/2)] md:w-[calc(var(--banner-scale)*var(--banner-frame))] md:[--u:max(calc(100cqw/1920),0.45px)]"
       style={SCALE_STYLE}
     >
       <MainCarousel />

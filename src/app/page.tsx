@@ -1,6 +1,7 @@
 import HotfixNotice from "@/components/main/HotfixNotice";
 import MainStickyScroll from "@/components/main/MainStickyScroll";
 import BannerSection from "@/components/main/BannerSection";
+import MainSubNav from "@/components/main/MainSubNav";
 import ShapeDonationSection from "@/components/main/ShapeDonationSection";
 import NoticeSection from "@/components/main/NoticeSection";
 import ReviewSection from "@/components/main/ReviewSection";
@@ -29,6 +30,8 @@ export default function Home() {
       <div data-main-page className="-mt-4 flex flex-col gap-3">
         {/* 첫 화면(배너)은 sticky, 이후 섹션은 일반 스크롤로 배너를 덮음 */}
         <MainStickyScroll hero={<BannerSection />}>
+          {/* 모바일 전용 — md 이상은 배너 안 플로팅 메뉴(BannerSection) */}
+          <MainSubNav variant="inline" />
           <ReviewSection />
           <ShapeDonationSection />
           <NoticeSection />
