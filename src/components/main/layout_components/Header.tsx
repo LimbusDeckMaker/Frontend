@@ -6,7 +6,7 @@ import { Button } from "@/ui/Button";
 import { FaDiscord } from "react-icons/fa";
 import { HiMenuAlt3, HiOutlineX } from "react-icons/hi";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
 import NavList from "./NavList";
 import NavListMobile from "./NavListMobile";
@@ -15,6 +15,7 @@ import { signIn, signOut, useSession } from "next-auth/react";
 const Header = () => {
   const [openNav, setOpenNav] = useState(false);
   const location = useRouter();
+  const isMainPage = usePathname() === "/";
   const { data: session, status } = useSession();
   const user = session?.user;
 
@@ -36,8 +37,11 @@ const Header = () => {
   }, [openNav]);
 
   return (
-    <Navbar className="relative z-50 mx-auto max-w-full overflow-visible rounded-none border-none bg-primary-400 px-4 py-3 md:px-16">
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between text-blue-gray-900 md:h-14">
+    // 메인 페이지는 배너 sticky scroll과 함께 header 상단 고정. 높이(64 / md 80)는 globals.css --main-header-h와 일치해야 함
+    <Navbar
+      className={`${isMainPage ? "sticky top-0" : "relative"} z-50 mx-auto max-w-full overflow-visible rounded-none border-none bg-primary-500 px-4 py-3 md:px-16`}
+    >
+      <div className="mx-auto flex h-10 w-full max-w-7xl items-center justify-between text-blue-gray-900 md:h-14">
         {" "}
         <div className="flex items-center gap-2">
           <Link href="/">

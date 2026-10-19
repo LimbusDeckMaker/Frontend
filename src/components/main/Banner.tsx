@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import BannerVideo from "./BannerVideo";
 
 export interface BannerData {
   /** 배경 이미지 (16:9) */
@@ -10,6 +11,8 @@ export interface BannerData {
   linkText: string;
   /** 우측 하단에 옅게 깔리는 수감자 엠블럼 */
   emblemUrl?: string;
+  /** 유튜브 videoId — 있으면 노출 1초 후 배경 이미지를 이 영상으로 전환 */
+  videoId?: string;
 }
 
 interface BannerProps extends BannerData {
@@ -18,7 +21,8 @@ interface BannerProps extends BannerData {
 }
 
 /**
- * 메인 배너 한 장. 크기·위치는 시안(1920×1080) 기준 px에 `--u`(= 배너 폭 / 1920)를 곱해 사용.
+ * 메인 배너 한 장. 박스는 부모(BannerSection) 크기를 꽉 채우고, 이미지·영상은 cover로 잘라 맞춤.
+ * 요소 크기·위치는 시안(1920×1080) 기준 px에 `--u`(= 배너 폭 / 1920)를 곱해 사용.
  * `--u`와 container는 BannerSection에서 정의.
  */
 const Banner = ({
@@ -28,18 +32,21 @@ const Banner = ({
   linkText,
   emblemUrl,
   isPriority = false,
+  videoId,
 }: BannerProps) => {
   return (
-    <div className="relative aspect-video w-full overflow-hidden bg-primary-500">
+    <div className="relative h-full w-full overflow-hidden bg-primary-500">
       <Image
         src={imageUrl}
         alt={title}
         fill
         className="object-cover"
-        sizes="(min-width: 1280px) 1152px, 100vw"
+        sizes="(min-width: 1920px) 1920px, 100vw"
         loading={isPriority ? "eager" : "lazy"}
         fetchPriority={isPriority ? "high" : "auto"}
       />
+
+      {videoId && <BannerVideo videoId={videoId} />}
 
       {/* 하단 그라데이션 */}
       <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_50%,rgba(0,0,0,0.6)_70%,rgba(0,0,0,0.9)_90%,#000)]" />

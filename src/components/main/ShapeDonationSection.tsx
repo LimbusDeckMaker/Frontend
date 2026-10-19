@@ -27,7 +27,7 @@ export default function ShapeDonationSection() {
     <div className="pointer-events-none relative left-1/2 -mb-3 h-[calc(var(--u)*755)] w-[calc(var(--u)*1284.5+var(--ud)*460)] -translate-x-1/2 [--u:calc(100vw/1800)] [--ud:calc(100vw/1800)] md:[--u:calc(100vw/1920*var(--shape-scale))] md:[--ud:calc(100vw/1920*var(--donation-scale))]" style={SCALE_STYLE}>
       <Shape className="absolute left-0 top-0 h-auto w-[calc(var(--u)*1257)]" />
       {/* 후원 — 묶음 오른쪽 끝에 고정(최소 폭이 커져도 화면 밖으로 안 나감). 문구 줄 중앙(박스 높이의 13.2%)을 shape 가로선(y 406.5)에 맞춤. 모바일 가독성 위해 최소 120px — 이때 shape 가로선 끝과 겹치므로 페이지 배경색으로 가림 */}
-      <DonationBanner className="pointer-events-auto absolute right-0 top-[calc(var(--u)*406.5)] w-[max(calc(var(--ud)*460),120px)] max-w-none -translate-y-[13.2%] bg-primary-450 md:bg-transparent" />
+      <DonationBanner className="pointer-events-auto absolute right-0 top-[calc(var(--u)*406.5)] w-[max(calc(var(--ud)*460),120px)] max-w-none -translate-y-[13.2%] bg-primary-500 md:bg-transparent" />
     </div>
   );
 }

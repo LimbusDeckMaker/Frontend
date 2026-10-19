@@ -1,4 +1,5 @@
 import HotfixNotice from "@/components/main/HotfixNotice";
+import MainStickyScroll from "@/components/main/MainStickyScroll";
 import BannerSection from "@/components/main/BannerSection";
 import ShapeDonationSection from "@/components/main/ShapeDonationSection";
 import NoticeSection from "@/components/main/NoticeSection";
@@ -7,10 +8,8 @@ import Donation from "@/components/main/Donation";
 import { FaSquareXTwitter, FaSquareYoutube } from "react-icons/fa6";
 import Image from "next/image";
 // import Skeleton from "@/components/main/Skeleton";
-import { lazy } from "react";
 // import Link from "next/link";
 
-const YoutubePlay = lazy(() => import("@/components/main/YoutubePlay"));
 //const NewsCard = lazy(() => import("@/components/main/NewsCard"));
 
 const isHotfix = false; // 핫픽스 여부를 나타내는 변수 (true로 설정하면 핫픽스 공지 표시)
@@ -24,10 +23,13 @@ export default function Home() {
     );
   } else {
     return (
-      <div className="flex flex-col gap-3 py-1 md:py-10">
-        <BannerSection />
-        <ShapeDonationSection />
-        <NoticeSection />
+      // 배너를 header에 붙임: 위 패딩 없음 + -mt-4로 Layout 상단 패딩(py-4) 상쇄. 아래 여백은 MainStickyScroll 콘텐츠 영역이 가짐
+      <div className="-mt-4 flex flex-col gap-3">
+        {/* 첫 화면(배너)은 sticky, 이후 섹션은 일반 스크롤로 배너를 덮음 */}
+        <MainStickyScroll hero={<BannerSection />}>
+          <ShapeDonationSection />
+          <NoticeSection />
+        </MainStickyScroll>
 
         {/* <div className="mx-auto flex gap-6">
           <SiteButton

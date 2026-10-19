@@ -2,6 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
+/* 메인 header 높이 — Header(h-10 / md:h-14 + py-3)와 일치. 메인 배너 높이·sticky 위치 기준 */
+:root {
+  --main-header-h: 4rem;
+}
+@media (min-width: 768px) {
+  :root {
+    --main-header-h: 5rem;
+  }
+}
+
 @font-face {
   font-family: "KOTRA_BOLD";
   src: url("../../public/fonts/KOTRA_BOLD.woff2") format("woff2");

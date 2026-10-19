@@ -9,9 +9,29 @@ import type { ReadyEvent, ChangedEvent } from "@egjs/flicking";
 
 import moment from "moment-timezone";
 
+/** 배너 영상 기본 videoId */
+const DEFAULT_BANNER_VIDEO_ID = "HTRQgFYCXHY";
+
+/*
+ * /main/youtube 최신 영상 사용 시 — 현재 응답이 배너에 맞지 않는 영상(Shorts)이라 비활성화, DEFAULT_BANNER_VIDEO_ID 사용
+ * import { useQuery } from "@tanstack/react-query";
+ * import { getYoutube } from "@/api/mainApi";
+ * import { MAIN_KEYS } from "@/constants/queryKeys";
+ * import { QUERY_STALE_TIME, QUERY_GC_TIME } from "@/constants/cacheTime";
+ *
+ * const { data: bannerVideoId = DEFAULT_BANNER_VIDEO_ID } = useQuery({
+ *   queryKey: MAIN_KEYS.youtube,
+ *   queryFn: getYoutube,
+ *   select: (response) => (Array.isArray(response) ? response[0] : response)?.videoId,
+ *   staleTime: QUERY_STALE_TIME,
+ *   gcTime: QUERY_GC_TIME,
+ * });
+ */
+
 const MainCarousel = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [flicking, setFlicking] = useState<FlickingCore | null>(null);
+  const bannerVideoId = DEFAULT_BANNER_VIDEO_ID;
 
   const aprilFool = moment.tz("Asia/Seoul").format("MM-DD") === "04-01";
   const banners: BannerData[] = aprilFool
@@ -30,6 +50,7 @@ const MainCarousel = () => {
           linkPath: "/identity/205",
           linkText: "도감 바로가기",
           emblemUrl: "/assets/banner/sinclair_emblem.png",
+          videoId: bannerVideoId,
         },
         // {
         //   imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Ryoshu/Identities/Haute%20Couture%20Le%20Noir%20Footwear%20Hall/10416_gacksung.webp`,
@@ -67,7 +88,7 @@ const MainCarousel = () => {
         {banners.map((banner, index) => (
           <div
             key={index}
-            className="w-full min-w-0 max-w-full"
+            className="h-full w-full min-w-0 max-w-full"
             style={{ width: "100%", flexShrink: 0 }}
           >
             <Banner {...banner} isPriority={index === 0} />

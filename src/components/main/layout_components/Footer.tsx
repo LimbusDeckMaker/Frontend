@@ -4,7 +4,7 @@ import Image from "next/image";
 
 const Footer = () => {
   return (
-    <footer className="w-full bg-primary-400 px-4 md:px-16 py-6">
+    <footer className="w-full bg-primary-500 px-4 md:px-16 py-6">
       <hr className="border-primary-100 mb-6" />
       <div className="md:flex md:justify-between">
         <div className="text-center md:text-left mt-2 text-primary-100">
