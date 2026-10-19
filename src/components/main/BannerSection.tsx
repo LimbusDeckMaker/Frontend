@@ -10,11 +10,13 @@ const BANNER_SCALE = 1;
 
 /**
  * CSS 변수로 Tailwind 클래스에 값 전달 (CSSProperties는 커스텀 속성 타입이 없어 단언)
- * --banner-frame: 화면 폭, 최대 BANNER_MAX_WIDTH
+ * --banner-frame: 화면 폭(세로 스크롤바 제외), 최대 BANNER_MAX_WIDTH.
+ *   100vw는 스크롤바 폭을 포함해 배너가 화면보다 넓어지므로, 메인 페이지 body를 container로 두고(globals.css) 100cqw = body 폭을 사용.
+ *   이 요소 자신의 container-type은 자기 속성에 적용되지 않아 가장 가까운 상위 container(body) 기준으로 계산됨.
  */
 const SCALE_STYLE = {
   "--banner-scale": BANNER_SCALE,
-  "--banner-frame": `min(100vw, ${BANNER_MAX_WIDTH}px)`,
+  "--banner-frame": `min(100cqw, ${BANNER_MAX_WIDTH}px)`,
 } as CSSProperties;
 
 /**
@@ -24,12 +26,12 @@ const SCALE_STYLE = {
  * 높이: md 이상 화면 높이 − header(--main-header-h, globals.css). 주소창 변화로 흔들리지 않게 svh 사용.
  *   모바일은 시안(390×475) 비율, 화면 높이 − header를 넘지 않음.
  * --u: 시안 1px → 배너 폭 기준 길이. 사용처에서 가장 가까운 container(이 요소)의 cqw로 계산됨.
- *   모바일 시안 390px 기준 / md 이상 시안 1920px 기준(좁은 화면 하한 0.45px).
+ *   모바일 시안 390px 기준(넓은 모바일에서 과하게 커지지 않도록 480px 폭 기준 상한) / md 이상 시안 1920px 기준(좁은 화면 하한 0.45px).
  */
 export default function BannerSection() {
   return (
     <div
-      className="relative h-[min(calc(var(--banner-frame)*475/390),calc(100svh-var(--main-header-h)))] ml-[calc(50%-var(--banner-frame)/2)] w-[var(--banner-frame)] overflow-hidden [--u:calc(100cqw/390)] [container-type:inline-size] md:h-[calc(100svh-var(--main-header-h))] md:ml-[calc(50%-var(--banner-scale)*var(--banner-frame)/2)] md:w-[calc(var(--banner-scale)*var(--banner-frame))] md:[--u:max(calc(100cqw/1920),0.45px)]"
+      className="relative h-[min(calc(var(--banner-frame)*475/390),calc(100svh-var(--main-header-h)))] ml-[calc(50%-var(--banner-frame)/2)] w-[var(--banner-frame)] overflow-hidden [--u:min(calc(100cqw/390),calc(480px/390))] [container-type:inline-size] md:h-[calc(100svh-var(--main-header-h))] md:ml-[calc(50%-var(--banner-scale)*var(--banner-frame)/2)] md:w-[calc(var(--banner-scale)*var(--banner-frame))] md:[--u:max(calc(100cqw/1920),0.45px)]"
       style={SCALE_STYLE}
     >
       <MainCarousel />

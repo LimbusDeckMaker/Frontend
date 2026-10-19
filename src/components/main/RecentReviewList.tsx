@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
@@ -19,9 +19,13 @@ const RecentReviewStatus = ({ children }: { children: ReactNode }) => (
   <li className={`${ROW_CLASS} font-pretendard-regular text-primary-100/70`}>{children}</li>
 );
 
+/** hover 이미지가 보이는 구간(md 이상) — 이 구간에서만 미리 불러옴 */
+const HOVER_IMAGE_MEDIA = "(min-width: 768px)";
+
 /**
  * hover 리뷰 대상 이미지(md 이상) — Review 박스 오른쪽 절반을 덮고 왼쪽 끝은 투명 → 47.6%부터 불투명(시안 마스크).
  * absolute 기준은 Review 박스(relative). 박스 배경과 같은 색을 깔아 아래 추천 리뷰 말풍선을 가린다.
+ * 이미지 로드 전에는 패널 전체를 투명하게 둬 말풍선이 빈 패널에 가려지지 않게 함(이미지별 key로 다시 마운트).
  * - identity(1920×1080): 원본 가로 25%~75%만 — 200% 폭 창을 가운데 정렬해 양옆 25%씩 잘라냄
  * - ego(정사각 CG): 원본 전체
  */
@@ -31,22 +35,40 @@ const ReviewHoverImage = ({
 }: {
   targetType: RecentPost["targetType"];
   image: string;
-}) => (
-  <div
-    aria-hidden="true"
-    className="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-1/2 overflow-hidden bg-[#070402] md:block"
-  >
-    <div className="absolute inset-0 [mask-image:linear-gradient(to_right,transparent,black_47.6%)]">
-      {targetType === "identity" ? (
-        <div className="absolute inset-y-0 -left-1/2 w-[200%]">
-          <Image src={image} alt="" fill sizes="100vw" className="object-cover" />
-        </div>
-      ) : (
-        <Image src={image} alt="" fill sizes="50vw" className="object-contain" />
-      )}
+}) => {
+  const [isLoaded, setIsLoaded] = useState(false);
+  const handleLoad = () => setIsLoaded(true);
+
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-1/2 overflow-hidden bg-[#070402] transition-opacity duration-200 md:block ${
+        isLoaded ? "opacity-100" : "opacity-0"
+      }`}
+    >
+      <div className="absolute inset-0 [mask-image:linear-gradient(to_right,transparent,black_47.6%)]">
+        {targetType === "identity" ? (
+          <div className="absolute inset-y-0 -left-1/2 w-[200%]">
+            <Image src={image} alt="" fill sizes="100vw" className="object-cover" onLoad={handleLoad} />
+          </div>
+        ) : (
+          <Image src={image} alt="" fill sizes="50vw" className="object-contain" onLoad={handleLoad} />
+        )}
+      </div>
     </div>
-  </div>
-);
+  );
+};
+
+/** 목록을 받으면 hover 이미지를 미리 불러와 첫 hover 지연을 줄임(md 이상만 — 모바일은 hover 이미지 없음) */
+const usePreloadImages = (images: (string | null)[]) => {
+  const imageKey = images.join("\n");
+  useEffect(() => {
+    if (!imageKey || !window.matchMedia(HOVER_IMAGE_MEDIA).matches) return;
+    imageKey.split("\n").forEach((src) => {
+      if (src) new window.Image().src = src;
+    });
+  }, [imageKey]);
+};
 
 /**
  * 메인 "New Review" — 전체 대상 최신 리뷰 (작성일 + 본문, 길면 말줄임). 클릭 시 /{targetType}/{targetId} 상세로 이동.
@@ -67,6 +89,7 @@ const RecentReviewList = () => {
   });
 
   const activeReview = reviews.find((review) => review.id === activeId);
+  usePreloadImages(reviews.map((review) => review.image));
 
   // 최소 높이 — 모바일 3줄(항목 47.5 × 3 + 간격 20 × 2 = 182.5) / md 이상 7줄(72 × DEFAULT_RECENT_LIMIT).
   // Tailwind JIT는 상수 보간 불가 — MOBILE_REVIEW_COUNT·DEFAULT_RECENT_LIMIT 변경 시 함께 변경
@@ -113,7 +136,11 @@ const RecentReviewList = () => {
       </ul>
 
       {activeReview?.image && (
-        <ReviewHoverImage targetType={activeReview.targetType} image={activeReview.image} />
+        <ReviewHoverImage
+          key={activeReview.image}
+          targetType={activeReview.targetType}
+          image={activeReview.image}
+        />
       )}
     </>
   );

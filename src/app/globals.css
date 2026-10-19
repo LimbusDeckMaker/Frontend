@@ -12,9 +12,11 @@
   }
 }
 
-/* 메인 페이지(page.tsx의 data-main-page)만 레이아웃 배경 primary-500. 그 외 페이지는 body 기본(primary-450) */
+/* 메인 페이지(page.tsx의 data-main-page)만 레이아웃 배경 primary-500. 그 외 페이지는 body 기본(primary-450)
+ * container: 배너 full-bleed 폭(BannerSection --banner-frame)을 스크롤바 제외 body 폭(100cqw)으로 계산하기 위함 */
 body:has([data-main-page]) {
   @apply bg-primary-500;
+  container-type: inline-size;
 }
 
 @font-face {
