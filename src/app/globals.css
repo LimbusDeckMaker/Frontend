@@ -12,6 +12,11 @@
   }
 }
 
+/* 메인 페이지(page.tsx의 data-main-page)만 레이아웃 배경 primary-500. 그 외 페이지는 body 기본(primary-450) */
+body:has([data-main-page]) {
+  @apply bg-primary-500;
+}
+
 @font-face {
   font-family: "KOTRA_BOLD";
   src: url("../../public/fonts/KOTRA_BOLD.woff2") format("woff2");

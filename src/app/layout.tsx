@@ -75,7 +75,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
       </head>
-      <body className={` bg-primary-500 overflow-x-clip`}>
+      <body className={` bg-primary-450 overflow-x-clip`}>
         <AuthSessionProvider>
           <Header />
 

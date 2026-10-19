@@ -25,7 +25,8 @@ export default function Home() {
   } else {
     return (
       // 배너를 header에 붙임: 위 패딩 없음 + -mt-4로 Layout 상단 패딩(py-4) 상쇄. 아래 여백은 MainStickyScroll 콘텐츠 영역이 가짐
-      <div className="-mt-4 flex flex-col gap-3">
+      // data-main-page: globals.css에서 메인 페이지 body 배경(primary-500) 적용 기준
+      <div data-main-page className="-mt-4 flex flex-col gap-3">
         {/* 첫 화면(배너)은 sticky, 이후 섹션은 일반 스크롤로 배너를 덮음 */}
         <MainStickyScroll hero={<BannerSection />}>
           <ReviewSection />
