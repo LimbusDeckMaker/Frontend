@@ -76,6 +76,7 @@ describe("toRecentPost", () => {
         target_type: "ego",
         identity_id: "205",
         content: "모든 결과들은 파우스트가 알아요.",
+        image: "https://image.baslimbus.info/Faust/EGO/Hollow/20211_cg.webp",
         created_dt: "2026-03-24T15:30:00.000Z",
       })
     ).toEqual({
@@ -83,8 +84,21 @@ describe("toRecentPost", () => {
       targetType: "ego",
       targetId: 205,
       content: "모든 결과들은 파우스트가 알아요.",
+      image: "https://image.baslimbus.info/Faust/EGO/Hollow/20211_cg.webp",
       created_at: "2026-03-24T15:30:00.000Z",
     });
+  });
+
+  it("이미지가 없는 행(null·빈 문자열)은 null", () => {
+    const row = {
+      id: 2,
+      target_type: "identity" as const,
+      identity_id: 10,
+      content: "내 팔은… 변해있었어.",
+      created_dt: "2026-01-01T00:00:00.000Z",
+    };
+    expect(toRecentPost({ ...row, image: null }).image).toBeNull();
+    expect(toRecentPost({ ...row, image: "" }).image).toBeNull();
   });
 
   it("pg 가 Date 객체로 준 작성 시각도 ISO 문자열로 변환", () => {
@@ -94,6 +108,7 @@ describe("toRecentPost", () => {
         target_type: "identity",
         identity_id: 3,
         content: "내 팔은… 변해있었어.",
+        image: null,
         created_dt: new Date("2026-01-01T00:00:00.000Z"),
       }).created_at
     ).toBe("2026-01-01T00:00:00.000Z");

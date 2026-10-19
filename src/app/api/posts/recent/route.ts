@@ -14,10 +14,14 @@ const getCachedRecent = (limit: number) =>
   unstable_cache(
     async () => {
       const { rows } = await db.query<RecentReviewRow>(
-        `SELECT id, target_type, identity_id, content, created_dt
-           FROM review_board
-          WHERE is_blinded = FALSE
-          ORDER BY created_dt DESC
+        // image: 대상 대표 이미지 — identity → before_image, ego → image (id 공간이 겹치므로 target_type 으로 분기)
+        `SELECT b.id, b.target_type, b.identity_id, b.content, b.created_dt,
+                CASE b.target_type WHEN 'identity' THEN i.before_image ELSE e.image END AS image
+           FROM review_board b
+           LEFT JOIN identity i ON b.target_type = 'identity' AND i.id = b.identity_id
+           LEFT JOIN ego e ON b.target_type = 'ego' AND e.id = b.identity_id
+          WHERE b.is_blinded = FALSE
+          ORDER BY b.created_dt DESC
           LIMIT $1`,
         [limit]
       );
