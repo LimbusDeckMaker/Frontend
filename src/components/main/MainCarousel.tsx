@@ -2,36 +2,38 @@
 
 import Flicking from "@egjs/react-flicking";
 import { useState, useCallback } from "react";
+import { useQuery } from "@tanstack/react-query";
 import Banner, { type BannerData } from "./Banner";
+import { getYoutube } from "@/api/mainApi";
+import { MAIN_KEYS } from "@/constants/queryKeys";
+import { QUERY_STALE_TIME, QUERY_GC_TIME } from "@/constants/cacheTime";
+import type { YoutubeVideo } from "@/interfaces/main";
 import "@egjs/react-flicking/dist/flicking.css";
 import type FlickingCore from "@egjs/flicking";
 import type { ReadyEvent, ChangedEvent } from "@egjs/flicking";
 
 import moment from "moment-timezone";
 
-/** 배너 영상 기본 videoId */
+/** 배너 영상 기본 videoId — /main/youtube 응답이 없거나 실패하면 사용 */
 const DEFAULT_BANNER_VIDEO_ID = "HTRQgFYCXHY";
 
-/*
- * /main/youtube 최신 영상 사용 시 — 현재 응답이 배너에 맞지 않는 영상(Shorts)이라 비활성화, DEFAULT_BANNER_VIDEO_ID 사용
- * import { useQuery } from "@tanstack/react-query";
- * import { getYoutube } from "@/api/mainApi";
- * import { MAIN_KEYS } from "@/constants/queryKeys";
- * import { QUERY_STALE_TIME, QUERY_GC_TIME } from "@/constants/cacheTime";
- *
- * const { data: bannerVideoId = DEFAULT_BANNER_VIDEO_ID } = useQuery({
- *   queryKey: MAIN_KEYS.youtube,
- *   queryFn: getYoutube,
- *   select: (response) => (Array.isArray(response) ? response[0] : response)?.videoId,
- *   staleTime: QUERY_STALE_TIME,
- *   gcTime: QUERY_GC_TIME,
- * });
- */
+/** /main/youtube 응답(단일 또는 배열) → 첫 영상 videoId. 형식이 맞지 않으면 undefined */
+const selectVideoId = (response: YoutubeVideo | YoutubeVideo[]) =>
+  (Array.isArray(response) ? response[0] : response)?.videoId || undefined;
 
 const MainCarousel = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [flicking, setFlicking] = useState<FlickingCore | null>(null);
-  const bannerVideoId = DEFAULT_BANNER_VIDEO_ID;
+
+  // 응답 대기 중에는 영상 없이 이미지만 — 기본 영상이 재생되다 API 영상으로 바뀌지 않도록 결과가 나온 뒤 한 번만 결정
+  const { data: apiVideoId, isPending: isVideoPending } = useQuery({
+    queryKey: MAIN_KEYS.youtube,
+    queryFn: getYoutube,
+    select: selectVideoId,
+    staleTime: QUERY_STALE_TIME,
+    gcTime: QUERY_GC_TIME,
+  });
+  const bannerVideoId = isVideoPending ? undefined : (apiVideoId ?? DEFAULT_BANNER_VIDEO_ID);
 
   const aprilFool = moment.tz("Asia/Seoul").format("MM-DD") === "04-01";
   const banners: BannerData[] = aprilFool
