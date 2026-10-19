@@ -11,4 +11,5 @@ export const TIER_KEYS = {
 export const POST_KEYS = {
   list: (targetType: string, targetId: number) =>
     ["posts", targetType, targetId] as const,
+  recent: (limit: number) => ["posts", "recent", limit] as const,
 } as const;

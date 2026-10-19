@@ -1,12 +1,5 @@
 import { FaThumbsUp } from "react-icons/fa";
-
-interface RecentReview {
-  id: number;
-  /** "2026.00.00." 표기 그대로 */
-  date: string;
-  /** 리뷰 대상(인격·E.G.O) 이름 */
-  targetName: string;
-}
+import RecentReviewList from "@/components/main/RecentReviewList";
 
 interface PopularReview {
   id: number;
@@ -15,12 +8,6 @@ interface PopularReview {
 }
 
 // TODO: API 연동 전 임시 데이터 (시안 문구)
-const RECENT_REVIEWS: RecentReview[] = Array.from({ length: 7 }, (_, i) => ({
-  id: i,
-  date: "2026.00.00.",
-  targetName: "로보토미 E.G.O::사랑과 증오의 이름으로",
-}));
-
 const POPULAR_REVIEWS: PopularReview[] = [
   { id: 0, likeCount: 28, content: "이 책을 어른에게 바친데 대해 어린이들에게 용서를 빈다…" },
   { id: 1, likeCount: 3, content: "내 팔은… 변해있었어." },
@@ -57,19 +44,7 @@ const Review = () => (
         <h2 className="font-pretendard-light text-[calc(var(--u)*108)] leading-none text-primary-200">
           New Review
         </h2>
-        <ul className="mt-[calc(var(--u)*21)]">
-          {RECENT_REVIEWS.map((review) => (
-            <li
-              key={review.id}
-              className="flex h-[calc(var(--u)*72)] items-center font-pretendard-regular text-[calc(var(--u)*26)]"
-            >
-              <span className="w-[calc(var(--u)*193)] shrink-0 text-primary-100">
-                {review.date}
-              </span>
-              <span className="min-w-0 truncate text-primary-200">{review.targetName}</span>
-            </li>
-          ))}
-        </ul>
+        <RecentReviewList />
       </div>
 
       {/* 추천 많은 리뷰 — 왼쪽 위 67, 오른쪽 33.5(높이 절반), 왼쪽 아래 직각인 말풍선.

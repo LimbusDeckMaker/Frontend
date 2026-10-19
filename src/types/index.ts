@@ -4,6 +4,15 @@ export interface Author {
   avatar_url: string | null;
 }
 
+/** 전체 대상 최신 리뷰 목록 항목 (GET /api/posts/recent) — 메인 "New Review" */
+export interface RecentPost {
+  id: string;
+  targetType: "identity" | "ego";
+  targetId: number;
+  content: string;
+  created_at: string;
+}
+
 export interface Post {
   id: string;
   content: string;

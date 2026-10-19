@@ -2,7 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag, unstable_cache } from "next/cache";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
-import { reviewBoardTag, type ReviewTargetType } from "@/lib/boardCache";
+import {
+  RECENT_REVIEW_BOARD_TAG,
+  reviewBoardTag,
+  type ReviewTargetType,
+} from "@/lib/boardCache";
 import type { Post } from "@/types/index";
 
 const MAX_CONTENT_LENGTH = 300;
@@ -153,8 +157,9 @@ export async function POST(req: NextRequest) {
       ]
     );
 
-    // 새 글이 목록에 즉시 반영되도록 해당 대상 캐시 무효화
+    // 새 글이 목록에 즉시 반영되도록 해당 대상 캐시 + 전체 최신 리뷰 캐시 무효화
     revalidateTag(reviewBoardTag(targetType, identityId), "max");
+    revalidateTag(RECENT_REVIEW_BOARD_TAG, "max");
 
     const row = rows[0];
     const post: Post = {

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
-import { reviewBoardTag } from "@/lib/boardCache";
+import { RECENT_REVIEW_BOARD_TAG, reviewBoardTag } from "@/lib/boardCache";
 
 const MAX_CONTENT_LENGTH = 300;
 
@@ -55,8 +55,9 @@ export async function PATCH(req: NextRequest, { params }: Params) {
       );
     }
 
-    // 수정된 본문이 목록에 반영되도록 캐시 무효화
+    // 수정된 본문이 목록(대상별 + 전체 최신)에 반영되도록 캐시 무효화
     revalidateTag(reviewBoardTag(rows[0].target_type, rows[0].identity_id), "max");
+    revalidateTag(RECENT_REVIEW_BOARD_TAG, "max");
 
     return NextResponse.json(
       { id: String(rows[0].id), content: rows[0].content },
@@ -108,8 +109,9 @@ export async function DELETE(_req: NextRequest, { params }: Params) {
       );
     }
 
-    // 숨김된 글이 목록에서 빠지도록 캐시 무효화
+    // 숨김된 글이 목록(대상별 + 전체 최신)에서 빠지도록 캐시 무효화
     revalidateTag(reviewBoardTag(rows[0].target_type, rows[0].identity_id), "max");
+    revalidateTag(RECENT_REVIEW_BOARD_TAG, "max");
 
     return new NextResponse(null, { status: 204 });
   } catch (error) {

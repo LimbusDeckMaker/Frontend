@@ -28,7 +28,6 @@ export default function Home() {
       <div className="-mt-4 flex flex-col gap-3">
         {/* 첫 화면(배너)은 sticky, 이후 섹션은 일반 스크롤로 배너를 덮음 */}
         <MainStickyScroll hero={<BannerSection />}>
-          {/* 배치는 시안(Group 671) 기준 — 리뷰·공지는 같은 오른쪽 열, shape는 리뷰 왼쪽 아래에 겹치고 후원은 오른쪽 끝 */}
           <ReviewSection />
           <ShapeDonationSection />
           <NoticeSection />

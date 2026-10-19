@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
-import { reviewBoardTag } from "@/lib/boardCache";
+import { RECENT_REVIEW_BOARD_TAG, reviewBoardTag } from "@/lib/boardCache";
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -59,8 +59,9 @@ export async function POST(_req: NextRequest, { params }: Params) {
 
     await client.query("COMMIT");
 
-    // 신고 누적으로 블라인드 처리될 수 있으므로 목록 캐시 무효화
+    // 신고 누적으로 블라인드 처리될 수 있으므로 목록(대상별 + 전체 최신) 캐시 무효화
     revalidateTag(reviewBoardTag(targetType, identityId), "max");
+    revalidateTag(RECENT_REVIEW_BOARD_TAG, "max");
 
     return NextResponse.json({ message: "신고가 접수되었습니다." }, { status: 200 });
   } catch (error) {
