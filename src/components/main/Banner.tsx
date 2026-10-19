@@ -19,7 +19,7 @@ interface BannerProps extends BannerData {
 
 /**
  * 메인 배너 한 장. 크기·위치는 시안(1920×1080) 기준 px에 `--u`(= 배너 폭 / 1920)를 곱해 사용.
- * `--u`와 container는 MainCarousel 루트에서 정의.
+ * `--u`와 container는 BannerSection에서 정의.
  */
 const Banner = ({
   imageUrl,

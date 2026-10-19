@@ -121,12 +121,15 @@ const SubNavLink = ({ name, link, icon }: SubNavLinkProps) => (
   </Link>
 );
 
-/** 메인 배너 우측 세로 메뉴 — 메뉴 카드(MAIN_MENU)와 동일 링크 */
+/**
+ * 배너 우측 플로팅 세로 메뉴 — 메뉴 카드(MAIN_MENU)와 동일 링크.
+ * 배너 폭 기준 `--u`와 위치 기준(`sticky` 래퍼)은 BannerSection이 제공. top 332 = 배너(16:9 → 높이 1080) × 30.74%
+ */
 const MainSubNav = () => {
   return (
     <nav
       aria-label="주요 메뉴"
-      className="absolute right-[calc(var(--u)*170)] top-[30.74%] z-10 hidden flex-col items-center md:flex"
+      className="absolute right-[calc(var(--u)*170)] top-[calc(var(--u)*332)] z-10 hidden flex-col items-center md:flex"
     >
       <div className="flex w-[calc(var(--u)*70)] flex-col rounded-full border border-primary-100/70 bg-primary-200/30 py-[calc(var(--u)*19)]">
         {PILL_MENUS.map((menu) => {

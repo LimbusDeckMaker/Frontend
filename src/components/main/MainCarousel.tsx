@@ -3,7 +3,6 @@
 import Flicking from "@egjs/react-flicking";
 import { useState, useCallback } from "react";
 import Banner, { type BannerData } from "./Banner";
-import MainSubNav from "./MainSubNav";
 import "@egjs/react-flicking/dist/flicking.css";
 import type FlickingCore from "@egjs/flicking";
 import type { ReadyEvent, ChangedEvent } from "@egjs/flicking";
@@ -51,8 +50,8 @@ const MainCarousel = () => {
   );
 
   return (
-    // --u: 시안(1920px) 1px → 배너 폭 기준 길이. 좁은 화면에서 너무 작아지지 않도록 하한 0.45px
-    <div className="relative h-full w-full min-w-0 max-w-full overflow-hidden [--u:max(calc(100cqw/1920),0.45px)] [container-type:inline-size]">
+    // --u는 BannerSection이 정의 (시안 1920px 1px → 배너 폭 기준 길이)
+    <div className="relative h-full w-full min-w-0 max-w-full overflow-hidden">
       <Flicking
         onReady={(e: ReadyEvent) => {
           setFlicking(e.currentTarget); // Flicking Core 인스턴스
@@ -75,8 +74,6 @@ const MainCarousel = () => {
           </div>
         ))}
       </Flicking>
-
-      <MainSubNav />
 
       {/* 네비게이션 도트 */}
       <div className="absolute bottom-[calc(var(--u)*33)] left-1/2 z-10 flex -translate-x-1/2 items-center gap-[calc(var(--u)*10)]">
