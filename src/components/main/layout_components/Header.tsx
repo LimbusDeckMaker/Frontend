@@ -37,9 +37,10 @@ const Header = () => {
   }, [openNav]);
 
   return (
-    // 메인 페이지는 배너 sticky scroll과 함께 header 상단 고정. 높이(64 / md 80)는 globals.css --main-header-h와 일치해야 함
+    // 메인 페이지는 배너 sticky scroll 구간 동안만 header 상단 고정 — 지나면 MainStickyScroll이 --main-header-offset(음수)으로 밀어 올림.
+    // 높이(64 / md 80)는 globals.css --main-header-h와 일치해야 함
     <Navbar
-      className={`${isMainPage ? "sticky top-0" : "relative"} z-50 mx-auto max-w-full overflow-visible rounded-none border-none bg-primary-500 px-4 py-3 md:px-16`}
+      className={`${isMainPage ? "sticky top-[var(--main-header-offset,0px)]" : "relative"} z-50 mx-auto max-w-full overflow-visible rounded-none border-none bg-primary-500 px-4 py-3 md:px-16`}
     >
       <div className="mx-auto flex h-10 w-full max-w-7xl items-center justify-between text-blue-gray-900 md:h-14">
         {" "}
