@@ -1,5 +1,5 @@
 import { fetchInternal } from "./fetchClient";
-import type { Post } from "@/types/index";
+import type { PopularPost, Post, RecentPost } from "@/types/index";
 import type { ReviewTargetType } from "@/lib/boardCache";
 
 export interface CreatePostRequest {
@@ -25,7 +25,15 @@ export const getPosts = (
     `/api/posts?target_type=${targetType}&identity_id=${targetId}`
   );
 
-export const createPost = (body: CreatePostRequest): Promise<Post> =>
+/** 전체 대상 최신 리뷰 (메인 "New Review") */
+export const getRecentPosts = (limit: number): Promise<RecentPost[]> =>
+  fetchInternal.get<RecentPost[]>(`/api/posts/recent?limit=${limit}`);
+
+/** 전체 대상 추천 많은 리뷰 (메인 리뷰 말풍선) */
+export const getPopularPosts = (limit: number): Promise<PopularPost[]> =>
+  fetchInternal.get<PopularPost[]>(`/api/posts/popular?limit=${limit}`);
+
+export const createPost =(body: CreatePostRequest): Promise<Post> =>
   fetchInternal.post<Post>("/api/posts", body);
 
 export const toggleLikePost = (

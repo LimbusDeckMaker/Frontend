@@ -4,6 +4,12 @@
 // identity 와 ego 는 id 공간이 겹칠 수 있으므로 반드시 target_type 을 키에 포함한다.
 export type ReviewTargetType = "identity" | "ego";
 
+/**
+ * 메인 전체 대상 리뷰 목록 캐시 태그 — 최신(GET /api/posts/recent) + 추천 많은(GET /api/posts/popular).
+ * 작성/수정/삭제/신고(블라인드)/좋아요 시 함께 무효화한다.
+ */
+export const MAIN_REVIEW_BOARD_TAG = "review-board:main";
+
 export const reviewBoardTag = (
   targetType: ReviewTargetType | string,
   identityId: number | string

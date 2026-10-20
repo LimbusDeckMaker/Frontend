@@ -14,6 +14,15 @@ const dirname =
 export default defineConfig({
   test: {
     projects: [
+      // 단위 테스트 (Node 환경) — 실행: npx vitest run --project unit
+      {
+        resolve: { alias: { '@': path.join(dirname, 'src') } },
+        test: {
+          name: 'unit',
+          environment: 'node',
+          include: ['src/**/*.test.ts'],
+        },
+      },
       {
         extends: true,
         plugins: [

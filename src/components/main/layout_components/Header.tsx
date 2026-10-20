@@ -6,7 +6,7 @@ import { Button } from "@/ui/Button";
 import { FaDiscord } from "react-icons/fa";
 import { HiMenuAlt3, HiOutlineX } from "react-icons/hi";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
 import NavList from "./NavList";
 import NavListMobile from "./NavListMobile";
@@ -15,6 +15,7 @@ import { signIn, signOut, useSession } from "next-auth/react";
 const Header = () => {
   const [openNav, setOpenNav] = useState(false);
   const location = useRouter();
+  const isMainPage = usePathname() === "/";
   const { data: session, status } = useSession();
   const user = session?.user;
 
@@ -36,8 +37,13 @@ const Header = () => {
   }, [openNav]);
 
   return (
-    <Navbar className="relative z-50 mx-auto max-w-full overflow-visible rounded-none border-none bg-primary-400 px-4 py-3 md:px-16">
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between text-blue-gray-900 md:h-14">
+    // 메인 페이지는 배너 sticky scroll 구간 동안만 header 상단 고정 — 지나면 MainStickyScroll이 data-main-header 요소에 --main-header-offset(음수)을 써서 밀어 올림.
+    // 높이(64 / md 80)는 globals.css --main-header-h와 일치해야 함
+    <Navbar
+      data-main-header={isMainPage || undefined}
+      className={`${isMainPage ? "sticky top-[var(--main-header-offset,0px)]" : "relative"} z-50 mx-auto max-w-full overflow-visible rounded-none border-none bg-primary-500 px-4 py-3 md:px-16`}
+    >
+      <div className="mx-auto flex h-10 w-full max-w-7xl items-center justify-between text-blue-gray-900 md:h-14">
         {" "}
         <div className="flex items-center gap-2">
           <Link href="/">
