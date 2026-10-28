@@ -151,6 +151,10 @@ docker run -p 3000:3000 -e DATABASE_URL="<값>" basl
    - `DATABASE_URL` (Supabase 도쿄 pooler)
    - `AUTH_SECRET`, `AUTH_DISCORD_ID`, `AUTH_DISCORD_SECRET` (next-auth v5 + Discord 로그인)
    - **`AUTH_TRUST_HOST=true`**: Vercel에서는 자동으로 처리되지만 Railway에서는 직접 넣어야 한다. 없으면 로그인이 `UntrustedHost` 에러로 실패한다.
+   - **`AUTH_URL`**: 필수. 없으면 standalone 서버의 요청 URL이 `0.0.0.0:8080`으로 잡혀서 Discord `redirect_uri`가 깨진다.
+     - 테스트 단계: `https://<railway 주소>`
+     - 도메인 전환(④) 때 `https://baslimbus.info`로 바꾼다.
+   - 변수 이름은 정확히 `AUTH_DISCORD_ID` / `AUTH_DISCORD_SECRET`이어야 한다. `.env`에 있는 옛 이름 `DISCORD_CLIENT_ID`는 읽지 않으므로, 그 이름으로 넣으면 `client_id=undefined`가 된다.
    - 선택: `*.up.railway.app`에서 로그인까지 테스트하려면 Discord Developer Portal → OAuth2 → Redirects에 `https://<railway 주소>/api/auth/callback/discord`를 추가한다.
 5. 배포한 뒤 Build Logs에서 성공 여부를 확인한다.
 6. Settings → Networking → **Generate Domain** → 발급된 `xxx.up.railway.app`에서 다음을 점검한다.
@@ -188,6 +192,7 @@ hosting.kr은 **변경하지 않는다** (네임서버는 Cloudflare 그대로 �
    - **건드리지 말 것**: `image` (R2, Proxied), `google-site-verification` TXT
    - ⚠️ **Proxied(주황 구름)로 켜지 말 것**: 한국 사용자가 댈러스를 거치게 된다 (측정값 163ms).
 3. Railway 도메인 상태가 ✅(인증서 발급 완료)가 될 때까지 기다린다. TTL이 Auto(5분)라 보통 수 분이면 끝난다.
+   - 그다음 Railway Variables에서 `AUTH_URL`을 `https://baslimbus.info`로 바꾸고 재배포한다.
 4. 검증
    - 응답 헤더에 `x-vercel-id`가 없고 Railway 응답인지 확인한다: `curl -I https://baslimbus.info`
    - `https://www.baslimbus.info`가 308로 apex로 리다이렉트되는지 확인한다.
