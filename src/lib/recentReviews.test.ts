@@ -6,7 +6,23 @@ import {
   parseRecentLimit,
   toPopularPost,
   toRecentPost,
+  truncateChars,
 } from "./recentReviews";
+
+describe("truncateChars", () => {
+  it("최대 글자 수 이하면 그대로", () => {
+    expect(truncateChars("오트쿠튀르", 5)).toBe("오트쿠튀르");
+    expect(truncateChars("", 5)).toBe("");
+  });
+
+  it("최대 글자 수를 넘으면 잘라 말줄임표를 붙인다", () => {
+    expect(truncateChars("오트쿠튀르::르루주 붉은 신", 5)).toBe("오트쿠튀르…");
+  });
+
+  it("이모지 같은 서로게이트 쌍은 한 글자로 센다", () => {
+    expect(truncateChars("😀😀😀", 2)).toBe("😀😀…");
+  });
+});
 
 describe("parseRecentLimit", () => {
   it("값이 없으면 기본값", () => {

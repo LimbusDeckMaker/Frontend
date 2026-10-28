@@ -1,13 +1,18 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { getRecentPosts } from "@/api/postsApi";
 import { POST_KEYS } from "@/constants/queryKeys";
 import { QUERY_STALE_TIME, QUERY_GC_TIME } from "@/constants/cacheTime";
-import { DEFAULT_RECENT_LIMIT, MOBILE_REVIEW_COUNT } from "@/lib/recentReviews";
+import {
+  DEFAULT_RECENT_LIMIT,
+  MOBILE_REVIEW_COUNT,
+  RECENT_NAME_MAX_CHARS,
+  truncateChars,
+} from "@/lib/recentReviews";
 import { formatReviewDate } from "@/utils/formatReviewDate";
 import type { RecentPost } from "@/types/index";
 
@@ -19,8 +24,22 @@ const RecentReviewStatus = ({ children }: { children: ReactNode }) => (
   <li className={`${ROW_CLASS} font-pretendard-regular text-primary-100/70`}>{children}</li>
 );
 
-/** hover 이미지가 보이는 구간(md 이상) — 이 구간에서만 미리 불러옴 */
-const HOVER_IMAGE_MEDIA = "(min-width: 768px)";
+/** md 이상 구간 — hover 이미지 미리 불러오기, 이름 글자 수 제한에 사용 (Tailwind md와 동일) */
+const MD_UP_MEDIA = "(min-width: 768px)";
+
+const subscribeMdUp = (onChange: () => void) => {
+  const mediaQuery = window.matchMedia(MD_UP_MEDIA);
+  mediaQuery.addEventListener("change", onChange);
+  return () => mediaQuery.removeEventListener("change", onChange);
+};
+
+/** md 이상 여부 — 서버/하이드레이션 시점은 false(전체 이름) */
+const useIsMdUp = () =>
+  useSyncExternalStore(
+    subscribeMdUp,
+    () => window.matchMedia(MD_UP_MEDIA).matches,
+    () => false
+  );
 
 /**
  * hover 리뷰 대상 이미지(md 이상) — Review 박스 오른쪽 절반을 덮고 왼쪽 끝은 투명 → 47.6%부터 불투명(시안 마스크).
@@ -63,7 +82,7 @@ const ReviewHoverImage = ({
 const usePreloadImages = (images: (string | null)[]) => {
   const imageKey = images.join("\n");
   useEffect(() => {
-    if (!imageKey || !window.matchMedia(HOVER_IMAGE_MEDIA).matches) return;
+    if (!imageKey || !window.matchMedia(MD_UP_MEDIA).matches) return;
     imageKey.split("\n").forEach((src) => {
       if (src) new window.Image().src = src;
     });
@@ -77,6 +96,7 @@ const usePreloadImages = (images: (string | null)[]) => {
  */
 const RecentReviewList = () => {
   const [activeId, setActiveId] = useState<string | null>(null);
+  const isMdUp = useIsMdUp();
   const {
     data: reviews = [],
     isLoading,
@@ -126,7 +146,7 @@ const RecentReviewList = () => {
                       isActive ? "" : "md:font-pretendard-regular md:text-primary-200"
                     }`}
                   >
-                    {review.name}
+                    {isMdUp ? truncateChars(review.name, RECENT_NAME_MAX_CHARS) : review.name}
                   </span>
                 </Link>
               </li>

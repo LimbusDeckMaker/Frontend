@@ -9,6 +9,16 @@ export const DEFAULT_POPULAR_LIMIT = 6;
 export const MOBILE_REVIEW_COUNT = 3;
 /** 한 번에 조회 가능한 최대 수 */
 export const MAX_RECENT_LIMIT = 20;
+/** 최신 리뷰 대상 이름 최대 글자 수(md 이상) — 넘으면 말줄임 */
+export const RECENT_NAME_MAX_CHARS = 24;
+
+/** 글자(코드포인트) 수 기준으로 자르고 넘치면 말줄임표를 붙임 */
+export const truncateChars = (text: string, maxChars: number): string => {
+  const chars = Array.from(text);
+  return chars.length > maxChars
+    ? `${chars.slice(0, maxChars).join("")}…`
+    : text;
+};
 
 /** review_board 최신 리뷰 조회 행 (pg 는 BIGINT 를 문자열로 돌려줌) */
 export interface RecentReviewRow {
