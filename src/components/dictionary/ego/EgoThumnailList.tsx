@@ -8,7 +8,7 @@ import { useEgoFilterStore } from "@/zustand/useEgoFilterStore";
 import EgoThumbnailCard from "./EgoThumbnailCard";
 import EgoThumbnailCardSkeleton from "./EgoThumbnailCardSkeleton";
 import { buildPageFetchKey } from "@/lib/pageFetchKey";
-import { insertListInfeedAds } from "@/components/main/ListInfeedAd";
+import { insertListInfeedAds } from "@/components/main/ad/ListInfeedAd";
 import ErrorMessage from "@/ui/ErrorMessage";
 import Filter from "./EgoFilter";
 import { EgoData } from "@/interfaces/ego";

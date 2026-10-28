@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
-import MainCarousel from "@/components/main/MainCarousel";
-import MainSubNav from "@/components/main/MainSubNav";
+import MainCarousel from "@/components/main/banner/MainCarousel";
+import MainSubNav from "@/components/main/banner/MainSubNav";
 
 /** 배너 최대 폭(px) — 시안(1920px) 1:1 */
 const BANNER_MAX_WIDTH = 1920;

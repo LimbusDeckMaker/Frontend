@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { AdUnit } from "@/components/main/AdUnit";
+import { AdUnit } from "@/components/main/ad/AdUnit";
 import { ADSENSE_SLOT, SIDE_AD_MIN_WIDTH } from "@/constants/siteConfig";
 
 /** 상세 페이지(/identity/[id], /ego/[id])는 본문 상단에 직접 배치하므로 레이아웃 하단 광고 제외 */

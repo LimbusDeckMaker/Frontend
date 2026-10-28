@@ -9,7 +9,7 @@ import { useIdentityFilterStore } from "@/zustand/useIdentityFilterStore";
 import IdentityThumbnailCard from "./IdentityThumbnailCard";
 import IdentityThumbnailCardSkeleton from "./IdentityThumbnailCardSkeleton";
 import { buildPageFetchKey } from "@/lib/pageFetchKey";
-import { insertListInfeedAds } from "@/components/main/ListInfeedAd";
+import { insertListInfeedAds } from "@/components/main/ad/ListInfeedAd";
 import ErrorMessage from "@/ui/ErrorMessage";
 import nicknamesData from "@/constants/nicknames.json";
 import Filter from "./IdentityFilter";

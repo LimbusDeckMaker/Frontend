@@ -5,7 +5,7 @@ import { getNotice } from "@/api/mainApi";
 import { MAIN_KEYS } from "@/constants/queryKeys";
 import { QUERY_STALE_TIME, QUERY_GC_TIME } from "@/constants/cacheTime";
 import type { Notice as NoticeItem } from "@/interfaces/main";
-import ModalLayout from "../../ui/ModalLayout";
+import ModalLayout from "@/ui/ModalLayout";
 
 /** 최신 공지만 노출 — 초과분(오래된 것)은 숨김 */
 const MAX_NOTICE_COUNT = 4;

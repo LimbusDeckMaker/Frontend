@@ -1,18 +1,18 @@
-import HotfixNotice from "@/components/main/HotfixNotice";
-import MainStickyScroll from "@/components/main/MainStickyScroll";
-import BannerSection from "@/components/main/BannerSection";
-import MainSubNav from "@/components/main/MainSubNav";
-import ShapeDonationSection from "@/components/main/ShapeDonationSection";
-import NoticeSection from "@/components/main/NoticeSection";
-import ReviewSection from "@/components/main/ReviewSection";
-import SiteButton from "@/components/main/SiteButton";
-import Donation from "@/components/main/Donation";
+import HotfixNotice from "@/components/main/notice/HotfixNotice";
+import MainStickyScroll from "@/components/main/banner/MainStickyScroll";
+import BannerSection from "@/components/main/banner/BannerSection";
+import MainSubNav from "@/components/main/banner/MainSubNav";
+import ShapeDonationSection from "@/components/main/donation/ShapeDonationSection";
+import NoticeSection from "@/components/main/notice/NoticeSection";
+import ReviewSection from "@/components/main/review/ReviewSection";
+import SiteButton from "@/components/main/site-link/SiteButton";
+import Donation from "@/components/main/donation/Donation";
 import { FaSquareXTwitter, FaSquareYoutube } from "react-icons/fa6";
 import Image from "next/image";
-// import Skeleton from "@/components/main/Skeleton";
+// import Skeleton from "@/components/main/notice/Skeleton";
 // import Link from "next/link";
 
-//const NewsCard = lazy(() => import("@/components/main/NewsCard"));
+//const NewsCard = lazy(() => import("@/components/main/notice/NewsCard"));
 
 const isHotfix = false; // 핫픽스 여부를 나타내는 변수 (true로 설정하면 핫픽스 공지 표시)
 

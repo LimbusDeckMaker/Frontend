@@ -1,4 +1,4 @@
-import Review from "@/components/main/Review";
+import Review from "@/components/main/review/Review";
 
 /**
  * 리뷰 — 콘텐츠 폭 전체(장식선 포함 시안 1462 기준).

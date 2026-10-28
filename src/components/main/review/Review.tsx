@@ -1,5 +1,5 @@
-import RecentReviewList from "@/components/main/RecentReviewList";
-import PopularReviewList from "@/components/main/PopularReviewList";
+import RecentReviewList from "@/components/main/review/RecentReviewList";
+import PopularReviewList from "@/components/main/review/PopularReviewList";
 
 /**
  * 메인 리뷰 — 최신 리뷰 목록 + 추천 많은 리뷰 말풍선. 모바일은 세로(위 최신 / 아래 추천), md 이상은 가로.

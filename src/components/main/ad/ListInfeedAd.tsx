@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { AdUnit } from "@/components/main/AdUnit";
+import { AdUnit } from "@/components/main/ad/AdUnit";
 import { ADSENSE_SLOT } from "@/constants/siteConfig";
 
 /** 목록 카드 N개마다 광고 1개 */

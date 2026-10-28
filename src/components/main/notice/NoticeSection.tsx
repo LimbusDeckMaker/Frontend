@@ -1,4 +1,4 @@
-import Notice from "@/components/main/Notice";
+import Notice from "@/components/main/notice/Notice";
 
 /**
  * 공지사항 — 리뷰 박스와 같은 폭·위치.

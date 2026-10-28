@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import EgoTabs from "@/components/detail/ego/EgoTabs";
 import { getEgoDetail } from "@/api/detailApi";
-import { AdUnit } from "@/components/main/AdUnit";
-import { WideAd } from "@/components/main/WideAd";
+import { AdUnit } from "@/components/main/ad/AdUnit";
+import { WideAd } from "@/components/main/ad/WideAd";
 import { SITE_URL, SITE_NAME, ADSENSE_SLOT } from "@/constants/siteConfig";
 
 export async function generateMetadata({

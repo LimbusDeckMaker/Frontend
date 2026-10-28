@@ -1,5 +1,5 @@
 import React from "react";
-import PrivacyPolicy from "@/components/main/layout_components/PrivacyPolicy";
+import PrivacyPolicy from "@/components/main/layout/PrivacyPolicy";
 import Image from "next/image";
 
 const Footer = () => {

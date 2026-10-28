@@ -13,7 +13,7 @@ import { ApiError } from "@/api/fetchClient";
 import PassiveThumbnailCard from "./PassiveThumnailCard";
 import PassiveThumbnailCardSkeleton from "./PassiveThumbnailCardSkeleton";
 import { buildPageFetchKey } from "@/lib/pageFetchKey";
-import { insertListInfeedAds } from "@/components/main/ListInfeedAd";
+import { insertListInfeedAds } from "@/components/main/ad/ListInfeedAd";
 import { Input } from "@/ui/input/Input";
 
 const PAGE_SIZE = 8;

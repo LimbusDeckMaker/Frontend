@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
-import DonationBanner from "@/components/main/DonationBanner";
-import Shape from "@/components/main/Shape";
+import DonationBanner from "@/components/main/donation/DonationBanner";
+import Shape from "@/components/main/donation/Shape";
 
 /*
  * 크기 배율 — 1 = 원래 크기, 0.5 = 1/2. md 이상에만 적용(모바일은 화면 폭에 맞춤). 시안(1920px) 기준. 공지 시작 위치도 shape 배율을 따라감.

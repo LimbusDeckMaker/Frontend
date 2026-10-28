@@ -1,7 +1,7 @@
 import React from "react";
 import { cn } from "@/lib/utils";
-import { AdUnit } from "@/components/main/AdUnit";
-import { LayoutBottomAd } from "@/components/main/WideAd";
+import { AdUnit } from "@/components/main/ad/AdUnit";
+import { LayoutBottomAd } from "@/components/main/ad/WideAd";
 import { ADSENSE_SLOT, SIDE_AD_MIN_WIDTH } from "@/constants/siteConfig";
 
 interface LayoutProps {

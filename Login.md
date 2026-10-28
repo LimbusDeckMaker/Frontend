@@ -75,9 +75,9 @@
 | `src/app/api/auth/[...nextauth]/route.ts` | NextAuth route handler (GET/POST 위임) |
 | `src/types/next-auth.d.ts` | Session/JWT 타입 확장 (`decorationUrl`, `discordId` 등) |
 | `src/lib/db.ts` | `pg` Pool — Supabase의 `baslimbus` DB에 직결, `search_path=baslimbus` 고정 |
-| `src/components/main/layout_components/AuthSessionProvider.tsx` | `<SessionProvider>` 클라이언트 래퍼 |
+| `src/providers/AuthSessionProvider.tsx` | `<SessionProvider>` 클라이언트 래퍼 |
 | `src/app/layout.tsx` | `AuthSessionProvider`로 트리 감싸기 |
-| `src/components/main/layout_components/Header.tsx` | 로그인/로그아웃 버튼, 아바타·이름 표시 |
+| `src/components/main/layout/Header.tsx` | 로그인/로그아웃 버튼, 아바타·이름 표시 |
 
 ### 제거 완료
 
