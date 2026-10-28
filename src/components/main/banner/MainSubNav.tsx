@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { MAIN_MENU } from "@/constants/mainMenu";
+import { SCALE_STYLE } from "@/components/main/banner/BannerSection";
 
 interface SubNavIcon {
   /** 시안 좌표계 그대로의 viewBox */
@@ -100,17 +101,20 @@ interface SubNavLinkProps {
 type SubNavVariant = "floating" | "inline";
 
 /**
- * - floating(md 이상): 배너 우측 세로 메뉴. `--u`(배너 폭 / 1920)와 위치 기준(`relative`)은 BannerSection이 제공 — 배너와 함께 고정·흐려짐.
- *   top = 배너 높이 × 30.74%(시안 332 / 1080)
+ * - floating(md 이상): 배너 우측 세로 메뉴. 스크롤해도 화면에 고정(fixed) — 배너 hero는 스크롤하면 fade out 되므로 배너 밖에서 렌더.
+ *   프레임(`frame`)이 배너와 같은 폭·가운데 정렬·`--u`(배너 폭 / 1920)를 직접 계산하고, top = header 아래 + 배너 높이 × 20.74%
+ *   배너 높이(md 이상) = 100svh − header(BannerSection과 일치해야 함)
  * - inline(모바일): 리뷰 위 가로 메뉴 — 시안(390px, 콘텐츠 폭 350) 기준 `--u`를 직접 정의.
  *   알약 278×55 안에 아이콘 34, 오른쪽 끝에 림북 아이콘. 아이콘은 시안 높이(52 기준)를 34로 축소(`--icon-u`).
  */
 const VARIANT_CLASS: Record<
   SubNavVariant,
-  { nav: string; pill: string; item: string; limbooks: string }
+  { frame?: string; nav: string; pill: string; item: string; limbooks: string }
 > = {
   floating: {
-    nav: "absolute right-[calc(var(--u)*170)] top-[30.74%] z-10 hidden flex-col items-center md:flex",
+    frame:
+      "pointer-events-none fixed left-1/2 top-[calc(var(--main-header-h)+(100svh-var(--main-header-h))*0.2074)] z-20 hidden w-[calc(var(--banner-scale)*var(--banner-frame))] -translate-x-1/2 md:block [--u:max(calc(var(--banner-scale)*var(--banner-frame)/1920),0.45px)]",
+    nav: "pointer-events-auto absolute right-[calc(var(--u)*170)] top-0 flex flex-col items-center",
     pill: "flex w-[calc(var(--u)*70)] flex-col py-[calc(var(--u)*19)]",
     item: "flex h-[calc(var(--u)*80)] items-center justify-center",
     limbooks: "mt-[calc(var(--u)*23)]",
@@ -119,7 +123,8 @@ const VARIANT_CLASS: Record<
     nav: "flex items-center [--icon-u:calc(var(--u)*34/52)] [--u:calc(100cqw/350)] [container-type:inline-size] md:hidden",
     pill: "flex h-[calc(var(--u)*55)] flex-1 items-center justify-between px-[calc(var(--u)*20.5)]",
     item: "flex w-[calc(var(--u)*34)] justify-center",
-    limbooks: "ml-[calc(var(--u)*37.5)] flex w-[calc(var(--u)*34)] justify-center",
+    limbooks:
+      "ml-[calc(var(--u)*37.5)] flex w-[calc(var(--u)*34)] justify-center",
   },
 };
 
@@ -154,7 +159,7 @@ interface MainSubNavProps {
 /** 메인 메뉴 — 메뉴 카드(MAIN_MENU)와 동일 링크. 배치는 VARIANT_CLASS 참고 */
 const MainSubNav = ({ variant = "floating" }: MainSubNavProps) => {
   const classes = VARIANT_CLASS[variant];
-  return (
+  const nav = (
     <nav aria-label="주요 메뉴" className={classes.nav}>
       <div
         className={`rounded-full border border-primary-100/70 bg-primary-200/30 ${classes.pill}`}
@@ -179,6 +184,13 @@ const MainSubNav = ({ variant = "floating" }: MainSubNavProps) => {
         </div>
       )}
     </nav>
+  );
+
+  if (!classes.frame) return nav;
+  return (
+    <div className={classes.frame} style={SCALE_STYLE}>
+      {nav}
+    </div>
   );
 };
 

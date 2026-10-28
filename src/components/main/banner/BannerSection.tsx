@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import MainCarousel from "@/components/main/banner/MainCarousel";
-import MainSubNav from "@/components/main/banner/MainSubNav";
 
 /** 배너 최대 폭(px) — 시안(1920px) 1:1 */
 const BANNER_MAX_WIDTH = 1920;
@@ -14,13 +13,13 @@ const BANNER_SCALE = 1;
  *   100vw는 스크롤바 폭을 포함해 배너가 화면보다 넓어지므로, 메인 페이지 body를 container로 두고(globals.css) 100cqw = body 폭을 사용.
  *   이 요소 자신의 container-type은 자기 속성에 적용되지 않아 가장 가까운 상위 container(body) 기준으로 계산됨.
  */
-const SCALE_STYLE = {
+export const SCALE_STYLE = {
   "--banner-scale": BANNER_SCALE,
   "--banner-frame": `min(100cqw, ${BANNER_MAX_WIDTH}px)`,
 } as CSSProperties;
 
 /**
- * 배너 + 플로팅 nav (sticky·스크롤 변형은 MainStickyScroll이 담당).
+ * 배너 (sticky·스크롤 변형은 MainStickyScroll이 담당). 플로팅 nav는 스크롤해도 보여야 해 배너 밖(page.tsx)에서 화면 고정으로 렌더.
  * 폭: 레이아웃 컨테이너(max-w-7xl + 패딩)를 벗어나 화면 기준으로 확장.
  *   margin-left = 컨테이너 폭 50% − 배너 폭 50% (넓어진 블록은 mx-auto로 가운데 정렬되지 않음)
  * 높이: md 이상 화면 높이 − header(--main-header-h, globals.css). 주소창 변화로 흔들리지 않게 svh 사용.
@@ -35,7 +34,6 @@ export default function BannerSection() {
       style={SCALE_STYLE}
     >
       <MainCarousel />
-      <MainSubNav />
     </div>
   );
 }
