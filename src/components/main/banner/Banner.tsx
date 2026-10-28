@@ -53,10 +53,11 @@ const Banner = ({
 
       {/* 엠블럼 — 시안 mask(1198,550 674×528 r30) 안에 이미지(1167,526 687×621). 모바일 시안에는 없음 */}
       {emblemUrl && (
-        <div className="absolute right-[calc(var(--u)*48)] top-[50.93%] hidden h-[calc(var(--u)*528)] w-[calc(var(--u)*674)] overflow-hidden rounded-[calc(var(--u)*30)] md:block">
+        <div className="absolute right-[calc(var(--u)*48)] top-[50.93%] pointer-events-none hidden h-[calc(var(--u)*528)] w-[calc(var(--u)*674)] select-none overflow-hidden rounded-[calc(var(--u)*30)] md:block">
           <Image
             src={emblemUrl}
             alt=""
+            draggable={false}
             width={455}
             height={455}
             className="absolute left-[calc(var(--u)*-31)] top-[calc(var(--u)*-24)] h-[calc(var(--u)*621)] w-[calc(var(--u)*687)] max-w-none object-fill opacity-15"
