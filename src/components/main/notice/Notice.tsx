@@ -1,11 +1,10 @@
 "use client";
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getNotice } from "@/api/mainApi";
 import { MAIN_KEYS } from "@/constants/queryKeys";
 import { QUERY_STALE_TIME, QUERY_GC_TIME } from "@/constants/cacheTime";
 import type { Notice as NoticeItem } from "@/interfaces/main";
-import ModalLayout from "@/ui/ModalLayout";
 
 /** 최신 공지만 노출 — 초과분(오래된 것)은 숨김 */
 const MAX_NOTICE_COUNT = 4;
@@ -26,8 +25,8 @@ const NoticeStatus = ({ children }: { children: React.ReactNode }) => (
 );
 
 const Notice = () => {
-  const [selectedNotice, setSelectedNotice] = useState<NoticeItem | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [openNoticeId, setOpenNoticeId] = useState<number | null>(null);
+  const panelIdPrefix = useId();
 
   const {
     data: notices = [],
@@ -40,15 +39,11 @@ const Notice = () => {
     gcTime: QUERY_GC_TIME,
   });
 
+  /** 같은 공지를 다시 누르면 접힘, 다른 공지를 누르면 그 공지만 펼침 */
   const handleNoticeClick = (notice: NoticeItem) => {
-    setSelectedNotice(notice);
-    setIsModalOpen(true);
+    setOpenNoticeId((prev) => (prev === notice.id ? null : notice.id));
   };
 
-  const handleCloseModal = () => {
-    setIsModalOpen(false);
-    setSelectedNotice(null);
-  };
   return (
     // --u: 시안 1px → 컴포넌트 폭 기준 길이. 모바일 시안(390px)의 콘텐츠 폭 350 기준 / md 이상 시안 1440px 기준(좁은 화면 하한 0.4px)
     <div className="mb-4 w-full text-primary-100 [--u:calc(100cqw/350)] [container-type:inline-size] md:[--u:max(calc(100cqw/1440),0.4px)]">
@@ -67,62 +62,48 @@ const Notice = () => {
         ) : notices.length === 0 ? (
           <NoticeStatus>공지가 없습니다.</NoticeStatus>
         ) : (
-          notices.slice(0, MAX_NOTICE_COUNT).map((notice) => (
-            <li key={notice.id}>
-              <button
-                type="button"
-                onClick={() => handleNoticeClick(notice)}
-                className="flex h-[calc(var(--u)*82)] w-full items-center gap-[calc(var(--u)*16)] text-left transition-colors hover:bg-primary-100/5 md:h-[calc(var(--u)*132)] md:gap-[calc(var(--u)*40)] md:pl-[calc(var(--u)*20)] md:pr-[calc(var(--u)*10)]"
-              >
-                <span className="min-w-0 flex-1 truncate font-pretendard-light text-[calc(var(--u)*16)] md:text-[calc(var(--u)*32)]">
-                  {notice.title}
-                </span>
-                <span className="shrink-0 font-pretendard-regular text-[calc(var(--u)*16)] md:text-[calc(var(--u)*36)]">
-                  {formatNoticeDate(notice.date)}
-                </span>
-              </button>
-              <NoticeDivider />
-            </li>
-          ))
+          notices.slice(0, MAX_NOTICE_COUNT).map((notice) => {
+            const isOpen = openNoticeId === notice.id;
+            const panelId = `${panelIdPrefix}-${notice.id}`;
+            return (
+              <li key={notice.id}>
+                <button
+                  type="button"
+                  onClick={() => handleNoticeClick(notice)}
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  className="flex h-[calc(var(--u)*82)] w-full items-center gap-[calc(var(--u)*16)] text-left transition-colors hover:bg-primary-100/5 md:h-[calc(var(--u)*132)] md:gap-[calc(var(--u)*40)] md:pl-[calc(var(--u)*20)] md:pr-[calc(var(--u)*10)]"
+                >
+                  <span className="min-w-0 flex-1 truncate font-pretendard-light text-[calc(var(--u)*16)] md:text-[calc(var(--u)*32)]">
+                    {notice.title}
+                  </span>
+                  <span className="shrink-0 font-pretendard-regular text-[calc(var(--u)*16)] md:text-[calc(var(--u)*36)]">
+                    {formatNoticeDate(notice.date)}
+                  </span>
+                </button>
+                {/* 아코디언 패널 — grid 행 높이(0fr ↔ 1fr)로 펼침/접힘. 접힌 동안은 invisible로 포커스·읽기 제외 */}
+                <div
+                  id={panelId}
+                  role="region"
+                  className={`grid transition-[grid-template-rows,visibility] duration-300 ${
+                    isOpen ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"
+                  }`}
+                >
+                  <div className="min-h-0 overflow-hidden">
+                    <div
+                      className="py-[calc(var(--u)*20)] font-pretendard-regular text-[calc(var(--u)*16)] text-primary-200 md:py-[calc(var(--u)*40)] md:pl-[calc(var(--u)*20)] md:pr-[calc(var(--u)*10)] md:text-[calc(var(--u)*27)]"
+                      dangerouslySetInnerHTML={{
+                        __html: notice.content.replace(/\n/g, "<br />"),
+                      }}
+                    />
+                  </div>
+                </div>
+                <NoticeDivider />
+              </li>
+            );
+          })
         )}
       </ul>
-      {/* 모달 */}
-      <ModalLayout
-        isOpen={isModalOpen}
-        onClose={handleCloseModal}
-        className="!max-w-[800px] md:!max-w-[800px]"
-      >
-        {selectedNotice && (
-          <div className="">
-            {/* 모달 헤더 - 제목 */}
-            <div className="mb-3 flex items-center gap-2">
-              <h2 className="text-xl font-semibold text-primary-100 md:text-2xl">
-                {selectedNotice?.title || ""}
-              </h2>
-            </div>
-
-            {/* 공지 내용 */}
-            <div className="space-y-4">
-              {/* 내용 박스 */}
-              <div className="min_h-[200px] relative rounded-[15px] bg-primary-450 p-[10px]">
-                <div
-                  className="font-sansMedium mb-8 text-base leading-[20px] text-primary-100"
-                  dangerouslySetInnerHTML={{
-                    __html: (selectedNotice?.content || "").replace(
-                      /\n/g,
-                      "<br />"
-                    ),
-                  }}
-                />
-                {/* 날짜 - 오른쪽 하단 */}
-                <div className="font-sansMedium absolute bottom-[15px] right-[20px] text-base text-primary-300">
-                  {formatNoticeDate(selectedNotice.date)}
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-      </ModalLayout>
     </div>
   );
 };
