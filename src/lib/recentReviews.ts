@@ -15,14 +15,19 @@ export interface RecentReviewRow {
   id: string | number;
   target_type: ReviewTargetType;
   identity_id: string | number;
-  content: string;
+  /** 대상 이름 (조회 시 JOIN — identity.name / ego.name). 대상 행이 없으면 null */
+  name: string | null;
   /** 대상 대표 이미지 URL (조회 시 JOIN — identity.before_image / ego.image) */
   image: string | null;
   created_dt: string | Date;
 }
 
 /** review_board 추천 많은 리뷰 조회 행 */
-export interface PopularReviewRow extends Omit<RecentReviewRow, "created_dt" | "image"> {
+export interface PopularReviewRow {
+  id: string | number;
+  target_type: ReviewTargetType;
+  identity_id: string | number;
+  content: string;
   like_count: string | number;
 }
 
@@ -40,7 +45,7 @@ export const toRecentPost = (row: RecentReviewRow): RecentPost => ({
   id: String(row.id),
   targetType: row.target_type,
   targetId: Number(row.identity_id),
-  content: row.content,
+  name: row.name ?? "",
   image: row.image || null,
   created_at: new Date(row.created_dt).toISOString(),
 });

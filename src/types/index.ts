@@ -9,14 +9,16 @@ export interface RecentPost {
   id: string;
   targetType: "identity" | "ego";
   targetId: number;
-  content: string;
+  /** 대상 이름 (identity.name / ego.name) */
+  name: string;
   /** 대상 대표 이미지 URL — hover 시 표시 (identity: before_image, ego: image) */
   image: string | null;
   created_at: string;
 }
 
 /** 전체 대상 추천 많은 리뷰 항목 (GET /api/posts/popular) — 메인 리뷰 말풍선 */
-export interface PopularPost extends Omit<RecentPost, "created_at" | "image"> {
+export interface PopularPost extends Pick<RecentPost, "id" | "targetType" | "targetId"> {
+  content: string;
   likes: number;
 }
 

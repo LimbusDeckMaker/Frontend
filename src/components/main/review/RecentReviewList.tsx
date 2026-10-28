@@ -71,7 +71,7 @@ const usePreloadImages = (images: (string | null)[]) => {
 };
 
 /**
- * 메인 "New Review" — 전체 대상 최신 리뷰 (작성일 + 본문, 길면 말줄임). 클릭 시 /{targetType}/{targetId} 상세로 이동.
+ * 메인 "New Review" — 전체 대상 최신 리뷰 (작성일 + 리뷰 대상 이름, 길면 말줄임). 클릭 시 /{targetType}/{targetId} 상세로 이동.
  * md 이상: hover/focus 한 항목은 본문 강조 + 대상 이미지를 박스 오른쪽에 표시. 모바일: 본문 항상 강조, MOBILE_REVIEW_COUNT개만 노출.
  * `--u`는 Review가 정의. 상태와 무관하게 목록 높이를 유지해 박스 크기가 흔들리지 않게 함.
  */
@@ -126,7 +126,7 @@ const RecentReviewList = () => {
                       isActive ? "" : "md:font-pretendard-regular md:text-primary-200"
                     }`}
                   >
-                    {review.content}
+                    {review.name}
                   </span>
                 </Link>
               </li>

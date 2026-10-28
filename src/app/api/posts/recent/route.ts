@@ -14,8 +14,9 @@ const getCachedRecent = (limit: number) =>
   unstable_cache(
     async () => {
       const { rows } = await db.query<RecentReviewRow>(
-        // image: 대상 대표 이미지 — identity → before_image, ego → image (id 공간이 겹치므로 target_type 으로 분기)
-        `SELECT b.id, b.target_type, b.identity_id, b.content, b.created_dt,
+        // name/image: 대상 이름·대표 이미지 — identity → name/before_image, ego → name/image (id 공간이 겹치므로 target_type 으로 분기)
+        `SELECT b.id, b.target_type, b.identity_id, b.created_dt,
+                CASE b.target_type WHEN 'identity' THEN i.name ELSE e.name END AS name,
                 CASE b.target_type WHEN 'identity' THEN i.before_image ELSE e.image END AS image
            FROM review_board b
            LEFT JOIN identity i ON b.target_type = 'identity' AND i.id = b.identity_id
@@ -31,7 +32,7 @@ const getCachedRecent = (limit: number) =>
     { tags: [MAIN_REVIEW_BOARD_TAG], revalidate: 60 }
   )();
 
-// GET /api/posts/recent?limit={n} — 전체 최신 리뷰 본문 (로그인 불필요, 기본 7개·최대 20개)
+// GET /api/posts/recent?limit={n} — 전체 최신 리뷰의 대상 이름 (로그인 불필요, 기본 7개·최대 20개)
 export async function GET(req: NextRequest) {
   const limit = parseRecentLimit(req.nextUrl.searchParams.get("limit"));
 
