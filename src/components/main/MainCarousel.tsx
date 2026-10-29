@@ -29,23 +29,23 @@ const MainCarousel = () => {
       ] as const)
     : ([
         {
-          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Sinclair/Identities/Haute_Couture%3A%3AThe_Crimson_God_of_Le_Rouge/11016_gacksung.webp`,
+          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Heathcliff/Identities/Haute_Couture%3A%3ALe_Rouge_King_of_Needleworks/10717_gacksung.webp`,
           spanText: "",
           headingText:
-            "우리는, 나는, [백화점]의 모든 것을 먹어치울 거다. 더 이상 그 누구도 굶주리지 않도록",
-          realeasedText: "오트쿠튀르::르루주 붉은 신 싱클레어 추가",
-          linkPath: "/identity/205",
+            "피크스티치 일부러 눈에 띄라고 박았냐고?! 그렇게 쳐박아 주마!!!",
+          realeasedText: "오트쿠튀르::르루주 바느질의 왕 히스클리프 추가",
+          linkPath: "/identity/207",
           linkText: "인격 정보 바로가기",
         },
-        // {
-        //   imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Ryoshu/Identities/Haute%20Couture%20Le%20Noir%20Footwear%20Hall/10416_gacksung.webp`,
-        //   spanText: "",
-        //   headingText:
-        //     "오직 한 다리로 몸을 지탱해본 적 있나? 이 고귀한 걸음을 이해하지 못했다면, 추락은 당연한 운명이지.",
-        //   realeasedText: "오트쿠튀르::르누아르 신발관 료슈 추가",
-        //   linkPath: "/identity/202",
-        //   linkText: "인격 정보 바로가기",
-        // },
+        {
+          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Hong_Lu/Identities/Haute_Couture%3A%3ALe_Noir_3F_Public_Address_Room/10617_gacksung.webp`,
+          spanText: "",
+          headingText:
+            "거짓된 목소리에 미혹되셨으니, 담요로 덮어 더러워진 귀를 씻겨드릴 수밖에.",
+          realeasedText: "오트쿠튀르::르누아르 3F 방송실 홍루 추가",
+          linkPath: "/identity/206",
+          linkText: "인격 정보 바로가기",
+        },
       ] as const);
 
   useEffect(() => {
