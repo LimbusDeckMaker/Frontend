@@ -36,6 +36,29 @@ const Header = () => {
     document.body.style.overflow = openNav ? "hidden" : "";
   }, [openNav]);
 
+  const logoutButton = user && (
+    <Button
+      size="sm"
+      className="bg-primary-450 px-2 font-sansBold text-base text-primary-300 [&_svg]:size-5"
+      onClick={() => signOut()}
+    >
+      {user.image ? (
+        <Image
+          src={user.image}
+          alt=""
+          width={20}
+          height={20}
+          className="h-5 w-5 rounded-full object-cover"
+        />
+      ) : (
+        <div className="flex h-5 w-5 items-center justify-center rounded-full bg-primary-300 text-[10px] font-bold text-primary-100">
+          {user.name?.[0]?.toUpperCase() ?? "?"}
+        </div>
+      )}
+      <span className="mt-1">로그아웃</span>
+    </Button>
+  );
+
   return (
     // 메인 페이지는 배너 sticky scroll 구간 동안만 header 상단 고정 — 지나면 MainStickyScroll이 data-main-header 요소에 --main-header-offset(음수)을 써서 밀어 올림.
     // 높이(64 / md 80)는 globals.css --main-header-h와 일치해야 함
@@ -55,7 +78,7 @@ const Header = () => {
               height={1024}
             />
           </Link>
-          <div className="mr-4 flex items-center gap-[20px]">
+          <div className="mr-4 flex items-center gap-[20px] md:mr-0">
             <Typography
               as="a"
               href="/"
@@ -66,32 +89,13 @@ const Header = () => {
             </Typography>
 
             {status === "loading" ? (
-              <div className="h-7 w-[90px]" aria-hidden />
+              <div className="h-7 w-[90px] md:hidden" aria-hidden />
             ) : user ? (
-              <Button
-                size="sm"
-                className="bg-primary-450 px-2 font-sansBold text-base text-primary-300 [&_svg]:size-5"
-                onClick={() => signOut()}
-              >
-                {user.image ? (
-                  <Image
-                    src={user.image}
-                    alt=""
-                    width={20}
-                    height={20}
-                    className="h-5 w-5 rounded-full object-cover"
-                  />
-                ) : (
-                  <div className="flex h-5 w-5 items-center justify-center rounded-full bg-primary-300 text-[10px] font-bold text-primary-100">
-                    {user.name?.[0]?.toUpperCase() ?? "?"}
-                  </div>
-                )}
-                <span className="mt-1">로그아웃</span>
-              </Button>
+              <div className="md:hidden">{logoutButton}</div>
             ) : (
               <Button
                 size="sm"
-                className="bg-primary-450 px-2 font-sansBold text-base text-primary-300 [&_svg]:size-5"
+                className="bg-primary-450 px-2 font-sansBold text-base text-primary-300 md:hidden [&_svg]:size-5"
                 onClick={() => signIn("discord")}
               >
                 <FaDiscord />
@@ -104,6 +108,20 @@ const Header = () => {
         <div className="hidden md:block">
           <NavList setIsNavOpen={setOpenNav} />
         </div>
+        {/* 데스크탑 로그인/로그아웃 — 우측 */}
+        {status === "loading" ? (
+          <div className="hidden h-8 w-[65px] md:block" aria-hidden />
+        ) : user ? (
+          <div className="hidden md:block">{logoutButton}</div>
+        ) : (
+          <button
+            type="button"
+            className="hidden font-sansBold text-base text-primary-200 transition-colors hover:text-primary-100 md:block"
+            onClick={() => signIn("discord")}
+          >
+            Login
+          </button>
+        )}
         {/* 모바일 햄버거 버튼 */}
         <IconButton
           variant="text"
