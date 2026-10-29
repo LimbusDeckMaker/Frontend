@@ -95,6 +95,30 @@ module.exports = withMT({
         "m-caption": "12px",
         "2xs": "10px",
       },
+
+      /**
+       * 메인 최신 리뷰 — 채팅창처럼 목록 전체가 한 칸(--slot, RecentReviewList에서 정의) 올라가고
+       * 새 줄은 아래에서 떠오르며 나타나고, 맨 위 줄은 흐려지며 밀려나감
+       */
+      keyframes: {
+        "review-rise": {
+          from: { transform: "translateY(var(--slot))" },
+          to: { transform: "translateY(0)" },
+        },
+        "review-fade-in": {
+          from: { opacity: "0", transform: "translateY(30%) scale(0.98)" },
+          to: { opacity: "1", transform: "none" },
+        },
+        "review-fade-out": {
+          from: { opacity: "1" },
+          to: { opacity: "0" },
+        },
+      },
+      animation: {
+        "review-rise": "review-rise 450ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "review-fade-in": "review-fade-in 450ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "review-fade-out": "review-fade-out 300ms ease-out forwards",
+      },
     },
   },
 

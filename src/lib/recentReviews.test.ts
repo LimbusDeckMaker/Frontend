@@ -3,7 +3,9 @@ import {
   DEFAULT_POPULAR_LIMIT,
   DEFAULT_RECENT_LIMIT,
   MAX_RECENT_LIMIT,
+  getRevealedReviews,
   parseRecentLimit,
+  parseRecentOffset,
   toPopularPost,
   toRecentPost,
   truncateChars,
@@ -141,5 +143,52 @@ describe("toRecentPost", () => {
         created_dt: new Date("2026-01-01T00:00:00.000Z"),
       }).created_at
     ).toBe("2026-01-01T00:00:00.000Z");
+  });
+});
+
+describe("parseRecentOffset", () => {
+  it("값이 없거나 잘못되면 0", () => {
+    expect(parseRecentOffset(null)).toBe(0);
+    expect(parseRecentOffset("")).toBe(0);
+    expect(parseRecentOffset("abc")).toBe(0);
+    expect(parseRecentOffset("-1")).toBe(0);
+  });
+
+  it("0 이상 정수로 내림", () => {
+    expect(parseRecentOffset("0")).toBe(0);
+    expect(parseRecentOffset("7")).toBe(7);
+    expect(parseRecentOffset("7.9")).toBe(7);
+  });
+});
+
+describe("getRevealedReviews", () => {
+  const post = (id: string) => ({
+    id,
+    targetType: "identity" as const,
+    targetId: Number(id),
+    name: `r${id}`,
+    image: null,
+    created_at: "2026-01-01T00:00:00.000Z",
+  });
+  const ids = (reviews: { id: string }[]) => reviews.map((r) => r.id);
+
+  it("등장 순서(최신순) 그대로 revealedCount 개 — 마지막에 등장한 것이 맨 아래", () => {
+    const sequence = [post("9"), post("8"), post("7")];
+    expect(ids(getRevealedReviews(sequence, 2, 7))).toEqual(["9", "8"]);
+  });
+
+  it("limit 을 넘으면 먼저 등장한 것(위)부터 밀려남", () => {
+    const sequence = [post("9"), post("8"), post("7"), post("6")];
+    expect(ids(getRevealedReviews(sequence, 4, 3))).toEqual(["8", "7", "6"]);
+  });
+
+  it("페이지 사이 중복 id 는 한 번만", () => {
+    const sequence = [post("9"), post("8"), post("8"), post("7")];
+    expect(ids(getRevealedReviews(sequence, 3, 7))).toEqual(["9", "8", "7"]);
+  });
+
+  it("revealedCount 0 이거나 목록이 비면 빈 배열", () => {
+    expect(getRevealedReviews([post("1")], 0, 7)).toEqual([]);
+    expect(getRevealedReviews([], 5, 7)).toEqual([]);
   });
 });
