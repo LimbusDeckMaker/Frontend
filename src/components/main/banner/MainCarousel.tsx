@@ -17,6 +17,9 @@ import moment from "moment-timezone";
 /** 배너 영상 기본 videoId — /main/youtube 응답이 없거나 실패하면 사용 */
 const DEFAULT_BANNER_VIDEO_ID = "HTRQgFYCXHY";
 
+/** 배너 영상 분할 지점(초, 1:04) — 첫 슬라이드는 처음~여기, 두 번째 슬라이드는 여기~끝 */
+const BANNER_VIDEO_SPLIT_SEC = 64;
+
 /** /main/youtube 응답(단일 또는 배열) → 첫 영상 videoId. 형식이 맞지 않으면 undefined */
 const selectVideoId = (response: YoutubeVideo | YoutubeVideo[]) =>
   (Array.isArray(response) ? response[0] : response)?.videoId || undefined;
@@ -52,12 +55,15 @@ const MainCarousel = () => {
           linkPath: "/identity/207",
           linkText: "도감 바로가기",
           videoId: bannerVideoId,
+          videoEnd: BANNER_VIDEO_SPLIT_SEC,
         },
         {
           imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Hong_Lu/Identities/Haute_Couture%3A%3ALe_Noir_3F_Public_Address_Room/10617_gacksung.webp`,
           title: "오트쿠튀르::르누아르 3F 방송실",
           linkPath: "/identity/206",
           linkText: "도감 바로가기",
+          videoId: bannerVideoId,
+          videoStart: BANNER_VIDEO_SPLIT_SEC,
         },
       ];
 
@@ -92,7 +98,7 @@ const MainCarousel = () => {
             className="h-full w-full min-w-0 max-w-full"
             style={{ width: "100%", flexShrink: 0 }}
           >
-            <Banner {...banner} isPriority={index === 0} />
+            <Banner {...banner} isPriority={index === 0} isActive={index === activeIndex} />
           </div>
         ))}
       </Flicking>

@@ -13,11 +13,17 @@ export interface BannerData {
   emblemUrl?: string;
   /** 유튜브 videoId — 있으면 노출 1초 후 배경 이미지를 이 영상으로 전환 */
   videoId?: string;
+  /** 영상 재생 구간 시작(초, 정수) — 없으면 처음부터 */
+  videoStart?: number;
+  /** 영상 재생 구간 끝(초) — 없으면 영상 끝까지 */
+  videoEnd?: number;
 }
 
 interface BannerProps extends BannerData {
   /** 첫 슬라이드 — LCP 이미지라 즉시 로드 */
   isPriority?: boolean;
+  /** 현재 보이는 슬라이드 — 영상 재생 여부 */
+  isActive: boolean;
 }
 
 /**
@@ -33,6 +39,9 @@ const Banner = ({
   emblemUrl,
   isPriority = false,
   videoId,
+  videoStart,
+  videoEnd,
+  isActive,
 }: BannerProps) => {
   return (
     <div className="relative h-full w-full overflow-hidden bg-primary-500">
@@ -46,7 +55,9 @@ const Banner = ({
         fetchPriority={isPriority ? "high" : "auto"}
       />
 
-      {videoId && <BannerVideo videoId={videoId} />}
+      {videoId && (
+        <BannerVideo videoId={videoId} start={videoStart} end={videoEnd} isActive={isActive} />
+      )}
 
       {/* 하단 그라데이션 */}
       <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_50%,rgba(0,0,0,0.6)_70%,rgba(0,0,0,0.9)_90%,#000)]" />
