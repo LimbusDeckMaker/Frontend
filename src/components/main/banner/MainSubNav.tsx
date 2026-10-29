@@ -101,7 +101,7 @@ interface SubNavLinkProps {
 type SubNavVariant = "floating" | "inline";
 
 /**
- * - floating(md 이상): 배너 우측 세로 메뉴. 스크롤해도 화면에 고정(fixed) — 배너 hero는 스크롤하면 fade out 되므로 배너 밖에서 렌더.
+ * - floating(md 이상): 배너 우측 세로 메뉴. 스크롤해도 화면에 고정(fixed) — 배너 hero는 스크롤하면 콘텐츠에 덮이므로 배너 밖에서 렌더.
  *   프레임(`frame`)이 배너와 같은 폭·가운데 정렬·`--u`(배너 폭 / 1920)를 직접 계산하고, top = header 아래 + 배너 높이 × 20.74%
  *   배너 높이(md 이상) = 100svh − header(BannerSection과 일치해야 함)
  * - inline(모바일): 리뷰 위 가로 메뉴 — 시안(390px, 콘텐츠 폭 350) 기준 `--u`를 직접 정의.

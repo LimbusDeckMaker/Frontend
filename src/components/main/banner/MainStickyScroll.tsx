@@ -1,32 +1,24 @@
 "use client";
 
 import { useCallback, useEffect, useRef, type ReactNode } from "react";
-import {
-  motion,
-  useMotionValue,
-  useMotionValueEvent,
-  useScroll,
-  useTransform,
-} from "framer-motion";
-
-/** 이 투명도 미만이면 hero 클릭 차단 — 안 보이는 링크가 눌리지 않게 */
-const HERO_INTERACTIVE_MIN_OPACITY = 0.05;
+import { useMotionValue, useMotionValueEvent, useScroll } from "framer-motion";
 
 /** 메인 header(Header의 data-main-header) sticky top. 0 = 고정, 음수 = 그만큼 위로 밀려 올라감 */
 const HEADER_SELECTOR = "[data-main-header]";
 const HEADER_OFFSET_VAR = "--main-header-offset";
 
 interface MainStickyScrollProps {
-  /** 첫 화면 — 화면 상단에 고정된 채 스크롤에 따라 점점 흐려짐(fade out) */
+  /** 첫 화면 — 화면 상단에 고정, 이후 콘텐츠가 위로 덮음 */
   hero: ReactNode;
   /** 이후 콘텐츠 — 일반 스크롤 */
   children: ReactNode;
 }
 
 /**
- * Sticky Hero fade out.
- * 스크롤 0 = hero 불투명, hero 높이만큼 스크롤 = 콘텐츠가 hero를 덮음(완전히 투명).
- * hero 높이 기준이라 hero가 화면보다 짧은 모바일(시안 비율 배너)에서도 첫 화면은 불투명.
+ * Sticky Hero.
+ * 콘텐츠는 배경(primary-500)을 가진 채 스크롤되며 고정된 hero를 덮음(hero는 흐려지지 않음).
+ *   배경은 ::before로 화면 폭(100cqw = body 폭, globals.css)까지 확장 — 콘텐츠 폭(레이아웃 컨테이너)보다 넓은 full-bleed 배너를 가리기 위함.
+ *   위로 부모 gap-3(-top-3)만큼 늘려 hero 바로 아래부터 덮음. z-10이 stacking context라 -z-10 배경은 콘텐츠 아래에만 깔림.
  * header 고정도 hero 구간까지만 — hero 높이를 넘겨 스크롤한 만큼 header sticky top을 음수로 줘 콘텐츠와 함께 올라가게 함.
  *   오프셋은 header 요소에만 쓰고(:root에 쓰면 매 프레임 문서 전체 스타일 재계산) 값이 바뀔 때만, header가 다 가려지면 더 쓰지 않음.
  * hero 높이는 ResizeObserver로 캐시 — 스크롤 프레임마다 레이아웃을 읽지 않음.
@@ -40,13 +32,6 @@ const MainStickyScroll = ({ hero, children }: MainStickyScrollProps) => {
   const headerOffsetRef = useRef<number | null>(null);
   const heroHeight = useMotionValue(0);
   const { scrollY } = useScroll();
-
-  const heroOpacity = useTransform([scrollY, heroHeight], ([y, height]: number[]) =>
-    height > 0 ? Math.max(0, 1 - y / height) : 1
-  );
-  const heroPointerEvents = useTransform(heroOpacity, (opacity) =>
-    opacity < HERO_INTERACTIVE_MIN_OPACITY ? "none" : "auto"
-  );
 
   const updateHeaderOffset = useCallback(
     (y: number) => {
@@ -84,15 +69,14 @@ const MainStickyScroll = ({ hero, children }: MainStickyScrollProps) => {
 
   return (
     <>
-      <motion.div
+      <div
         ref={heroRef}
-        style={{ opacity: heroOpacity, pointerEvents: heroPointerEvents }}
         // header(메인에서 sticky) 바로 아래에 고정 — --main-header-h는 globals.css
         className="sticky top-[var(--main-header-h)]"
       >
         {hero}
-      </motion.div>
-      <div className="relative z-10 mx-auto flex w-full max-w-[480px] flex-col gap-[min(calc(100vw*75/390),calc(480px*75/390))] px-2 pb-1 pt-[calc(min(calc(100vw*75/390),calc(480px*75/390))-0.75rem)] md:max-w-none md:gap-3 md:px-0 md:pb-10 md:pt-0">
+      </div>
+      <div className="relative z-10 mx-auto before:absolute before:-top-3 before:bottom-0 before:left-1/2 before:-z-10 before:w-[100cqw] before:-translate-x-1/2 before:bg-primary-500 before:content-[''] flex w-full max-w-[480px] flex-col gap-[min(calc(100vw*75/390),calc(480px*75/390))] px-2 pb-1 pt-[calc(min(calc(100vw*75/390),calc(480px*75/390))-0.75rem)] md:max-w-none md:gap-3 md:px-0 md:pb-10 md:pt-0">
         {children}
       </div>
     </>
