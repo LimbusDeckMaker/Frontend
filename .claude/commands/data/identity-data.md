@@ -32,12 +32,16 @@ allowed-tools: Read, Edit, Write, Grep, Glob, Bash
    - 7대 키워드 배열(화상=red, 출혈=orange, 나머지는 주석으로 식별): **전체 최댓값+1**을 번호로 부여.
    - 사용 키워드에 해당하는 `export const` 배열의 **맨 앞**에 번호 추가.
 
-5. **§3 affiliation.json 추가**
+5. **§2-1 nicknames.json 추가**
+   - 대상: `src/constants/nicknames.json`.
+   - 4단계에서 부여한 번호를 문자열 `id`로 하여 배열 끝에 `{ "id": "<번호>", "nicknames": [] }` append. 이미 있으면 skip.
+
+6. **§3 affiliation.json 추가**
    - 대상: `src/constants/affiliation.json`.
    - `position` 배열의 **원소마다** 검사: 없으면 `{ "value", "label" }` 추가, 있으면 skip.
    - 직업 분류(해결사 등)는 제외.
 
-6. **완료 리포트**
+7. **완료 리포트**
    - 변경 파일 목록 + 추가된 인격 번호/이름/포지션.
 
 ## 주의
