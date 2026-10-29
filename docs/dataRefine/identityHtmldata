@@ -1,323 +1,138 @@
-====# 오트쿠튀르::르루주 붉은 신 #====
+====# 오트쿠튀르::르루주 바느질의 왕 #====
 [include(틀:Limbus Company/인격/추가스킬,
-수감자=싱클레어,
-인격=오트쿠튀르::르루주 붉은 신,
+수감자=히스클리프,
+인격=오트쿠튀르::르루주 바느질의 왕,
 
-체력=266, 속도=4 - 7, 방어력=65(0),
-참격=보통, 관통=내성, 타격=취약,
-획득대사=기억과 경험. 저는 그중에서 무엇으로 증명될 수 있을까요? 누구도 말해주지 않는 그 답을 찾기 위해 저는 다시 올라왔어요.,
-동기화대사=마침내 뷔페가 완성되었으니… 우리는\, 나는\, 백화점의 모든 것을 먹어치울 거다. 더 이상 그 누구도 굶주리지 않도록.,
+체력=280, 속도=3 - 7, 방어력=65(0),
+참격=취약, 관통=내성, 타격=보통,
+획득대사=아\, 그러셔 …? 기계로 처리한 봉제는 영혼이 없다 …? 오냐… 원하는 대로 해주마! 핸드메이드! 비스포크! 핸드쏜!!!,
+동기화대사=피크스티치 일부러 눈에 띄라고 박았냐고?! 그렇게 쳐박아 주마!!!,
 
-등급=3성, 시즌=8, 출시시기=2026.10.15,
-티켓인사말="우리는\, 나는\, [백화점]의 모든 것을 먹어치울 거다. 더 이상 그 누구도 굶주리지 않도록.",
-획득방법=추출 (시즌 8 이후) / 자아 파편 400 교환 (시즌 8(2026. 10. 22 이후)\, 시즌 10 이후),
+등급=3성, 시즌=8, 출시시기=2026.10.29,
+티켓인사말="[땀수]... [땀수]... [땀수]\, [땀수]\, [땀수]\, [땀수]\, [땀수]\, [땀수]\, [땀수]!",
+획득방법=추출 (시즌 8 이후) / 자아 파편 400 교환 (시즌 8 (2026.11.05 이후)\, 시즌 10 이후),
 특성키워드=시지프\, 르루주,
 
-흐트러짐1=55,
+흐트러짐1=50,
+흐트러짐2=30,
 
-스킬1이름=라 퓔시옹(la pulsion),
-스킬1공격레벨=66(+1),
-스킬1코인=1,
+스킬1이름=경사가 어떻고 위사가 저쨌니,
+스킬1공격레벨=67(+2),
+스킬1코인=3,
 스킬1공격유형=관통,
-스킬1죄악속성=탐식,
-스킬1스킬위력=5,
-스킬1코인위력=+6,
-스킬1코인효과=<span style="color: LightGreen">[대상 변경 불가]</span><br><span style="color:brown">양극성</span>
-<br><span style="color:SkyBlue">[사용시]</span> (자신의 <span style="color: yellow">맥동</span> 위력 - 1)만큼 가중치 증가 (최대 2)
-<br>- 서브 타겟은 르루주 소속 아군 우선\, 체력 비율이 낮은 순으로 지정
-<br><span style="color:SkyBlue">[사용시]</span> 대상의 <span style="color: Red">출혈</span> 4당\, 합 위력 +1 (최대 2)
-<br><span style="color:SkyBlue">[사용시]</span> 자신의 <span style="color: yellow">맥동</span> 횟수 5 증가
-<br>- 대상이 아군이면\, 자신의 <span style="color: yellow">맥동</span> 횟수 5 추가 증가,
-스킬1코인1효과=<span style="color: LightGreen">[이 코인 공격 종료시]</span> 대상이 아군이면\, 아래 효과 발동 (턴당 2회)
-<br>- 대상의 최대 체력의 (10 + 자신의 <span style="color: yellow">맥동</span> 위력)%만큼 체력 회복 (최대 15%)
-<br>·대상이 르루주 소속이면\, 대신 대상의 최대 체력의 20%만큼 체력을 소모하고 <span style="color: yellow">위력 증가</span> 2 부여
-<br>- 대상의 정신력을 (10 + 자신의 <span style="color: yellow">맥동</span> 위력)만큼 회복 (최대 15)
-<br>·정신력이 최대면\, 대신 대상의 <span style="color: yellow">충전</span> 횟수 4 증가,
+스킬1죄악속성=질투,
+스킬1스킬위력=2,
+스킬1코인위력=+3,
+스킬1코인효과=자신의 <span style="color:yellow">맥동</span> 위력 2 당 최종 위력 +1 (최대 2)
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:yellow">맥동</span> 횟수가 5 미만이면\, 최대 체력의 2×(5 - 현재 <span style="color:yellow">맥동</span> 횟수)%만큼 체력을 소모하여 <span style="color:yellow">맥동</span> 횟수가 5로 증가
+<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color: Red">출혈</span>이 6 이상이면\, 코인 위력 +1,
+스킬1코인1효과=<span style="color:LightGreen">[적중시]</span>자신의 <span style="color:yellow">맥동</span> 횟수 4 증가
+<br><span style="color:LightGreen">[적중시]</span> 자신의 <span style="color:yellow">바늘이</span> 수치 1당 이 코인 최종 피해량의 1%만큼 관통 피해 (최소 1),
+스킬1코인2효과=<span style="color:LightGreen">[적중시]</span> <span style="color: Red">출혈</span> 횟수 3 증가
+<br><span style="color:LightGreen">[적중시]</span> 자신의 <span style="color:yellow">바늘이</span> 수치 1당 이 코인 최종 피해량의 1%만큼 관통 피해 (최소 1),
+스킬1코인3효과=<span style="color:LightGreen">[적중시]</span> 자신의 <span style="color:yellow">바늘이</span> 수치만큼 <span style="color: Red">바늘못</span> 부여
+<br><span style="color:LightGreen">[적중시]</span> 자신의 <span style="color:yellow">바늘이</span> 수치 1당 이 코인 최종 피해량의 1%만큼 관통 피해 (최소 1),
 
-스킬2이름=라페티(l'appéit),
-스킬2공격레벨=67(+2),
-스킬2코인=2,
+스킬2이름=땀수! 땀수! 땀수!,
+스킬2공격레벨=68(+3),
+스킬2코인=4,
 스킬2공격유형=관통,
-스킬2죄악속성=분노,
-스킬2스킬위력=4,
-스킬2코인위력=+5,
-스킬2코인효과=<span style="color: LightGreen">[대상 변경 불가]</span><br><span style="color:brown">양극성</span>
-<br><span style="color:SkyBlue">[사용시]</span> 자신의 <span style="color: yellow">맥동</span> 위력 2당\, 가중치 +1 (최대 2)
-<br>- 서브 타겟은 르루주 소속 아군 우선\, 체력 비율이 높은 순으로 지정
-<br><span style="color:SkyBlue">[사용시]</span> 자신의 <span style="color: yellow">맥동</span> 횟수 3당\, 합 위력 +1 (최대 3)
-<br><span style="color:SkyBlue">[사용시]</span> 자신의 <span style="color: yellow">맥동</span> 횟수 3 증가
-<br><span style="color: SkyBlue">[사용시]</span> 대상이 아군이면\, 1코인 효과만 발동한 뒤 스킬 종료,
-스킬2코인1효과=<span style="color: LightGreen">[이 코인 공격 종료시]</span> 대상이 아군이면\, 아래 효과 발동
-<br>- <span style="color: yellow">합 위력 증가</span> 1\, <span style="color: yellow">절박한 허기</span> 1 부여
-<br>- 대상이 <span style="color:brown">충전 인격</span>이면\, <span style="color: yellow">충전</span> 횟수 4 부여
-<br>- 대상이 르루주 소속이면\, 대상의 최대 체력의 10%만큼 체력을 소모하고 <span style="color: yellow">공격 레벨 증가</span> 2 부여,
-스킬2코인2효과=<span style="color: Red">출혈</span> 3 부여,
+스킬2죄악속성=색욕,
+스킬2스킬위력=3,
+스킬2코인위력=+3,
+스킬2코인효과=자신의 <span style="color:yellow">맥동</span> 위력 2 당 최종 위력 +1 (최대 2)
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:yellow">맥동</span> 횟수가 10 미만이면\, 최대 체력의 2×(10 - 현재 <span style="color:yellow">맥동</span> 횟수)%만큼 체력을 소모하여 <span style="color:yellow">맥동</span> 횟수가 10로 증가
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:yellow">맥동</span> 횟수를 7 소모하여 최종 위력 +2
+<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color: Red">출혈</span>이 6 이상이면\, 코인 위력 +1,
+스킬2코인1효과=<span style="color:LightGreen">[적중시]</span> 자신의 <span style="color:yellow">맥동</span> 횟수 2 증가
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">출혈</span> 1 부여
+<br><span style="color:LightGreen">[적중시]</span> 자신의 <span style="color:yellow">바늘이</span> 수치 1당 이 코인 최종 피해량의 1%만큼 관통 피해 (최소 1),
+스킬2코인2효과=<span style="color:LightGreen">[적중시]</span> 자신의 <span style="color:yellow">맥동</span> 횟수 2 증가
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">출혈</span> 1 부여
+<br><span style="color:LightGreen">[적중시]</span> 자신의 <span style="color:yellow">바늘이</span> 수치 1당 이 코인 최종 피해량의 1%만큼 관통 피해 (최소 1),
+스킬2코인3효과=<span style="color:LightGreen">[적중시]</span> 자신의 <span style="color:yellow">맥동</span> 횟수 2 증가
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">출혈</span> 1 부여
+<br><span style="color:LightGreen">[적중시]</span> 자신의 <span style="color:yellow">바늘이</span> 수치 1당 이 코인 최종 피해량의 1%만큼 관통 피해 (최소 1),
+스킬2코인4효과=<span style="color:LightGreen">[적중시]</span> <span style="color: Red">출혈</span> 1 부여
+<br><span style="color:LightGreen">[적중시]</span> 자신의 <span style="color:yellow">바늘이</span> 수치만큼 <span style="color: Red">바늘못</span> 부여
+<br><span style="color:LightGreen">[적중시]</span> 자신의 <span style="color:yellow">바늘이</span> 수치 1당 이 코인 최종 피해량의 1%만큼 관통 피해 (최소 1),
 
-스킬3이름=르 바템 루주(le baptême rouge),
-스킬3공격레벨=68(+3),
+스킬3이름=피크스티치 일부러 눈에 띄게 박았냐고?! 그렇게 쳐박아주마!,
+스킬3공격레벨=69(+4),
 스킬3코인=3,
 스킬3공격유형=관통,
-스킬3죄악속성=색욕,
+스킬3죄악속성=분노,
 스킬3스킬위력=5,
 스킬3코인위력=+4,
-스킬3코인효과=<span style="color: LightGreen">[전투 시작시]</span> 자신을 제외한 아군 2명의 체력을 각 대상의 최대 체력의 15%만큼 소모하고 <span style="color: yellow">공격 레벨 증가</span> 3 부여
-<br>- 체력이 50% 이상인 아군 중 현재 체력이 높은 순으로 지정
-<br>- 르루주 소속 아군은 현재 체력이 2 이상이면\, 체력에 관계 없이 우선 지정. 대신 최대 체력의 25%만큼 체력을 소모하고 <span style="color: yellow">공격 위력 증가</span> 1 추가 부여
-<br><span style="color:SkyBlue">[사용시]</span> 대상의 <span style="color: Red">출혈</span> 4당\, 최종 위력 +1 (최대 2)
-<br><span style="color:SkyBlue">[사용시]</span> 자신의 <span style="color: yellow">맥동</span> 위력이 3 이상이면\, 코인 위력 +1
-<br><span style="color:SkyBlue">[사용시]</span> 자신이 <span style="color: yellow">폭주</span> 상태면\, 모든 코인이 <span style="color:brown">파괴 불가 코인</span>으로 변경됨
-<br>- 자신의 <span style="color: yellow">맥동</span> 횟수가 10 이상이면\, 최대 10 소모하고 가중치 +2\, 코인 위력 +1
-<br><span style="color:SkyBlue">[사용시]</span> 이 스킬의 공격 가중치보다 낮은 공격 대상 1당 피해량 +50% (집중 전투의 경우\, 부위로 판정),
-스킬3코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">출혈</span> 3 부여
-<br><span style="color: LightGreen">[적중시]</span> <span style="color:yellow">끊임없는 허기</span> 3 얻음,
-스킬3코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">출혈</span> 3 부여
-<br><span style="color: LightGreen">[적중시]</span> <span style="color:yellow">끊임없는 허기</span> 3 얻음,
-스킬3코인3효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">출혈</span> 횟수 3 증가
-<br><span style="color: LightGreen">[적중시]</span> <span style="color:yellow">끊임없는 허기</span> 3 얻음,
+스킬3코인효과=자신의 <span style="color:yellow">맥동</span> 위력 2 당 최종 위력 +1 (최대 2)
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:brown">작고 뾰족한 못</span> 15당 공격 가중치 +1 (최대 2)
+<br><span style="color: SkyBlue">[사용시]</span> 이 스킬 가중치보다 낮은 대상 1당\, 피해량 +30% (집중 전투인 경우\, 부위로 판정)
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:yellow">맥동</span> 횟수를 최대 20까지 소모
+<br>-소모값 7당 코인 위력 +1 (최대 2)
+<br>-소모값 1당 이 스킬 피해량 +2%
+<br><span style="color:LightGreen">[공격 종료시]</span> (<span style="color:brown">작고 뾰족한 못</span>으로 증가한 공격 가중치×15)만큼 자신의 <span style="color:brown">작고 뾰족한 못</span> 소모,
+스킬3코인1효과=<span style="color:LightGreen">[적중시]</span> 자신의 <span style="color:yellow">맥동</span> 횟수 3 증가
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">출혈</span> 1 부여,
+스킬3코인2효과=<span style="color:LightGreen">[적중시]</span> 자신의 <span style="color:yellow">맥동</span> 횟수 3 증가
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">출혈</span> 1 부여,
+스킬3코인3효과=<span style="color:LightGreen">[적중시]</span> <span style="color: Red">바늘못</span> 3 부여
+<br><span style="color:LightGreen">[적중시]</span> 다음 턴에 <span style="color: Red">관통 취약</span> 1 부여
+<br><span style="color:LightGreen">[적중시]</span> 각 대상의 <span style="color: Red">바늘못</span>이 5 이상이면\, 대상의 <span style="color: Red">바늘못</span>을 5 소모하여 다음 턴에 해당 대상에게 <span style="color: Red">박제 상태</span> 부여,
 
-스킬1추가1이름=주 부제드(je vous aide),
-스킬1추가1공격유형=관통,
-스킬1추가1공격레벨=66(+1),
-스킬1추가1코인=1,
-스킬1추가1죄악속성=오만,
-스킬1추가1스킬수량=패시브 참조,
-스킬1추가1스킬위력=5,
-스킬1추가1코인위력=+6,
-스킬1추가1코인효과=<span style="color: Red">[합 불가능]</span>
-<br>이 스킬은 수비 스킬을 발동시키지 않음
-<br>자신이 <span style="color: yellow">폭주</span> 상태면\, 피해량 +50%
-<br>대상의 잃은 체력 1%당 피해량 +5% (최대 100%)
-<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color: Red">출혈</span> 4당\, 최종 위력 +1 (최대 4)
-<br><span style="color: SkyBlue">[사용시]</span> <span style="color:yellow">끊임없는 허기</span> 5 얻음,
-스킬1추가1코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">출혈</span> 횟수 2 증가
-<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">색욕 취약</span> 1 부여,
-
-스킬3추가1순서=2,
-스킬3추가1이름=르 망카에트르(le manque-à-être),
+스킬3추가1이름=옆선 바깥에 박음선 두 줄 보이면 더블니들. 탈락!,
+스킬3추가1공격레벨=70(+5),
+스킬3추가1코인=3,
 스킬3추가1공격유형=관통,
-스킬3추가1공격레벨=68(+3),
-스킬3추가1코인=1,
-스킬3추가1죄악속성=탐식,
-스킬3추가1스킬수량=패시브 참조,
-스킬3추가1스킬위력=7,
-스킬3추가1코인위력=+8,
-스킬3추가1코인효과=<span style="color: Red">[합 불가능]</span><br><span style="color: LightGreen">[대상 변경 불가]</span><br><span style="color:brown">양극성</span><br>이 스킬은 외부 효과로 재사용이 불가능함,
-스킬3추가1코인1효과=<span style="color: LightGreen">[이 코인 공격 종료시]</span> 대상의 흐트러짐 상태 해제
-<br><span style="color: LightGreen">[이 코인 공격 종료시]</span> 대상의 최대 체력의 15%만큼 대상의 체력 회복,
+스킬3추가1죄악속성=색욕,
+스킬3추가1스킬위력=12,
+스킬3추가1코인위력=+3,
+스킬3추가1공격가중치=3,
+스킬3추가1코인효과=<span style="color:brown">광역 난사</span>
+<br>이 스킬에서 적중시\, 자신의 최대 체력의 8% 회복
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:yellow">바늘이</span>를 모두 소모하여\, 다음 턴에 자신과 자신을 제외한 무작위 아군에게 <span style="color:yellow">관통 피해량 증가</span> 1 부여
+<br>-르루주 소속에게 우선으로 적용됨 (편성 순),
+스킬3추가1코인1효과=<span style="color:LightGreen">[적중시]</span> 자신의 <span style="color:yellow">맥동</span> 횟수 1 증가
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">바늘못</span> 2 부여,
+스킬3추가1코인2효과=<span style="color:LightGreen">[적중시]</span> 자신의 <span style="color:yellow">맥동</span> 횟수 1 증가
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">바늘못</span> 2 부여,
+스킬3추가1코인3효과=<span style="color:LightGreen">[적중시]</span> 자신의 <span style="color:yellow">맥동</span> 횟수 1 증가
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">바늘못</span> 2 부여,
 
-스킬1추가2순서=3,
-스킬1추가2이름=주 멕스퓔스(je m'expulse),
-스킬1추가2공격유형=관통,
-스킬1추가2공격레벨=68(+3),
-스킬1추가2코인=3,
-스킬1추가2죄악속성=탐식,
-스킬1추가2스킬수량=패시브 참조,
-스킬1추가2스킬위력=3,
-스킬1추가2코인위력=+3,
-스킬1추가2코인효과=<span style="color:yellow">고귀한 품격</span> 전용 스킬
-<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color: Red">출혈</span>이 6 이상이면\, 코인 위력 +1
-<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color: yellow">맥동</span> 횟수 3 증가,
-스킬1추가2코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">출혈</span> 횟수 2 증가,
-스킬1추가2코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">출혈</span> 2 부여,
-스킬1추가2코인3효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">라브젝트(l'abject)</span> 2 부여,
-
-스킬2추가1순서=4,
-스킬2추가1이름=주 마브젝트(je m'abjecte),
-스킬2추가1공격유형=관통,
-스킬2추가1공격레벨=69(+4),
-스킬2추가1코인=3,
-스킬2추가1죄악속성=분노,
-스킬2추가1스킬수량=패시브 참조,
-스킬2추가1스킬위력=4,
-스킬2추가1코인위력=+4,
-스킬2추가1코인효과=<span style="color:yellow">고귀한 품격</span> 전용 스킬
-<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color: Red">출혈</span>이 6 이상이면\, 코인 위력 +1
-<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color: yellow">맥동</span> 위력이 3 이상이면\, 코인 위력 +1
-<br><span style="color: LightGreen">[공격 시작 전]</span> 자신을 제외한 아군 2명의 체력을 각 대상의 최대 체력의 15%만큼 소모
-<br>- 르루주 소속 아군 우선\, 현재 체력이 높은 순으로 지정
-<br>- 체력을 소모한 아군 1명당 가하는 피해량 +15%,
-스킬2추가1코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">출혈</span> 횟수 2 증가
-<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">라브젝트(l'abject)</span> 2 부여,
-스킬2추가1코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">출혈</span> 2 부여
-<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">라브젝트(l'abject)</span> 1 부여
-<br>자신이 <span style="color: yellow">폭주</span> 상태면\, 대신 2 부여,
-스킬2추가1코인3효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">색욕 취약</span> 1 부여 (턴당 1회),
-
-스킬2추가2순서=5,
-스킬2추가2이름=라 드망드(la demande),
-스킬2추가2공격유형=관통,
-스킬2추가2공격레벨=68(+3),
-스킬2추가2코인=3,
-스킬2추가2죄악속성=오만,
-스킬2추가2스킬수량=패시브 참조,
-스킬2추가2스킬위력=5,
-스킬2추가2코인위력=+5,
-스킬2추가2코인효과=<span style="color: Red">[합 불가능]</span>
-<br><span style="color:yellow">고귀한 품격</span> 전용 스킬
-<br>이 스킬은 수비 스킬을 발동시키지 않음
-<br>대상의 <span style="color: Red">출혈</span> 3당\, 피해량 +5% (최대 30%)
-<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color: yellow">맥동</span> 위력이 3 이상이면\, 코인 위력 +1,
-스킬2추가2코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">출혈</span> 3 부여,
-스킬2추가2코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">출혈</span> 3 부여
-<br><span style="color: LightGreen">[적중시]</span> 대상의 <span style="color: Red">라브젝트(l'abject)</span>를 모두 제거하고\, 다음 턴에 <span style="color: Red">색욕 취약</span> 2 부여 (턴당 1회),
-
-스킬3추가2순서=6,
-스킬3추가2이름=라 보라시테(la voracité),
-스킬3추가2공격유형=관통,
-스킬3추가2공격레벨=70(+5),
-스킬3추가2코인=4,
-스킬3추가2죄악속성=색욕,
-스킬3추가2스킬수량=패시브 참조,
-스킬3추가2스킬위력=5,
-스킬3추가2코인위력=+3,
-스킬3추가2코인효과=<span style="color:yellow">고귀한 품격</span> 전용 스킬
-<br>턴 시작 시 <span style="color:yellow">끊임없는 허기</span>가 150 이상이면\, '라 카스트라시옹(La castration)'으로 변경됨(턴당 1회)
-<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color: Red">출혈</span> 4당\, 최종 위력 +1 (최대 2)
-<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color: yellow">맥동</span> 위력이 3 이상이면\, 코인 위력 +1
-<br><span style="color:SkyBlue">[사용시]</span> 자신이 <span style="color: yellow">폭주</span> 상태면\, 모든 코인이 <span style="color:brown">파괴 불가 코인</span>으로 변경됨
-<br>- 자신의 <span style="color: yellow">맥동</span> 횟수가 10 이상이면\, 최대 10 소모하고 가중치 +2\, 코인 위력 +1
-<br><span style="color:SkyBlue">[사용시]</span> 이 스킬의 공격 가중치보다 낮은 공격 대상 1당 피해량 +50% (집중 전투의 경우\, 부위로 판정)
-<br><span style="color: LightGreen">[공격 시작 전]</span> 자신을 제외한 아군의 체력을 대상의 최대 체력의 15%만큼 소모
-<br>- 르루주 소속 아군 우선\, 현재 체력이 높은 순으로 지정
-<br>- 체력을 소모한 아군 1명당 가하는 피해량 +10%,
-스킬3추가2코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">출혈</span> 횟수 2 증가
-<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">라브젝트(l'abject)</span> 1 부여
-<br><span style="color: LightGreen">[적중시]</span> 메인 타겟이면\, 이 스킬의 공격 가중치보다 낮은 공격 대상만큼 <span style="color: Red">라브젝트(l'abject)</span> 추가 부여,
-스킬3추가2코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">출혈</span> 1 부여,
-스킬3추가2코인3효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">출혈</span> 2 부여,
-스킬3추가2코인4효과=<span style="color: LightGreen">[적중시]</span> 대상의 <span style="color: Red">출혈</span> 1회 발동. 대상의 <span style="color: Red">출혈</span> 횟수 1 감소,
-
-스킬3추가3순서=7,
-스킬3추가3이름=라 카스트라시옹(la castration),
-스킬3추가3공격유형=관통,
-스킬3추가3공격레벨=70(+5),
-스킬3추가3코인=5,
-스킬3추가3파괴불가코인=12345,
-스킬3추가3죄악속성=색욕,
-스킬3추가3스킬수량=라 보라시테 참조,
-스킬3추가3스킬위력=4,
-스킬3추가3코인위력=+3,
-스킬3추가3공격가중치=3,
-스킬3추가3코인효과=<span style="color:yellow">고귀한 품격</span> 전용 스킬
-<br><span style="color: LightGreen">[사용전]</span> <span style="color:yellow">끊임없는 허기</span>가 150 미만이면\, '라 보라시테 (la voracité)'으로 변경
-<br><span style="color: LightGreen">[전투 시작시]</span> 자신을 제외한 르루주 소속 아군 인격의 현재 체력의 50%를 소모하고 <span style="color: yellow">폭주</span> 부여
-<br><span style="color:SkyBlue">[사용시]</span> 메인 타겟의 <span style="color: Red">출혈</span> 4당\, 최종 위력 +1 (최대 2)
-<br><span style="color:SkyBlue">[사용시]</span> 자신의 <span style="color: yellow">맥동</span> 위력이 3 이상이면\, 코인 위력 +1
-<br><span style="color:SkyBlue">[사용시]</span> 자신이 <span style="color: yellow">폭주</span> 상태면\, 코인 위력 +1
-<br><span style="color:SkyBlue">[사용시]</span> 이 스킬의 공격 가중치보다 낮은 공격 대상 1당 피해량 +50% (집중 전투의 경우\, 부위로 판정)
-<br><span style="color: LightGreen">[공격 종료시]</span> <span style="color:yellow">끊임없는 허기</span> 모두 소모,
-스킬3추가3코인1효과=<span style="color:brown">파괴 불가 코인</span>
-<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">출혈</span> 횟수 2 증가
-<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">라브젝트(l'abject)</span> 1 부여
-<br><span style="color: LightGreen">[적중시]</span> 메인 타겟이면\, 이 스킬의 공격 가중치보다 낮은 공격 대상만큼 <span style="color: Red">라브젝트(l'abject)</span> 추가 부여,
-스킬3추가3코인2효과=<span style="color:brown">파괴 불가 코인</span>
-<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">출혈</span> 1 부여,
-스킬3추가3코인3효과=<span style="color:brown">파괴 불가 코인</span>
-<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">출혈</span> 1 부여,
-스킬3추가3코인3효과=<span style="color:brown">파괴 불가 코인</span>
-<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">출혈</span> 1 부여
-<br><span style="color: LightGreen">[적중시]</span> 대상의 <span style="color: Red">라브젝트(l'abject)</span>를 모두 제거하고\, 제거한 수치만큼 다음 턴에 <span style="color: Red">색욕 취약</span> 부여 (최대 3),
-스킬3추가3코인5효과=<span style="color:brown">파괴 불가 코인</span>
-<br><span style="color: LightGreen">[코인 시작 시]</span> 자신의 <span style="color: yellow">맥동</span> 횟수를 최대 15 소모하고 가하는 피해량 +(소모한 <span style="color: yellow">맥동</span> 횟수 × 3)%
-<br><span style="color: LightGreen">[적중시]</span> 대상의 <span style="color: Red">출혈</span> 1회 발동. 대상의 <span style="color: Red">출혈</span> 횟수 1 감소,
-
-수비스킬이름=라 퓌트(la fuite),
-수비스킬방어레벨=67(+2),
-수비스킬죄악속성=색욕,
-수비스킬유형=회피,
+수비스킬이름=으드득...,
 수비스킬코인=1,
-수비스킬스킬위력=3,
-수비스킬코인위력=+10,
-수비스킬코인효과=<span style="color: LightGreen">[전투 시작시]</span> 자신에게 <span style="color: yellow">폭주</span>가 없고 자신의 <span style="color: yellow">맥동</span> 횟수가 15 미만이면\, 최대 체력의 (15 - 현재 <span style="color: yellow">맥동</span> 횟수)%만큼 체력을 소모하여 자신의 <span style="color: yellow">맥동</span> 횟수를 15로 증가 (턴당 1회)
-<br><span style="color: LightGreen">[회피 성공시]</span> 자신의 <span style="color: yellow">맥동</span> 횟수 2 증가 (턴당 2회),
+수비스킬방어레벨=69(+4),
+수비스킬죄악속성=색욕,
+수비스킬유형=강화 반격,
+수비스킬반격유형=관통,
+수비스킬스킬위력=7,
+수비스킬코인위력=+8,
+수비스킬공격가중치=1,
+수비스킬코인효과=<span style="color:#F1670E">[합 가능 반격]</span>
+<br><span style="color:LightGreen">[전투 시작시]</span> 자신의 최대 체력의 20%를 소모하여\, 다음 턴에 <span style="color:yellow">공격 위력 증가</span> 2\, <span style="color:yellow">맥동</span> 횟수 5 얻음 (턴당 1회)
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:yellow">맥동</span> 위력 2 당 최종 위력 +1,
+수비스킬코인1효과=<span style="color:LightGreen">[적중시]</span> <span style="color: Red">바늘못</span> 2 부여,
 
-수비스킬2이름=라 가르드(la garde),
-수비스킬2유형=강화 방어,
-수비스킬2방어레벨=65(+0),
-수비스킬2코인=1,
-수비스킬2파괴불가코인=1,
-수비스킬2죄악속성=탐식,
-수비스킬2스킬수량=키워드 참조,
-수비스킬2스킬위력=2,
-수비스킬2코인위력=+7,
-수비스킬2공격가중치=1,
-수비스킬2코인효과=<span style="color:brown">합 가능 가드</span>
-<br>이 스킬은 사용자 자신의 원호 방어로만 취급됨
-<br>이 스킬을 사용하는 동안 피격 시\, 오트쿠튀르::르루주 붉은 신 싱클레어의 <span style="color:yellow">끊임없는 허기</span> 2 증가
-<br><span style="color:SkyBlue">[사용시]</span> 대상의 <span style="color: Red">출혈</span> 4당\, 최종 위력 +1 (최대 3),
-수비스킬2코인1효과=<span style="color:brown">파괴 불가 코인</span>,
-
-수비스킬3이름=르 트레튀네르(le trait unaire),
-수비스킬3유형=강화 반격,
-수비스킬3반격유형=관통,
-수비스킬3방어레벨=67(+2),
-수비스킬3코인=2,
-수비스킬3죄악속성=색욕,
-수비스킬3스킬수량=패시브 참조,
-수비스킬3스킬위력=5,
-수비스킬3코인위력=+4,
-수비스킬3공격가중치=1,
-수비스킬3코인효과=<span style="color:#F1670E">[합 가능 반격]</span>
-<br><span style="color:yellow">고귀한 품격</span> 전용 스킬
-<br><span style="color: LightGreen">[전투 시작시]</span> 자신에게 <span style="color: yellow">폭주</span>가 없고 자신의 <span style="color: yellow">맥동</span> 횟수가 15 미만이면\, 최대 체력의 (15 - 현재 <span style="color: yellow">맥동</span> 횟수)%만큼 체력을 소모하여 자신의 <span style="color: yellow">맥동</span> 횟수를 15로 증가 (턴당 1회)
-<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color: Red">출혈</span> 4당\, 최종 위력 +1 (최대 2)
-<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color: yellow">맥동</span> 위력이 3/5 이상이면\, 코인 위력 +1/+2,
-수비스킬3코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">출혈</span> 1 부여
-<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">라브젝트(l'abject)</span> 1 부여,
-수비스킬3코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">출혈</span> 1 부여
-<br><span style="color: LightGreen">[적중시]</span> <span style="color: Red">라브젝트(l'abject)</span> 1 부여
-<br><span style="color: LightGreen">[적중시]</span> 자신이 <span style="color: yellow">폭주</span> 상태이면\, <span style="color: Red">라브젝트(l'abject)</span> 추가 1 부여,
-
-패시브스킬이름=레 푸부아르 드 라 비(les pouvoirs de la vie),
+패시브스킬이름=스티치가 너무 균일하다고? 손 피크가 아니라고? 집합!!!,
 패시브색욕=2,
-패시브탐식=2,
-패시브조건=보유,
-패시브설명=르루주 소속 아군이 피해로 흐트러지면\, 해당 아군에게 '르 망카에트르(le manque-à-être)' 사용 (턴당 1회\, 강제 흐트러짐 제외)
-<br><br>자신에게 <span style="color:yellow">고귀한 품격</span>이 없으면\,
-<br>- 르루주 소속이 아닌 아군이 피해로 흐트러지면\, 해당 아군에게 '르 망카에트르(le manque-à-être)' 사용 (턴당 1회\, 강제 흐트러짐 제외)
-<br><br>자신에게 <span style="color:yellow">고귀한 품격</span>이 있으면\,
-<br>- 자신을 제외한 르루주 소속 아군 인격이 체력이 0이 되는 피해를 받았을 때\, 체력이 1 미만으로 감소하지 않고 최대 체력의 50%만큼 체력 회복 (소수점 올림\, 인격별 전투당 1회),
+패시브조건=공명,
+패시브설명=턴 종료시\, <span style="color:yellow">바늘이</span> 1 얻음,
 
-추가패시브1스킬이름=유년기의 끝(la Fin de l'enfance),
-추가패시브1설명=다음 조건에 따라 <span style="color:yellow">끊임없는 허기</span> 얻음 (턴당 최대 50)
-<br>- 자신의 <span style="color: yellow">맥동</span> 횟수 소모 시 소모한 횟수만큼 얻음
-<br>- 자신의 기본 스킬로 자신을 제외한 아군의 체력 회복 시 실제 회복량 만큼 얻음
-<br>- 아군의 체력 감소량 누적 10당 1 얻음
-<br>- 자신을 제외한 르루주 소속 아군 인격의 기본 공격 적중 시 2 얻음
-<br>- 턴 종료 시 자신을 제외한 르루주 소속 아군 인격 1명당 5 얻음
-<br><br>턴 종료 시 <span style="color:yellow">고귀한 품격</span>이 없고 <span style="color:yellow">끊임없는 허기</span>가 100 이상이면\, 다음 턴 시작 시 가장 왼쪽 슬롯의 아래 스킬을 '라 보라시테(la voracité)'로 변경
-<br><br>이번 전투에서 '라 보라시테(la voracité)' 또는 '라 카스트라시옹(la castration)'을 처음 장착한 전투 시작 시\, <span style="color:yellow">절박한 허기</span>와 <span style="color:yellow">고귀한 품격</span>을 얻고 자신의 흐트러짐 구간 제거
-<br>- 장착했던 기본 스킬을 <span style="color:yellow">고귀한 품격</span> 전용 스킬로 변경
-<br>- 아군을 지정했던 기본 스킬은 무작위 적에게 일방 공격
-<br>- 해당 효과로 발동한 기본 스킬 공격 종료 시 <span style="color:yellow">끊임없는 허기</span> 모두 소모
-<br><br>턴 종료 시 <span style="color:yellow">고귀한 품격</span>이 있고 <span style="color:yellow">끊임없는 허기</span>가 150이면\, 다음 턴 시작 시 조작 슬롯에 '라 보라시테(la voracité)'가 없을 경우\, 기본 스킬 1개를 '라 보라시테(la voracité)'로 변경 (가장 왼쪽 슬롯의 아래 스킬 우선),
+추가패시브1스킬이름=아직도 들리는 것 같은 클레임,
+추가패시브1설명=전투 중 누적으로 자신의 <span style="color:yellow">맥동</span> 횟수 10를 소모할 때마다 <span style="color:yellow">맥동</span> 위력 1 얻음
+<br><br>턴 시작시 전장에 아군 오트쿠튀르::르루주 붉은 신 싱클레어 인격이 있으면 <span style="color:yellow">고치의 울음소리 - 미약</span> 1 얻음
+<br><br>턴 시작시 자신의 <span style="color:yellow">고치의 울음소리 - 미약</span>이 최대치거나\, 아군 오트쿠튀르::르루주 붉은 신 싱클레 인격이 <span style="color:yellow">고귀한 품격</span>이 있으면\, <span style="color:yellow">고치의 울음소리 - 미약</span>을 <span style="color:yellow">고치의 울음소리 - 악성</span>으로 변경하고 아군 오트쿠튀르::르루주 붉은 신 싱클레어 인격이 아래 효과 얻음
+<br>- <span style="color:yellow">붉은 요람</span> 1 얻음
+<br>- '라 드망드(la demande)' 스킬 코인 적중 시 <span style="color:yellow">맥동</span> 횟수를 1 얻고\, 자신의 최대 체력의 5%만큼 회복,
 
-추가패시브2스킬이름=라 무아송(la moisson),
-추가패시브2설명=자신의 기본 스킬 효과로 아군의 체력 소모 시\, 해당 효과로 대상이 흐트러지거나 체력이 1 미만으로 감소하지 않음
-<br><br>색욕 공명이 3 이상이면\, 전투 종료 시 자신을 제외한 아군 (색욕 공명 / 3)명에게 다음 턴에 <span style="color:yellow">절박한 허기</span> 부여
-<br>- 르루주 소속 아군 우선. 편성 순서 순으로 부여
-<br>- 자신에게 <span style="color:yellow">고귀한 품격</span>이 있으면 부여 대상 아군 수 +1 (최대 4)
-<br><br>자신에게 <span style="color:yellow">고귀한 품격</span>이 없으면\,
-<br>- 아군에게 <span style="color:brown">양극성</span> 스킬 사용 시 행동 가능한 르루주 소속 아군 중 현재 체력이 가장 높은 1명에게 <span style="color:brown">보좌</span> 부여 (턴당 1회)
-<br>- 자신을 제외한 아군 <span style="color:brown">충전 인격</span>의 기본 공격 종료 시 메인 타겟이 사망하지 않았으면 해당 적에게 '주 부제드(je vous aide)' 사용 (턴당 1회)
-<br><br>자신에게 <span style="color:yellow">고귀한 품격</span>이 있으면\,
-<br>- <span style="color:yellow">붉은 요람</span> 얻음
-<br>- 현재 전투 장소에 <span style="color:brown">뷔페[Buffet]</span> 활성화
-<br>- 턴 종료 시 다음 턴에 <span style="color:yellow">절박한 허기</span> 얻음
-<br>- 전투 시작 시 행동 가능한 르루주 소속 아군 중 현재 체력이 가장 높은 1명에게 <span style="color:brown">보좌</span> 부여
-<br>- 적에게 기본 공격 스킬 공격 종료 시\, 메인 타겟의 <span style="color: Red">라브젝트(l'abject)</span> 수치가 5면 '라 드망드(la demande)' 사용 (턴당 1회),
+추가패시브2스킬이름=핸드메이드 / 핸드 스티칭하라고!!!,
+추가패시브2설명=자신의 최대 체력이 3%만큼 감소할 때마다 <span style="color:yellow">맥동</span> 횟수 1 얻음
+<br><br>자신의 체력이 최대 체력의 1.5%만큼 감소할 때마다 <span style="color:brown">작고 뾰족한 못</span> 1 얻음
+<br><br>자신의 기본 스킬의 체력 감소 효과로 흐트러지거나 체력이 1 미만으로 감소하지 않음 (체력이 1인 경우\, 기본 스킬 효과중 체력 소모로 발동되는 효과를 적용 받을 수 있음)
+<br><br>자신의 <span style="color:yellow">바늘이</span>가 3일 때 자신의 공격 스킬 종료시\, 무작위 적에게 '옆선 바깥에 박음선 두 줄 보이면 더블니들. 탈락!' 사용,
 
-추가패시브3스킬이름=라 주이상스 팔리크(la jouissance phallique),
-추가패시브3설명=<span style="color: Red">출혈</span> 발동 시 자신의 <span style="color:yellow">맥동</span> 횟수 1 증가 (턴당 최대 10회)
-<br><br>전투 종료 시 <span style="color:yellow">폭주</span> 상태가 아니고\, 자신의 <span style="color:yellow">맥동</span> 횟수가 15 이상이면\, <span style="color:yellow">맥동</span> 횟수를 모두 소모하고 다음 턴에 <span style="color:yellow">폭주</span> 3 얻음
-<br>- 15를 초과하여(소모한 횟수 × 3)만큼 정신력 회복 (최대 15)
-<br><br><span style="color:yellow">폭주</span> 소멸 시 자신의 <span style="color:yellow">맥동</span> 횟수를 모두 소모하여 (소모한 수치 × 2)만큼 체력 회복
-<br><br>전투 중 소모한 자신의 <span style="color:yellow">맥동</span> 횟수 10당 <span style="color:yellow">맥동</span> 위력 1 얻음
-<br><br>기본 공격 스킬과 합 가능 반격 스킬이 <span style="color:yellow">충전</span> 횟수를 얻는 스킬로 취급됨,
-
-서포트패시브스킬이름=폭식,
-서포트패시브색욕=3,
+서포트패시브스킬이름=인치당 땀수 20 이상으로!!!,
+서포트패시브색욕=2,
 서포트패시브조건=공명,
-서포트패시브설명=전투 시작 시 체력이 가장 낮은 아군 1명에게 <span style="color:yellow">공격 레벨 증가</span> 2 부여
-<br>해당 아군이 공격 스킬 종료 시 자신의 최대 체력의 5%만큼 체력 회복 (최소 1\, 턴당 1회),
+서포트패시브설명=속도가 가장 빠른 아군 1명의 기본 공격 스킬 적중시\, <span style="color: Red">출혈</span> 2 부여 (턴당 1회)
+<br>-해당 아군이 르루주 소속이면\, <span style="color: Red">바늘못</span> 1 추가 부여,
 )]

@@ -35,6 +35,15 @@ allowed-tools: Read, Edit, Write, Grep, Glob, Bash
 5. **완료 리포트**
    - 추가된 키워드 수, 스킵된(중복) 항목 목록.
 
+6. **이미지 추출 (신규 추가분만)**
+   - `docs/dataRefine/extract_keyword_batch.py` 사용. 4단계에서 실제로 append된 키워드명만 인자로 전달:
+     ```
+     python docs/dataRefine/extract_keyword_batch.py "키워드1" "키워드2" ...
+     ```
+   - 동작: `KR_BattleKeywords.json`(한글명→id) → Unity 캐시(`staticdata/static-data/buff|panic-buff`)에서 id→iconId → 캐시 내 `<iconId>.png` 탐색 → `public/assets/keyword/<키워드명>.webp`로 직접 저장(PIL WEBP 인코딩).
+   - 이미 `public/assets/keyword/<키워드명>.webp`가 존재하면 스킵 대상이므로 재실행 불필요.
+   - 캐시에 해당 iconId png가 없으면("이미지 저장 실패" 목록 출력) 아직 게임 클라이언트가 해당 리소스를 로드한 적 없다는 뜻 — 사용자에게 해당 인격/E.G.O 화면을 인게임에서 열어 캐시를 채운 뒤 재실행하도록 안내.
+
 ## 인격/E.G.O 키워드 배열과의 관계
 
 - 인격/E.G.O `keyword` 배열은 이 파일에 등재된 `name`만 허용.

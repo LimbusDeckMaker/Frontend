@@ -47,19 +47,18 @@ const MainCarousel = () => {
       ]
     : [
         {
-          imageUrl: "/assets/banner/baneer.webp",
-          title: "오트쿠튀르::르루주 붉은 신",
-          linkPath: "/identity/205",
+          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Heathcliff/Identities/Haute_Couture%3A%3ALe_Rouge_King_of_Needleworks/10717_gacksung.webp`,
+          title: "오트쿠튀르::르루주 바느질의 왕",
+          linkPath: "/identity/207",
           linkText: "도감 바로가기",
-          emblemUrl: "/assets/banner/sinclair_emblem.png",
           videoId: bannerVideoId,
         },
-        // {
-        //   imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Ryoshu/Identities/Haute%20Couture%20Le%20Noir%20Footwear%20Hall/10416_gacksung.webp`,
-        //   title: "오트쿠튀르::르누아르 신발관",
-        //   linkPath: "/identity/202",
-        //   linkText: "도감 바로가기",
-        // },
+        {
+          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Hong_Lu/Identities/Haute_Couture%3A%3ALe_Noir_3F_Public_Address_Room/10617_gacksung.webp`,
+          title: "오트쿠튀르::르누아르 3F 방송실",
+          linkPath: "/identity/206",
+          linkText: "도감 바로가기",
+        },
       ];
 
   const handleDotClick = useCallback(
