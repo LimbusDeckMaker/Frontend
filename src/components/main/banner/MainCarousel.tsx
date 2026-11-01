@@ -88,7 +88,7 @@ const MainCarousel = () => {
         }}
         onChanged={(e: ChangedEvent) => setActiveIndex(e.index)}
         className="h-full w-full"
-        circular
+        circular={false}
         autoResize
         duration={500}
         horizontal
