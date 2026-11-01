@@ -17,7 +17,7 @@ export interface RecentPost {
 }
 
 /** 전체 대상 추천 많은 리뷰 항목 (GET /api/posts/popular) — 메인 리뷰 말풍선 */
-export interface PopularPost extends Pick<RecentPost, "id" | "targetType" | "targetId"> {
+export interface PopularPost extends Pick<RecentPost, "id" | "targetType" | "targetId" | "image"> {
   content: string;
   likes: number;
 }

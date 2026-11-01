@@ -97,7 +97,7 @@ module.exports = withMT({
       },
 
       /**
-       * 메인 최신 리뷰 — 채팅창처럼 목록 전체가 한 칸(--slot, RecentReviewList에서 정의) 올라가고
+       * 메인 추천 많은 리뷰 — 채팅창처럼 목록 전체가 한 칸(--slot, PopularReviewList에서 정의) 올라가고
        * 새 줄은 아래에서 떠오르며 나타나고, 맨 위 줄은 흐려지며 밀려나감
        */
       keyframes: {

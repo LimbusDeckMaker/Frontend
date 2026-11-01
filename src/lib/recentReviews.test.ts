@@ -63,6 +63,7 @@ describe("toPopularPost", () => {
         identity_id: "192",
         content: "모든 결과들은 파우스트가 알아요.",
         like_count: "4",
+        image: "https://cdn.example/faust.png",
       })
     ).toEqual({
       id: "124",
@@ -70,6 +71,7 @@ describe("toPopularPost", () => {
       targetId: 192,
       content: "모든 결과들은 파우스트가 알아요.",
       likes: 4,
+      image: "https://cdn.example/faust.png",
     });
   });
 
@@ -81,8 +83,21 @@ describe("toPopularPost", () => {
         identity_id: 125,
         content: "검계를 다시 위대하게",
         like_count: 0,
+        image: null,
       }).likes
     ).toBe(0);
+  });
+
+  it("대상 행이 없어 image 가 null 이거나 빈 문자열이면 null", () => {
+    const row = {
+      id: 1,
+      target_type: "ego" as const,
+      identity_id: 125,
+      content: "x",
+      like_count: 1,
+    };
+    expect(toPopularPost({ ...row, image: null }).image).toBeNull();
+    expect(toPopularPost({ ...row, image: "" }).image).toBeNull();
   });
 });
 

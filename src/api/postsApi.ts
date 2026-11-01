@@ -25,13 +25,13 @@ export const getPosts = (
     `/api/posts?target_type=${targetType}&identity_id=${targetId}`
   );
 
-/** 전체 대상 최신 리뷰 (메인 "New Review") — offset 개 건너뛰고 limit 개 */
-export const getRecentPosts = (limit: number, offset = 0): Promise<RecentPost[]> =>
-  fetchInternal.get<RecentPost[]>(`/api/posts/recent?limit=${limit}&offset=${offset}`);
+/** 전체 대상 최신 리뷰 (메인 "New Review") */
+export const getRecentPosts = (limit: number): Promise<RecentPost[]> =>
+  fetchInternal.get<RecentPost[]>(`/api/posts/recent?limit=${limit}`);
 
-/** 전체 대상 추천 많은 리뷰 (메인 리뷰 말풍선) */
-export const getPopularPosts = (limit: number): Promise<PopularPost[]> =>
-  fetchInternal.get<PopularPost[]>(`/api/posts/popular?limit=${limit}`);
+/** 전체 대상 추천 많은 리뷰 (메인 리뷰 말풍선) — offset 개 건너뛰고 limit 개 */
+export const getPopularPosts = (limit: number, offset = 0): Promise<PopularPost[]> =>
+  fetchInternal.get<PopularPost[]>(`/api/posts/popular?limit=${limit}&offset=${offset}`);
 
 export const createPost =(body: CreatePostRequest): Promise<Post> =>
   fetchInternal.post<Post>("/api/posts", body);
