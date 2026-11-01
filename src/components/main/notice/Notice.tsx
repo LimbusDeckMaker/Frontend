@@ -91,7 +91,7 @@ const Notice = () => {
                 >
                   <div className="min-h-0 overflow-hidden">
                     <div
-                      className="py-[calc(var(--u)*20)] font-pretendard-regular text-[calc(var(--u)*16)] text-primary-200 md:py-[calc(var(--u)*40)] md:pl-[calc(var(--u)*20)] md:pr-[calc(var(--u)*10)] md:text-[calc(var(--u)*27)]"
+                      className="pb-[calc(var(--u)*20)] font-pretendard-regular text-[calc(var(--u)*16)] text-primary-200 md:pb-[calc(var(--u)*40)] md:pl-[calc(var(--u)*20)] md:pr-[calc(var(--u)*10)] md:text-[calc(var(--u)*27)]"
                       dangerouslySetInnerHTML={{
                         __html: notice.content.replace(/\n/g, "<br />"),
                       }}
