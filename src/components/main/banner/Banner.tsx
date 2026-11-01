@@ -1,6 +1,6 @@
-import Link from "next/link";
 import Image from "next/image";
 import BannerVideo from "./BannerVideo";
+import BannerLinkButton from "./BannerLinkButton";
 
 export interface BannerData {
   /** 배경 이미지 (16:9) */
@@ -82,14 +82,7 @@ const Banner = ({
           {title}
         </h1>
         {linkText && linkPath && (
-          <Link
-            href={linkPath}
-            className="group mt-[calc(var(--u)*32)] block h-[calc(var(--u)*37)] w-[calc(var(--u)*158)] border border-primary-100/70 bg-primary-200/30 p-[calc(var(--u)*3)] md:mt-[calc(var(--u)*45)] md:h-[calc(var(--u)*76)] md:w-[calc(var(--u)*309)] md:p-[calc(var(--u)*4)]"
-          >
-            <span className="flex h-full w-full items-center justify-center whitespace-nowrap border border-primary-100 bg-[#070402] text-[calc(var(--u)*16)] text-primary-100 transition-colors duration-200 group-hover:bg-primary-300 md:text-[calc(var(--u)*34)]">
-              {linkText}
-            </span>
-          </Link>
+          <BannerLinkButton href={linkPath}>{linkText}</BannerLinkButton>
         )}
       </div>
     </div>
