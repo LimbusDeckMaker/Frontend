@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import BannerScrollIcon from "@/components/main/banner/BannerScrollIcon";
 import MainCarousel from "@/components/main/banner/MainCarousel";
 
 /** 배너 최대 폭(px) — 시안(1920px) 1:1 */
@@ -34,6 +35,7 @@ export default function BannerSection() {
       style={SCALE_STYLE}
     >
       <MainCarousel />
+      <BannerScrollIcon />
     </div>
   );
 }
