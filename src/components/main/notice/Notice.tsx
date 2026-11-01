@@ -90,12 +90,10 @@ const Notice = () => {
                   }`}
                 >
                   <div className="min-h-0 overflow-hidden">
-                    <div
-                      className="pb-[calc(var(--u)*20)] font-pretendard-regular text-[calc(var(--u)*16)] text-primary-200 md:pb-[calc(var(--u)*40)] md:pl-[calc(var(--u)*20)] md:pr-[calc(var(--u)*10)] md:text-[calc(var(--u)*27)]"
-                      dangerouslySetInnerHTML={{
-                        __html: notice.content.replace(/\n/g, "<br />"),
-                      }}
-                    />
+                    {/* 본문은 일반 텍스트 — 줄바꿈은 whitespace-pre-line으로 표시(HTML로 삽입하지 않음, XSS 방지) */}
+                    <div className="whitespace-pre-line pb-[calc(var(--u)*20)] font-pretendard-regular text-[calc(var(--u)*16)] text-primary-200 md:pb-[calc(var(--u)*40)] md:pl-[calc(var(--u)*20)] md:pr-[calc(var(--u)*10)] md:text-[calc(var(--u)*27)]">
+                      {notice.content}
+                    </div>
                   </div>
                 </div>
                 <NoticeDivider />

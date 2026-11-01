@@ -33,7 +33,7 @@ export const getRecentPosts = (limit: number): Promise<RecentPost[]> =>
 export const getPopularPosts = (limit: number, offset = 0): Promise<PopularPost[]> =>
   fetchInternal.get<PopularPost[]>(`/api/posts/popular?limit=${limit}&offset=${offset}`);
 
-export const createPost =(body: CreatePostRequest): Promise<Post> =>
+export const createPost = (body: CreatePostRequest): Promise<Post> =>
   fetchInternal.post<Post>("/api/posts", body);
 
 export const toggleLikePost = (
