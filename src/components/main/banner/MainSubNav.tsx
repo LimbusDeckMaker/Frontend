@@ -8,11 +8,13 @@ interface SubNavIcon {
   viewBox: string;
   /** 시안 기준 높이(px) — `--u`를 곱해 렌더 */
   height: number;
+  /** floating 시안에서 축소된 아이콘 높이(px). 없으면 `height` */
+  floatingHeight?: number;
   paths: ReactNode;
 }
 
-/** 아이콘 배경색 (시안 #070402) */
-const ICON_FILL = "#070402";
+/** 시안 어두운 색 #070402 — 아이콘 fill/외곽선, 안쪽 알약·라벨 패널 배경(`bg-[#070402]`) */
+const DARK_FILL = "#070402";
 
 const PERSON_ICON: SubNavIcon = {
   viewBox: "1724 357 41 52",
@@ -28,6 +30,7 @@ const PERSON_ICON: SubNavIcon = {
 const RING_ICON: SubNavIcon = {
   viewBox: "1718 437 53 52",
   height: 52,
+  floatingHeight: 46,
   paths: (
     <>
       <path d="M1744.5 446.772C1745.09 446.772 1745.67 446.802 1746.24 446.861C1749.96 451.741 1757.31 460.48 1760.99 461.579C1761.02 461.953 1761.04 462.331 1761.05 462.712C1760.77 462.616 1760.47 462.561 1760.16 462.561C1758.68 462.561 1757.47 463.74 1757.47 465.193C1757.47 466.646 1758.68 467.825 1760.16 467.825C1760.21 467.825 1760.26 467.822 1760.31 467.819C1758.22 474.428 1751.93 479.228 1744.5 479.228C1735.36 479.228 1727.95 471.963 1727.95 463C1727.95 454.037 1735.36 446.772 1744.5 446.772Z" />
@@ -54,6 +57,7 @@ const CARDS_ICON: SubNavIcon = {
 const ROSE_ICON: SubNavIcon = {
   viewBox: "1718 597 52 47",
   height: 47,
+  floatingHeight: 43,
   paths: (
     <>
       <path d="M1765.6 610.276C1764.83 607.428 1760.49 604.005 1758.41 602.649C1766.46 615.666 1764 622.31 1761.77 624.005C1763.68 621.42 1762.88 617.843 1762.25 616.378C1758.03 619.632 1756.65 625.191 1756.49 627.564C1766.08 627.564 1769.43 617.395 1768.96 615.869C1768.48 614.344 1766.56 613.835 1765.6 610.276Z" />
@@ -92,32 +96,58 @@ const ICON_BY_LINK: Record<string, SubNavIcon> = {
 const PILL_MENUS = MAIN_MENU.filter((menu) => menu.isNew);
 const LIMBOOKS_MENU = MAIN_MENU.find((menu) => menu.isLimBooks);
 
-interface SubNavLinkProps {
-  name: string;
-  link: string;
-  icon: SubNavIcon;
+type SubNavVariant = "floating" | "inline";
+
+/**
+ * floating hover 라벨 패널 (시안 px). 패널 오른쪽 끝 = 아이콘 중심 + `rightFromCenter`.
+ * 라벨은 패널 왼쪽 `LABEL_AREA` 폭(= 안쪽 알약 왼쪽 끝까지) 안에서 가운데 정렬
+ */
+interface LabelPanel {
+  width: number;
+  rightFromCenter: number;
 }
 
-type SubNavVariant = "floating" | "inline";
+const PILL_PANEL: LabelPanel = { width: 227, rightFromCenter: 28 };
+const LIMBOOKS_PANEL: LabelPanel = { width: 237, rightFromCenter: 37.5 };
+const LABEL_AREA = 169;
+
+/** 패널이 아이콘 뒤에서 왼쪽으로 펼쳐짐 — 왼쪽 inset 100% → 0 (둥근 끝 유지). hover/키보드 focus 공통 */
+const PANEL_CLASS =
+  "absolute top-1/2 flex h-[calc(var(--u)*57)] -translate-y-1/2 items-center rounded-full bg-[#070402] transition-[clip-path] duration-300 ease-out [clip-path:inset(0_0_0_100%_round_calc(var(--u)*28.5))] group-hover:[clip-path:inset(0_round_calc(var(--u)*28.5))] group-focus-visible:[clip-path:inset(0_round_calc(var(--u)*28.5))]";
+
+const PANEL_LABEL_CLASS =
+  "translate-x-[calc(var(--u)*24)] whitespace-nowrap text-center font-pretendard-medium text-[calc(var(--u)*24)] leading-none opacity-0 transition duration-300 ease-out group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100";
 
 /**
  * - floating(md 이상): 배너 우측 세로 메뉴. 스크롤해도 화면에 고정(fixed) — 배너 hero는 스크롤하면 콘텐츠에 덮이므로 배너 밖에서 렌더.
  *   프레임(`frame`)이 배너와 같은 폭·가운데 정렬·`--u`(배너 폭 / 1920)를 직접 계산하고, top = header 아래 + 배너 높이 × 20.74%
  *   배너 높이(md 이상) = 100svh − header(BannerSection과 일치해야 함)
+ *   알약 70×358(바깥 반투명 링 + 4px 안쪽 어두운 알약), 아이콘 간격 77. hover 시 라벨 패널이 왼쪽으로 슬라이드
  * - inline(모바일): 리뷰 위 가로 메뉴 — 시안(390px, 콘텐츠 폭 350) 기준 `--u`를 직접 정의.
  *   알약 278×55 안에 아이콘 34, 오른쪽 끝에 림북 아이콘. 아이콘은 시안 높이(52 기준)를 34로 축소(`--icon-u`).
  */
 const VARIANT_CLASS: Record<
   SubNavVariant,
-  { frame?: string; nav: string; pill: string; item: string; limbooks: string }
+  {
+    frame?: string;
+    nav: string;
+    pill: string;
+    innerPill?: string;
+    item: string;
+    limbooks: string;
+    link: string;
+  }
 > = {
   floating: {
     frame:
       "pointer-events-none fixed left-1/2 top-[calc(var(--main-header-h)+(100svh-var(--main-header-h))*0.2074)] z-20 hidden w-[calc(var(--banner-scale)*var(--banner-frame))] -translate-x-1/2 md:block [--u:max(calc(var(--banner-scale)*var(--banner-frame)/1920),0.45px)]",
     nav: "pointer-events-auto absolute right-[calc(var(--u)*170)] top-0 flex flex-col items-center",
-    pill: "flex w-[calc(var(--u)*70)] flex-col py-[calc(var(--u)*19)]",
-    item: "flex h-[calc(var(--u)*80)] items-center justify-center",
+    pill: "relative flex w-[calc(var(--u)*70)] flex-col pb-[calc(var(--u)*27.5)] pt-[calc(var(--u)*22.5)]",
+    innerPill:
+      "absolute inset-[calc(var(--u)*4)] rounded-full border border-primary-100 bg-[#070402]",
+    item: "relative flex h-[calc(var(--u)*77)] items-center justify-center",
     limbooks: "mt-[calc(var(--u)*23)]",
+    link: "group relative flex items-center justify-center text-primary-100 outline-none",
   },
   inline: {
     nav: "flex items-center [--icon-u:calc(var(--u)*34/52)] [--u:calc(100cqw/350)] [container-type:inline-size] md:hidden",
@@ -125,32 +155,76 @@ const VARIANT_CLASS: Record<
     item: "flex w-[calc(var(--u)*34)] justify-center",
     limbooks:
       "ml-[calc(var(--u)*37.5)] flex w-[calc(var(--u)*34)] justify-center",
+    link: "flex items-center justify-center text-primary-100 transition-colors duration-200 hover:text-white",
   },
 };
 
-/** 시안의 바깥쪽 1px 외곽선 = stroke 2px를 fill 아래에 그림(paint-order). 아이콘 크기는 `--icon-u`(없으면 `--u`) 기준 */
-const SubNavLink = ({ name, link, icon }: SubNavLinkProps) => (
-  <Link
-    href={link}
-    aria-label={name}
-    title={name}
-    className="flex items-center justify-center text-primary-100 transition-colors duration-200 hover:text-white"
-  >
-    <svg
-      viewBox={icon.viewBox}
-      fill={ICON_FILL}
-      stroke="currentColor"
-      strokeWidth={2}
-      paintOrder="stroke"
-      aria-hidden="true"
-      focusable="false"
-      className="w-auto"
-      style={{ height: `calc(var(--icon-u, var(--u)) * ${icon.height})` }}
+interface SubNavLinkProps {
+  name: string;
+  /** floating hover 라벨 */
+  label: string;
+  link: string;
+  icon: SubNavIcon;
+  panel: LabelPanel;
+  variant: SubNavVariant;
+}
+
+/**
+ * 아이콘 외곽선 = stroke 2px를 fill 아래에 그림(paint-order) → 바깥쪽 1px.
+ * - floating: 크림색 fill + 어두운 외곽선(림북 책등 포함), hover 시 라벨 패널
+ * - inline: 어두운 fill + 크림색 외곽선
+ * 아이콘 크기는 `--icon-u`(없으면 `--u`) 기준
+ */
+const SubNavLink = ({
+  name,
+  label,
+  link,
+  icon,
+  panel,
+  variant,
+}: SubNavLinkProps) => {
+  const isFloating = variant === "floating";
+  const height = (isFloating && icon.floatingHeight) || icon.height;
+  return (
+    <Link
+      href={link}
+      aria-label={name}
+      title={isFloating ? undefined : name}
+      className={VARIANT_CLASS[variant].link}
     >
-      {icon.paths}
-    </svg>
-  </Link>
-);
+      {isFloating && (
+        <span
+          aria-hidden="true"
+          className={PANEL_CLASS}
+          style={{
+            width: `calc(var(--u) * ${panel.width})`,
+            right: `calc(50% - var(--u) * ${panel.rightFromCenter})`,
+          }}
+        >
+          <span
+            className={PANEL_LABEL_CLASS}
+            style={{ width: `calc(var(--u) * ${LABEL_AREA})` }}
+          >
+            {label}
+          </span>
+        </span>
+      )}
+      <svg
+        viewBox={icon.viewBox}
+        fill={isFloating ? "currentColor" : DARK_FILL}
+        stroke={isFloating ? DARK_FILL : "currentColor"}
+        strokeWidth={2}
+        paintOrder="stroke"
+        aria-hidden="true"
+        focusable="false"
+        className="relative w-auto"
+        style={{ height: `calc(var(--icon-u, var(--u)) * ${height})` }}
+      >
+        {icon.paths}
+      </svg>
+    </Link>
+  );
+};
 
 interface MainSubNavProps {
   variant?: SubNavVariant;
@@ -164,12 +238,22 @@ const MainSubNav = ({ variant = "floating" }: MainSubNavProps) => {
       <div
         className={`rounded-full border border-primary-100/70 bg-primary-200/30 ${classes.pill}`}
       >
+        {classes.innerPill && (
+          <div aria-hidden="true" className={classes.innerPill} />
+        )}
         {PILL_MENUS.map((menu) => {
           const icon = ICON_BY_LINK[menu.link];
           if (!icon) return null;
           return (
             <div key={menu.link} className={classes.item}>
-              <SubNavLink name={menu.name} link={menu.link} icon={icon} />
+              <SubNavLink
+                name={menu.name}
+                label={menu.shortName ?? menu.name}
+                link={menu.link}
+                icon={icon}
+                panel={PILL_PANEL}
+                variant={variant}
+              />
             </div>
           );
         })}
@@ -178,8 +262,11 @@ const MainSubNav = ({ variant = "floating" }: MainSubNavProps) => {
         <div className={classes.limbooks}>
           <SubNavLink
             name={LIMBOOKS_MENU.name}
+            label={LIMBOOKS_MENU.shortName ?? LIMBOOKS_MENU.name}
             link={LIMBOOKS_MENU.link}
             icon={BOOK_ICON}
+            panel={LIMBOOKS_PANEL}
+            variant={variant}
           />
         </div>
       )}

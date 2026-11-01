@@ -38,6 +38,8 @@ export const MAIN_MENU = [
   },
   {
     name: "림북스 바로가기",
+    /** 메인 배너 sub nav hover 라벨 */
+    shortName: "림북스",
     subTitle: "인게임에서의 감동을 다시 한 번",
     image:
       "https://image.baslimbus.info/Heathcliff/Identities/The_Middle_Big_Brother/10715_gacksung.webp",
