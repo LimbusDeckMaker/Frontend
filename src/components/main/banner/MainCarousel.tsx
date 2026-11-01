@@ -1,9 +1,10 @@
 "use client";
 
 import Flicking from "@egjs/react-flicking";
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import Banner, { type BannerData } from "./Banner";
+import BannerPageNav from "./BannerPageNav";
 import { getYoutube } from "@/api/mainApi";
 import { MAIN_KEYS } from "@/constants/queryKeys";
 import { QUERY_STALE_TIME, QUERY_GC_TIME } from "@/constants/cacheTime";
@@ -20,13 +21,20 @@ const DEFAULT_BANNER_VIDEO_ID = "HTRQgFYCXHY";
 /** 배너 영상 분할 지점(초, 1:04) — 첫 슬라이드는 처음~여기, 두 번째 슬라이드는 여기~끝 */
 const BANNER_VIDEO_SPLIT_SEC = 64;
 
+/** 슬라이드 이동이 끝난 뒤 영상 재생까지 대기(ms) — 그동안 이미지 노출 */
+const VIDEO_AFTER_SLIDE_DELAY_MS = 500;
+
 /** /main/youtube 응답(단일 또는 배열) → 첫 영상 videoId. 형식이 맞지 않으면 undefined */
 const selectVideoId = (response: YoutubeVideo | YoutubeVideo[]) =>
   (Array.isArray(response) ? response[0] : response)?.videoId || undefined;
 
 const MainCarousel = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
+  /** 영상 재생 슬라이드 — 이동 시작 시 null(이미지), 이동 종료(changed) + VIDEO_AFTER_SLIDE_DELAY_MS 후 지정 */
+  const [videoIndex, setVideoIndex] = useState<number | null>(0);
+  const videoTimerRef = useRef<ReturnType<typeof setTimeout>>();
   const [flicking, setFlicking] = useState<FlickingCore | null>(null);
+
+  useEffect(() => () => clearTimeout(videoTimerRef.current), []);
 
   // 응답 대기 중에는 영상 없이 이미지만 — 기본 영상이 재생되다 API 영상으로 바뀌지 않도록 결과가 나온 뒤 한 번만 결정
   const { data: apiVideoId, isPending: isVideoPending } = useQuery({
@@ -69,12 +77,25 @@ const MainCarousel = () => {
         },
       ];
 
-  const handleDotClick = useCallback(
-    (index: number) => {
-      if (!flicking) return;
-      void flicking
-        .moveTo(index)
-        .catch((err: unknown) => console.error("MoveTo error:", err));
+  const handleWillChange = () => {
+    clearTimeout(videoTimerRef.current);
+    setVideoIndex(null);
+  };
+
+  const handleChanged = (e: ChangedEvent) => {
+    clearTimeout(videoTimerRef.current);
+    videoTimerRef.current = setTimeout(
+      () => setVideoIndex(e.index),
+      VIDEO_AFTER_SLIDE_DELAY_MS
+    );
+  };
+
+  // 클릭 1번 = 1칸 — 이동 중(애니메이션·드래그) 클릭은 무시해 연타로 건너뛰지 않음
+  const moveBy = useCallback(
+    (direction: -1 | 1) => {
+      if (!flicking || flicking.animating || flicking.holding) return;
+      const move = direction < 0 ? flicking.prev() : flicking.next();
+      void move.catch((err: unknown) => console.error("Banner move error:", err));
     },
     [flicking]
   );
@@ -86,7 +107,8 @@ const MainCarousel = () => {
         onReady={(e: ReadyEvent) => {
           setFlicking(e.currentTarget); // Flicking Core 인스턴스
         }}
-        onChanged={(e: ChangedEvent) => setActiveIndex(e.index)}
+        onWillChange={handleWillChange}
+        onChanged={handleChanged}
         className="h-full w-full"
         circular={false}
         autoResize
@@ -100,28 +122,25 @@ const MainCarousel = () => {
             className="h-full w-full min-w-0 max-w-full"
             style={{ width: "100%", flexShrink: 0 }}
           >
-            <Banner {...banner} isPriority={index === 0} isActive={index === activeIndex} />
+            <Banner
+              {...banner}
+              isPriority={index === 0}
+              isActive={index === videoIndex}
+              // 배너 1장이면 페이지 표시 없음
+              pageNav={
+                banners.length > 1 && (
+                  <BannerPageNav
+                    index={index}
+                    total={banners.length}
+                    onPrev={() => moveBy(-1)}
+                    onNext={() => moveBy(1)}
+                  />
+                )
+              }
+            />
           </div>
         ))}
       </Flicking>
-
-      {/* 네비게이션 도트 — 모바일은 배너 버튼 줄과 겹치지 않게 하단 가까이 */}
-      <div className="absolute bottom-[calc(var(--u)*8)] left-1/2 md:bottom-[calc(var(--u)*33)] z-10 flex -translate-x-1/2 items-center gap-[calc(var(--u)*10)]">
-        {banners.map((_, i) => (
-          <button
-            key={i}
-            type="button"
-            aria-label={`${i + 1}번 배너`}
-            aria-current={activeIndex === i}
-            className={`block h-[calc(var(--u)*5)] rounded-full bg-primary-200 transition-all ${
-              activeIndex === i
-                ? "w-[calc(var(--u)*25)] opacity-70"
-                : "w-[calc(var(--u)*5)] opacity-50"
-            }`}
-            onClick={() => handleDotClick(i)}
-          />
-        ))}
-      </div>
     </div>
   );
 };
