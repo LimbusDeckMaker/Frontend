@@ -113,8 +113,14 @@ module.exports = withMT({
           from: { opacity: "1" },
           to: { opacity: "0" },
         },
+        /** 메인 배너 스크롤 아이콘 화살표 — 아래로 내려갔다 돌아오기 반복 (SVG path라 px = viewBox 단위) */
+        "scroll-arrow-bob": {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(8px)" },
+        },
       },
       animation: {
+        "scroll-arrow-bob": "scroll-arrow-bob 1.6s ease-in-out infinite",
         "review-rise": "review-rise 450ms cubic-bezier(0.22, 1, 0.36, 1)",
         "review-fade-in": "review-fade-in 450ms cubic-bezier(0.22, 1, 0.36, 1)",
         "review-fade-out": "review-fade-out 300ms ease-out forwards",

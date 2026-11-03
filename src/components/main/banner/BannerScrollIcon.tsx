@@ -11,6 +11,7 @@ const TEXT_PATH =
  * BannerSection 안에 absolute로 렌더 → 배너와 함께 고정, 스크롤하면 콘텐츠(캡 포함)가 덮음.
  * padding-bottom 시안 30 — box-content로 아이콘 크기(48)는 유지하고 그만큼 위로 올림.
  * z-10: Flicking 카메라(.flicking-camera)가 z-index 1이라 없으면 슬라이드에 가려짐.
+ * 화살표만 위아래 반복(animate-scroll-arrow-bob, tailwind.config.ts). OS 동작 줄이기 설정과 무관하게 항상 재생(이동폭 8 단위).
  * 세로: 캡이 배너에 겹치는 높이(시안 23) 위, 배너 버튼 줄 하단(시안 78.5)과 캡 사이 가운데 — bottom = 23 + (78.5 − 23 − 48) / 2.
  */
 const BannerScrollIcon = () => (
@@ -20,7 +21,7 @@ const BannerScrollIcon = () => (
     focusable="false"
     className="pointer-events-none absolute z-10 bottom-[calc(var(--u)*26.75)] left-1/2 hidden box-content h-[calc(var(--u)*48)] w-[calc(var(--u)*50)] pb-[calc(var(--u)*30)] -translate-x-1/2 fill-primary-100 opacity-50 md:block"
   >
-    <path d={ARROW_PATH} />
+    <path d={ARROW_PATH} className="animate-scroll-arrow-bob" />
     <path d={TEXT_PATH} />
   </svg>
 );
