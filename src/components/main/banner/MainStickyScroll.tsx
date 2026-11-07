@@ -7,6 +7,12 @@ import { useMotionValue, useMotionValueEvent, useScroll } from "framer-motion";
 const HEADER_SELECTOR = "[data-main-header]";
 const HEADER_OFFSET_VAR = "--main-header-offset";
 
+/** 사이드 광고(Layout의 [data-side-ad]) — 배너(hero)가 보이는 구간은 가리고 콘텐츠 영역 시작점부터 보이게 clip. 값은 콘텐츠 배경 상단의 뷰포트 y(px) */
+const SIDE_AD_SELECTOR = "[data-side-ad]";
+const CONTENT_TOP_VAR = "--main-content-top";
+/** 콘텐츠 배경(::before)이 콘텐츠 상단보다 위로 늘어난 높이 (before:-top-3 = 0.75rem) */
+const CONTENT_BG_EXTEND_PX = 12;
+
 interface MainStickyScrollProps {
   /** 첫 화면 — 화면 상단에 고정, 이후 콘텐츠가 위로 덮음 */
   hero: ReactNode;
@@ -30,6 +36,10 @@ const MainStickyScroll = ({ hero, children }: MainStickyScrollProps) => {
   const heroRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement | null>(null);
   const headerOffsetRef = useRef<number | null>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const sideAdsRef = useRef<HTMLElement[]>([]);
+  const contentDocTopRef = useRef(0);
+  const contentTopRef = useRef<number | null>(null);
   const heroHeight = useMotionValue(0);
   const { scrollY } = useScroll();
 
@@ -44,28 +54,52 @@ const MainStickyScroll = ({ hero, children }: MainStickyScrollProps) => {
     },
     [heroHeight]
   );
-  useMotionValueEvent(scrollY, "change", updateHeaderOffset);
+
+  // 콘텐츠 배경 상단의 뷰포트 y(0 하한) — 문서 y는 ResizeObserver에서 캐시, 스크롤 프레임마다 레이아웃을 읽지 않음
+  const updateSideAdClip = useCallback((y: number) => {
+    const contentTop = Math.max(0, contentDocTopRef.current - y);
+    if (contentTop === contentTopRef.current) return;
+    contentTopRef.current = contentTop;
+    sideAdsRef.current.forEach((ad) => ad.style.setProperty(CONTENT_TOP_VAR, `${contentTop}px`));
+  }, []);
+
+  const handleScroll = useCallback(
+    (y: number) => {
+      updateHeaderOffset(y);
+      updateSideAdClip(y);
+    },
+    [updateHeaderOffset, updateSideAdClip]
+  );
+  useMotionValueEvent(scrollY, "change", handleScroll);
 
   useEffect(() => {
     const hero = heroRef.current;
+    const content = contentRef.current;
     const header = document.querySelector<HTMLElement>(HEADER_SELECTOR);
     headerRef.current = header;
-    if (!hero) return;
+    const sideAds = Array.from(document.querySelectorAll<HTMLElement>(SIDE_AD_SELECTOR));
+    sideAdsRef.current = sideAds;
+    if (!hero || !content) return;
 
     // 최초 observe 시에도 호출됨 — 스크롤 위치가 복원된 직후에는 framer scrollY가 아직 0일 수 있어 window.scrollY 사용
     const observer = new ResizeObserver(() => {
       heroHeight.set(hero.offsetHeight);
-      updateHeaderOffset(window.scrollY);
+      contentDocTopRef.current =
+        content.getBoundingClientRect().top + window.scrollY - CONTENT_BG_EXTEND_PX;
+      handleScroll(window.scrollY);
     });
     observer.observe(hero);
 
     return () => {
       observer.disconnect();
       header?.style.removeProperty(HEADER_OFFSET_VAR);
+      sideAds.forEach((ad) => ad.style.removeProperty(CONTENT_TOP_VAR));
       headerRef.current = null;
       headerOffsetRef.current = null;
+      sideAdsRef.current = [];
+      contentTopRef.current = null;
     };
-  }, [heroHeight, updateHeaderOffset]);
+  }, [heroHeight, handleScroll]);
 
   return (
     <>
@@ -76,7 +110,7 @@ const MainStickyScroll = ({ hero, children }: MainStickyScrollProps) => {
       >
         {hero}
       </div>
-      <div className="relative z-10 mx-auto before:absolute before:-top-3 before:bottom-0 before:left-1/2 before:-z-10 before:w-[100cqw] before:-translate-x-1/2 before:bg-primary-500 before:content-[''] flex w-full max-w-[480px] flex-col gap-[min(calc(100vw*75/390),calc(480px*75/390))] px-2 pb-1 pt-[calc(min(calc(100vw*75/390),calc(480px*75/390))-0.75rem)] md:max-w-none md:gap-3 md:px-0 md:pb-10 md:pt-0">
+      <div ref={contentRef} className="relative z-10 mx-auto before:absolute before:-top-3 before:bottom-0 before:left-1/2 before:-z-10 before:w-[100cqw] before:-translate-x-1/2 before:bg-primary-500 before:content-[''] flex w-full max-w-[480px] flex-col gap-[min(calc(100vw*75/390),calc(480px*75/390))] px-2 pb-1 pt-[calc(min(calc(100vw*75/390),calc(480px*75/390))-0.75rem)] md:max-w-none md:gap-3 md:px-0 md:pb-10 md:pt-0">
         {children}
       </div>
     </>
