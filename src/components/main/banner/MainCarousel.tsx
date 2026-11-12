@@ -8,6 +8,7 @@ import BannerPageNav from "./BannerPageNav";
 import { getYoutube } from "@/api/mainApi";
 import { MAIN_KEYS } from "@/constants/queryKeys";
 import { QUERY_STALE_TIME, QUERY_GC_TIME } from "@/constants/cacheTime";
+import { buildBannerVideoSegments } from "@/lib/bannerVideo";
 import type { YoutubeVideo } from "@/interfaces/main";
 import "@egjs/react-flicking/dist/flicking.css";
 import type FlickingCore from "@egjs/flicking";
@@ -15,18 +16,49 @@ import type { ReadyEvent, ChangedEvent } from "@egjs/flicking";
 
 import moment from "moment-timezone";
 
-/** 배너 영상 기본 videoId — /main/youtube 응답이 없거나 실패하면 사용 */
-const DEFAULT_BANNER_VIDEO_ID = "HTRQgFYCXHY";
-
-/** 배너 영상 분할 지점(초, 1:04) — 첫 슬라이드는 처음~여기, 두 번째 슬라이드는 여기~끝 */
-const BANNER_VIDEO_SPLIT_SEC = 64;
-
 /** 슬라이드 이동이 끝난 뒤 영상 재생까지 대기(ms) — 그동안 이미지 노출 */
 const VIDEO_AFTER_SLIDE_DELAY_MS = 500;
 
-/** /main/youtube 응답(단일 또는 배열) → 첫 영상 videoId. 형식이 맞지 않으면 undefined */
-const selectVideoId = (response: YoutubeVideo | YoutubeVideo[]) =>
-  (Array.isArray(response) ? response[0] : response)?.videoId || undefined;
+/**
+ * 메인 배너 목록 (`/data:main-banner` 커맨드가 갱신). 인격만 — E.G.O는 배너에 넣지 않음.
+ * 영상 구간은 여기 두지 않음 — /main/youtube의 videoTime으로 배너 순서대로 자동 배정.
+ */
+const MAIN_BANNERS: BannerData[] = [
+  {
+    imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Sinclair/Identities/Wedge_Office_Fixer/11017_gacksung.webp`,
+    title: "쐐기 사무소 해결사 싱클레어",
+    linkPath: "/identity/208",
+    linkText: "도감 바로가기",
+    emblemUrl: "/assets/profile/logo/10.webp",
+  },
+  {
+    imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Don_Quixote/Identities/Wedge_Office_Fixer/10316_gacksung.webp`,
+    title: "쐐기 사무소 해결사 돈키호테",
+    linkPath: "/identity/209",
+    linkText: "도감 바로가기",
+    emblemUrl: "/assets/profile/logo/3.webp",
+  },
+  {
+    imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Outis/Identities/Wedge_Office_Rep/11116_gacksung.webp`,
+    title: "쐐기 사무소 대표 오티스",
+    linkPath: "/identity/210",
+    linkText: "도감 바로가기",
+    emblemUrl: "/assets/profile/logo/11.webp",
+  },
+];
+
+const APRIL_FOOL_BANNERS: BannerData[] = [
+  {
+    imageUrl: "/assets/event/배길수말.webp",
+    title: "길잡이 베르길리우스 추가?",
+    linkPath: "/aprilFool",
+    linkText: "??? 확인하기",
+  },
+];
+
+/** /main/youtube 응답 → MAIN_BANNERS index별 영상 구간 */
+const selectVideoSegments = (response: YoutubeVideo | YoutubeVideo[]) =>
+  buildBannerVideoSegments(response, MAIN_BANNERS.length);
 
 const MainCarousel = () => {
   /** 영상 재생 슬라이드 — 이동 시작 시 null(이미지), 이동 종료(changed) + VIDEO_AFTER_SLIDE_DELAY_MS 후 지정 */
@@ -36,46 +68,19 @@ const MainCarousel = () => {
 
   useEffect(() => () => clearTimeout(videoTimerRef.current), []);
 
-  // 응답 대기 중에는 영상 없이 이미지만 — 기본 영상이 재생되다 API 영상으로 바뀌지 않도록 결과가 나온 뒤 한 번만 결정
-  const { data: apiVideoId, isPending: isVideoPending } = useQuery({
+  // 응답 전·실패 시에는 영상 없이 이미지만
+  const { data: videoSegments } = useQuery({
     queryKey: MAIN_KEYS.youtube,
     queryFn: getYoutube,
-    select: selectVideoId,
+    select: selectVideoSegments,
     staleTime: QUERY_STALE_TIME,
     gcTime: QUERY_GC_TIME,
   });
-  const bannerVideoId = isVideoPending ? undefined : (apiVideoId ?? DEFAULT_BANNER_VIDEO_ID);
 
   const aprilFool = moment.tz("Asia/Seoul").format("MM-DD") === "04-01";
   const banners: BannerData[] = aprilFool
-    ? [
-        {
-          imageUrl: "/assets/event/배길수말.webp",
-          title: "길잡이 베르길리우스 추가?",
-          linkPath: "/aprilFool",
-          linkText: "??? 확인하기",
-        },
-      ]
-    : [
-        {
-          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Heathcliff/Identities/Haute_Couture%3A%3ALe_Rouge_King_of_Needleworks/10717_gacksung.webp`,
-          title: "오트쿠튀르::르루주 바느질의 왕",
-          linkPath: "/identity/207",
-          linkText: "도감 바로가기",
-          emblemUrl: "/assets/profile/logo/7.webp",
-          videoId: bannerVideoId,
-          videoEnd: BANNER_VIDEO_SPLIT_SEC,
-        },
-        {
-          imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Hong_Lu/Identities/Haute_Couture%3A%3ALe_Noir_3F_Public_Address_Room/10617_gacksung.webp`,
-          title: "오트쿠튀르::르누아르 3F 방송실",
-          linkPath: "/identity/206",
-          linkText: "도감 바로가기",
-          emblemUrl: "/assets/profile/logo/6.webp",
-          videoId: bannerVideoId,
-          videoStart: BANNER_VIDEO_SPLIT_SEC,
-        },
-      ];
+    ? APRIL_FOOL_BANNERS
+    : MAIN_BANNERS.map((banner, i) => ({ ...banner, ...videoSegments?.[i] }));
 
   const handleWillChange = () => {
     clearTimeout(videoTimerRef.current);

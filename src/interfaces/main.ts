@@ -9,4 +9,6 @@ export interface Notice {
 /** GET /main/youtube 응답 아이템 */
 export interface YoutubeVideo {
   videoId: string;
+  /** 배너별 재생 구간 경계(초, 문자열) — 배너 i는 videoTime[i] ~ videoTime[i+1], 마지막은 영상 끝까지 */
+  videoTime?: string[];
 }

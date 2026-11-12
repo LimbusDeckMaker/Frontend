@@ -50,6 +50,16 @@ print(f"캐시 {len(files)}개 스캔중...")
 
 icon_ids = {}   # buffId -> iconId
 saved = {}      # word -> True
+png_index = {}  # png basename(lower) -> cache file path. iconId 매핑 전에 스캔된 번들을 스캔 후 재방문하기 위함
+
+def save_png(obj, word):
+    try:
+        img = obj.read().image
+        img.save(os.path.join(OUT, f"{word}.webp"), "WEBP")
+        saved[word] = True
+    except Exception:
+        pass
+
 for i, p in enumerate(files, 1):
     if i % 500 == 0:
         print(f"  {i}/{len(files)}  (저장 {len(saved)}/{len(target_ids)})")
@@ -85,17 +95,29 @@ for i, p in enumerate(files, 1):
         if not low.endswith(".png"):
             continue
         base = os.path.splitext(os.path.basename(low))[0]
+        png_index.setdefault(base, p)
         for bid, icid in icon_ids.items():
             word = id_to_word.get(bid)
             if word is None or word in saved:
                 continue
             if base == icid.lower():
-                try:
-                    img = obj.read().image
-                    img.save(os.path.join(OUT, f"{word}.webp"), "WEBP")
-                    saved[word] = True
-                except Exception:
-                    pass
+                save_png(obj, word)
+
+# 2차: iconId 매핑보다 먼저 스캔돼 놓친 png 번들 재방문
+for bid, icid in icon_ids.items():
+    word = id_to_word.get(bid)
+    p = png_index.get(icid.lower())
+    if word is None or word in saved or p is None:
+        continue
+    try:
+        env = UnityPy.load(p)
+    except Exception:
+        continue
+    for path, obj in env.container.items():
+        low = path.lower()
+        if low.endswith(".png") and os.path.splitext(os.path.basename(low))[0] == icid.lower():
+            save_png(obj, word)
+            break
 
 print(f"iconId 매핑: {icon_ids}")
 print(f"저장됨({len(saved)}/{len(target_ids)}): {sorted(saved.keys())}")

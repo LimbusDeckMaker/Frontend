@@ -51,9 +51,17 @@ files = [os.path.join(dp, f) for dp, dn, fn in os.walk(CACHE) for f in fn]
 print(f"캐시 {len(files)}개 스캔중... (iconId 조회 + 이미지 추출)")
 
 icon_ids = {}   # buffId -> iconId
-saved = 0
+saved = set()   # 저장된 iconId(lower)
+png_index = {}  # png basename(lower) -> cache file path. iconId 매핑 전에 스캔된 번들을 스캔 후 재방문하기 위함
+
+def save_png(obj, icid):
+    try:
+        obj.read().image.save(os.path.join(OUT, f"{icid}.png"))
+        saved.add(icid.lower())
+    except: pass
+
 for i, p in enumerate(files, 1):
-    if i % 500 == 0: print(f"  {i}/{len(files)}  (아이콘 {saved}개)")
+    if i % 500 == 0: print(f"  {i}/{len(files)}  (아이콘 {len(saved)}개)")
     try: env = UnityPy.load(p)
     except: continue
 
@@ -81,13 +89,23 @@ for i, p in enumerate(files, 1):
         low = path.lower()
         if not low.endswith(".png"): continue
         base = os.path.splitext(os.path.basename(low))[0]
+        png_index.setdefault(base, p)
         for bid, icid in icon_ids.items():
             if base == icid.lower():
-                try:
-                    obj.read().image.save(os.path.join(OUT, f"{icid}.png"))
-                    saved += 1
-                except: pass
+                save_png(obj, icid)
+
+# 2차: iconId 매핑보다 먼저 스캔돼 놓친 png 번들 재방문
+for icid in set(icon_ids.values()):
+    p = png_index.get(icid.lower())
+    if icid.lower() in saved or p is None: continue
+    try: env = UnityPy.load(p)
+    except: continue
+    for path, obj in env.container.items():
+        low = path.lower()
+        if low.endswith(".png") and os.path.splitext(os.path.basename(low))[0] == icid.lower():
+            save_png(obj, icid)
+            break
 
 print(f"iconId 매핑: {icon_ids}")
-print(f"아이콘 {saved}개 저장 -> {OUT}")
+print(f"아이콘 {len(saved)}개 저장 -> {OUT}")
 print("완료.")

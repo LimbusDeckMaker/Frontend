@@ -253,7 +253,7 @@ txt는 `[스킬 01]`~`[스킬 NN]` 순서로 나열되고, 각 `[스킬 NN]` 아
 
 ### 4-1. 폴더명
 
-- **캐릭터 EN 폴더**: `character`(KR)로 `src/constants/sinners.json`의 `engName`을 조회해서 쓴다. **txt/HTML의 EN 표기(예: `Ryōshū`)를 그대로 쓰지 않는다** — 발음기호가 붙어 기존 폴더(`Ryoshu`)와 어긋난다. `sinners.json`에 없으면 새로 추측하지 말고 `AskUserQuestion`.
+- **캐릭터 EN 폴더**: `character`(KR)로 `src/constants/sinners.json`의 `engName`을 조회하고 `_` → 공백으로 바꿔 쓴다(예: `Don_Quixote` → `Don Quixote`, 기존 폴더명과 동일). **txt/HTML의 EN 표기(예: `Ryōshū`)를 그대로 쓰지 않는다** — 발음기호가 붙어 기존 폴더(`Ryoshu`)와 어긋난다. `sinners.json`에 없으면 새로 추측하지 말고 `AskUserQuestion`.
 - **인격 EN 폴더**: txt/EN_Personalities 인격명(EN, 예: `Haute Couture::Boutique du Rouge`)을 `src/utils/getSkillImagePath.ts`의 `normalizeDriveFolderNameForLocal()` 규칙으로 변환해서 쓴다(`::` 등 콜론 2개 이상 → 공백 하나로, `[]`→`【】`, `()`→`（）`). 이미 있는 폴더면 재사용, 없으면 새로 생성.
   - 예: `Haute Couture::Boutique du Rouge` → `Haute Couture Boutique du Rouge`.
 
