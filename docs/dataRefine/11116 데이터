@@ -1,0 +1,270 @@
+====# 쐐기 사무소 대표 #====
+||<-9><tablealign=center><tablewidth=800><tablebordercolor=#3a3><tablebgcolor=#fff,#1f2023><bgcolor=#000> [[Limbus Company|[[파일:logo_Limbus.png|width=130]]]][br]'''[[Limbus Company|{{{#3a3 Limbus Company}}}]]{{{#3a3 의 발푸르기스의 밤 한정 3성 인격}}}''' ||
+||<-2><bgcolor=#000><width=26.28%> '''[[Limbus Company/이벤트/발푸르기스의 밤#s-3.9|{{{#3a3 제9회[br]새벽녘의 해결사}}}]]''' ||<|3><bgcolor=#222><width=4%><nopad> [[파일:림버스_화살표.png|width=95%]]||<-3><bgcolor=#000><width=39.42%> '''[[Limbus Company/이벤트/발푸르기스의 밤#s-3.10|{{{#3a3 제10회[br]새벽 뒤 꿰뚫어 오는 쐐기}}}]]''' ||<|3><bgcolor=#222><width=4%><nopad> [[파일:림버스_화살표.png|width=95%]] ||<-2><bgcolor=#000><width=13.14%> '''[[Limbus Company/이벤트/발푸르기스의 밤#s-3|{{{#3a3 제11회[br]???}}}]]''' ||
+||<bgcolor=#000><nopad> [[그레고르(Project Moon 세계관)/인게임 정보#s-2.3.11|[[파일:림버스_그레고르_새벽 사무소 대표-아이콘.png|width=100%]]]] ||<bgcolor=#000><nopad> [[파우스트(Project Moon 세계관)/인게임 정보#s-2.3.11|[[파일:림버스_파우스트_새벽 사무소 해결사-아이콘.png|width=100%]]]] ||<bgcolor=#000><nopad> [[오티스(Project Moon 세계관)/인게임 정보#쐐기 사무소 대표|[[파일:림버스_오티스_쐐기 사무소 대표-아이콘.png|width=100%]]]] ||<bgcolor=#000><nopad> [[싱클레어(Project Moon 세계관)/인게임 정보#쐐기 사무소 해결사|[[파일:림버스_싱클레어_쐐기 사무소 해결사-아이콘.png|width=100%]]]] ||<bgcolor=#000><nopad> [[돈키호테(Project Moon 세계관)/인게임 정보#쐐기 사무소 해결사|[[파일:림버스_돈키호테_쐐기 사무소 해결사-아이콘.png|width=100%]]]] ||<-2><bgcolor=#000><nopad> [[|[[파일:림버스_빈 이미지-아이콘.png|width=100%]]]] ||
+[include(틀:Limbus Company/인격/추가스킬,
+수감자=오티스,
+인격=쐐기 사무소 대표,
+획득대사=그 친구도 참… 곤란한 걸 떠넘기고 갔군.,
+동기화대사=도시의 사냥꾼을 상대로\, 정보를 너무 많이 줬다고 생각하지 않나? 이제 더 셈할 것도 없으니\, 빠르고 확실하게 꿰뚫어주지.,
+
+체력=287, 속도=4 - 8, 방어력=68(+3),
+참격=보통, 관통=내성, 타격=취약,
+
+등급=3성, 시즌=발푸르기스의 밤 X, 출시시기=2026.11.12,
+티켓인사말="[쐐기] 대형 전개!",
+획득방법=발푸르기스의 밤 기간 내 추출 / 발푸르기스의 밤 기간 내 자아 파편 400 교환 (11회차 이후),
+특성키워드=해결사\, 쐐기 사무소,
+
+흐트러짐1=55,
+
+스킬1이름=쾌속 찌르기,
+스킬1코인=3,
+스킬1공격레벨=67(+2),
+스킬1공격유형=관통,
+스킬1죄악속성=색욕,
+스킬1스킬위력=2,
+스킬1코인위력=+3,
+스킬1코인효과=<span style="color: SkyBlue"> [사용시]</span> 자신의 <span style="color: Yellow">호흡</span> 위력과 대상의 <span style="color: Red">진동</span> 위력의 합이 6 이상이면\, 코인 위력 +1
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:yellow">쐐기 사무소</span>가 3면\, 최종 위력 +1
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color: Yellow">호흡</span> 횟수 2 증가,
+스킬1코인1효과=<span style="color:LightGreen">[적중시]</span> <span style="color: Yellow">호흡</span> 2 얻음,
+스킬1코인2효과=<span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 2 부여,
+스킬1코인3효과=<span style="color:LightGreen">[크리티컬 적중시]</span> <span style="color: Red">진동</span> 횟수 1 증가,
+
+스킬2이름=섬광의 창,
+스킬2코인=2,
+스킬2공격레벨=68(+3),
+스킬2공격유형=관통,
+스킬2죄악속성=나태,
+스킬2스킬위력=4,
+스킬2코인위력=+6,
+스킬2코인효과=<span style="color: LightGreen">[전투 시작시]</span> 자신을 포함한 모든 아군 쐐기 사무소 인격에게 <span style="color: Yellow">관통 피해량 증가</span> 1 부여
+<br><span style="color: SkyBlue">[사용시]</span> 이 스킬 슬롯의 장착하지 않은 스킬이 '쾌속 찌르기'이면 <span style="color:brown">버림</span>
+<br><span style="color: SkyBlue"> [사용시]</span> 자신의 <span style="color: Yellow">호흡</span>과 대상의 <span style="color: Red">진동</span>의 합이 6당\, 코인 위력 +1 (최대 2)
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:yellow">쐐기 사무소</span> 1당 최종 위력 +1 (최대 3)
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color: Yellow">호흡</span> 횟수 3 증가,
+스킬2코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Yellow">호흡</span> 3 얻음,
+스킬2코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color: Red">진동</span> 2 부여\, <span style="color: Red">진동</span> 횟수 1 증가
+<br><span style="color:LightGreen">[크리티컬 적중시]</span> <span style="color: Red">진동 폭발</span>. 대상의 <span style="color: Red">진동</span> 횟수 1 감소,
+
+스킬3이름=꿰뚫기,
+스킬3코인=1,
+스킬3파괴불가코인=1,
+스킬3공격레벨=69(+3),
+스킬3공격유형=관통,
+스킬3죄악속성=오만,
+스킬3스킬위력=10,
+스킬3코인위력=+12,
+스킬3코인효과=<span style="color: SkyBlue">[사용시]</span> 피해량 + (대상의 <span style="color: Red">진동</span> 위력 × <span style="color: Red">진동</span> 횟수)% (최대 100%)
+<br><span style="color: SkyBlue">[사용시]</span> 크리티컬 피해량 + (자신의 <span style="color: Yellow">호흡</span> 위력 × <span style="color: Yellow">호흡</span> 횟수)% (최대 100%)
+<br><span style="color: SkyBlue"> [사용시]</span> 자신의 <span style="color: Yellow">호흡</span>과 대상의 <span style="color: Red">진동</span>의 합 4당\, 최종 위력 +1 (최대 5)
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color:yellow">쐐기 사무소</span>가 3면\, 합 위력 +6
+<br><span style="color: SkyBlue">[사용시]</span> <span style="color: Yellow">호흡</span> 2 얻음
+<br><span style="color: SkyBlue"> [사용시]</span> 자신의 <span style="color: Yellow">호흡</span> 횟수 3 증가
+<br><span style="color:brown">연</span> : 새벽 사무소 대표 그레고르
+<br>- <span style="color: SkyBlue"> [사용시]</span> <span style="color: Yellow">새벽의 유대</span> 1 얻음 (스킬당 1회),
+스킬3코인1효과=<span style="color:brown">[파괴 불가 코인]</span>
+<br>대상이 <span style="color:brown">진폭 변환</span>이나 <span style="color:brown">진폭 얽힘</span> 상태면\, 이 코인 피해량 +50%
+<br><span style="color:LightGreen">[적중시]</span> 대상이 <span style="color:brown">진폭 변환</span> 상태가 아니면\, <span style="color: Red">진동 - 붕괴</span>로 <span style="color:brown">진폭 변환</span>
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 2 부여
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 횟수 2 증가
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">관통 취약</span> 2 부여 (턴당 1회)
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동 폭발</span>. 대상의 <span style="color: Red">진동</span> 횟수 1 감소
+<br><span style="color:brown">연</span> : 새벽 사무소 대표 그레고르
+<br>- 피해량 +30%
+<br>- <span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 횟수 2 증가,
+
+스킬3추가1이름=쐐기 대형 전개,
+스킬3추가1순서=3,
+스킬3추가1코인=3,
+스킬3추가1공격레벨=70(+5),
+스킬3추가1공격유형=관통,
+스킬3추가1죄악속성=오만,
+스킬3추가1스킬수량=패시브 참조,
+스킬3추가1스킬위력=5,
+스킬3추가1코인위력=+3,
+스킬3추가1코인효과=<span style="color: Red">[합 불가능]</span>
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color: Yellow">호흡</span> 위력이 8 이상이면\, 코인 위력 +1
+<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color: Red">진동</span> 위력이 8 이상이면\, 최종 위력 +1
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color: Yellow">호흡</span> 횟수 3 증가
+<br><span style="color:LightGreen">[공격 종료시]</span>
+<br>- 자신의 <span style="color: Yellow">승기</span> 25 소모
+<br>- 자신을 제외한 아군 쐐기 사무소 소속 인격에게 다음 턴에 <span style="color: Yellow">관통 위력 증가</span> 1 부여
+<br>- <span style="color: Yellow">새벽의 유대</span> 1 얻음,
+스킬3추가1코인1효과=<span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 횟수 3 증가
+<br><span style="color:brown">연</span> : 쐐기 사무소 해결사 돈키호테
+<br>- 피해량 +30%
+<br>- 마지막 코인 적중시 <span style="color: Red">진동 폭발</span>. 진동 횟수 1 감소,
+스킬3추가1코인2효과=<span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 2 부여
+<br><span style="color:brown">연</span> : 쐐기 사무소 해결사 싱클레어
+<br>- 피해량 +30%
+<br>- 마지막 코인 적중시 <span style="color: Red">진동 폭발</span>. 진동 횟수 1 감소,
+스킬3추가1코인3효과=크리티컬 피해량 +30%
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 2 부여
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동 폭발</span>. <span style="color: Red">진동</span> 횟수 1 감소,
+
+수비스킬이름=숨 고르기,
+수비스킬코인=1,
+수비스킬방어레벨=68(+3),
+수비스킬유형=회피,
+수비스킬죄악속성=오만,
+수비스킬스킬위력=4,
+수비스킬코인위력=+10,
+수비스킬코인효과=<span style="color:LightGreen">[전투 시작시]</span> <span style="color:brown">원호 방어</span> 1 얻음 (턴당 2회)
+<br><span style="color: SkyBlue"> [사용시]</span> 자신의 <span style="color: Yellow">호흡</span> 위력 ?3\, 코인 위력 +1 (최대 2)
+<br><span style="color: LightGreen">[회피 성공시]</span>
+<br>- <span style="color: Yellow">호흡</span> 2 얻음 (턴당 3회)
+<br>- 다음 턴에 <span style="color: Yellow">신속</span> 2 얻음 (턴당 1회),
+
+스킬3추가2이름=…전원 격돌 준비.,
+스킬3추가2순서=4,
+스킬3추가2코인=3,
+스킬3추가2공격레벨=71(+6),
+스킬3추가2공격유형=관통,
+스킬3추가2죄악속성=오만,
+스킬3추가2스킬수량=패시브 참조,
+스킬3추가2스킬위력=8,
+스킬3추가2코인위력=+4,
+스킬3추가2코인효과=<span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color: Yellow">호흡</span> 위력 8당 코인 위력 +1 (최대 2)
+<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color: Red">진동</span> 위력 8당 최종 위력 +1 (최대 2)
+<br><span style="color: SkyBlue">[사용시]</span>
+<br>- 자신의 <span style="color: Yellow">호흡</span> 횟수 3 증가
+<br>- 자신을 제외한 행동 가능한 아군 쐐기 사무소 인격 수만큼 공격 가중치 증가 (최대 2)
+<br><span style="color: SkyBlue"> [사용시]</span> 이 스킬 공격 가중치보다 낮은 공격 대상 1당 피해량 +30% (집중전투인 경우\, 부위로 판정)
+<br><span style="color:LightGreen">[공격 종료시]</span>
+<br>- 자신의 <span style="color: Yellow">새벽의 유대</span> 모두 소모,
+스킬3추가2코인1효과=<span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 횟수 3 증가
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동 - 붕괴</span>로 <span style="color:brown">진폭 얽힘</span>
+<br><span style="color:brown">연</span> : 새벽 사무소 해결사 파우스트
+<br>- 피해량 +20%
+<br>- <span style="color:LightGreen">[적중시]</span> <span style="color: Red">화상</span> 3 부여
+<br>- <span style="color:LightGreen">[적중시]</span> 5<span style="color: Red">진동 - 작열</span>로 <span style="color:brown">진폭 변환</span>,
+스킬3추가2코인2효과=<span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 1 부여
+<br><span style="color:brown">연</span> : 쐐기 사무소 해결사 돈키호테
+<br>- 크리티컬 피해량 +20%
+<br>- <span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> ? 부여
+<br><span style="color:brown">연</span> : 쐐기 사무소 해결사 싱클레어
+<br>- 크리티컬 피해량 +20%
+<br>- <span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동 폭발</span>. 대상의 <span style="color: Red">진동</span> 횟수 1 감소,
+스킬3추가2코인3효과=<span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 2 부여
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동 폭발</span>. 대상의 <span style="color: Red">진동</span> 횟수 1 감소
+<br><span style="color:brown">연</span> : 새벽 사무소 대표 그레고르
+<br>- 피해량 +20%
+<br>- <span style="color:LightGreen">[적중시]</span> <span style="color: Red">화상</span> 2 부여
+<br>- <span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동 폭발</span>. 대상의 <span style="color: Red">진동</span> 횟수 1 감소
+<br>- <span style="color:LightGreen">[적중시]</span> 대상의 <span style="color: Red">화상</span> 발동. 대상의 <span style="color: Red">화상</span> 횟수 1 감소,
+
+스킬3추가3이름=새벽 뒤 꿰뚫어 오는 쐐기,
+스킬3추가3코인=3
+스킬3추가3순서=5,
+스킬3추가3공격유형=관통,
+스킬3추가3죄악속성=오만,
+스킬3추가3공격레벨=71(+6),
+스킬3추가3스킬수량=패시브 참조,
+스킬3추가3스킬위력=8,
+스킬3추가3코인위력=+4,
+스킬3추가3코인효과=<span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color: Yellow">호흡</span> 위력 8당 코인 위력 +1 (최대 2)
+<br><span style="color: SkyBlue">[사용시]</span> 대상의 <span style="color: Red">진동</span> 위력 8당 최종 위력 +1 (최대 2)
+<br><span style="color: SkyBlue">[사용시]</span>
+<br>- 자신의 <span style="color: Yellow">호흡</span> 횟수 3 증가
+<br>- 자신을 제외한 행동 가능한 아군 쐐기 사무소 인격 수만큼 공격 가중치 증가 (최대 2)
+<br><span style="color: SkyBlue"> [사용시]</span> 이 스킬 공격 가중치보다 낮은 공격 대상 1당 피해량 +30% (집중전투인 경우\, 부위로 판정)
+<br><span style="color: orange">[합 승리시]</span> <span style="color: Red">진동 - 붕괴</span>로 <span style="color:brown">진폭 얽힘</span>
+<br><span style="color:LightGreen">[공격 종료시]</span>
+<br>- 자신의 <span style="color: Yellow">새벽의 유대</span> 모두 소모,
+스킬3추가3코인1효과=<span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 횟수 3 증가
+<br><span style="color:brown">연</span> : 새벽 사무소 해결사 파우스트
+<br>- 피해량 +20%
+<br>- <span style="color:LightGreen">[적중시]</span> <span style="color: Red">화상</span> 3 부여
+<br>- <span style="color:LightGreen">[적중시]</span> 5<span style="color: Red">진동 - 작열</span>로 <span style="color:brown">진폭 변환</span>
+<br><span style="color:brown">연</span> : 새벽 사무소 대표 그레고르
+<br>- 피해량 +20%
+<br>- <span style="color:LightGreen">[적중시]</span> <span style="color: Red">화상</span> 2 부여
+<br>- <span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동 폭발</span>. 대상의 <span style="color: Red">진동</span> 횟수 1 감소
+<br>- <span style="color:LightGreen">[적중시]</span> 대상의 <span style="color: Red">화상</span> 발동. 대상의 <span style="color: Red">화상</span> 횟수 1 감소,
+스킬3추가3코인2효과=<span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 1 부여
+<br><span style="color:brown">연</span> : 쐐기 사무소 해결사 돈키호테
+<br>- 크리티컬 피해량 +20%
+<br>- <span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 2 부여
+<br><span style="color:brown">연</span> : 쐐기 사무소 해결사 싱클레어
+<br>- 크리티컬 피해량 +20%
+<br>- <span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동 폭발</span>. 대상의 <span style="color: Red">진동</span> 횟수 1 감소,
+스킬3추가3코인3효과=크리티컬 피해량 +100%
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 2 부여
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동 폭발</span>. 대상의 <span style="color: Red">진동</span> 횟수 1 감소,
+
+수비스킬2이름=물러서도록,
+수비스킬2코인=2,
+수비스킬2파괴불가코인=12,
+수비스킬2방어레벨=68(+3),
+수비스킬2유형=강화 반격,
+수비스킬2반격유형=관통,
+수비스킬2죄악속성=질투,
+수비스킬2공격가중치=1,
+수비스킬2스킬위력=5,
+수비스킬2코인위력=+4,
+수비스킬2코인효과=<span style="color: #F1670E">[합 가능 반격]</span>
+<br><span style="color:brown">원호 방어</span> 전용 스킬
+<br><span style="color: SkyBlue"> [사용시]</span> 자신의 잃은 체력 20%당 합 위력 +1 (최대 4)
+<br><span style="color: SkyBlue"> [사용시]</span>
+<br>- <span style="color:brown">원호 방어</span>한 대상 아군과 자신의 정신력 5 회복
+<br>- 최대 체력의 15%만큼 보호막 얻음 (턴당 1회),
+수비스킬2코인1효과=<span style="color:brown">[파괴 불가 코인]</span>
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 1 부여
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Yellow">호흡</span> 2 얻음,
+수비스킬2코인2효과=<span style="color:brown">[파괴 불가 코인]</span>
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Red">진동</span> 1 부여
+<br><span style="color:LightGreen">[적중시]</span> <span style="color: Yellow">호흡</span> 2 얻음,
+
+패시브스킬이름=쐐기식 창술,
+패시브오만=3,
+패시브조건=공명,
+패시브설명=자신의 스킬로 가하는 <span style="color: Red">진동 폭발</span>의 흐트러짐 피해량 +10%
+<br>전투 시작시 <span style="color: Yellow">관통 위력 증가</span>\, <span style="color: Yellow">관통 피해량 증가</span> 1 얻음,
+
+추가패시브1스킬이름=불굴,
+추가패시브1설명=이번 전투에서 체력이 0이 되는 피해를 받았을 때\, 다음 효과가 발동
+<br>- 해당 피해를 받지 않고 해당 턴 동안 체력이 1 미만으로 감소하지 않음
+<br>- 턴 종료 시\, 최대 체력의 50%만큼 체력 회복
+<br>- 이번 전투 동안 받는 피해량 -20%,
+
+추가패시브2스킬이름=쐐기 사무소,
+추가패시브2설명=턴 시작 시\, 자신을 포함한 전장에 있는 아군 쐐기 사무소 인격이 2명 이상이면\, 모든 아군 쐐기 사무소 소속 인격에게 해당 인원 수만큼 <span style="color: Yellow">쐐기 사무소</span> 부여,
+
+추가패시브3스킬이름=쐐기 원호,
+추가패시브3설명=자신을 포함한 아군 인격이 스킬 사용시\, <span style="color: Yellow">승기</span> 1 얻음
+<br>자신을 포함한 아군 쐐기 사무소 또는 새벽 사무소 인격이 합 승리시\, <span style="color: Yellow">승기</span> 2 얻음 (인격당 턴당 1회)
+<br><br>자신의 공격 종료시 자신이 보유한 <span style="color: Yellow">승기</span>가 25 이상이면\, '쐐기 대형 전개' 사용,
+
+추가패시브4스킬이름=새벽 쐐기,
+추가패시브4설명=아군 새벽 사무소 대표 그레고르 인격이 '새벽녘' 스킬 사용 시 아래 효과 적용
+<br><span style="color:brown">연</span> : 쐐기 사무소 대표 오티스
+<br>- <span style="color: SkyBlue"> [사용시]</span> 피해량 +30%
+<br>- <span style="color: SkyBlue"> [사용시]</span> 아군 쐐기 사무소 대표 오티스 인격의 <span style="color: Yellow">새벽의 유대</span> 1 증가
+<br><br>턴 시작시 자신이 보유한 <span style="color: Yellow">새벽의 유대</span> 수치에 따라 기본 스킬 하나를 변경
+<br>- <span style="color: Yellow">새벽의 유대</span> 4 이상이면 '…전원 격돌 준비.'로 변경
+<br>- <span style="color: Yellow">새벽의 유대</span> 5 이상이면 '새벽 뒤 꿰뚫어 오는 쐐기'로 변경,
+
+서포트패시브스킬이름=가속랜스,
+서포트패시브오만=4,
+서포트패시브조건=공명,
+서포트패시브설명=모든 아군의 관통 스킬 피해량 +5%,
+)]
+{{{#!wiki style="margin: -5px -0px"
+||<-2><tablewidth=800px><table align=center><tablebordercolor=#000000><tablebgcolor=#ffffff,#2d2f34><bgcolor=#000><color=#FFCC66> {{{#!wiki style="width: 100%; padding: 3px; background-color: #170C0A; border: 1.5px solid #996633; border-radius: 3px; font-size: 0.9em"
+'''전용 키워드'''}}} ||
+||<^|1><height=32> {{{#!wiki style="margin: 0 -10px -5px"
+{{{#!folding [ 펼치기 · 접기 ]
+{{{#!wiki style="margin: -6px -1px -11px; font-size: 0.9em"
+||<tablebgcolor=#ffffff,#2d2f34><tablewidth=100%><width=15%> [[파일:림버스컴퍼니_진동-붕괴.png|width=25px]][br]'''진동 - 붕괴''' || 대상의 진동 위력 4 당 방어 레벨 1 감소
+진동 폭발 스킬로 피격 시, 효과 위력만큼 흐트러짐 피해
+턴 종료 후 횟수 1 감소
+(진동 위력 및 횟수를 증가, 감소시키는 효과를 동일하게 적용받음) ||
+|| [[파일:림버스컴퍼니_진동-작열.png|width=25px]][br]'''진동 - 작열''' || 진동 폭발 시 (진동 위력과 화상 위력의 합 / 2)만큼 분노 피해를 받고 화상 횟수 1 감소[br]진동 폭발 시, 효과 위력만큼 흐트러짐 손상[br]턴 종료 후 횟수 1 감소[br](진동 위력 및 횟수를 증가, 감소시키는 효과를 동일하게 적용받음) ||
+|| [[파일:림버스컴퍼니_쐐기 사무소.png|width=25px]][br]'''쐐기 사무소''' || - 최댓값: 3[br]- 수치 1당, 공격 레벨 1 증가[br]- 수치가 3이면, 전투 시작 시 관통 피해량 증가 1 얻음[br]- 턴 종료 시 소멸 ||
+|| [[파일:림버스컴퍼니_승기.png|width=25px]][br]'''승기''' || - 최댓값: 30[br]- 턴당 최대 20까지 얻을 수 있음 ||
+|| [[파일:림버스컴퍼니_새벽의 유대.png|width=25px]][br]'''새벽의 유대''' || - 최댓값: 5 ||
+|| [[파일:림버스컴퍼니_연.png|width=25px]][br]'''연''' || 해당하는 인격이 전장에 행동 가능한 상태로 생존해 있으면, 추가 효과 발동 (해당하는 인격이 모든 종류의 행동 불가 상태, E.G.O 침식, 흐트러짐 상태인 경우, 발동하지 않음) ||
+|| [[파일:림버스컴퍼니_버림.png|width=25px]][br]'''버림''' || 명령 페이즈 때 선택 가능한 스킬 중 조건에 맞는 스킬을 패널에서 제거함. (수비, E.G.O 스킬 제외. 버린 스킬은 다음 스킬 목록에서 사라지지 않음)[br]버려지는 스킬은 버림 관련 효과 외의 스킬, 코인 효과가 발동하지 않으며, 해당 스킬의 E.G.O 자원을 얻지 않음 ||
+}}}}}}}}} ||}}}

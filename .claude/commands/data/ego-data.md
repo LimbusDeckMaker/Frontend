@@ -28,24 +28,30 @@ allowed-tools: Read, Edit, Write, Grep, Glob, Bash
    - HTML에서만 가져오는 값: `birth`(출시시기), `get`(획득방법, 게임 데이터 없을 때), `character`(수감자), `attack`(공격레벨 — **A / B = 각성 / 침식**, txt `attack(추정)`과 대조).
    - 텍스트·이름이 HTML과 다르면 **게임 데이터 우선**, 차이는 리포트에 기록.
 
-5. **§1 egoData.json 갱신 (append)**
+5. **전용 키워드 등재 — `/data:keyword` 먼저 실행 (§2-0)**
+   - `egoHtmlData` 끝의 `'''전용 키워드'''` 표 확인. 없으면 skip.
+   - 행 형식: `|| [[파일:림버스컴퍼니_<이름>.png|width=25px]][br]'''<이름>''' || <설명> ||` → `name` = `'''<이름>'''`, `content` = 설명 셀.
+   - 추출한 `{ name, content }` 전부를 `.claude/commands/data/keyword.md` 워크플로로 처리(평문 변환 `[br]`→`\n`, `name` 중복 검사, 미등재만 append, 신규분 아이콘 추출).
+   - 6단계 `keyword` 배열 필터가 `keyword.json` 기준이므로 5 → 6 순서 고정.
+
+6. **§1 egoData.json 갱신 (append)**
    - 대상: `src/constants/egoData.json`. **기존 항목 유지**, 배열 끝에 신규 객체 추가. 같은 `name`+`character` 항목이 이미 있으면 교체 여부 `AskUserQuestion`.
    - 최상위: `birth`, `name`(한글만), `character`, `egorank`, `resistance[7]`, `get`, `season`(숫자 문자열), `sync3`, `sync4`, `keyword`.
    - sync 블록: `cost[7]`, `skill1`(각성), `skill2`(침식), `pass1`(단일 객체).
    - **txt Lv3 → sync3, Lv4 → sync4** (텍스트·수치 모두, §0-1). 나무위키 틀은 Lv4 한 벌뿐이므로 sync3에 복제하지 않는다.
    - `prop`/`type`/`power`/`coinpower`/`coin`/`weight`/`mental`은 txt 수치 줄 사용(§1-4 표). 숫자형.
    - 파괴 불가 코인: txt `[코인K] 파괴 불가 코인` 줄 → `hK` 첫 줄.
-   - `keyword` 배열: HTML 색상 span(yellow/Red/brown 등, case insensitive) + 명시적 시스템 키워드 → `keyword.json` 등재된 것만. 미등재는 §2 먼저.
+   - `keyword` 배열: HTML 색상 span(yellow/Red/brown 등, case insensitive) + 명시적 시스템 키워드 → `keyword.json` 등재된 것만. 표 밖 미등재 키워드는 7단계(`/data:keyword`) 먼저 수행 후 이 단계 재개.
    - JSON 파싱 검증: `node -e "JSON.parse(require('fs').readFileSync('src/constants/egoData.json','utf8'))"`.
 
-6. **§2 keyword.json 추가 (필요 시)**
+7. **§2 keyword.json 추가 (전용 키워드 표 밖 미등재분, 필요 시)**
    - `/data:keyword` 워크플로 위임 또는 인라인. `name` 중복 검사 후 미등재만 append. 정의 텍스트 없으면 추측 금지, 요청.
 
-7. **§3 에셋 (선택)**
+8. **§3 에셋 (선택)**
    - 추출 이미지는 CDN 업로드용 webp(`egoCdnImage.ts`). 로컬 `public/assets/drive/sinners/<Sinner>/ego/` 폴더는 요청 시에만.
 
-8. **완료 리포트**
-   - 변경 파일, ID/등급, HTML↔게임 데이터 차이, `attack` 대조 결과, 저장된 이미지 개수.
+9. **완료 리포트**
+   - 변경 파일, ID/등급, HTML↔게임 데이터 차이, `attack` 대조 결과, 저장된 이미지 개수, 5단계에서 등재/스킵된 전용 키워드 + 아이콘 추출 결과.
 
 ## 주의
 

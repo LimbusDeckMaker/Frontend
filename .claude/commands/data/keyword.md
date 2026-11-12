@@ -16,9 +16,11 @@ allowed-tools: Read, Edit, Write, Grep, Glob, Bash
 2. **입력 파싱**
    - 사용자가 준 정의 텍스트 또는 `$ARGUMENTS` 파일에서 `{ name, content }` 쌍을 추출.
    - `name` = 키워드명, `content` = 설명 평문.
+   - 나무위키 `'''전용 키워드'''` 표(인격/E.G.O HTML): 행 `|| [[파일:...]][br]'''<이름>''' || <설명> ||` 마다 `name` = `'''<이름>'''`, `content` = 설명 셀.
 
 3. **평문 변환 (§3)**
-   - `<br>` → `\n`, `<br><br>` → `\n\n`.
+   - `<br>`·`[br]` → `\n`, `<br><br>`·`[br][br]` → `\n\n`.
+   - `[[파일:...]]` 제거, `'''X'''` → `X`.
    - `<span style="...">X</span>` → `X`.
    - `<s>텍스트</s>` → `텍스트`. `<i>` 내용 유지.
    - `\,` → `,`.
@@ -43,6 +45,7 @@ allowed-tools: Read, Edit, Write, Grep, Glob, Bash
    - 동작: `KR_BattleKeywords.json`(한글명→id) → Unity 캐시(`staticdata/static-data/buff|panic-buff`)에서 id→iconId → 캐시 내 `<iconId>.png` 탐색 → `public/assets/keyword/<키워드명>.webp`로 직접 저장(PIL WEBP 인코딩).
    - 이미 `public/assets/keyword/<키워드명>.webp`가 존재하면 스킵 대상이므로 재실행 불필요.
    - 캐시에 해당 iconId png가 없으면("이미지 저장 실패" 목록 출력) 아직 게임 클라이언트가 해당 리소스를 로드한 적 없다는 뜻 — 사용자에게 해당 인격/E.G.O 화면을 인게임에서 열어 캐시를 채운 뒤 재실행하도록 안내.
+   - "매칭 실패(스킵)"는 `KR_BattleKeywords.json`에 이름이 아직 없다는 뜻(출시 당일 등 클라이언트 미패치). keyword.json 추가는 유지하고, 게임 패치 후 같은 명령 재실행하도록 안내.
 
 ## 인격/E.G.O 키워드 배열과의 관계
 

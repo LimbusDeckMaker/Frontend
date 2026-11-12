@@ -1,0 +1,111 @@
+====# 눈물로 벼려낸 검 #====
+||<-5><tablealign=center><tablewidth=700><tablebordercolor=#3a3><tablebgcolor=#fff,#1f2023><bgcolor=#000> [[Limbus Company|[[파일:logo_Limbus.png|width=130]]]][br]'''[[Limbus Company|{{{#3a3 Limbus Company}}}]]{{{#3a3 의}}} [[Limbus Company/이벤트/발푸르기스의 밤|{{{#3a3 발푸르기스의 밤}}}]] {{{#3a3 한정 E.G.O}}}''' ||
+||<bgcolor=#000><width=20%> [[Limbus Company/이벤트/발푸르기스의 밤#s-3.9|'''{{{#3a3 제9회[br]새벽녘의 해결사}}}''']] ||<|4><bgcolor=#222><width=4%><nopad> [[파일:림버스_화살표.png|width=95%]]||<bgcolor=#000><width=20%> '''[[Limbus Company/이벤트/발푸르기스의 밤#s-3.10|{{{#3a3 제10회[br]새벽 뒤 꿰뚫어 오는 쐐기}}}]]''' ||<|4><bgcolor=#222><width=4%><nopad> [[파일:림버스_화살표.png|width=95%]] ||<bgcolor=#000><width=20%> '''[[Limbus Company/이벤트/발푸르기스의 밤#s-3|{{{#3a3 제11회[br]???}}}]]''' ||
+||<bgcolor=#000><nopad> [[이상(Project Moon 세계관)/인게임 정보#엄숙한 애도|[[파일:이상_엄숙한애도_500x500.webp|width=100%]]]] ||<bgcolor=#000><nopad> [[#눈물로 벼려낸 검|[[파일:홍루_눈물로 벼려낸 검_각성.png|width=100%]]]] ||<bgcolor=#000><nopad> [[|[[파일:림버스_E.G.O_빈 이미지.png|width=100%]]]] ||
+||<bgcolor=#3A2716> '''{{{-2 [[이상(Project Moon 세계관)/인게임 정보#엄숙한 애도|{{{#FFCC66 [엄숙한 애도] 이상}}}]]}}}''' ||<bgcolor=#3A2716> '''{{{-2 [[#눈물로 벼려낸 검|{{{#FFCC66 [눈물로 벼려낸 검] 홍루}}}]]}}}''' ||<bgcolor=#3A2716> '''{{{-2 [[|{{{#FFCC66 [???] ???}}}]]}}}''' ||
+
+[include(틀:Limbus Company/E.G.O,
+EGO=눈물로 벼려낸 검,
+수감자=홍루,
+티켓인사말="지키지 못한 [맹세](으)로 벼려낸 이 검은…",
+죄악=오만,
+
+획득대사=,
+환상체=절망의 기사,
+침식대사=,
+등급=HE,
+
+시즌=발푸르기스의 밤 X,
+출시시기=2026.11.12,
+획득방법=발푸르기스의 밤 기간 내 추출 / 발푸르기스의 밤 기간 내 자아 파편 400 교환 (11회차 이후),
+
+각성스킬정신소모력=25,
+침식스킬정신소모력=25,
+
+분노내성=취약,
+색욕내성=보통,
+나태내성=보통,
+탐식내성=취약,
+우울내성=견딤,
+오만내성=내성,
+질투내성=보통,
+
+각성스킬공격유형=관통,
+각성스킬공격레벨=68(+3),
+각성스킬스킬위력=10,
+각성스킬코인위력=+7,
+각성스킬공격가중치=1,
+각성스킬코인=2,
+각성스킬파괴불가코인=12,
+각성스킬코인효과=<span style="color: LightGreen">[대상 변경 불가]</span>
+<br><span style="color:brown">[양극성]</span>
+<br>자신의 <span style="color: Yellow">눈물로 벼려낸 검</span> 1당 피해량 +50%
+<br>이 스킬 공격 가중치보다 낮은 공격 대상 1당 피해량 +50% (집중전투면\, 부위로 판정)
+<br><span style="color: LightGreen">[공격 시작전]</span> 자신의 <span style="color:brown">닳아버린 긍지</span> 20당 피해량 +1%
+<br><span style="color: LightGreen">[공격 시작전]</span> 대상이 적이면\, 공격 가중치 +2
+<br><span style="color: LightGreen">[공격 시작전]</span> 자신의 <span style="color: Yellow">호흡</span> 횟수 3 증가
+<br><span style="color: LightGreen">[공격 시작전]</span> 자신의 <span style="color: Yellow">충전</span> 횟수 6 증가
+<br><span style="color: LightGreen">[공격 시작전]</span> 자신의 <span style="color:brown">닳아버린 긍지</span>가 999면\, 전부 소모하여 다음 턴에 <span style="color: Yellow">크리티컬 피해량 증가</span> 1 얻음
+<br><span style="color: LightGreen">[공격 종료시]</span> <span style="color: Yellow">눈물로 벼려낸 검</span> 1 얻음
+<br><span style="color: LightGreen">[공격 종료시]</span> <span style="color:brown">닳아버린 긍지</span> 100 얻음
+<br><span style="color: LightGreen">[공격 종료시]</span> 대상이 아군이면\,
+<br>- <span style="color:brown">호흡 인격</span> 또는 <span style="color:brown">충전 인격</span>이면\, <span style="color: Yellow">피해량 증가</span> 2 부여
+<br>- <span style="color: Yellow">호흡</span> 위력 5 부여
+<br>- 대상의 <span style="color: Yellow">호흡</span> 횟수 3 증가
+<br>- 대상의 <span style="color: Yellow">충전</span> 횟수 6 증가
+<br>- 자신의 최대 체력의 20%만큼 보호막을 부여
+<br>- <span style="color: Yellow">기사의 수호</span> 부여
+<br>- 자신과 대상의 정신력 15 회복
+<br>- 대상이 보유한 해제 가능한 부정적인 효과 무작위 제거,
+각성스킬코인1효과=<span style="color:brown">파괴 불가 코인</span>,
+각성스킬코인2효과=<span style="color:brown">파괴 불가 코인</span>
+<br>크리티컬 피해량 +30%,
+
+침식스킬공격유형=관통,
+침식스킬공격레벨=70(+5),
+침식스킬스킬위력=17,
+침식스킬코인위력=-3,
+침식스킬코인=3,
+침식스킬파괴불가코인=123,
+침식스킬공격가중치=3,
+침식스킬코인효과=<span style="color: Red">[피아식별불가]</span> 무작위 대상 공격
+<br>자신의 <span style="color:brown">닳아버린 긍지</span>가 999면\, 최종 위력 +3
+<br>자신의 <span style="color: Yellow">눈물로 벼려낸 검</span> 1당 최종 위력 +3
+<br>이 스킬 공격 가중치보다 낮은 공격 대상 1당 피해량 +50% (집중전투면\, 부위로 판정)
+<br>사망 상태인 아군 1당 피해량 +10%
+<br><span style="color: LightGreen">[공격 시작전]</span> 자신의 <span style="color:brown">닳아버린 긍지</span> 10당 피해량 +1%
+<br><span style="color: LightGreen">[공격 시작전]</span> 자신의 <span style="color: Yellow">호흡</span> 횟수 3 증가
+<br><span style="color: LightGreen">[공격 시작전]</span> 자신의 <span style="color: Yellow">충전</span> 횟수 6 증가
+<br><span style="color: LightGreen">[공격 시작전]</span> 파괴된 코인 수당 기본 위력 -3 (최대 9)
+<br><span style="color: LightGreen">[공격 종료시]</span> 자신의 (<span style="color: Yellow">눈물로 벼려낸 검</span> × 5)만큼 정신력을 회복하고\, 효과 소멸
+<br><span style="color: LightGreen">[공격 종료시]</span> 자신의 <span style="color:brown">닳아버린 긍지</span> 소멸,
+침식스킬코인1효과=<span style="color:brown">파괴 불가 코인</span>
+<br><span style="color: LightGreen">[적중시]</span> 다음 턴에 <span style="color: Yellow">관통 위력 증가</span> 1 얻음 (턴당 1회),
+침식스킬코인2효과=<span style="color:brown">파괴 불가 코인</span>
+<br><span style="color: LightGreen">[적중시]</span> 다음 턴에 <span style="color: Yellow">관통 피해량 증가</span> 1 얻음 (턴당 1회),
+침식스킬코인3효과=<span style="color:brown">파괴 불가 코인</span>
+<br>크리티컬 피해량 +30%
+<br><span style="color: LightGreen">[적중시]</span> 다음 턴에 <span style="color: Red">관통 취약</span> 1 부여
+<br><span style="color: LightGreen">[적중시]</span> 다음 턴에 <span style="color: Yellow">오만 피해량 증가</span> 1 얻음,
+
+패시브이름=절망 속에서,
+패시브설명=자신의 1.5를 초과하는 물리 내성이 1.5로 조정됨 (흐트러짐 상태 제외)
+<br>자신이 흐트러짐 상태면\, 받는 피해량 -30% (강제 흐트러짐 포함)
+<br><br>자신의 <span style="color:brown">닳아버린 긍지</span>가 999면\, 눈물로 벼려낸 검 E.G.O 스킬(각성\, 침식) 사용 시 E.G.O 자원을 소모하지 않음
+<br><br>자신을 포함한 아군이 받은 피해만큼 <span style="color:brown">닳아버린 긍지</span> 얻음 (보호막 피해 포함)
+<br>아군 사망시 <span style="color: Yellow">눈물로 벼려낸 검</span> 1 얻음 (턴당 1회)
+<br><span style="color: Yellow">기사의 수호</span>를 보유한 아군 사망 시 <span style="color: Yellow">눈물로 벼려낸 검</span> 1 얻음 (턴당 1회)
+<br><br>사망 상태인 아군 2명당 자신의 공격 레벨 +1\, 방어 레벨 -1 (최대 5),
+)]
+{{{#!wiki style="margin: -5px -0px"
+||<-2><tablewidth=800px><table align=center><tablebordercolor=#000000><tablebgcolor=#ffffff,#2d2f34><bgcolor=#000><color=#FFCC66> {{{#!wiki style="width: 100%; padding: 3px; background-color: #170C0A; border: 1.5px solid #996633; border-radius: 3px; font-size: 0.9em"
+'''전용 키워드'''}}} ||
+||<^|1><height=32> {{{#!wiki style="margin: 0 -10px -5px"
+{{{#!folding [ 펼치기 · 접기 ]
+{{{#!wiki style="margin: -6px -1px -11px; font-size: 0.9em"
+||<tablewidth=100%><tablebgcolor=#ffffff,#2d2f34><width=15%> [[파일:림버스컴퍼니_기사의 수호.png|width=25px]][br]'''기사의 수호''' || 기본값: 3[br]자신의 1.5를 초과하는 물리 내성이 1.5로 조정됨 (흐트러짐 상태 제외)[br]자신이 흐트러짐 상태면, 받는 피해량 -30% (강제 흐트러짐 포함)[br][br]턴 종료 시 1 감소[br]부여한 캐릭터가 퇴각 또는 사망하거나, 다른 대상에게 이 효과를 부여하면 소멸. 다른 캐릭터의 동일한 효과가 부여될 경우 교체됨[br][br]적에게 사망 시, 공격자에게 다음 턴에 취약 2를 부여하고, 이 효과 부여자가 다음 턴에 공격 위력 증가 2, 피해량 증가 3 얻음 (턴당 1회) ||
+|| [[파일:림버스컴퍼니_눈물로 벼려낸 검.png|width=25px]][br]'''눈물로 벼려낸 검''' || - 최댓값: 3[br]- 충전을 얻거나 소모하는 스킬 피해량 +(충전 위력 × 2)% (최대 10%)[br]- 관통 또는 오만 스킬 피해량 +(수치 × 5)%[br]- 자신의 관통 또는 오만 스킬 적중 시, (이 효과 수치 × 2) + (해당 코인 최종 피해량의 5%)만큼 오만 피해[br]- 공격 종료 시, 메인 타겟이 적이면 수치만큼 침잠 위력 부여 ||
+|| [[파일:림버스컴퍼니_닳아버린 긍지.png|width=25px]][br]'''닳아버린 긍지''' || - 최댓값: 999[br]- 턴당 최대 500까지 얻을 수 있음 ||
+|| [[파일:림버스컴퍼니_잊혀진 기사의 검.png|width=25px]][br]'''잊혀진 기사의 검''' || - 최댓값: 3[br]- 관통 또는 오만 스킬에 피격 시 수치 1 증가 (스킬당 1회)[br]· 수치가 최대치면, 오만 피해를 50 받고 이 효과 소멸. 이번 턴과 다음 턴에 관통 취약 1 얻음[br]- 이 효과는 동시에 하나의 캐릭터만 보유할 수 있음 (다른 대상에게 부여 시 기존의 효과 소멸) ||
+|| [[파일:양극성.png|width=25px]][br]'''양극성''' || 아군 인격을 스킬 대상으로 지정할 수 있음[br]스킬 자동 지정 시 또는 일반 전투인 경우, 편성 순서가 가장 빠른 아군을 우선 지정[br]- 대상이 아군이면, 공격이 적중하지 않고 수비 스킬을 발동시키지 않음 (합 가능 수비 포함)[br]아군을 지정했으면, 전투 시작시 스킬 발동 ||
+}}}}}}}}} ||}}}

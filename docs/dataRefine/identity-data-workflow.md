@@ -3,15 +3,15 @@
 이 문서는 **`extract_id.py` 결과 txt(레벨별 텍스트) + 나무위키 틀 형식 인격 HTML(구조화 수치)** 을 받아 프론트엔드 레포의 상수 파일에 반영하는 과정을 정의한다.
 CLI 에이전트(예: Claude Code)에 그대로 전달해 사용한다.
 
-> `keyword.json`(키워드 사전) 관리는 별도 문서 [`keyword.workflow.md`](./keyword.workflow.md)를 따른다. 에셋 다운로드/변환/저장은 이 워크플로에서 다루지 않는다.
+> `keyword.json`(키워드 사전) 관리는 별도 문서 [`keyword.workflow.md`](./keyword.workflow.md)를 따른다. CDN(R2) 업로드는 이 워크플로에서 다루지 않는다(로컬 이미지 추출·복사는 §4).
 
-대상 파일: `C:\Users\Jiho Park\Github\Frontend\docs\dataRefine\identityHtmldata`
+입력 파일: `docs/dataRefine/<ID> 데이터` — 인격 ID로 지정(예: `10316` → `docs/dataRefine/10316 데이터`). txt에 없는 값만 `docs/dataRefine/identityHtmldata`(나무위키 HTML)에서 보충.
 
 ---
 
 ## 0. 입력과 트리거
 
-기본 텍스트 소스는 `extract_id.py` 결과물(`output_<ID>\<ID>_전체데이터.txt`, [`사용법.md`](./사용법.md) 참고)이다. `extract_id.py`는 `personality-<CID>`(스탯) 외에 `personality-skill-<CID>`(스킬 구조화 메타)·`personality-passive-<CID>`(패시브 언락 순서) 캐시도 함께 읽어 아래 값을 **자동 산출**한다.
+기본 텍스트 소스는 `docs/dataRefine/<ID> 데이터`(`extract_id.py` 결과물 `output_<ID>\<ID>_전체데이터.txt`와 같은 형식, [`사용법.md`](./사용법.md) 참고)이다. 파일 헤더 `(ID <ID>)`가 입력 ID와 다르면 중단하고 확인을 요청한다. `extract_id.py`는 `personality-<CID>`(스탯) 외에 `personality-skill-<CID>`(스킬 구조화 메타)·`personality-passive-<CID>`(패시브 언락 순서) 캐시도 함께 읽어 아래 값을 **자동 산출**한다.
 
 | 자동 산출됨 (txt에 표기)                                              | 여전히 나무위키 HTML/수동 필요                                                  |
 | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
@@ -25,9 +25,9 @@ CLI 에이전트(예: Claude Code)에 그대로 전달해 사용한다.
 
 | 트리거(사용자가 주는 것)                                                            | 동작                                                                          |
 | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
-| `<ID>_전체데이터.txt`(텍스트/이름/스탯/저항/획득방법/특성 키워드/스킬 역할·유형·코인 수) + 나무위키 HTML(속성/위력/코인위력/레벨/weight/패시브 자원 등 위 표의 "수동 필요" 값) + Enhancement 매핑 | §1 `identityData.json` 추가 → §2 `identityKeyword.ts` → §3 `affiliation.json` |
+| 인격 ID → `docs/dataRefine/<ID> 데이터`(텍스트/이름/스탯/저항/획득방법/특성 키워드/스킬 역할·유형·코인 수) + 나무위키 HTML(속성/위력/코인위력/레벨/weight/패시브 자원 등 위 표의 "수동 필요" 값) + Enhancement 매핑 | 전용 키워드 `keyword.json` 등재(§0-2) → §1 `identityData.json` 추가 → §2 `identityKeyword.ts` → §3 `affiliation.json` → §4 이미지 → (완료 후) §2-1 `nicknames.json` |
 
-txt에 없는 "수동 필요" 값이 빠져 있으면 추측하지 말고 `AskUserQuestion`으로 나무위키 HTML 또는 개별 수치를 요청한다.
+txt에 없는 "수동 필요" 값은 `docs/dataRefine/identityHtmldata`에서 가져온다. 단 HTML의 `인격=`/`수감자=`가 txt와 같을 때만 사용하고, 다르거나 값이 없으면 추측하지 말고 `AskUserQuestion`으로 나무위키 HTML 또는 개별 수치를 요청한다.
 
 갱신 대상 파일·경로
 
@@ -44,11 +44,16 @@ txt에 없는 "수동 필요" 값이 빠져 있으면 추측하지 말고 `AskUs
 - 해당 스킬에 `▶ Lv3` 줄 자체가 없고 `▶ Lv4`만 있으면(그 스킬이 Lv4에서 처음 등장) sync3 텍스트 = sync4 텍스트로 동일 복제한다.
 - 패시브/서포트 패시브는 레벨 구분이 없어 txt에 한 벌만 나온다 → sync3/sync4 동일 텍스트 사용.
 
+### 0-2. 전용 키워드 선등재
+
+- 입력 HTML에 `'''전용 키워드'''` 표가 있으면 **§1보다 먼저** [`keyword.workflow.md`](./keyword.workflow.md)(`/data:keyword`)로 `keyword.json`에 등재한다. 행 `|| [[파일:림버스컴퍼니_<이름>.png|width=25px]][br]'''<이름>''' || <설명> ||` → `name`/`content`.
+- `name` 중복은 skip, 미등재만 append. 등재가 끝나야 §1-6 `keyword` 배열 필터에 신규 키워드가 포함된다.
+
 ---
 
 ## 1. `identityData.json` 추가
 
-최상위는 인격 객체의 **배열**. 새 인격은 배열 끝에 객체 하나로 추가한다.
+최상위는 인격 객체의 **배열**. 새 인격은 **기존 항목을 유지한 채** 배열 끝에 객체 하나로 추가한다. 같은 `name`+`character` 항목이 이미 있으면 교체 여부를 `AskUserQuestion`으로 확인한다.
 
 ### 1-1. HTML → 평문 변환 규칙
 
@@ -215,6 +220,8 @@ txt는 `[스킬 01]`~`[스킬 NN]` 순서로 나열되고, 각 `[스킬 NN]` 아
 
 대상: `src/constants/nicknames.json`. `{ "id", "nicknames" }` 객체 배열. `id`는 §2에서 부여한 **번호를 문자열로** 사용한다(예: `193` → `"193"`).
 
+**실행 시점: §1~§4 전체 완료 후 마지막에 수행한다**(번호는 §2에서 확정된 값을 그대로 사용).
+
 - 신규 인격 1명당 객체 하나를 배열 **끝에 append**: `{ "id": "<번호>", "nicknames": [] }`.
 - `nicknames`는 빈 배열로 추가한다(닉네임은 추후 수동 채움).
 - 이미 해당 `id`가 있으면 추가하지 않는다(재실행 방지).
@@ -237,6 +244,13 @@ txt는 `[스킬 01]`~`[스킬 NN]` 순서로 나열되고, 각 `[스킬 NN]` 아
 
 대상: `public/assets/drive/sinners/<캐릭터 EN>/<인격 EN>/`. `src/utils/getSkillImagePath.ts`가 런타임에 이 경로 규칙으로 이미지를 찾으므로 폴더명·파일명 규칙을 그대로 따라야 한다.
 
+### 4-0. 이미지 추출 (`extract_id.py`)
+
+- `cd docs/dataRefine && python extract_id.py <ID>` (캐시 스캔 약 2~3분) → `C:\Users\Jiho Park\OneDrive - pusan.ac.kr\바탕 화면\업데이트\output_<ID>\`에 저장.
+- 숫자 파일명(`^\d+(_\d+)?$`) = 스킬/패시브 아이콘 → **png 그대로**(`getSkillImagePath.ts`가 `.png` 고정 조회).
+- 그 외 초상화류(`_normal`/`_gacksung` 등) → **webp**(`identityCdnImage.ts`가 CDN에서 `.webp` 고정 조회). CDN 업로드용이며 §4-2 로컬 복사 대상 아님.
+- 저장 이미지가 0장이면 게임 캐시에 리소스가 없다는 뜻 → 인게임에서 해당 인격 화면을 열어 캐시를 채운 뒤 재실행.
+
 ### 4-1. 폴더명
 
 - **캐릭터 EN 폴더**: `character`(KR)로 `src/constants/sinners.json`의 `engName`을 조회해서 쓴다. **txt/HTML의 EN 표기(예: `Ryōshū`)를 그대로 쓰지 않는다** — 발음기호가 붙어 기존 폴더(`Ryoshu`)와 어긋난다. `sinners.json`에 없으면 새로 추측하지 말고 `AskUserQuestion`.
@@ -247,7 +261,7 @@ txt는 `[스킬 01]`~`[스킬 NN]` 순서로 나열되고, 각 `[스킬 NN]` 아
 
 `output_<ID>` 폴더의 이미지 중 **파일명(확장자 제외)이 순수 숫자, 또는 `숫자_숫자` 형태인 것만** 위 폴더로 복사한다(정규식 `^\d+(_\d+)?$`).
 
-- 포함 예: `1081601.webp`, `1081605_4.webp`, `10816.webp`(있으면)
+- 포함 예: `1081601.png`, `1081605_4.png`, `10816.png`(있으면)
 - 제외 예: `10816_gacksung*.webp`, `10816_normal*.webp`, `ChoiceEvent_10816.webp` 등 설명형 접미사가 붙은 파일
 
 ---
