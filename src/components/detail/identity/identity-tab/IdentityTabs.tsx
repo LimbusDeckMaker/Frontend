@@ -3,7 +3,7 @@
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/ui/Tabs";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { notFound, useParams } from "next/navigation";
+import { notFound, useParams, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useSyncStore } from "@/zustand/useSyncStore";
 import SyncButton from "./SyncButton";
@@ -28,7 +28,9 @@ const IDENTITY_SKILL_CARD_COUNT = 4; // 스킬 1~3 + 수비
 const IdentityTabs = () => {
   const setSynchronization = useSyncStore((state) => state.setSynchronization);
   const [sortOrder, setSortOrder] = useState<SortOrder>("최신순");
-  const [activeTab, setActiveTab] = useState("스킬");
+  // 메인 "New Review"에서 `?tab=review`로 진입 시 유저 평가 탭부터 노출
+  const isReviewEntry = useSearchParams().get("tab") === "review";
+  const [activeTab, setActiveTab] = useState(isReviewEntry ? "유저 평가" : "스킬");
 
   useEffect(() => {
     return () => {

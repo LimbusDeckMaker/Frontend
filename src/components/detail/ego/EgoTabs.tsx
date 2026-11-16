@@ -3,7 +3,7 @@
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/ui/Tabs";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { notFound, useParams } from "next/navigation";
+import { notFound, useParams, useSearchParams } from "next/navigation";
 import { useEffect, useState, type CSSProperties } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getEgoDetail } from "@/api/detailApi";
@@ -31,7 +31,9 @@ const menu = ["스킬", "패시브", "키워드", "유저 평가"] as const;
 const EgoTabs = () => {
   const setSynchronization = useSyncStore((state) => state.setSynchronization);
   const [sortOrder, setSortOrder] = useState<SortOrder>("최신순");
-  const [activeTab, setActiveTab] = useState<string>(menu[0]);
+  // 메인 "New Review"에서 `?tab=review`로 진입 시 유저 평가 탭부터 노출
+  const isReviewEntry = useSearchParams().get("tab") === "review";
+  const [activeTab, setActiveTab] = useState<string>(isReviewEntry ? menu[3] : menu[0]);
 
   useEffect(() => {
     return () => {

@@ -80,7 +80,7 @@ const RecentReviewList = () => {
                 className={index >= MOBILE_REVIEW_COUNT ? "hidden md:block" : undefined}
               >
                 <Link
-                  href={`/${review.targetType}/${review.targetId}`}
+                  href={`/${review.targetType}/${review.targetId}?tab=review`}
                   className={ROW_CLASS}
                   onMouseEnter={() => setActiveId(review.id)}
                   onMouseLeave={() => setActiveId(null)}
