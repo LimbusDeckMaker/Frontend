@@ -24,19 +24,19 @@ const VIDEO_AFTER_SLIDE_DELAY_MS = 500;
  * 영상 구간은 여기 두지 않음 — /main/youtube의 videoTime으로 배너 순서대로 자동 배정.
  */
 const MAIN_BANNERS: BannerData[] = [
+   {
+    imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Don_Quixote/Identities/Wedge_Office_Fixer/10316_gacksung.webp`,
+    title: "쐐기 사무소 해결사 돈키호테",
+    linkPath: "/identity/209",
+    linkText: "도감 바로가기",
+    emblemUrl: "/assets/profile/logo/3.webp",
+  },
   {
     imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Sinclair/Identities/Wedge_Office_Fixer/11017_gacksung.webp`,
     title: "쐐기 사무소 해결사 싱클레어",
     linkPath: "/identity/208",
     linkText: "도감 바로가기",
     emblemUrl: "/assets/profile/logo/10.webp",
-  },
-  {
-    imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Don_Quixote/Identities/Wedge_Office_Fixer/10316_gacksung.webp`,
-    title: "쐐기 사무소 해결사 돈키호테",
-    linkPath: "/identity/209",
-    linkText: "도감 바로가기",
-    emblemUrl: "/assets/profile/logo/3.webp",
   },
   {
     imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Outis/Identities/Wedge_Office_Rep/11116_gacksung.webp`,
