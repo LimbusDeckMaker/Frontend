@@ -35,7 +35,8 @@ export interface SkillLevelInfo {
 export interface SkillInfo {
   skillName: string;
   skillType: string;
-  resource: string | Record<string, number>;
+  resource: string | string[];
+  resQuantity?: number[];
   effect: string;
   activeCond?: string;
   atkWeight?: number;

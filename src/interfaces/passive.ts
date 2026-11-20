@@ -30,7 +30,8 @@ export interface IdentitySkillInfo {
   rownum: number;
   skillName: string;
   isMain: boolean;
-  resource: Record<string, number>;
+  resource: string[];
+  resQuantity: number[];
   activeCond: string;
   effect: string;
   skillType: string;
