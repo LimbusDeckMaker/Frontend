@@ -1,7 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import FilterHeader from "@/components/dictionary/FilterHeader";
-import IdentityFilter from "@/components/dictionary/identity/IdentityFilter";
+import IdentityFilterPanel from "@/components/dictionary/identity/IdentityFilterPanel";
 import FilterModal from "@/components/dictionary/FilterModal";
 import IdentityThumnailList from "@/components/dictionary/identity/IdentityThumnailList";
 
@@ -19,14 +18,19 @@ export const metadata: Metadata = {
 
 export default function IdentityPage() {
   return (
-    <div className="flex font-sans text-primary-100 font-bold mt-4">
-      <div className="w-[300px] min-w-[300px] hidden lg:block mt-2">
-        <FilterHeader />
-        <IdentityFilter />
-      </div>
-      <FilterModal />
-      <div className="flex-auto md:pl-10">
-        <IdentityThumnailList />
+    <div className="font-sans text-primary-100 font-bold mt-4">
+      {/* 시안 타이틀 — Pretendard Regular, 넓은 자간 (PC 전용). 시안 원본은 오타(INDENTTY)라 IDENTITY로 작성 */}
+      <h1 className="hidden lg:block mb-12 font-pretendard-regular text-[100px] leading-none tracking-[0.15em] text-primary-200">
+        IDENTITY
+      </h1>
+      <div className="flex">
+        <div className="w-[200px] min-w-[200px] hidden lg:block">
+          <IdentityFilterPanel />
+        </div>
+        <FilterModal />
+        <div className="flex-auto lg:pl-12">
+          <IdentityThumnailList />
+        </div>
       </div>
     </div>
   );

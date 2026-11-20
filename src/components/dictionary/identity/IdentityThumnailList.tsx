@@ -1,8 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
-import { Button, Tooltip } from "@material-tailwind/react";
-import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
+import { Button } from "@material-tailwind/react";
 import { LuSearch } from "react-icons/lu";
 import { getIdentityPaginated } from "@/api/dictionaryPaginatedApi";
 import { useIdentityFilterStore } from "@/zustand/useIdentityFilterStore";
@@ -15,7 +14,6 @@ import nicknamesData from "@/constants/nicknames.json";
 import Filter from "./IdentityFilter";
 import { IdentityData } from "@/interfaces/identity";
 import { ApiError } from "@/api/fetchClient";
-import { Input } from "@/ui/input/Input";
 
 interface FilterModalProps {
   openFilter: boolean;
@@ -61,7 +59,7 @@ const FilterModal: React.FC<FilterModalProps> = ({
 };
 
 const PAGE_SIZE = 15;
-const SKELETON_COUNT = 6;
+const SKELETON_COUNT = 10;
 
 const NICKNAMES_BY_ID: Record<string, string[]> = (
   nicknamesData as { id: string; nicknames: string[] }[]
@@ -76,7 +74,6 @@ const TopTitleAndThumnailList = () => {
   /** 마지막으로 응답(성공·실패)이 끝난 (옵션, 페이지) 키 — 현재 키와 다르면 첫 fetch 시작 전·옵션 변경 직후 */
   const [settledKey, setSettledKey] = useState<string | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
-  const [isSync, setIsSync] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [openFilter, setOpenFilter] = useState(false);
   const options = useIdentityFilterStore((state) => state.options);
@@ -124,7 +121,9 @@ const TopTitleAndThumnailList = () => {
     setError(null);
   }
 
-  // Observer 등록 — handleObserver가 안정적이므로 한 번만 등록
+  // Observer 등록 — 응답이 끝날 때마다(settledKey) 재등록한다.
+  // observe()는 등록 직후 현재 교차 상태를 한 번 통지하므로, 로드 후에도 관찰 지점이
+  // 화면 안에 남아있는 경우(첫 페이지가 뷰포트를 못 채우는 넓은 화면)에도 다음 페이지를 이어서 불러온다.
   useEffect(() => {
     const observer = new IntersectionObserver(handleObserver, {
       root: null,
@@ -136,9 +135,9 @@ const TopTitleAndThumnailList = () => {
     if (currentElem) observer.observe(currentElem);
 
     return () => {
-      if (currentElem) observer.unobserve(currentElem);
+      observer.disconnect();
     };
-  }, [handleObserver]);
+  }, [handleObserver, settledKey]);
 
   const lastFetchKeyRef = useRef<string>("");
 
@@ -207,60 +206,33 @@ const TopTitleAndThumnailList = () => {
 
   return (
     <>
-      <div className="flex justify-between items-center">
-        <span className="text-3xl lg:text-4xl whitespace-nowrap hidden lg:block pr-2">
-          인격
-        </span>
+      <div className="flex items-center gap-3 lg:block">
+        <Button
+          className="h-8 lg:hidden shrink-0 bg-primary-400 py-0.5 px-4 text-lg text-primary-100 hover:bg-primary-300 rounded"
+          onClick={() => setOpenFilter(true)}
+          placeholder={undefined}
+        >
+          <span className="whitespace-nowrap">필터</span>
+        </Button>
 
-        <div className="my-2 grid grid-cols-1 sm:flex sm:justify-between w-full lg:w-fit gap-2 h-fit md:h-10">
-          <Button
-            className="h-8 lg:hidden bg-primary-400 lg:h-8 py-0.5 px-4 text-lg lg:text-sm text-primary-100 hover:bg-primary-300 rounded"
-            onClick={() => setOpenFilter(true)}
-            placeholder={undefined}
-          >
-            <span className="whitespace-nowrap">필터</span>
-          </Button>
-          <span className="items-center flex gap-2"></span>
-
-          <div className="flex gap-2">
-            <Tooltip
-              className="bg-primary-500 text-primary-100 text-xs"
-              content={
-                <span>체크 시 3 동기화 후 이미지를 확인할 수 있습니다.</span>
-              }
-            >
-              <Button
-                className="min-w-[80px] flex gap-2 items-center bg-primary-400 px-2 md:px-4 py-0 md:py-1 font-sansLight text-sm md:text-base text-white hover:bg-primary-300 rounded"
-                placeholder={undefined}
-                onClick={() => setIsSync((prev) => !prev)}
-              >
-                <span className="pt-1 whitespace-nowrap">동기화</span>
-                {isSync ? (
-                  <FaCheckCircle className="text-primary-200" />
-                ) : (
-                  <FaRegCircle className="text-primary-200" />
-                )}
-              </Button>
-            </Tooltip>
-            <div className="w-full md:w-auto">
-              <Input
-                type="search"
-                placeholder="이름으로 검색"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                radius="round"
-                leftIcon={<LuSearch />}
-                bgColor="light"
-                className="!h-8 md:!h-10 w-full min-w-[100px] md:min-w-[200px] text-base"
-              />
-            </div>
-          </div>
+        {/* TODO(시안 제외): 시안에 없어 동기화(before/after 이미지 전환) 토글 제거 — 카드는 beforeImage 우선 표시. 기능 유지 여부 확인 필요 */}
+      {/* 시안: 폭 전체 밑줄형 검색 바 */}
+        <div className="relative flex-1 border-b border-primary-200 font-pretendard-regular">
+          <input
+            type="search"
+            placeholder="검색어를 입력하세요!"
+            aria-label="인격 이름 검색"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="w-full bg-transparent pb-2 pr-10 text-lg text-primary-100 outline-none placeholder:text-primary-200 lg:text-[22px]"
+          />
+          <LuSearch className="pointer-events-none absolute bottom-2 right-0 size-6 text-primary-200 lg:size-8" />
         </div>
       </div>
       <FilterModal openFilter={openFilter} setOpenFilter={setOpenFilter} />
-      
+
       {/* 리스트 렌더링 */}
-      <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 my-8">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-4 gap-y-6 lg:gap-x-6 lg:gap-y-10 my-8">
         {insertListInfeedAds(
           filteredData.map((item: IdentityData, index: number) => (
             <IdentityThumbnailCard
@@ -271,7 +243,6 @@ const TopTitleAndThumnailList = () => {
               character={item.character}
               imageBefore={item.beforeImage}
               imageAfter={item.afterImage}
-              isSync={isSync}
             />
           )),
           "col-span-2"
