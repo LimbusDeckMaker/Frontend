@@ -1,9 +1,5 @@
 export const SEASON_MIN = 1;
 export const SEASON_MAX = 8;
-export const SPEED_MIN = 1;
-export const SPEED_MAX = 9;
-export const WEIGHT_MIN = 1;
-export const WEIGHT_MAX = 9;
 
 interface RangeBounds {
   lo: number;

@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { normalizeRange } from "@/lib/identityFilterRange";
+import { normalizeRange } from "@/lib/dictionaryFilterRange";
 
-interface IdentityFilterRangeProps {
+interface FilterRangeProps {
   title: string;
   lo: number;
   hi: number;
@@ -17,14 +17,14 @@ const INPUT_CLASS =
   "h-[30px] w-[55px] rounded-[1px] border border-primary-200/50 bg-[#070402] text-center text-primary-100 outline-none focus:border-primary-100";
 
 /** 시안의 `min ~ max` 숫자 입력 — blur(또는 Enter) 시점에 값을 확정해 API를 호출한다 */
-const IdentityFilterRange = ({
+const FilterRange = ({
   title,
   lo,
   hi,
   min,
   max,
   onCommit,
-}: IdentityFilterRangeProps) => {
+}: FilterRangeProps) => {
   const [draft, setDraft] = useState<[string, string]>([
     String(min),
     String(max),
@@ -73,4 +73,4 @@ const IdentityFilterRange = ({
   );
 };
 
-export default IdentityFilterRange;
+export default FilterRange;

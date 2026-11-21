@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
-interface IdentityFilterAccordionProps {
+interface FilterAccordionProps {
   title: string;
   options: string[];
   selected: string[];
@@ -11,12 +11,12 @@ interface IdentityFilterAccordionProps {
 }
 
 /** 시안의 `+` 아코디언 — 펼치면 옵션 토글 버튼 목록 */
-const IdentityFilterAccordion = ({
+const FilterAccordion = ({
   title,
   options,
   selected,
   onToggle,
-}: IdentityFilterAccordionProps) => {
+}: FilterAccordionProps) => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -54,4 +54,4 @@ const IdentityFilterAccordion = ({
   );
 };
 
-export default IdentityFilterAccordion;
+export default FilterAccordion;

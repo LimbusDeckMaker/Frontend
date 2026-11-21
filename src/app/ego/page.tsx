@@ -1,8 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
-import FilterHeader from "@/components/dictionary/FilterHeader";
-import EgoFilter from "@/components/dictionary/ego/EgoFilter";
-import FilterModal from "@/components/dictionary/FilterModal";
+import EgoFilterPanel from "@/components/dictionary/ego/EgoFilterPanel";
+import DictionaryTitle from "@/components/dictionary/DictionaryTitle";
 import EgoThumnailList from "@/components/dictionary/ego/EgoThumnailList";
 
 export const metadata: Metadata = {
@@ -19,14 +18,15 @@ export const metadata: Metadata = {
 
 export default function EgoPage() {
   return (
-    <div className="flex font-sans text-primary-100 font-bold mt-4">
-      <div className="w-[300px] min-w-[300px] hidden lg:block mt-2">
-        <FilterHeader />
-        <EgoFilter />
-      </div>
-      <FilterModal />
-      <div className="flex-auto md:pl-10">
-        <EgoThumnailList />
+    <div className="font-sans text-primary-100 font-bold mt-4">
+      <DictionaryTitle>E.G.O</DictionaryTitle>
+      <div className="flex">
+        <div className="w-[200px] min-w-[200px] hidden lg:block">
+          <EgoFilterPanel />
+        </div>
+        <div className="flex-auto lg:pl-12">
+          <EgoThumnailList />
+        </div>
       </div>
     </div>
   );

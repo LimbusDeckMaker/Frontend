@@ -35,6 +35,10 @@ export interface IdentityData {
   character: string;
   beforeImage: string;
   afterImage: string;
+  /** 사용 자원 (목록 API 응답에 포함) */
+  resources: string[];
+  /** 공격 유형 (목록 API 응답에 포함) */
+  types: string[];
 }
 
 export interface Identity {

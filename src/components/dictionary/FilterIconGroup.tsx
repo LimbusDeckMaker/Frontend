@@ -6,18 +6,18 @@ interface IconItem {
   imgSrc: string;
 }
 
-interface IdentityFilterIconGroupProps {
+interface FilterIconGroupProps {
   items: IconItem[];
   selected: string[];
   onToggle: (name: string) => void;
 }
 
 /** 시안의 아이콘 필터 — 35px 박스 4열 */
-const IdentityFilterIconGroup = ({
+const FilterIconGroup = ({
   items,
   selected,
   onToggle,
-}: IdentityFilterIconGroupProps) => (
+}: FilterIconGroupProps) => (
   <div className="grid grid-cols-4 gap-5">
     {items.map((item) => {
       const isSelected = selected.includes(item.name);
@@ -51,4 +51,4 @@ const IdentityFilterIconGroup = ({
   </div>
 );
 
-export default IdentityFilterIconGroup;
+export default FilterIconGroup;

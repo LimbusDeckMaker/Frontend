@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { SkeletonImage } from "@/ui/SkeletonImage";
 import sinners from "@/constants/sinners.json";
+import ResourceBadge from "../ResourceBadge";
 
 interface IdentityThumbnailCardProps {
   id: number;
@@ -11,6 +12,7 @@ interface IdentityThumbnailCardProps {
   character: string;
   imageBefore: string;
   imageAfter: string;
+  resources: string[];
 }
 
 /** 등급별 프레임 색 — Tailwind가 정적 클래스만 생성하므로 전체 클래스명을 나열 */
@@ -20,6 +22,10 @@ const BORDER_CLASS_BY_GRADE: Record<number, string> = {
   3: "border-grade-border-3",
 };
 
+const MAX_RESOURCE_BADGES = 3;
+/** 시안 x좌표(18/50/82px)를 프레임 폭(202px) 기준 %로 환산 */
+const RESOURCE_BADGE_LEFT = ["left-[8.7%]", "left-[24.5%]", "left-[40.3%]"];
+
 /** 시안의 세로 포스터 카드 (202×284 프레임, 181×269 이미지 영역) */
 const IdentityThumbnailCard = ({
   id,
@@ -28,6 +34,7 @@ const IdentityThumbnailCard = ({
   character,
   imageBefore,
   imageAfter,
+  resources,
 }: IdentityThumbnailCardProps) => {
   // TODO(API 미반영): 카드 이미지를 identity_info 이미지로 교체 필요 — 현재는 임시로 beforeImage(없으면 afterImage, 16:9 원본을 object-cover로 크롭) 사용.
   // API에 identity_info 이미지 필드가 반영되면 IdentityData(interfaces/identity.ts)에 필드 추가 후 이 값으로 교체
@@ -75,16 +82,15 @@ const IdentityThumbnailCard = ({
           </span>
         </div>
 
-        {/* TODO(데이터 부족): 시안의 좌상단 아이콘 3개는 스킬 자원 추정 — 필드가 없어 임시로 등급 이미지를 표시. 자원 데이터 확정 시 교체 */}
-        <Image
-          src={`/assets/common/${grade}.webp`}
-          alt={`grade-${grade}`}
-          width={40}
-          height={28}
-          style={{ width: 40, height: 28 }}
-          className="absolute left-[8.7%] top-[5.1%] object-contain"
-          loading="lazy"
-        />
+        {/* 좌상단 자원 아이콘 최대 3개 (시안 27px, 32px 간격).
+            TODO(API 확인 필요): resources는 중복 제거된 자원 목록(4개 이상일 수 있음)이라 스킬 순서와 같은지 불명 — 현재는 앞 3개 */}
+        {resources.slice(0, MAX_RESOURCE_BADGES).map((name, index) => (
+          <ResourceBadge
+            key={name}
+            name={name}
+            className={`absolute top-[5.1%] w-[13.4%] ${RESOURCE_BADGE_LEFT[index]}`}
+          />
+        ))}
 
         {/* 우상단 수감자 로고 (시안 52px, opacity 0.7, 뒤에 블러 처리된 검정 원 — 프레임 밖으로 일부 돌출) */}
         {sinnerIndex >= 0 && (

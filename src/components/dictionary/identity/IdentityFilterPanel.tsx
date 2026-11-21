@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import sinners from "@/constants/sinners.json";
 import resource from "@/constants/resource.json";
 import attackType from "@/constants/attackType.json";
@@ -12,20 +13,21 @@ import { useIdentityFilterStore } from "@/zustand/useIdentityFilterStore";
 import {
   SEASON_MAX,
   SEASON_MIN,
-  SPEED_MAX,
-  SPEED_MIN,
-  WEIGHT_MAX,
-  WEIGHT_MIN,
   buildSeasonValues,
   getSeasonRange,
   toggleValue,
-} from "@/lib/identityFilterRange";
+} from "@/lib/dictionaryFilterRange";
 import { cn } from "@/lib/utils";
-import Image from "next/image";
-import IdentityFilterIconGroup from "./IdentityFilterIconGroup";
-import IdentityFilterRange from "./IdentityFilterRange";
-import IdentityFilterAccordion from "./IdentityFilterAccordion";
+import FilterIconGroup from "../FilterIconGroup";
+import FilterRange from "../FilterRange";
+import FilterAccordion from "../FilterAccordion";
+import FilterChips from "../FilterChips";
+import FilterCheckbox from "../FilterCheckbox";
+import FilterPanelHeader from "../FilterPanelHeader";
 
+const SEASON_RANGE = { lo: SEASON_MIN, hi: SEASON_MAX };
+const SPEED_RANGE = { lo: 1, hi: 9 };
+const WEIGHT_RANGE = { lo: 1, hi: 9 };
 const GRADES = ["1", "2", "3"];
 const KEYWORD_NAMES = keyword.map((item) => item.name);
 const AFFILIATION_NAMES = affiliation.map((item) => item.value);
@@ -68,23 +70,14 @@ const IdentityFilterPanel = () => {
   const [seasonMin, seasonMax] = getSeasonRange(options.season);
 
   const chips = CHIP_SOURCES.flatMap((key) =>
-    options[key].map((value) => ({ key, value }))
+    options[key].map((value) => ({ group: key, value }))
   );
 
   return (
     <div className="flex w-full flex-col gap-10 font-pretendard-regular text-[18px] text-primary-100">
-      <div className="flex items-end justify-between">
-        <span className="text-[30px] leading-none">인격</span>
-        <button
-          type="button"
-          onClick={resetOptions}
-          className="text-[14px] text-primary-200 hover:text-primary-100"
-        >
-          필터초기화
-        </button>
-      </div>
+      <FilterPanelHeader title="인격" onReset={resetOptions} />
 
-      <IdentityFilterIconGroup
+      <FilterIconGroup
         items={sinners.map((item, index) => ({
           name: item.name,
           imgSrc: `/assets/profile/logo/${index + 1}.webp`,
@@ -92,7 +85,7 @@ const IdentityFilterPanel = () => {
         selected={options.sinner}
         onToggle={(name) => handleToggle("sinner", name)}
       />
-      <IdentityFilterIconGroup
+      <FilterIconGroup
         items={resource.map((item) => ({
           name: item.name,
           imgSrc: `/assets/resource/${getEngName(item.name)}.webp`,
@@ -102,7 +95,7 @@ const IdentityFilterPanel = () => {
       />
       {/* TODO(시안 확인 필요): 시안은 아이콘 8칸(2행×4)이나 공격 유형 데이터는 6종 — 나머지 2칸 용도 확인 */}
       <div className="flex flex-col gap-4">
-        <IdentityFilterIconGroup
+        <FilterIconGroup
           items={attackType.map((item) => ({
             name: item.name,
             imgSrc: `/assets/attackType/${getEngName(item.name)}.webp`,
@@ -110,40 +103,33 @@ const IdentityFilterPanel = () => {
           selected={options.types}
           onToggle={(name) => handleToggle("types", name)}
         />
-        <label className="flex items-center justify-end gap-1.5 text-[14px] text-primary-200">
-          <input
-            type="checkbox"
-            checked={isCombinable}
-            onChange={(e) => setIsCombinable(e.target.checked)}
-            className="size-3 accent-primary-200"
-          />
-          합가능
-        </label>
+        <FilterCheckbox
+          label="합가능"
+          checked={isCombinable}
+          onChange={setIsCombinable}
+        />
       </div>
 
       <div className="flex flex-col gap-3">
-        <IdentityFilterRange
+        <FilterRange
           title="시즌"
-          lo={SEASON_MIN}
-          hi={SEASON_MAX}
+          {...SEASON_RANGE}
           min={seasonMin}
           max={seasonMax}
           onCommit={handleCommitSeason}
         />
-        <IdentityFilterRange
+        <FilterRange
           title="속도"
-          lo={SPEED_MIN}
-          hi={SPEED_MAX}
+          {...SPEED_RANGE}
           min={options.minSpeed}
           max={options.maxSpeed}
           onCommit={(min, max) =>
             handleCommitRange("minSpeed", "maxSpeed", min, max)
           }
         />
-        <IdentityFilterRange
+        <FilterRange
           title="가중치"
-          lo={WEIGHT_MIN}
-          hi={WEIGHT_MAX}
+          {...WEIGHT_RANGE}
           min={options.minWeight}
           max={options.maxWeight}
           onCommit={(min, max) =>
@@ -186,19 +172,19 @@ const IdentityFilterPanel = () => {
       </div>
 
       <div className="flex flex-col gap-6">
-        <IdentityFilterAccordion
+        <FilterAccordion
           title="키워드"
           options={KEYWORD_NAMES}
           selected={options.keyword}
           onToggle={(value) => handleToggle("keyword", value)}
         />
-        <IdentityFilterAccordion
+        <FilterAccordion
           title="소속"
           options={AFFILIATION_NAMES}
           selected={options.affiliation}
           onToggle={(value) => handleToggle("affiliation", value)}
         />
-        <IdentityFilterAccordion
+        <FilterAccordion
           title="그 외 효과"
           options={ETC_KEYWORD_NAMES}
           selected={options.etcKeyword}
@@ -206,26 +192,10 @@ const IdentityFilterPanel = () => {
         />
       </div>
 
-      {chips.length > 0 && (
-        <div className="flex flex-wrap gap-2 text-[14px]">
-          {chips.map((chip) => (
-            <span
-              key={`${chip.key}:${chip.value}`}
-              className="flex h-[33px] items-center gap-2 bg-[#070402] px-2"
-            >
-              {chip.value}
-              <button
-                type="button"
-                aria-label={`${chip.value} 선택 해제`}
-                onClick={() => handleToggle(chip.key, chip.value)}
-                className="text-primary-200 hover:text-primary-100"
-              >
-                X
-              </button>
-            </span>
-          ))}
-        </div>
-      )}
+      <FilterChips
+        chips={chips}
+        onRemove={(chip) => handleToggle(chip.group as ArrayOptionKey, chip.value)}
+      />
     </div>
   );
 };

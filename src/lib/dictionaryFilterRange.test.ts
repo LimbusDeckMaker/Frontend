@@ -4,7 +4,7 @@ import {
   getSeasonRange,
   normalizeRange,
   toggleValue,
-} from "./identityFilterRange";
+} from "./dictionaryFilterRange";
 
 describe("normalizeRange", () => {
   const bounds = { lo: 1, hi: 9 };

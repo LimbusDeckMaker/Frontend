@@ -70,23 +70,6 @@ const Filter = () => {
         zIndex="z-20"
       />
       <FilterButtonGroup
-        title="시즌"
-        content={[
-          { name: "1" },
-          { name: "2" },
-          { name: "3" },
-          { name: "4" },
-          { name: "5" },
-          { name: "6" },
-          { name: "7" },
-          { name: "8" },
-        ]}
-        src=""
-        buttonType="text"
-        propertyToSaveTo="season"
-        PageType="Passive"
-      />
-      <FilterButtonGroup
         title="유형"
         content={[{ name: "보유" }, { name: "공명" }]}
         src=""
