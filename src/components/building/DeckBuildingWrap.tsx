@@ -14,8 +14,15 @@ import {
   IdentityListInfoDto,
   EgoInfoDto,
   SearchResponse,
+  SkillInfo,
 } from "@/interfaces/search";
 import { Input } from "@/ui/input/Input";
+
+// 패시브 응답: resource/resQuantity 배열 → 첫 자원만 사용
+function getFirstResource(info: SkillInfo): [string, number] {
+  const [name = ""] = Array.isArray(info.resource) ? info.resource : [];
+  return [name, info.resQuantity?.[0] ?? 0];
+}
 
 const RESOURCE_NAMES = ["분노", "색욕", "나태", "탐식", "우울", "오만", "질투"] as const;
 
@@ -124,10 +131,7 @@ export default function DeckBuildingWrap() {
           return infos
             .filter((info) => info.skillType === "PASSIVE")
             .map((info): PassiveData => {
-              const entries = Object.entries(
-                info.resource as Record<string, number>
-              );
-              const [resName, possNum] = entries[0] ?? ["", 0];
+              const [resName, possNum] = getFirstResource(info);
 
               return {
                 sinnerName: sel.selectedIdentity?.sinnerName ?? "",
@@ -162,10 +166,7 @@ export default function DeckBuildingWrap() {
           return infos
             .filter((info) => info.skillType === "SUPPORT_PASSIVE")
             .map((info): PassiveData => {
-              const entries = Object.entries(
-                info.resource as Record<string, number>
-              );
-              const [resName, possNum] = entries[0] ?? ["", 0];
+              const [resName, possNum] = getFirstResource(info);
 
               return {
                 sinnerName: sel.selectedIdentity?.sinnerName ?? "",

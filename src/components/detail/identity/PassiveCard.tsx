@@ -12,23 +12,16 @@ interface PassiveCardProps {
 interface Passive {
   name: string;
   isMain: boolean;
-  resource: string;
-  resQuantity: number;
+  resource: string[];
+  resQuantity: number[];
   activeCond: string;
   effect: string;
 }
 
 const PassiveCard = ({ type, passive, keywords }: PassiveCardProps) => {
   const getEngName = useGetEngName();
-  const resources = (passive.resource ?? "")
-    .split(",")
-    .map((res) => res.trim())
-    .filter((res) => res.length > 0);
-
-  const quantities =
-    passive.resQuantity >= 10
-      ? [Math.floor(passive.resQuantity / 10), passive.resQuantity % 10]
-      : [passive.resQuantity];
+  const resources = passive.resource ?? [];
+  const quantities = passive.resQuantity ?? [];
 
   const isSupportPassive = type === "Support Passive";
 
@@ -47,27 +40,25 @@ const PassiveCard = ({ type, passive, keywords }: PassiveCardProps) => {
           <span className="font-sansBold text-[20px] text-primary-100">{type}</span>
           <span className="font-sans text-[20px] font-medium">{passive.name}</span>
         </span>
-        {resources.map((res, index) =>
-          res !== "없음" ? (
-            <span
-              key={index}
-              className="inline-flex items-center gap-1 font-sansBold text-base"
-            >
-              <Image
-                src={`/assets/resource/${getEngName(res)}.webp`}
-                alt="resourceImg"
-                className="mb-0.5 inline-block h-[1.3em] w-auto"
-                width={1024}
-                height={1024}
-                quality={10}
-                loading="lazy"
-              />
-              <span>X</span>
-              <span>{quantities[index] ?? quantities[0]}</span>
-              <span>{passive.activeCond}</span>
-            </span>
-          ) : null
-        )}
+        {resources.map((res, index) => (
+          <span
+            key={index}
+            className="inline-flex items-center gap-1 font-sansBold text-base"
+          >
+            <Image
+              src={`/assets/resource/${getEngName(res)}.webp`}
+              alt="resourceImg"
+              className="mb-0.5 inline-block h-[1.3em] w-auto"
+              width={1024}
+              height={1024}
+              quality={10}
+              loading="lazy"
+            />
+            <span>X</span>
+            <span>{quantities[index]}</span>
+            <span>{passive.activeCond}</span>
+          </span>
+        ))}
       </div>
       <div className="relative z-[1] text-sm sm:text-base">
         <KeywordHighlightedFiltered text={passive.effect} keywords={keywords} />
