@@ -57,8 +57,8 @@ export interface Skill {
 export interface IdentityPassiveInfo {
   name: string;
   isMain: boolean;
-  resource: string;
-  resQuantity: number;
+  resource: string[];
+  resQuantity: number[];
   activeCond: string;
   effect: string;
   level: number;
