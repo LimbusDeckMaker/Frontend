@@ -7,7 +7,7 @@ export interface PassiveOptions {
   grade: string[];
   keyword: string[];
   resources: string[];
-  activeConds: string;
+  activeConds: string[];
   etcKeyword: string[];
 }
 

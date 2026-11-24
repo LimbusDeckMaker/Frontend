@@ -1,10 +1,11 @@
-import useToggleButtons from "@/hooks/useToggleButtons";
 import FilterButton from "./FilterButton";
-import { useEffect, useRef } from "react";
 import { Tooltip } from "@material-tailwind/react";
-import { useIdentityFilterStore } from "@/zustand/useIdentityFilterStore";
-import { useEgoFilterStore } from "@/zustand/useEgoFilterStore";
-import { usePassiveFilterStore } from "@/zustand/usePassiveFilterStore";
+import {
+  asSelection,
+  useFilterStore,
+  type FilterPageType,
+} from "@/hooks/useFilterStore";
+import { toggleSelection } from "@/lib/toggleSelection";
 import useGetEngName from "@/hooks/useGetEngName";
 
 interface Content {
@@ -17,7 +18,7 @@ interface FilterButtonGroupProps {
   src: string;
   buttonType?: string;
   propertyToSaveTo: string;
-  PageType: string;
+  PageType: FilterPageType;
 }
 
 const FilterButtonGroup = ({
@@ -28,11 +29,6 @@ const FilterButtonGroup = ({
   propertyToSaveTo,
   PageType,
 }: FilterButtonGroupProps) => {
-  const [buttons, toggleButton] = useToggleButtons(
-    content.map((item) => item.name)
-  );
-  const didInitializeRef = useRef(false);
-
   const NAME_TO_INDEX: Record<string, number> = {
     이상: 1,
     파우스트: 2,
@@ -50,79 +46,17 @@ const FilterButtonGroup = ({
 
   const getEngName = useGetEngName();
 
-  const options = useIdentityFilterStore((state) => state.options);
-  const setOptions = useIdentityFilterStore((state) => state.setOptions);
-  const egoOptions = useEgoFilterStore((state) => state.options);
-  const setEgoOptions = useEgoFilterStore((state) => state.setOptions);
-  const passiveOptions = usePassiveFilterStore((state) => state.options);
-  const setPassiveOptions = usePassiveFilterStore((state) => state.setOptions);
-
-  const getCurrentOptions = () => {
-    if (PageType === "Identity") return options;
-    if (PageType === "Ego") return egoOptions;
-    return passiveOptions;
-  };
-
-  const isSameSelection = (currentValue: unknown, selectedButtons: string[]) =>
-    Array.isArray(currentValue) &&
-    currentValue.length === selectedButtons.length &&
-    currentValue.every((value, index) => value === selectedButtons[index]);
-
-  const savePropertyToOptions = (selectedButtons: string[]) => {
-    const currentOptions = getCurrentOptions();
-    const currentValue =
-      currentOptions[propertyToSaveTo as keyof typeof currentOptions];
-
-    if (isSameSelection(currentValue, selectedButtons)) {
-      return;
-    }
-
-    if (PageType === "Identity") {
-      setOptions({
-        ...options,
-        [propertyToSaveTo as keyof typeof options]: selectedButtons,
-      });
-    } else if (PageType === "Ego") {
-      setEgoOptions({
-        ...egoOptions,
-        [propertyToSaveTo as keyof typeof egoOptions]: selectedButtons,
-      });
-    } else if (PageType === "Passive") {
-      setPassiveOptions({
-        ...passiveOptions,
-        [propertyToSaveTo as keyof typeof passiveOptions]: selectedButtons,
-      });
-    }
-  };
-
-  useEffect(() => {
-    const initialOptions = getCurrentOptions();
-    const initialSelectedButtons =
-      initialOptions[propertyToSaveTo as keyof typeof initialOptions];
-
-    if (initialSelectedButtons && Array.isArray(initialSelectedButtons)) {
-      initialSelectedButtons.forEach((buttonName) => {
-        const button = buttons.find((button) => button.name === buttonName);
-        if (button) {
-          toggleButton(buttonName);
-        }
-      });
-    }
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    if (!didInitializeRef.current) {
-      didInitializeRef.current = true;
-      return;
-    }
-
-    savePropertyToOptions(
-      buttons.filter((button) => button.isSelected).map((button) => button.name)
-    );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [buttons]);
+  // 선택 상태는 store가 유일한 출처 — 여러 필터 인스턴스(사이드바·모바일 모달)가 항상 같은 값을 본다
+  const { options, patchOptions } = useFilterStore(PageType);
+  const selected = asSelection(options[propertyToSaveTo]);
+  const handleToggle = (name: string) =>
+    patchOptions({
+      [propertyToSaveTo]: toggleSelection(
+        content.map((item) => item.name),
+        selected,
+        name
+      ),
+    });
 
   return (
     <div>
@@ -176,8 +110,8 @@ const FilterButtonGroup = ({
               name={item.name}
               imgSrc={`${src}${fileBase}.webp`}
               type={buttonType}
-              isSelected={buttons[index].isSelected}
-              onClick={() => toggleButton(item.name)}
+              isSelected={selected.includes(item.name)}
+              onClick={() => handleToggle(item.name)}
             />
           );
         })}
