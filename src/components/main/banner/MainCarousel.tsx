@@ -2,12 +2,8 @@
 
 import Flicking from "@egjs/react-flicking";
 import { useState, useCallback, useEffect, useRef } from "react";
-import { useQuery } from "@tanstack/react-query";
 import Banner, { type BannerData } from "./Banner";
 import BannerPageNav from "./BannerPageNav";
-import { getYoutube } from "@/api/mainApi";
-import { MAIN_KEYS } from "@/constants/queryKeys";
-import { QUERY_STALE_TIME, QUERY_GC_TIME } from "@/constants/cacheTime";
 import { buildBannerVideoSegments } from "@/lib/bannerVideo";
 import type { YoutubeVideo } from "@/interfaces/main";
 import "@egjs/react-flicking/dist/flicking.css";
@@ -21,7 +17,7 @@ const VIDEO_AFTER_SLIDE_DELAY_MS = 500;
 
 /**
  * 메인 배너 목록 (`/data:main-banner` 커맨드가 갱신). 인격만 — E.G.O는 배너에 넣지 않음.
- * 영상 구간은 여기 두지 않음 — /main/youtube의 videoTime으로 배너 순서대로 자동 배정.
+ * 영상 구간은 여기 두지 않음 — MAIN_BANNER_VIDEO의 videoTime으로 배너 순서대로 자동 배정.
  */
 const MAIN_BANNERS: BannerData[] = [
   {
@@ -49,9 +45,16 @@ const APRIL_FOOL_BANNERS: BannerData[] = [
   },
 ];
 
-/** /main/youtube 응답 → MAIN_BANNERS index별 영상 구간 */
-const selectVideoSegments = (response: YoutubeVideo | YoutubeVideo[]) =>
-  buildBannerVideoSegments(response, MAIN_BANNERS.length);
+/**
+ * 메인 배너 영상 — videoTime[i]는 배너 i의 시작(초), 다음 값에서 끝, 마지막 배너는 영상 끝까지.
+ * https://www.youtube.com/watch?v=mB3WZv079mA — 배너1 0:00~1:30, 배너2 1:30~끝
+ */
+const MAIN_BANNER_VIDEO: YoutubeVideo = {
+  videoId: "mB3WZv079mA",
+  videoTime: ["0", "90"],
+};
+
+const VIDEO_SEGMENTS = buildBannerVideoSegments(MAIN_BANNER_VIDEO, MAIN_BANNERS.length);
 
 const MainCarousel = () => {
   /** 영상 재생 슬라이드 — 이동 시작 시 null(이미지), 이동 종료(changed) + VIDEO_AFTER_SLIDE_DELAY_MS 후 지정 */
@@ -61,19 +64,10 @@ const MainCarousel = () => {
 
   useEffect(() => () => clearTimeout(videoTimerRef.current), []);
 
-  // 응답 전·실패 시에는 영상 없이 이미지만
-  const { data: videoSegments } = useQuery({
-    queryKey: MAIN_KEYS.youtube,
-    queryFn: getYoutube,
-    select: selectVideoSegments,
-    staleTime: QUERY_STALE_TIME,
-    gcTime: QUERY_GC_TIME,
-  });
-
   const aprilFool = moment.tz("Asia/Seoul").format("MM-DD") === "04-01";
   const banners: BannerData[] = aprilFool
     ? APRIL_FOOL_BANNERS
-    : MAIN_BANNERS.map((banner, i) => ({ ...banner, ...videoSegments?.[i] }));
+    : MAIN_BANNERS.map((banner, i) => ({ ...banner, ...VIDEO_SEGMENTS[i] }));
 
   const handleWillChange = () => {
     clearTimeout(videoTimerRef.current);

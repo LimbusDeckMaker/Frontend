@@ -1,5 +1,5 @@
 ---
-description: 인격 게임 ID 목록(1xxxx)으로 메인 배너(MainCarousel MAIN_BANNERS) 갱신 — 인자 순서 = 배너 순서, 영상 구간은 /main/youtube videoTime 자동 배정. E.G.O는 배너에 넣지 않음
+description: 인격 게임 ID 목록(1xxxx)으로 메인 배너(MainCarousel MAIN_BANNERS) 갱신 — 인자 순서 = 배너 순서, 영상 구간은 MainCarousel MAIN_BANNER_VIDEO videoTime 자동 배정. E.G.O는 배너에 넣지 않음
 argument-hint: <인격ID1> <인격ID2> ... (예: 11017 10316 11116)
 allowed-tools: Read, Edit, Grep, Glob, Bash
 ---
@@ -13,7 +13,7 @@ allowed-tools: Read, Edit, Grep, Glob, Bash
 - **인격만 배너에 넣는다. E.G.O(`2xxxx`)는 추가하지 않는다** — 인자에 섞여 오면 제외하고 리포트에 "E.G.O 제외"로 적는다.
 - 대상 인격이 **운영 DB에 이미 동기화**되어 있어야 한다(`/data:identity-data` 후 백엔드 반영 완료). DB에 없으면 링크 id를 알 수 없으므로 중단 — id 추측 금지.
 - 배너 이미지(`<ID>_gacksung.webp`)가 CDN(R2)에 업로드되어 있어야 한다.
-- 영상은 배너 데이터에 쓰지 않는다. `MainCarousel`이 `/main/youtube`의 `videoTime`으로 배너 순서대로 구간을 자동 배정한다(`src/lib/bannerVideo.ts`: 배너 i = `videoTime[i]` ~ `videoTime[i+1]`, 마지막은 영상 끝까지, 구간 없는 배너는 이미지만).
+- 영상은 배너 데이터에 쓰지 않는다. `MainCarousel`이 `MAIN_BANNER_VIDEO`의 `videoTime`으로 배너 순서대로 구간을 자동 배정한다(`src/lib/bannerVideo.ts`: 배너 i = `videoTime[i]` ~ `videoTime[i+1]`, 마지막은 영상 끝까지, 구간 없는 배너는 이미지만).
 
 ## 실행 순서
 
@@ -71,9 +71,6 @@ allowed-tools: Read, Edit, Grep, Glob, Bash
        ].join("\n"));
        console.log(`OK ${id} → identity ${hit.id} ${hit.name} ${hit.character}`);
      }
-     const yt = await fetch(API + "/main/youtube", { signal: AbortSignal.timeout(90000) }).then((res) => res.json()).catch(() => null);
-     const v = Array.isArray(yt) ? yt[0] : yt;
-     console.log(`VIDEO ${v?.videoId ?? "-"} videoTime=${JSON.stringify(v?.videoTime ?? null)} banners=${ids.length}`);
      console.log("----- MAIN_BANNERS -----\n" + out.join("\n"));
    })();
    EOF
@@ -83,15 +80,13 @@ allowed-tools: Read, Edit, Grep, Glob, Bash
 
 3. **`MAIN_BANNERS` 교체**
    - `MainCarousel.tsx`를 Read 후, `const MAIN_BANNERS: BannerData[] = [` ~ `];` 사이 원소 전체를 스크립트 출력(`----- MAIN_BANNERS -----` 아래)으로 Edit 교체.
-   - `APRIL_FOOL_BANNERS`, 영상 로직은 손대지 않는다. 배너 객체에 `videoId`/`videoStart`/`videoEnd`를 넣지 않는다.
+   - `APRIL_FOOL_BANNERS`는 손대지 않는다. 배너 객체에 `videoId`/`videoStart`/`videoEnd`를 넣지 않는다.
 
-4. **영상 구간 대조**
-   - 스크립트 `VIDEO` 줄의 `videoTime` 개수와 배너 수 비교.
-     - 같음 → 배너 i = `videoTime[i]` ~ `videoTime[i+1]`(마지막은 끝까지).
-     - `videoTime` < 배너 수 → 남는 배너는 이미지만. 경고.
-     - `videoTime` > 배너 수 → 마지막 배너도 다음 경계에서 끝나고 남는 구간은 재생되지 않음. 경고.
-     - `videoTime` 없음 → 첫 배너만 영상 전체. 경고.
-   - 영상 구간 변경은 백엔드(`/main/youtube`) 몫 — 프론트에서 구간을 하드코딩하지 않는다.
+4. **영상 설정 (`MAIN_BANNER_VIDEO`)**
+   - 사용자가 YouTube URL + 시간을 주면 `MainCarousel.tsx`의 `MAIN_BANNER_VIDEO`를 갱신: `videoId` = URL의 `v=` 값, `videoTime` = 배너별 시작 초(문자열, `"m:ss"` → 초).
+   - 배너 i = `videoTime[i]` ~ `videoTime[i+1]`(마지막은 끝까지). 첫 배너가 0:00부터면 `"0"`을 넣는다(예: 배너 2개, 경계 1:30 → `["0", "90"]`).
+   - 시간 개수와 배너 수가 애매하면(경계인지 시작인지) `AskUserQuestion`.
+   - 영상을 안 주면 기존 설정 유지. `videoTime` 수와 배너 수가 다르면 경고(적으면 남는 배너는 이미지만, 많으면 남는 구간 미재생).
 
 5. **검증**
    - `npx eslint src/components/main/banner/MainCarousel.tsx`
