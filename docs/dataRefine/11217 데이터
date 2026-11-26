@@ -1,0 +1,213 @@
+====# 오트쿠튀르::르루주 B2F 타래둥지 #==== [include(틀:Limbus
+Company/인격/추가스킬, 수감자=그레고르, 인격=오트쿠튀르::르루주 B2F 타래둥지,
+획득대사=, 동기화대사=, 체력=288, 속도=3 - 7, 방어력=68(+3), 참격=취약,
+관통=내성, 타격=보통, 등급=3성, 시즌=8, 출시시기=2026.11.26, 티켓인사말=,
+획득방법=추출 (시즌 8 이후) / 자아 파편 400 교환 (시즌 8 (2026.12.03 이후)\,
+시즌 10 이후), 특성키워드=시지프\, 르루주, 흐트러짐1=50, 흐트러짐2=30,
+스킬1이름=맥동하는 실, 스킬1코인=3, 스킬1공격레벨=68(+3), 스킬1공격유형=관통,
+스킬1죄악속성=탐식, 스킬1스킬위력=2, 스킬1코인위력=+3, 스킬1코인효과=<span
+  style="color: LightGreen"
+  >[전투 시작시]</span
+>
+<span style="color: brown">이어진 실</span>을 보유한 아군의 체력을 해당 아군의
+최대 체력의 10%만큼 회복시킴 (턴당 1회) <br /><span style="color: SkyBlue"
+  >[사용시]</span
+>
+자신의 <span style="color: yellow">맥동</span> 횟수가 5 미만이면\, 최대 체력의 2
+x (5 - 현재 <span style="color: yellow">맥동</span> 횟수)%만큼 체력을 소모하여
+<span style="color: yellow">맥동</span> 횟수 5 증가 <br /><span
+  style="color: SkyBlue"
+  >[사용시]</span
+>
+자신의 <span style="color: yellow">맥동</span> 위력 2당 최종 위력 +1 (최대 2)
+<br /><span style="color: SkyBlue">[사용시]</span> 대상의
+<span style="color: Red">출혈</span> 위력이 6 이상이면\, 코인 위력 +1,
+스킬1코인1효과=<span style="color: LightGreen">[적중시]</span> 자신의
+<span style="color: yellow">맥동</span> 횟수 2 증가, 스킬1코인2효과=<span
+  style="color: LightGreen"
+  >[적중시]</span
+>
+자신의 <span style="color: yellow">맥동</span> 횟수 2 증가, 스킬1코인3효과=<span
+  style="color: LightGreen"
+  >[적중시]</span
+>
+<span style="color: Red">출혈</span> 3 부여, 스킬1추가1이름=매듭 짓기,
+스킬1추가1코인=1, 스킬1추가1공격레벨=65(+0), 스킬1추가1공격유형=관통,
+스킬1추가1죄악속성=질투, 스킬1추가1스킬수량=수비 스킬 참조,
+스킬1추가1스킬위력=4, 스킬1추가1코인위력=+4, 스킬1추가1코인효과=<span
+  style="color: Red"
+  >[피아식별불가]</span
+>
+<br /><span style="color: Red">[합 불가능]</span> <br />이 스킬은 아래 효과가
+적용됨 <br />- 수비 스킬을 발동시키지 않음 <br />- 외부 효과로 재사용할 수 없음
+<br />- 공격이 적중하지 않음 <br /><span style="color: LightGreen"
+  >[서용전]</span
+>
+대상이 아군이면\, 자신의 실을 변경함 <br />-
+<span style="color: yellow">욕망의 붉은 실</span> →
+<span style="color: yellow">원망의 황금 실</span> <br />-
+<span style="color: yellow">원망의 황금 실</span> →
+<span style="color: yellow">안락의 푸른 실</span> <br />-
+<span style="color: yellow">안락의 푸른 실</span> →
+<span style="color: yellow">욕망의 붉은 실</span> <br /><span
+  style="color: SkyBlue"
+  >[사용시]</span
+>
+자신이 보유한 실이 없으면\,
+<span style="color: yellow">욕망의 붉은 실</span> 얻음 <br /><span
+  style="color: LightGreen"
+  >[공격 종료시]</span
+>
+대상이 아군이면\, <span style="color: brown">이어진 실</span>을 ? 부여하고
+자신이 현재 보유한 효과에 따라 아래 효과 발동 <br />-
+<span style="color: yellow">욕망의 붉은 실</span> : 대상의
+<span style="color: yellow">충전</span> 횟수 6 증가 <br />-
+<span style="color: yellow">원망의 황금 실</span> :
+<span style="color: yellow">공격 위력 증가</span> 1\,
+<span style="color: yellow">피해량 증가</span> 1 부여 <br />-
+<span style="color: yellow">안락의 푸른 실</span> : 자신과 대상의 각 최대 체력의
+15% 회복, 스킬2이름=원망과 욕망을 한 가닥에, 스킬2코인=2, 스킬2공격레벨=69(+4),
+스킬2공격유형=관통, 스킬2죄악속성=색욕, 스킬2스킬위력=4, 스킬2코인위력=+6,
+스킬2코인효과=<span style="color: LightGreen">[전투 시작시]</span>
+<span style="color: brown">이어진 실</span>을 보유한 아군의
+<span style="color: yellow">충전</span> 횟수 4 증가 (턴당 1회) <br /><span
+  style="color: LightGreen"
+  >[전투 시작시]</span
+>
+자신을 포함한 르루주 소속 또는 색욕 스킬을 장착한 모든 아군 인격에게
+<span style="color: yellow">공격 레벨 증가</span> 1 부여 (턴당 1회) <br /><span
+  style="color: SkyBlue"
+  >[사용시]</span
+>
+자신의 <span style="color: yellow">맥동</span> 위력 2당 최종위력 +1 (최대 2)
+<br /><span style="color: SkyBlue">[사용시]</span> 대상의
+<span style="color: Red">출혈</span> 위력 6당 코인 위력 +1 (최대 2) <br /><span
+  style="color: SkyBlue"
+  >[사용시]</span
+>
+자신의 <span style="color: yellow">맥동</span> 횟수를 4 소모하여 최종 위력 +1,
+스킬2코인1효과=<span style="color: LightGreen">[적중시]</span> 자신의
+<span style="color: yellow">맥동</span> 횟수 3 증가 <br /><span
+  style="color: LightGreen"
+  >[적중시]</span
+>
+<span style="color: Red">출혈</span> 횟수 2 증가, 스킬2코인2효과=<span
+  style="color: LightGreen"
+  >[적중시]</span
+>
+자신의 <span style="color: yellow">맥동</span> 횟수 3 증가 <br /><span
+  style="color: LightGreen"
+  >[적중시]</span
+>
+<span style="color: Red">출혈</span> 3 부여, 스킬2추가1이름=자아내기,
+스킬2추가1순서=2, 스킬2추가1코인=2, 스킬2추가1공격레벨=68(+3),
+스킬2추가1공격유형=관통, 스킬2추가1죄악속성=오만, 스킬2추가1스킬수량=패시브
+참조, 스킬2추가1스킬위력=6, 스킬2추가1코인위력=+2, 스킬2추가1공격가중치=3,
+스킬2추가1코인효과=<span style="color: Red">[합 불가능]</span> <br />이 스킬에서
+적중시\, 자신의 최대 체력의 8% 회복 (코인당 1회) <br /><span
+  style="color: SkyBlue"
+  >[사용시]</span
+>
+자신의 <span style="color: yellow">맥동</span> 횟수 3 증가,
+스킬2추가1코인1효과=<span style="color: LightGreen">[적중시]</span>
+<span style="color: Red">출혈</span> 횟수 2 증가, 스킬2추가1코인2효과=<span
+  style="color: LightGreen"
+  >[적중시]</span
+>
+<span style="color: Red">출혈</span> 1 부여 <br /><span
+  style="color: LightGreen"
+  >[적중시]</span
+>
+자신의 <span style="color: yellow">맥동</span> 횟수를 5 소모하여 이 코인 재사용
+(스킬당 1회), 스킬3이름=찬란하게 엉킨 실, 스킬3코인=3, 스킬3공격레벨=70(+5),
+스킬3공격유형=관통, 스킬3죄악속성=색욕, 스킬3스킬위력=5, 스킬3코인위력=+4,
+스킬3코인효과=<span style="color: LightGreen">[전투 시작시]</span> 자신과
+<span style="color: brown">이어진 실</span>을 보유한 아군에게
+<span style="color: yellow">공격 레벨 증가</span> 2 부여 <br /><span
+  style="color: LightGreen"
+  >[전투 시작시]</span
+>
+<span style="color: brown">이어진 실</span>을 보유한 아군에게
+<span style="color: yellow">공격 위력 증가</span> 2\,
+<span style="color: yellow">스티치</span> 3 부여 (턴당 2회) <br />- 르루주
+소속이면\, <span style="color: yellow">피해량 증가</span> 2 추가 부여
+<br /><span style="color: SkyBlue">[사용시]</span> 자신의
+<span style="color: yellow">맥동</span> 위력 2당 최종 위력 +1 (최대 3)
+<br /><span style="color: SkyBlue">[사용시]</span> 대상의
+<span style="color: Red">출혈</span> 위력 6당 코인 위력 +1 (최대 2) <br /><span
+  style="color: SkyBlue"
+  >[사용시]</span
+>
+자신의 <span style="color: yellow">붉은 결속</span> 1당 피해량 +30% <br /><span
+  style="color: LightGreen"
+  >[공격 종료시]</span
+>
+자신의 <span style="color: yellow">맥동</span> 횟수를 최대 15까지 소모하여
+<span style="color: brown">이어진 실</span>을 보유한 아군에게 소모값만큼
+<span style="color: yellow">충전</span> 횟수 부여 <br />- 이 효과로 대상의 최대
+<span style="color: yellow">충전</span> 횟수를 초과했으면\, 대상의 최대 체력의
+(초과값)%만큼 대상의 체력 회복, 스킬3코인1효과=<span style="color: LightGreen"
+  >[적중시]</span
+>
+자신의 <span style="color: yellow">맥동</span> 횟수 8 증가, 스킬3코인2효과=<span
+  style="color: LightGreen"
+  >[적중시]</span
+>
+<span style="color: Red">방어 레벨 감소</span> 1 부여, 스킬3코인3효과=<span
+  style="color: LightGreen"
+  >[적중시]</span
+>
+<span style="color: Red">출혈</span> 3 부여, 수비스킬이름=실 엮기,
+수비스킬방어레벨=68(+3), 수비스킬코인=1, 수비스킬파괴불가코인=1,
+수비스킬유형=강화 방어, 수비스킬죄악속성=색욕, 수비스킬스킬위력=3,
+수비스킬코인위력=+10, 수비스킬코인효과=<span style="color: brown"
+  >[합 가능 가드]</span
+>
+<br /><span style="color: brown">[양극성]</span> <br />아군을 지정했으면\, 이
+스킬로 <span style="color: Red">[합 불가능]</span> <br /><span
+  style="color: LightGreen"
+  >[전투 시작시]</span
+>
+<span style="color: yellow">스티치</span> 2 얻음 <br /><span
+  style="color: LightGreen"
+  >[전투 시작시]</span
+>
+자신을 포함한 색욕 스킬을 장착한 모든 아군 인격에게
+<span style="color: yellow">충전</span> 횟수 2 부여 <br /><span
+  style="color: LightGreen"
+  >[전투 시작시]</span
+>
+자신의 <span style="color: yellow">맥동</span> 횟수 4 증가 (턴당 2회)
+<br /><span style="color: LightGreen">[전투 시작시]</span> 아군을 지정했으면\,
+대상 아군에게 '매듭 짓기' 스킬 사용 (턴당 1회), 수비스킬코인1효과=<span
+  style="color: brown"
+  >파괴 불가 코인</span
+>, 패시브스킬이름=물레를 돌려주도록 할까, 패시브색욕=3, 패시브조건=공명,
+패시브설명=전투 시작시\, <span style="color: yellow">스티치</span> 1 얻음
+<br />전투 시작시\, 색욕 공명 수만큼 자신의
+<span style="color: yellow">맥동</span> 횟수 증가 (최대 7),
+추가패시브1스킬이름=새롭게 들려오는 붉은 목소리, 추가패시브1설명=전투 중
+누적으로 자신의 <span style="color: yellow">맥동</span> 횟수를 10 소모할 때마다
+<span style="color: yellow">맥동</span> 위력 1 얻음 <br /><br />전투에
+오트쿠튀르::르루주 붉은 신 싱클레어가 있으면\,
+<span style="color: yellow">황금 수의</span> 1 부여 <br /><br />턴 시작시 자신의
+<span style="color: yellow">붉은 결속</span>이 최댓값이면\, 아군
+오트쿠튀르::르루주 붉은 신 싱클레어 인격이
+<span style="color: yellow">고귀한 품격</span>을 보유한 동안 아래 효과 얻음
+(전투당 1회) <br />- <span style="color: yellow">붉은 요람</span> 1 얻음 <br />-
+<span style="color: yellow">맥동</span> 횟수 최대치 +5 <br />- '라 보라시테(la
+voracité)'\, '라 카스트라시옹(la castration)' 스킬 사용 전
+<span style="color: yellow">맥동</span> 횟수 5 얻음,
+추가패시브2스킬이름=번잡하게 얽힌 타래, 추가패시브2설명=자신의 기본 스킬의 체력
+감소 효과로 흐트러지거나 체력이 1 미만으로 감소하지 않음(체력이 1인 경우\, 기본
+스킬 효과중 체력 소모로 발동되는 효과를 적용 받을 수 있음) <br /><br /><span
+  style="color: brown"
+  >이어진 실</span
+>을 보유한 아군이 적에게 사용한 색욕 속성 스킬의 공격 종료 시\, 해당 공격의 메인
+타겟에게 '자아내기' 스킬 사용 (턴당 1회) <br />- 메인 타겟이 사망했으면\, 무작위
+적에게 사용 <br />- 이 효과로 '자아내기' 스킬 사용 시\,
+<span style="color: yellow">붉은 결속</span> 1 얻음,
+서포트패시브스킬이름=덧바느질, 서포트패시브색욕=4, 서포트패시브조건=공명,
+서포트패시브설명=전투 시작시 현재 체력 비율이 가장 낮은 아군에게
+<span style="color: yellow">스티치</span> 1 부여, )]{{{#!wiki style="margin:
+-5px -0px"
