@@ -118,5 +118,9 @@ src/
 
 ```
 NEXT_PUBLIC_CDN_URL   # Cloudflare R2 이미지 CDN
-NEXT_PUBLIC_API_URL   # Spring 백엔드 base URL
+NEXT_PUBLIC_API_URL        # Spring 백엔드 base URL (운영)
+NEXT_PUBLIC_USE_LOCAL_API  # "true"면 NEXT_PUBLIC_LOCAL_API_URL 사용 (.env.local, 기본 false)
+NEXT_PUBLIC_LOCAL_API_URL  # 로컬 백엔드 URL (예: http://localhost:8080)
 ```
+
+API base URL은 `src/api/apiBaseUrl.ts`의 `API_BASE_URL` 하나로 해석한다.

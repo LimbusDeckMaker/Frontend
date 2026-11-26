@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { API_BASE_URL } from "@/api/apiBaseUrl";
 
 const BASE_URL = "https://baslimbus.info";
 const REVALIDATE_SECONDS = 86400;
@@ -19,7 +20,7 @@ const STATIC_ROUTES: { path: string; changeFrequency: MetadataRoute.Sitemap[numb
 type ListItem = { id: number };
 
 async function fetchIdList(endpoint: string): Promise<number[]> {
-  const apiBase = process.env.NEXT_PUBLIC_API_URL;
+  const apiBase = API_BASE_URL;
   if (!apiBase) return [];
   try {
     const res = await fetch(`${apiBase}${endpoint}`, {
