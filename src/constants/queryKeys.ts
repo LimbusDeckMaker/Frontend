@@ -1,5 +1,4 @@
 export const MAIN_KEYS = {
-  youtube: ["youtube"] as const,
   notice: ["notice"] as const,
 } as const;
 
