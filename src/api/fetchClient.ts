@@ -1,9 +1,11 @@
 /**
  * 백엔드 API 공용 fetch 래퍼 (단일 FetchClient).
- * - base URL(`NEXT_PUBLIC_API_URL`) 단일화
+ * - base URL 단일화 (`./apiBaseUrl` — NEXT_PUBLIC_USE_LOCAL_API로 로컬/운영 전환)
  * - Next.js Data Cache 옵션(revalidate/tags) passthrough
  * - 실패 응답은 ApiError로 통합
  */
+
+import { API_BASE_URL } from "./apiBaseUrl";
 
 export class ApiError extends Error {
   readonly status?: number;
@@ -28,8 +30,6 @@ interface NextFetchConfig {
   revalidate?: number | false;
   tags?: string[];
 }
-
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
 
 function toRequestInit(
   method: string,

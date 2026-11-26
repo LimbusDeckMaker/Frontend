@@ -17,11 +17,11 @@ const toSeconds = (value: string | undefined): number | undefined => {
 };
 
 /**
- * /main/youtube 응답 → 배너 index별 영상 구간.
+ * 배너 영상 설정(videoId + videoTime) → 배너 index별 영상 구간.
  * - 배너 i는 videoTime[i] ~ videoTime[i+1] 구간 재생, 다음 경계가 없으면 영상 끝까지.
  * - videoTime이 없거나 비면 첫 배너만 영상 전체 재생.
  * - 구간 시작값이 없거나 숫자가 아니면 그 배너는 영상 없음(undefined → 이미지만).
- * - 응답이 없거나 videoId가 비면 전부 영상 없음.
+ * - 설정이 없거나 videoId가 비면 전부 영상 없음.
  */
 export function buildBannerVideoSegments(
   response: YoutubeVideo | YoutubeVideo[] | undefined,

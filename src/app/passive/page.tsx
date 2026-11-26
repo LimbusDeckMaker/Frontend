@@ -2,7 +2,6 @@ import React from "react";
 import type { Metadata } from "next";
 import FilterHeader from "@/components/dictionary/FilterHeader";
 import PassiveFilter from "@/components/dictionary/passive/PassiveFilter";
-import FilterModal from "@/components/dictionary/FilterModal";
 import PassiveThumnailList from "@/components/dictionary/passive/PassiveThumnailList";
 
 export const metadata: Metadata = {
@@ -24,7 +23,6 @@ export default function IdentityPage() {
         <FilterHeader />
         <PassiveFilter />
       </div>
-      <FilterModal />
       <div className="flex-auto md:pl-10">
         <PassiveThumnailList />
       </div>

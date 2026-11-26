@@ -1,18 +1,17 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import React, { useState, useMemo } from "react";
 import { Button, Tooltip } from "@material-tailwind/react";
 import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
 import { LuSearch } from "react-icons/lu";
 import { getPassivePaginated } from "@/api/dictionaryPaginatedApi";
 import { usePassiveFilterStore } from "@/zustand/usePassiveFilterStore";
+import { useDictionaryInfiniteList } from "@/hooks/useDictionaryInfiniteList";
 import ErrorMessage from "@/ui/ErrorMessage";
 import Filter from "./PassiveFilter";
-import { PassiveData } from "@/interfaces/passive";
-import { ApiError } from "@/api/fetchClient";
+import type { PassiveData, PassiveOptions } from "@/interfaces/passive";
 import PassiveThumbnailCard from "./PassiveThumnailCard";
 import PassiveThumbnailCardSkeleton from "./PassiveThumbnailCardSkeleton";
-import { buildPageFetchKey } from "@/lib/pageFetchKey";
 import { insertListInfeedAds } from "@/components/main/ad/ListInfeedAd";
 import { Input } from "@/ui/input/Input";
 
@@ -59,118 +58,32 @@ const FilterModal: React.FC<FilterModalProps> = ({
 };
 
 const PassiveThumbnailList: React.FC = () => {
-  const [data, setData] = useState<PassiveData[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  /** 마지막으로 응답(성공·실패)이 끝난 (옵션, 페이지) 키 — 현재 키와 다르면 옵션 변경 직후 */
-  const [settledKey, setSettledKey] = useState<string | null>(null);
-  const [error, setError] = useState<ApiError | null>(null);
   const [isSync, setIsSync] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
-  const [page, setPage] = useState(0);
-  const [isLastPage, setIsLastPage] = useState(false);
   const [openFilter, setOpenFilter] = useState(false);
-  const observerElem = useRef<HTMLDivElement | null>(null);
 
   // zustand에서 패시브 필터 옵션 가져오기
   const options = usePassiveFilterStore((state) => state.options);
-  // 응답 대기 중(옵션 변경 직후 포함)에는 "검색 결과가 없습니다" 대신 스켈레톤 표시
-  const isPending = isLoading || settledKey !== buildPageFetchKey(options, page);
 
-  // 무한 스크롤 옵저버 콜백
+  const {
+    items: data,
+    isLoadingMore: isPending,
+    error,
+    sentinelRef,
+  } = useDictionaryInfiniteList<PassiveData, PassiveOptions>({
+    domain: "passive",
+    options,
+    pageSize: PAGE_SIZE,
+    fetchPage: getPassivePaginated,
+  });
 
-  const handleObserver = useCallback(
-    (entries: IntersectionObserverEntry[]) => {
-      const target = entries[0];
-      if (
-        target.isIntersecting &&
-        !isLoading &&
-        !isLastPage &&
-        error === null
-      ) {
-        setPage((prev) => prev + 1);
-      }
-    },
-    [isLoading, isLastPage, error]
-  );
-
-  const prevOptionsRef = useRef(options);
-  if (prevOptionsRef.current !== options) {
-    prevOptionsRef.current = options;
-    setPage(0);
-    setData([]);
-  }
-
-  useEffect(() => {
-    const option = {
-      root: null,
-      rootMargin: "20px",
-      threshold: 0.2,
-    };
-    const observer = new IntersectionObserver(handleObserver, option);
-    const currentElem = observerElem.current;
-    if (currentElem) observer.observe(currentElem);
-    return () => {
-      if (currentElem) observer.unobserve(currentElem);
-    };
-  }, [handleObserver]);
-
-  // API 호출
-  const lastFetchKeyRef = useRef<string>(""); // 중복 호출 방지용 키
-  useEffect(() => {
-    const fetchKey = buildPageFetchKey(options, page);
-    if (lastFetchKeyRef.current === fetchKey) {
-      return; // 동일한 (options, page)이면 fetch 중복 금지
-    }
-    lastFetchKeyRef.current = fetchKey;
-    const fetchPage = async () => {
-      setIsLoading(true);
-      try {
-        const result = await getPassivePaginated({
-          ...options,
-          size: PAGE_SIZE,
-          page,
-        });
-        const list: PassiveData[] = Array.isArray(result)
-          ? result
-          : (result.list ?? []);
-
-        const isLast = list.length < PAGE_SIZE;
-        setIsLastPage(isLast);
-
-        if (page === 0) {
-          setData(list);
-        } else {
-          setData((prev) => [...prev, ...list]);
-        }
-        setError(null);
-      } catch (err) {
-        setError(
-          err instanceof ApiError
-            ? err
-            : new ApiError(
-                err instanceof Error ? err.message : "An error occurred",
-                500
-              )
-        );
-        if (page === 0) {
-          setData([]);
-        }
-      } finally {
-        setIsLoading(false);
-        setSettledKey(fetchKey);
-      }
-    };
-
-    fetchPage();
-  }, [options, page]);
-  // 검색 & 페이징 처리
+  // 검색 처리
   // effect+state로 두면 data 반영 직후 한 렌더 동안 빈 목록이 보이므로 렌더 중 계산
   const filteredData = useMemo(() => {
-    if (!data || data.length === 0) return [];
-
     const term = searchTerm.trim().toLowerCase();
-    const filtered = data.filter((item) => {
-      if (!term) return true;
+    if (!term) return data;
+
+    return data.filter((item) => {
       const matchSinner = item.sinnerName.toLowerCase().includes(term);
       const matchIdentity = item.identityName.toLowerCase().includes(term);
       const matchKeyword = item.keyword.some((k) =>
@@ -178,9 +91,7 @@ const PassiveThumbnailList: React.FC = () => {
       );
       return matchSinner || matchIdentity || matchKeyword;
     });
-
-    return filtered.slice(0, (page + 1) * 15);
-  }, [data, searchTerm, page]);
+  }, [data, searchTerm]);
 
   return (
     <>
@@ -281,7 +192,7 @@ const PassiveThumbnailList: React.FC = () => {
       )}
 
       {/* 무한 스크롤 관찰용 div */}
-      <div ref={observerElem} className="h-10" />
+      <div ref={sentinelRef} className="h-10" />
     </>
   );
 };

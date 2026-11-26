@@ -2,7 +2,6 @@ import React from "react";
 import type { Metadata } from "next";
 import FilterHeader from "@/components/dictionary/FilterHeader";
 import EgoFilter from "@/components/dictionary/ego/EgoFilter";
-import FilterModal from "@/components/dictionary/FilterModal";
 import EgoThumnailList from "@/components/dictionary/ego/EgoThumnailList";
 
 export const metadata: Metadata = {
@@ -24,7 +23,6 @@ export default function EgoPage() {
         <FilterHeader />
         <EgoFilter />
       </div>
-      <FilterModal />
       <div className="flex-auto md:pl-10">
         <EgoThumnailList />
       </div>
