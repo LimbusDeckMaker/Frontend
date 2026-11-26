@@ -24,26 +24,19 @@ const VIDEO_AFTER_SLIDE_DELAY_MS = 500;
  * 영상 구간은 여기 두지 않음 — /main/youtube의 videoTime으로 배너 순서대로 자동 배정.
  */
 const MAIN_BANNERS: BannerData[] = [
-   {
-    imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Don_Quixote/Identities/Wedge_Office_Fixer/10316_gacksung.webp`,
-    title: "쐐기 사무소 해결사 돈키호테",
-    linkPath: "/identity/209",
+  {
+    imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Gregor/Identities/Haute_Couture%3A%3ALe_Rouge_B2F_Skein_Nest/11217_gacksung.webp`,
+    title: "오트쿠튀르::르루주 B2F 타래둥지 그레고르",
+    linkPath: "/identity/212",
     linkText: "도감 바로가기",
-    emblemUrl: "/assets/profile/logo/3.webp",
+    emblemUrl: "/assets/profile/logo/12.webp",
   },
   {
-    imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Sinclair/Identities/Wedge_Office_Fixer/11017_gacksung.webp`,
-    title: "쐐기 사무소 해결사 싱클레어",
-    linkPath: "/identity/208",
+    imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Yi_Sang/Identities/Haute_Couture%3A%3ALe_Noir_B3F_Drying_Room/10117_gacksung.webp`,
+    title: "오트쿠튀르::르누아르 B3F 건조장 이상",
+    linkPath: "/identity/211",
     linkText: "도감 바로가기",
-    emblemUrl: "/assets/profile/logo/10.webp",
-  },
-  {
-    imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Outis/Identities/Wedge_Office_Rep/11116_gacksung.webp`,
-    title: "쐐기 사무소 대표 오티스",
-    linkPath: "/identity/210",
-    linkText: "도감 바로가기",
-    emblemUrl: "/assets/profile/logo/11.webp",
+    emblemUrl: "/assets/profile/logo/1.webp",
   },
 ];
 
