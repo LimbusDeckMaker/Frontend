@@ -11,8 +11,6 @@ import attackType from "@/constants/attackType.json";
 import keyword from "@/constants/keyword.json";
 import affiliation from "@/constants/affiliation.json";
 import etcKeyword from "@/constants/etcKeyword.json";
-import useSelectOptions from "@/hooks/useSelectOptions";
-import { useIdentityFilterStore } from "@/zustand/useIdentityFilterStore";
 
 interface Option {
   value: string;
@@ -25,31 +23,6 @@ const keywordOptionList: Option[] = keyword.map((item) => ({
 }));
 
 const Filter = () => {
-  const setOptions = useIdentityFilterStore((state) => state.setOptions);
-  const options = useIdentityFilterStore((state) => state.options);
-
-  const {
-    selectedOptions: keywordOptions,
-    handleSelectChange: handleSelectChangeKeyword,
-  } = useSelectOptions();
-  const {
-    selectedOptions: affiliationOptions,
-    handleSelectChange: handleSelectChangeAffiliation,
-  } = useSelectOptions();
-
-  const updateOptions = (
-    key: keyof typeof options,
-    selectedOptions: Option[]
-  ) => {
-    const newSelectedOptions = selectedOptions.map(
-      (option: Option) => option.value
-    );
-    setOptions({
-      ...options,
-      [key]: newSelectedOptions,
-    });
-  };
-
   return (
     <div className="flex w-full flex-col gap-2 rounded bg-primary-500 p-4">
       <FilterButtonGroup
@@ -69,21 +42,15 @@ const Filter = () => {
       <FilterSelectGroup
         title="키워드"
         optionList={keywordOptionList}
-        selectedOption={keywordOptions}
-        onSelectChange={(selectedOptions: readonly Option[]) => {
-          handleSelectChangeKeyword(selectedOptions);
-          updateOptions("keyword", [...selectedOptions]);
-        }}
+        propertyToSaveTo="keyword"
+        PageType="Identity"
         zIndex="z-20"
       />
       <FilterSelectGroup
         title="소속"
         optionList={affiliation}
-        selectedOption={affiliationOptions}
-        onSelectChange={(selectedOptions) => {
-          handleSelectChangeAffiliation(selectedOptions);
-          updateOptions("affiliation", [...selectedOptions]);
-        }}
+        propertyToSaveTo="affiliation"
+        PageType="Identity"
         zIndex="z-10"
       />
       <FilterButtonGroup

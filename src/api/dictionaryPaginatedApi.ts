@@ -3,9 +3,7 @@ import { buildDictionaryQuery } from "@/lib/buildDictionaryQuery";
 import type { IdentityOptions, IdentityData } from "@/interfaces/identity";
 import type { EgoOptions, EgoData } from "@/interfaces/ego";
 import type { PassiveOptions, PassiveData } from "@/interfaces/passive";
-
-/** 페이지네이션 응답 — 백엔드가 배열 또는 { list } 형태로 반환 */
-export type PaginatedResult<T> = T[] | { list?: T[] };
+import type { PaginatedResult } from "@/lib/dictionaryPage";
 
 export const getIdentityPaginated = (
   options: IdentityOptions
