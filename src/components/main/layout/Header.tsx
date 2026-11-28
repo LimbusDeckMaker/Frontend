@@ -64,7 +64,7 @@ const Header = () => {
     // 높이(64 / md 80)는 globals.css --main-header-h와 일치해야 함
     <Navbar
       data-main-header={isMainPage || undefined}
-      className={`${isMainPage ? "sticky top-[var(--main-header-offset,0px)]" : "relative"} z-50 mx-auto max-w-full overflow-visible rounded-none border-none bg-primary-500 px-4 py-3 md:px-16`}
+      className={`${isMainPage ? "sticky top-[var(--main-header-offset,0px)]" : "relative"} z-50 mx-auto max-w-full overflow-visible rounded-none border-none bg-primary-500 px-4 py-3 has-[[data-nav-open]]:bg-opacity-100 has-[[data-nav-open]]:backdrop-blur-none has-[[data-nav-open]]:backdrop-saturate-100 md:px-16`}
     >
       <div className="mx-auto flex h-10 w-full max-w-7xl items-center justify-between text-blue-gray-900 md:h-14">
         {" "}
