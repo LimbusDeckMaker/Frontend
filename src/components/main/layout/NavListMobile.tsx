@@ -13,7 +13,7 @@ interface NavListMobileProps {
 
 export default function NavListMobile({ onClose }: NavListMobileProps) {
   return (
-    <aside className="fixed top-0 right-0 max-h-screen bg-primary-400 shadow-lg z-50 rounded-bl-2xl flex flex-col">
+    <aside className="fixed top-0 right-0 max-h-screen bg-primary-500 shadow-lg z-50 rounded-bl-2xl flex flex-col">
       {/* 닫기 버튼 */}
       <div className="flex justify-end p-4">
         <IconButton
