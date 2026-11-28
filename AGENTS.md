@@ -20,7 +20,7 @@ AI 에이전트가 이 저장소에서 작업할 때 참고하는 가이드입�
 | 프레임워크 | Next.js 16 (App Router, Turbopack), React 19, TypeScript 5 |
 | 상태 관리 | Zustand(전역 필터/동기화 상태), TanStack Query v5 + SWR(서버 데이터) |
 | 스타일링 | Tailwind CSS 3, material-tailwind, shadcn/ui(new-york 스타일), framer-motion |
-| 인증 | next-auth v5 (beta) |
+| 인증 | 백엔드(Spring) OAuth2 + `accessToken` 쿠키 (프론트는 `useAuth`로 `/auth/me` 조회) |
 | 데이터/DB | `pg`로 PostgreSQL(Supabase) 직접 접근, 백엔드 API(axios) |
 | 이미지/CDN | Cloudflare R2 (`image.baslimbus.info`), CloudFront |
 | 테스트/문서 | Vitest, Jest, Playwright, Storybook 10 |
@@ -69,7 +69,7 @@ src/
 ├── lib/            # db, 캐시, 쿼리 빌더, 유틸
 ├── constants/      # 정적 데이터(JSON: 인격/에고/키워드/소속 등) 및 상수
 ├── interfaces/     # 도메인 타입(ego, identity, passive, search, ...)
-├── types/          # 전역 타입, next-auth 확장
+├── types/          # 전역 타입
 └── scripts/        # 크롤링/AI 파싱 스크립트(Node)
 ```
 
@@ -80,7 +80,7 @@ src/
 - **데이터 페칭**: `src/api/*.api.ts` 모듈이 axios로 호출을 캡슐화하고, 컴포넌트는 TanStack Query(또는 SWR)로 소비합니다. QueryClient는 `src/providers/QueryProvider`로 주입됩니다.
 - **전역 상태(Zustand)**: `src/zustand/`에 도메인별 store가 분리되어 있습니다 — `useIdentityFilterStore`/`useEgoFilterStore`/`usePassiveFilterStore`(도감 필터 옵션), `useSyncStore`(상세 페이지 동기화 단계). 서버 상태(로딩/에러)는 store가 아닌 TanStack Query가 담당합니다.
 - **DB 직접 접근**: `src/lib/db.ts`의 `pg` Pool을 사용. PostgreSQL `search_path`는 `baslimbus,public`. 개발 환경에서는 전역 싱글턴으로 재사용됩니다. 주로 게시판(`/api/posts`) 등 Next API Route에서 사용.
-- **인증**: next-auth v5. 세션은 `AuthSessionProvider`로 감싸고, 핸들러는 `src/app/api/auth/[...nextauth]/route.ts`. 로그인 관련 상세는 [`Login.md`](Login.md).
+- **인증**: 백엔드 Spring OAuth2. `next.config.ts` rewrites가 `/oauth2`·`/login/oauth2`·`/auth`·`/api/posts`를 `BACKEND_URL`로 프록시하고, 프론트는 `useAuth`(`src/hooks/useAuth.ts`)로 로그인 상태를 읽는다. 상세는 [`Login.md`](Login.md).
 - **정적 게임 데이터**: 다수의 게임 데이터가 `src/constants/*.json`(인격/에고/키워드/소속/수감자 등)에 빌드타임 데이터로 존재합니다.
 - **이미지**: `next.config.ts`의 `remotePatterns`에 허용된 호스트만 사용. `images.unoptimized: true`이며 CDN 캐싱 헤더가 설정되어 있습니다.
 
@@ -144,7 +144,7 @@ NEXT_PUBLIC_CDN_URL="https://image.baslimbus.info"
 NEXT_PUBLIC_API_URL="https://baslimbus.onrender.com"
 ```
 
-추가로 DB 접근(`DATABASE_URL`), next-auth, AI 파싱(Anthropic API key), Google Drive 스크립트용 자격 증명 등이 필요할 수 있습니다. 자세한 내용은 [`docs/crawling/environment.md`](docs/crawling/environment.md) 참고.
+추가로 프록시 대상(`BACKEND_URL`), 크롤링 스크립트용 DB 접근(`DATABASE_URL`), AI 파싱(Anthropic API key), Google Drive 스크립트용 자격 증명 등이 필요할 수 있습니다. 자세한 내용은 [`docs/crawling/environment.md`](docs/crawling/environment.md) 참고.
 
 ## 데이터 파이프라인
 

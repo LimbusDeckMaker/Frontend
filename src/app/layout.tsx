@@ -3,7 +3,6 @@ import type { Metadata, Viewport } from "next";
 import Header from "@/components/main/layout/Header";
 import Footer from "@/components/main/layout/Footer";
 import QueryProvider from "@/providers/QueryProvider";
-import AuthSessionProvider from "@/providers/AuthSessionProvider";
 
 import { Toaster } from "@/ui/Sonner";
 import "./globals.css";
@@ -76,15 +75,14 @@ export default function RootLayout({
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
       </head>
       <body className={` bg-primary-450 overflow-x-clip`}>
-        <AuthSessionProvider>
+        {/* Header(useAuth)도 TanStack Query를 쓰므로 QueryProvider가 전체를 감싼다 */}
+        <QueryProvider>
           <Header />
 
-          <Layout>
-            <QueryProvider>{children}</QueryProvider>
-          </Layout>
+          <Layout>{children}</Layout>
           <Footer />
           <Toaster />
-        </AuthSessionProvider>
+        </QueryProvider>
       </body>
       <GoogleAdSense />
       <GoogleAnalytics />

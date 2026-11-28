@@ -20,6 +20,9 @@ ARG NEXT_PUBLIC_CDN_URL
 ARG NEXT_PUBLIC_API_URL
 ENV NEXT_PUBLIC_CDN_URL=$NEXT_PUBLIC_CDN_URL
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+# 백엔드 프록시(rewrites) 대상 — 서버 전용. rewrites는 빌드 시점에 확정되므로 build arg로 받아야 한다.
+ARG BACKEND_URL
+ENV BACKEND_URL=$BACKEND_URL
 ENV NEXT_TELEMETRY_DISABLED=1
 
 COPY --from=deps /app/node_modules ./node_modules
