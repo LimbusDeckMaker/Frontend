@@ -24,14 +24,16 @@ const DIM_VARIANTS: Variants = {
   closed: { opacity: 0 },
   open: { opacity: 1 },
 };
-/** 위에서 아래로 펼침 / 닫을 땐 아래에서 위로 접힘 — clip-path라 글자 찌그러짐 없음 */
+/** 절반 높이부터 아래로 펼침 / 닫을 땐 절반까지 접히며 사라짐 — clip-path라 글자 찌그러짐 없음 */
 const POPUP_VARIANTS: Variants = {
   closed: {
-    clipPath: "inset(0% 0% 100% 0%)",
+    clipPath: "inset(0% 0% 50% 0%)",
+    opacity: 0,
     transition: { duration: 0.3, ease: "easeIn" },
   },
   open: {
     clipPath: "inset(0% 0% 0% 0%)",
+    opacity: 1,
     transition: { duration: 0.4, ease: "easeOut" },
   },
 };
