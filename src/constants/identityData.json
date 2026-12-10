@@ -2,11 +2,13 @@
   {
     "birth": "2026/12/10",
     "name": "흑수 - 사 필두",
+    "name_en": "Heishou Pack - Si Branch Adept",
     "character": "뫼르소",
     "sync": 3,
     "rank": 3,
     "resistance": ["내성", "보통", "취약"],
     "get": "이벤트 추출 (시즌 8) / 자아 파편 400 교환 (시즌 8 (2026.12.17 이후), 시즌 10 이후)",
+    "get_type":"EVENT",
     "position": ["H사", "흑수"],
     "season": "8",
     "sync3": {
@@ -309,11 +311,13 @@
   {
     "birth": "2026/12/10",
     "name": "취수야객",
+    "name_en": "Night Drifter of the Drunken Palm",
     "character": "싱클레어",
     "sync": 3,
     "rank": 3,
     "resistance": ["내성", "취약", "보통"],
     "get": "이벤트 추출 (시즌 8) / 자아 파편 400 교환 (시즌 8 (2026.12.17 이후), 시즌 10 이후)",
+    "get_type":"EVENT",
     "position": ["H사"],
     "season": "8",
     "sync3": {

@@ -2,10 +2,12 @@
   {
     "birth": "2026/12/10",
     "name": "오혈읍루",
+    "name_en": "Tears of the Tarnished Blood [汚血泣淚]",
     "character": "이스마엘",
     "egorank": "WAW",
     "resistance": ["취약", "보통", "취약", "내성", "견딤", "보통", "내성"],
     "get": "이벤트 추출 (시즌 8) / 자아 파편 400 교환 (시즌 8 (2026.12.17 이후), 시즌 10 이후)",
+    "get_type":"EVENT",
     "season": "8",
     "sync3": {
       "cost": [0, 0, 0, 6, 2, 0, 2],
