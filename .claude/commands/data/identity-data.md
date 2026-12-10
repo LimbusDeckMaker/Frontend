@@ -33,7 +33,9 @@ allowed-tools: Read, Edit, Write, Grep, Glob, Bash
 4. **§1 identityData.json 갱신 (append)**
    - 대상: `src/constants/identityData.json`.
    - **기존 항목 유지**, 배열 끝에 신규 객체 추가. 같은 `name`+`character` 항목이 이미 있으면 교체 여부 `AskUserQuestion`.
-   - 최상위 필드: `birth`, `name`, `character`, `sync=3`, `rank`, `resistance[참격,관통,타격]`, `get`, `position`(**문자열 배열**, 단일 소속도 `["섕크 협회"]`), `season`, `sync3`, `sync4`, `keyword`.
+   - 최상위 필드: `birth`, `name`, `name_en`, `character`, `sync=3`, `rank`, `resistance[참격,관통,타격]`, `get`, `get_type`, `position`(**문자열 배열**, 단일 소속도 `["섕크 협회"]`), `season`, `sync3`, `sync4`, `keyword`.
+   - `name_en`: txt `- 인격명(EN): <값>` 그대로(가공 금지). 위치는 `name` 바로 아래.
+   - `get_type`: `get` 문자열로 판정, `get` 바로 아래. 우선순위 순서로 첫 매칭 적용 — `발푸르기스` 포함 → `WALPURGIS` / `이벤트` 포함 → `EVENT` (예: `이벤트 추출 (시즌 8)`은 `시즌`이 있어도 EVENT) / `시즌` 포함 → `SEASON` / 그 외 상시·통상 → `PERMANENT`. 판정 불가면 `AskUserQuestion`.
    - `sync3 == sync4` 복제, `coinpower` 숫자.
    - 스킬/패시브 객체 스키마는 §1-3 ~ §1-5.
    - `keyword` 배열: `yellow`/`Red` span 수집 → `src/constants/keyword.json`에 `name` 등재된 항목만 유지. 미등재 → `/data:keyword` 커맨드 워크플로 먼저.
