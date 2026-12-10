@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { ButtonBar } from "@/components/admin/ButtonBar";
-import FilterBar from "@/components/admin/FilterBar";
-import { AdminCard } from "@/components/admin/AdminCard";
+import { UploadPanel } from "@/components/admin/UploadPanel";
 
 export const metadata: Metadata = {
   title: "관리자 - 단빵숲",
@@ -10,14 +8,10 @@ export const metadata: Metadata = {
 
 const AdminPage = () => {
   return (
-    <div className="bg-primary-500 w-[1000px] min-h-screen mx-auto p-4 flex flex-col gap-4">
-      <FilterBar />
-
-      <ButtonBar />
-
-      <div className="mt-8 flex flex-col gap-4 z-0">
-        <AdminCard /> <AdminCard /> <AdminCard />
-      </div>
+    <div className="mx-auto flex min-h-screen max-w-3xl flex-col gap-6 p-4 text-white">
+      <h1 className="font-pretendard-bold text-2xl">관리자</h1>
+      <UploadPanel kind="identity" />
+      <UploadPanel kind="ego" />
     </div>
   );
 };
