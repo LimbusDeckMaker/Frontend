@@ -10,6 +10,7 @@ import IdentityThumbnailCardSkeleton from "./IdentityThumbnailCardSkeleton";
 import { insertListInfeedAds } from "@/components/main/ad/ListInfeedAd";
 import ErrorMessage from "@/ui/ErrorMessage";
 import nicknamesData from "@/constants/nicknames.json";
+import { getIdentityCardImage } from "@/lib/identityCardImage";
 import IdentityFilterPanel from "./IdentityFilterPanel";
 import type { IdentityData, IdentityOptions } from "@/interfaces/identity";
 
@@ -26,6 +27,7 @@ const NICKNAMES_BY_ID: Record<string, string[]> = (
 const TopTitleAndThumnailList = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const options = useIdentityFilterStore((state) => state.options);
+  const isSync3Illust = useIdentityFilterStore((state) => state.isSync3Illust);
   const {
     items: data,
     isLoadingMore: isPending,
@@ -76,7 +78,11 @@ const TopTitleAndThumnailList = () => {
               grade={item.grade}
               name={item.name}
               character={item.character}
-              imageZoom={item.beforeZoomImage}
+              imageZoom={getIdentityCardImage({
+                isSync3Illust,
+                afterZoom: item.afterZoomImage,
+                beforeZoom: item.beforeZoomImage,
+              })}
               imageBefore={item.beforeImage}
               imageAfter={item.afterImage}
               mainKeyword={item.mainKeyword ?? []}

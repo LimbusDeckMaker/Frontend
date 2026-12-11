@@ -10,7 +10,7 @@ interface IdentityThumbnailCardProps {
   name: string;
   /** 수감자 이름 — 텍스트로는 표시하지 않고 우상단 로고 선택에만 사용 */
   character: string;
-  /** identity_info 이미지 — 없으면 imageBefore → imageAfter 순으로 fallback */
+  /** 목록에서 고른 identity_info 이미지(3동기화 일러스트 토글 반영) — 없으면 imageBefore → imageAfter 순으로 fallback */
   imageZoom?: string | null;
   imageBefore: string;
   imageAfter: string;
