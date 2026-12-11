@@ -21,18 +21,18 @@ const VIDEO_AFTER_SLIDE_DELAY_MS = 500;
  */
 const MAIN_BANNERS: BannerData[] = [
   {
-    imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Gregor/Identities/Haute_Couture%3A%3ALe_Rouge_B2F_Skein_Nest/11217_gacksung.webp`,
-    title: "오트쿠튀르::르루주 B2F 타래둥지 그레고르",
-    linkPath: "/identity/212",
+    imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Meursault/Identities/Heishou_Pack_-_Si_Branch_Adept/10516_gacksung.webp`,
+    title: "흑수 - 사 필두 뫼르소",
+    linkPath: "/identity/213",
     linkText: "도감 바로가기",
-    emblemUrl: "/assets/profile/logo/12.webp",
+    emblemUrl: "/assets/profile/logo/5.webp",
   },
   {
-    imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Yi_Sang/Identities/Haute_Couture%3A%3ALe_Noir_B3F_Drying_Room/10117_gacksung.webp`,
-    title: "오트쿠튀르::르누아르 B3F 건조장 이상",
-    linkPath: "/identity/211",
+    imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Sinclair/Identities/Night_Drifter_of_the_Drunken_Palm/11018_gacksung.webp`,
+    title: "취수야객 싱클레어",
+    linkPath: "/identity/214",
     linkText: "도감 바로가기",
-    emblemUrl: "/assets/profile/logo/1.webp",
+    emblemUrl: "/assets/profile/logo/10.webp",
   },
 ];
 
@@ -47,11 +47,11 @@ const APRIL_FOOL_BANNERS: BannerData[] = [
 
 /**
  * 메인 배너 영상 — videoTime[i]는 배너 i의 시작(초), 다음 값에서 끝, 마지막 배너는 영상 끝까지.
- * https://www.youtube.com/watch?v=mB3WZv079mA — 배너1 0:00~1:30, 배너2 1:30~끝
+ * https://www.youtube.com/watch?v=XzPkplLg65s — 배너1 1:50~5:32, 배너2 5:32~끝
  */
 const MAIN_BANNER_VIDEO: YoutubeVideo = {
-  videoId: "mB3WZv079mA",
-  videoTime: ["0", "90"],
+  videoId: "XzPkplLg65s",
+  videoTime: ["110", "332"],
 };
 
 const VIDEO_SEGMENTS = buildBannerVideoSegments(MAIN_BANNER_VIDEO, MAIN_BANNERS.length);
