@@ -1,8 +1,11 @@
 // passive.ts
 
 export interface PassiveOptions {
-  [key: string]: string | string[] | number;
+  [key: string]: string | string[] | number | undefined;
   sinner: string[];
+  /** 시즌 범위(포함) — 없으면 해당 방향 제한 없음 */
+  minSeason?: number;
+  maxSeason?: number;
   grade: string[];
   keyword: string[];
   resources: string[];

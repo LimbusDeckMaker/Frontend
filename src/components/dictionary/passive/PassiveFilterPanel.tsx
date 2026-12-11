@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import sinners from "@/constants/sinners.json";
 import resource from "@/constants/resource.json";
 import keyword from "@/constants/keyword.json";
@@ -10,6 +9,8 @@ import { usePassiveFilterStore } from "@/zustand/usePassiveFilterStore";
 import {
   SEASON_MAX,
   SEASON_MIN,
+  buildSeasonBounds,
+  getSeasonRange,
   toggleValue,
 } from "@/lib/dictionaryFilterRange";
 import FilterIconGroup from "../FilterIconGroup";
@@ -34,14 +35,14 @@ const PassiveFilterPanel = () => {
   const setOptions = usePassiveFilterStore((state) => state.setOptions);
   const resetOptions = usePassiveFilterStore((state) => state.resetOptions);
   const getEngName = useGetEngName();
-  // TODO(백엔드 미구현): 시안에는 시즌 범위가 있으나 패시브 API는 시즌 필터를 지원하지 않아 UI만 구현 (목록에 반영 안 됨)
-  const [seasonRange, setSeasonRange] = useState<[number, number]>([
-    SEASON_MIN,
-    SEASON_MAX,
-  ]);
-
   const handleToggle = (key: ArrayOptionKey, value: string) =>
     setOptions({ ...options, [key]: toggleValue(options[key], value) });
+
+  // 시즌은 minSeason·maxSeason(포함 범위)으로 전송 — 1~8(전체)은 파라미터를 보내지 않음
+  const handleCommitSeason = (min: number, max: number) =>
+    setOptions({ ...options, ...buildSeasonBounds(min, max) });
+
+  const [seasonMin, seasonMax] = getSeasonRange(options);
 
   const chips = CHIP_SOURCES.flatMap((key) =>
     options[key].map((value) => ({ group: key, value }))
@@ -95,9 +96,9 @@ const PassiveFilterPanel = () => {
         <FilterRange
           title="시즌"
           {...SEASON_RANGE}
-          min={seasonRange[0]}
-          max={seasonRange[1]}
-          onCommit={(min, max) => setSeasonRange([min, max])}
+          min={seasonMin}
+          max={seasonMax}
+          onCommit={handleCommitSeason}
         />
       </div>
 
