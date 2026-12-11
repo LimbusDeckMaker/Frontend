@@ -3,7 +3,6 @@ import type { IdentityOptions } from "@/interfaces/identity";
 
 const DEFAULT_OPTIONS: IdentityOptions = {
   sinner: [],
-  clashable: false,
   clashableTypes: [],
   grade: [],
   affiliation: [],
@@ -18,8 +17,15 @@ const DEFAULT_OPTIONS: IdentityOptions = {
 };
 
 interface IdentityFilterState {
+  /** API 쿼리로 전송되는 필터 */
   options: IdentityOptions;
   setOptions: (options: IdentityOptions) => void;
+  /** 합가능 체크 — 방어·반격 아이콘 이미지만 바꾸고 쿼리에는 반영되지 않는다 */
+  isClashable: boolean;
+  setIsClashable: (isClashable: boolean) => void;
+  /** 3동기화 일러스트 토글 — 카드 이미지 표시 전환만 하고 쿼리에는 반영되지 않는다 */
+  isSync3Illust: boolean;
+  setIsSync3Illust: (isSync3Illust: boolean) => void;
   resetOptions: () => void;
 }
 
@@ -27,5 +33,10 @@ interface IdentityFilterState {
 export const useIdentityFilterStore = create<IdentityFilterState>((set) => ({
   options: DEFAULT_OPTIONS,
   setOptions: (options) => set({ options }),
-  resetOptions: () => set({ options: DEFAULT_OPTIONS }),
+  isClashable: false,
+  setIsClashable: (isClashable) => set({ isClashable }),
+  isSync3Illust: false,
+  setIsSync3Illust: (isSync3Illust) => set({ isSync3Illust }),
+  // 3동기화 일러스트는 필터가 아니라 표시 설정이라 초기화하지 않는다
+  resetOptions: () => set({ options: DEFAULT_OPTIONS, isClashable: false }),
 }));

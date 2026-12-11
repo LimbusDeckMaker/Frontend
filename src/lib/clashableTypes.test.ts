@@ -29,41 +29,30 @@ describe("toggleAttackType", () => {
 });
 
 describe("setClashable", () => {
-  it("켜면 선택돼 있던 방어·반격을 clashableTypes로 옮긴다", () => {
+  it("켜면 방어·반격 선택을 해제한다 (아이콘이 바뀌므로 다시 클릭해서 적용)", () => {
     expect(
       setClashable(state({ types: ["참격", "방어", "반격"] }), true)
-    ).toEqual(
-      state({ clashable: true, types: ["참격"], clashableTypes: ["guard", "counter"] })
+    ).toEqual(state({ clashable: true, types: ["참격"] }));
+  });
+
+  it("켜도 clashableTypes는 비어 있어 서버에 합가능 필터를 보내지 않는다", () => {
+    expect(setClashable(state({ types: ["방어"] }), true).clashableTypes).toEqual(
+      []
     );
   });
 
-  it("끄면 clashableTypes를 방어·반격 types로 되돌리고 비운다", () => {
+  it("끄면 clashableTypes를 비우고 types로 되돌리지 않는다", () => {
     expect(
       setClashable(
         state({ clashable: true, types: ["참격"], clashableTypes: ["counter"] }),
         false
       )
-    ).toEqual(state({ types: ["참격", "반격"] }));
-  });
-
-  it("끌 때 이미 types에 있는 값은 중복하지 않는다", () => {
-    expect(
-      setClashable(
-        state({ clashable: true, types: ["반격"], clashableTypes: ["counter"] }),
-        false
-      ).types
-    ).toEqual(["반격"]);
-  });
-
-  it("알 수 없는 clashableTypes 값은 무시한다", () => {
-    expect(
-      setClashable(state({ clashable: true, clashableTypes: ["unknown"] }), false)
-    ).toEqual(state());
+    ).toEqual(state({ types: ["참격"] }));
   });
 
   it("같은 값으로 설정하면 그대로", () => {
     const s = state({ types: ["참격"] });
-    expect(setClashable(s, false)).toEqual(s);
+    expect(setClashable(s, false)).toBe(s);
   });
 });
 

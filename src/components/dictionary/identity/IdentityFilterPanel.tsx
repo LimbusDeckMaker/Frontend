@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import sinners from "@/constants/sinners.json";
 import resource from "@/constants/resource.json";
 import attackType from "@/constants/attackType.json";
@@ -61,8 +60,26 @@ const IdentityFilterPanel = () => {
   const setOptions = useIdentityFilterStore((state) => state.setOptions);
   const resetOptions = useIdentityFilterStore((state) => state.resetOptions);
   const getEngName = useGetEngName();
-  // TODO(시안 확인 필요): "3동기화 일러스트"는 카드 이미지 전환 토글로 추정 — 카드가 identity_info 이미지 교체 대기 중(IdentityThumbnailCard TODO)이라 UI만 구현 (목록 반영 안 됨)
-  const [isSync3Illust, setIsSync3Illust] = useState(false);
+  // 3동기화 일러스트·합가능 체크는 쿼리에 반영되지 않는 표시 설정이라 options 밖 스토어 값으로 둔다
+  const isSync3Illust = useIdentityFilterStore((state) => state.isSync3Illust);
+  const setIsSync3Illust = useIdentityFilterStore((state) => state.setIsSync3Illust);
+  const isClashable = useIdentityFilterStore((state) => state.isClashable);
+  const setIsClashable = useIdentityFilterStore((state) => state.setIsClashable);
+
+  // 공격 유형 아이콘 선택(types·clashableTypes)과 합가능 체크를 한 번에 다루는 상태
+  const attackFilter = {
+    clashable: isClashable,
+    types: options.types,
+    clashableTypes: options.clashableTypes,
+  };
+  const applyAttackFilter = (next: typeof attackFilter) => {
+    setIsClashable(next.clashable);
+    setOptions({
+      ...options,
+      types: next.types,
+      clashableTypes: next.clashableTypes,
+    });
+  };
 
   const handleToggle = (key: ArrayOptionKey, value: string) =>
     setOptions({ ...options, [key]: toggleValue(options[key], value) });
@@ -122,7 +139,7 @@ const IdentityFilterPanel = () => {
             const typeItems = attackType.map((item) => ({
               name: item.name,
               imgSrc: `/assets/attackType/${
-                options.clashable && CLASHABLE_ICON_TYPES.includes(item.name)
+                isClashable && CLASHABLE_ICON_TYPES.includes(item.name)
                   ? "Clashable"
                   : ""
               }${getEngName(item.name)}.webp`,
@@ -134,13 +151,15 @@ const IdentityFilterPanel = () => {
               ...typeItems.slice(ATTACK_ROW_SIZE),
             ];
           })()}
-          selected={getSelectedAttackTypes(options)}
-          onToggle={(name) => setOptions(toggleAttackType(options, name))}
+          selected={getSelectedAttackTypes(attackFilter)}
+          onToggle={(name) => applyAttackFilter(toggleAttackType(attackFilter, name))}
         />
         <FilterCheckbox
           label="합가능"
-          checked={options.clashable}
-          onChange={(clashable) => setOptions(setClashable(options, clashable))}
+          checked={isClashable}
+          onChange={(clashable) =>
+            applyAttackFilter(setClashable(attackFilter, clashable))
+          }
         />
       </div>
 

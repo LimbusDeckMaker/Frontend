@@ -4,8 +4,6 @@ export interface IdentityOptions {
   /** 시즌 범위(포함) — 없으면 해당 방향 제한 없음 */
   minSeason?: number;
   maxSeason?: number;
-  /** true일 때만 합가능 인격으로 필터 */
-  clashable: boolean;
   /** 합가능 유형(counter·guard) — 선택한 것 중 하나라도 가지면 통과(OR), 비면 필터 없음 */
   clashableTypes: string[];
   grade: string[];

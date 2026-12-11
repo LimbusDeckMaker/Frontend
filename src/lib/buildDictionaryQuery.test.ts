@@ -59,11 +59,25 @@ describe("buildDictionaryQuery", () => {
 describe("buildDictionaryQuery clashableTypes", () => {
   it("선택한 합가능 유형만 콤마로 보낸다", () => {
     expect(
-      buildDictionaryQuery({ clashable: true, clashableTypes: ["counter", "guard"] })
-    ).toBe("clashable=true&clashableTypes=counter,guard");
+      buildDictionaryQuery({ clashableTypes: ["counter", "guard"] })
+    ).toBe("clashableTypes=counter,guard");
   });
 
   it("아무것도 선택하지 않으면 파라미터를 생략한다", () => {
     expect(buildDictionaryQuery({ clashableTypes: [] })).toBe("");
+  });
+});
+
+describe("buildDictionaryQuery passive season", () => {
+  it("패시브 시즌: 전체 범위(undefined)면 생략, 부분 범위면 포함 범위로 전송", () => {
+    expect(
+      buildDictionaryQuery({ minSeason: undefined, maxSeason: undefined })
+    ).toBe("");
+    expect(buildDictionaryQuery({ minSeason: 2, maxSeason: 3 })).toBe(
+      "minSeason=2&maxSeason=3"
+    );
+    expect(buildDictionaryQuery({ minSeason: 7, maxSeason: undefined })).toBe(
+      "minSeason=7"
+    );
   });
 });
