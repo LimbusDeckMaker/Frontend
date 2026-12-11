@@ -51,6 +51,7 @@ const EgoFilterPanel = () => {
   const resetOptions = useEgoFilterStore((state) => state.resetOptions);
   const getEngName = useGetEngName();
   // TODO(백엔드 미구현): 합불가(unclashable) 필터는 API가 없어 UI만 구현 (API 연동 안 됨) — 백엔드 구현 시 hasSync5처럼 스토어 옵션 + 쿼리 파라미터로 연동
+  // identity_def_skill 의 type도 합가능불가 스킬의 경우 변경 필요. ex) 방어 -> 합가능방어
   const [isUncombinable, setIsUncombinable] = useState(false);
 
   const handleToggle = (key: ArrayOptionKey, value: string) =>
