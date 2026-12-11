@@ -6,7 +6,7 @@ import { getPassivePaginated } from "@/api/dictionaryPaginatedApi";
 import { usePassiveFilterStore } from "@/zustand/usePassiveFilterStore";
 import { useDictionaryInfiniteList } from "@/hooks/useDictionaryInfiniteList";
 import ErrorMessage from "@/ui/ErrorMessage";
-import Filter from "./PassiveFilter";
+import PassiveFilterPanel from "./PassiveFilterPanel";
 import type { PassiveData, PassiveOptions } from "@/interfaces/passive";
 import PassiveThumbnailCard from "./PassiveThumnailCard";
 import PassiveThumbnailCardSkeleton from "./PassiveThumbnailCardSkeleton";
@@ -49,21 +49,24 @@ const PassiveThumbnailList: React.FC = () => {
         searchTerm={searchTerm}
         onSearchChange={setSearchTerm}
         searchAriaLabel="패시브 검색"
-        filter={<Filter />}
+        filter={<PassiveFilterPanel />}
+        isFilterFullScreen
       />
 
       {/* 리스트 렌더링 */}
-      <div className="grid grid-cols-1 gap-2.5 my-8">
+      <div className="grid grid-cols-2 gap-2.5 my-8 lg:grid-cols-1">
         {insertListInfeedAds(
           filteredData.map((item: PassiveData, index: number) => (
             <PassiveThumbnailCard
               key={`${item.identityName}-${index}`}
               sinnerName={item.sinnerName}
               identityName={item.identityName}
+              beforeImage={item.beforeImage}
               afterProfileImage={item.afterProfileImage}
               identitySkillLevelInfos={item.identitySkillLevelInfos}
             />
-          ))
+          )),
+          "col-span-2 lg:col-span-1"
         )}
         {isPending &&
           Array.from({ length: SKELETON_COUNT }, (_, index) => (

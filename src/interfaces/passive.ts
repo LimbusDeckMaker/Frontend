@@ -3,7 +3,6 @@
 export interface PassiveOptions {
   [key: string]: string | string[] | number;
   sinner: string[];
-  season: string[];
   grade: string[];
   keyword: string[];
   resources: string[];
@@ -17,6 +16,8 @@ export interface PassiveData {
   season: number;
   grade: number;
   keyword: string[];
+  /** 카드 이미지 (identity 변경 전 이미지) — null이면 afterProfileImage로 fallback */
+  beforeImage?: string | null;
   afterProfileImage: string;
   identitySkillLevelInfos: IdentitySkillLevelInfo[];
 }

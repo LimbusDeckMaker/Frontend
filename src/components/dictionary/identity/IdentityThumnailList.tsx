@@ -10,7 +10,7 @@ import IdentityThumbnailCardSkeleton from "./IdentityThumbnailCardSkeleton";
 import { insertListInfeedAds } from "@/components/main/ad/ListInfeedAd";
 import ErrorMessage from "@/ui/ErrorMessage";
 import nicknamesData from "@/constants/nicknames.json";
-import Filter from "./IdentityFilter";
+import IdentityFilterPanel from "./IdentityFilterPanel";
 import type { IdentityData, IdentityOptions } from "@/interfaces/identity";
 
 const PAGE_SIZE = 15;
@@ -62,7 +62,8 @@ const TopTitleAndThumnailList = () => {
         searchTerm={searchTerm}
         onSearchChange={setSearchTerm}
         searchAriaLabel="인격 이름 검색"
-        filter={<Filter />}
+        filter={<IdentityFilterPanel />}
+        isFilterFullScreen
       />
 
       {/* 리스트 렌더링 */}
@@ -75,9 +76,10 @@ const TopTitleAndThumnailList = () => {
               grade={item.grade}
               name={item.name}
               character={item.character}
+              imageZoom={item.beforeZoomImage}
               imageBefore={item.beforeImage}
               imageAfter={item.afterImage}
-              resources={item.resources}
+              mainKeyword={item.mainKeyword ?? []}
             />
           )),
           "col-span-2"

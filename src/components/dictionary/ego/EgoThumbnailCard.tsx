@@ -3,6 +3,8 @@ import Image from "next/image";
 import { SkeletonImage } from "@/ui/SkeletonImage";
 import sinners from "@/constants/sinners.json";
 import ResourceBadge from "../ResourceBadge";
+import useGetEngName from "@/hooks/useGetEngName";
+import { RESOURCE_COLOR } from "@/constants/resourceColors";
 
 interface EgoThumbnailCardProps {
   id: number;
@@ -12,12 +14,17 @@ interface EgoThumbnailCardProps {
   /** 수감자 이름 — 텍스트로는 표시하지 않고 우상단 로고 선택에만 사용 */
   character: string;
   image: string;
+  /** 에고죄악 — 첫 자원의 이미지·색이 좌상단 큰 아이콘과 프레임 색이 된다 */
   resources: string[];
+  /** 7대 키워드 중 해당 E.G.O가 가진 것 */
+  mainKeyword: string[];
 }
 
-const MAX_RESOURCE_BADGES = 3;
+/** 자원이 없을 때 프레임 색 */
+const DEFAULT_FRAME_COLOR = "#F9A32A";
+const MAX_KEYWORD_BADGES = 3;
 /** 시안 좌표(프레임 202×284 기준 %) — 곡선 프레임을 따라 아래로 갈수록 바깥으로 */
-const RESOURCE_BADGE_POSITION = [
+const KEYWORD_BADGE_POSITION = [
   "-left-[0.2%] top-[13.6%]",
   "-left-[6.7%] top-[24.8%]",
   "-left-[6.7%] top-[36.1%]",
@@ -31,13 +38,20 @@ const EgoThumbnailCard = ({
   character,
   image,
   resources,
+  mainKeyword,
 }: EgoThumbnailCardProps) => {
+  const getEngName = useGetEngName();
+  const mainResource = resources[0];
+  const frameColor = RESOURCE_COLOR[mainResource] ?? DEFAULT_FRAME_COLOR;
   const sinnerIndex = sinners.findIndex((sinner) => sinner.name === character);
 
   return (
     <Link href={`ego/${id}`} className="block">
-      {/* TODO(시안 확인 필요): 시안 목록에는 등급마다 다른 프레임 색(7종: F9A32A·80AB33·1E95B1·BE3828·D56823·015099·7E31A1)이 있으나 5개 등급과의 대응이 불명 — 임시로 전부 F9A32A */}
-      <div className="relative aspect-[202/284] rounded-[9999px] border border-grade-border-3 px-[5.2%] py-[3.7%] transition-transform hover:scale-105">
+      {/* 프레임 색은 자원(죄악)별 색 (시안 7색) */}
+      <div
+        style={{ borderColor: frameColor }}
+        className="relative aspect-[202/284] rounded-[9999px] border px-[5.2%] py-[3.7%] transition-transform hover:scale-105"
+      >
         {/* 이미지 영역 — 폰트 크기는 이 박스 폭(cqw) 기준으로 시안(181px 폭에서 21px)에 비례 */}
         <div className="relative h-full w-full overflow-hidden rounded-[9999px] [container-type:inline-size]">
           {image ? (
@@ -69,16 +83,29 @@ const EgoThumbnailCard = ({
           </span>
         </div>
 
-        {/* 좌측 자원 아이콘 최대 3개 (시안 27px, 프레임 곡선을 따라 배치) */}
-        {resources.slice(0, MAX_RESOURCE_BADGES).map((resourceName, index) => (
+        {/* 좌상단 큰 자원 아이콘 — 시안은 여백 없이 자른 34×36 이미지. 에셋(256² 캔버스)은 여백이 있어
+            시안의 보이는 크기(≈34×36)에 맞추려고 40px 박스(시안 중심 x49,y30 기준)로 키움 */}
+        {mainResource && (
+          <Image
+            src={`/assets/resource/${getEngName(mainResource)}.webp`}
+            alt={mainResource}
+            width={40}
+            height={40}
+            unoptimized
+            className="absolute left-[7.7%] top-[0.2%] aspect-square w-[19.8%] object-contain"
+            loading="lazy"
+          />
+        )}
+
+        {/* 좌측 7대 키워드 아이콘 최대 3개 (시안 27px, 프레임 곡선을 따라 배치) */}
+        {mainKeyword.slice(0, MAX_KEYWORD_BADGES).map((keywordName, index) => (
           <ResourceBadge
-            key={resourceName}
-            name={resourceName}
-            className={`absolute w-[13.4%] ${RESOURCE_BADGE_POSITION[index]}`}
+            key={keywordName}
+            name={keywordName}
+            src={`/assets/keyword/${keywordName}.webp`}
+            className={`absolute w-[13.4%] ${KEYWORD_BADGE_POSITION[index]}`}
           />
         ))}
-
-        {/* TODO(시안 확인 필요): 시안 좌상단(x32,y12, 34×36)에 주황색 장식 아이콘이 있으나 용도·데이터 불명 — 미구현 */}
 
         {/* 우상단 수감자 로고 (시안 52px, opacity 0.7, 뒤에 블러 처리된 검정 원) */}
         {sinnerIndex >= 0 && (

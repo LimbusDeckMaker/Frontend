@@ -12,18 +12,18 @@ import { useEgoFilterStore } from "@/zustand/useEgoFilterStore";
 import {
   SEASON_MAX,
   SEASON_MIN,
-  buildSeasonValues,
+  buildSeasonBounds,
   getSeasonRange,
   toggleValue,
 } from "@/lib/dictionaryFilterRange";
-import { cn } from "@/lib/utils";
-import { Switch } from "@/ui/switch/Switch";
 import FilterIconGroup from "../FilterIconGroup";
 import FilterRange from "../FilterRange";
 import FilterAccordion from "../FilterAccordion";
 import FilterChips from "../FilterChips";
 import FilterCheckbox from "../FilterCheckbox";
 import FilterPanelHeader from "../FilterPanelHeader";
+import FilterSwitchRow from "../FilterSwitchRow";
+import { ATTACK_LEVEL_ITEM } from "../attackLevelItems";
 
 const SEASON_RANGE = { lo: SEASON_MIN, hi: SEASON_MAX };
 const WEIGHT_RANGE = { lo: 1, hi: 7 };
@@ -41,35 +41,26 @@ type ArrayOptionKey =
 
 const CHIP_SOURCES: ArrayOptionKey[] = ["keyword", "etcKeyword"];
 
-const GRADE_CELL_CLASS =
-  "flex h-[24px] items-center justify-center rounded-[1px] border";
-const cellStateClass = (isSelected: boolean) =>
-  isSelected
-    ? "border-primary-100/70 bg-primary-200/50"
-    : "border-primary-200/50 bg-[#070402] hover:bg-primary-400";
+/** 등급 체크 셀 — 체크박스가 왼쪽, 이미지(200×75)·ALL 라벨이 오른쪽 */
+const GRADE_CELL_CLASS = "justify-start gap-[7px] lg:gap-[2px]";
 
-/** E.G.O 도감 PC 필터 패널 (시안 기준, lg 이상). 모바일은 기존 EgoFilter 모달 사용 */
+/** E.G.O 도감 필터 패널 (시안 기준) — PC는 목록 옆, 모바일은 전체 화면 필터 모달 */
 const EgoFilterPanel = () => {
   const options = useEgoFilterStore((state) => state.options);
   const setOptions = useEgoFilterStore((state) => state.setOptions);
   const resetOptions = useEgoFilterStore((state) => state.resetOptions);
   const getEngName = useGetEngName();
-  // TODO(시안 확인 필요): 아래 3개는 백엔드 필드·스토어 옵션이 없어 UI만 구현 (API 연동 안 됨)
-  // - 사용자원 ↔ 에고죄악 전환 스위치 (에고죄악 필터 필드 미정)
-  // - 합불가 체크박스
-  // - 5동기화 체크박스
-  const [isSinMode, setIsSinMode] = useState(false);
+  // TODO(백엔드 미구현): 합불가(unclashable) 필터는 API가 없어 UI만 구현 (API 연동 안 됨) — 백엔드 구현 시 hasSync5처럼 스토어 옵션 + 쿼리 파라미터로 연동
   const [isUncombinable, setIsUncombinable] = useState(false);
-  const [isSyncFive, setIsSyncFive] = useState(false);
 
   const handleToggle = (key: ArrayOptionKey, value: string) =>
     setOptions({ ...options, [key]: toggleValue(options[key], value) });
 
-  // TODO(API 확인 필요): 시즌은 min~max 범위를 기존 season 배열 파라미터(연속 시즌 목록)로 변환해 전송 — 백엔드가 범위 파라미터를 지원하면 교체
+  // 시즌은 minSeason·maxSeason(포함 범위)으로 전송 — 1~8(전체)은 파라미터를 보내지 않음
   const handleCommitSeason = (min: number, max: number) =>
-    setOptions({ ...options, season: buildSeasonValues(min, max) });
+    setOptions({ ...options, ...buildSeasonBounds(min, max) });
 
-  const [seasonMin, seasonMax] = getSeasonRange(options.season);
+  const [seasonMin, seasonMax] = getSeasonRange(options);
 
   const chips = CHIP_SOURCES.flatMap((key) =>
     options[key].map((value) => ({ group: key, value }))
@@ -78,8 +69,12 @@ const EgoFilterPanel = () => {
   const isAllGrades = options.grade.length === 0;
 
   return (
-    <div className="flex w-full flex-col gap-10 font-pretendard-regular text-[18px] text-primary-100">
-      <FilterPanelHeader title="에고" onReset={resetOptions} />
+    <div className="flex w-full flex-col gap-10 font-pretendard-regular text-[21px] leading-[27px] text-primary-100">
+      <FilterPanelHeader
+        title="에고"
+        onReset={resetOptions}
+        className="-mb-0.5 pt-px [&>button]:text-[21px] [&_span]:text-[21px] lg:mb-0 lg:pb-[8px] lg:pt-[5px] lg:[&_span]:text-[36px]"
+      />
 
       <FilterIconGroup
         items={sinners.map((item, index) => ({
@@ -90,18 +85,15 @@ const EgoFilterPanel = () => {
         onToggle={(name) => handleToggle("sinner", name)}
       />
 
-      <div className="flex flex-col gap-4">
-        <div className="flex items-center justify-between text-[14px] text-primary-200">
-          <span>사용자원</span>
-          <Switch
-            size="sm"
-            className="[&>div]:!bg-[#070402]"
-            checked={isSinMode}
-            onChange={setIsSinMode}
-            aria-label="사용자원 / 에고죄악 전환"
-          />
-          <span>에고죄악</span>
-        </div>
+      <div className="flex flex-col gap-10 lg:gap-[19px]">
+        <FilterSwitchRow
+          leftLabel="사용자원"
+          rightLabel="에고죄악"
+          checked={options.resourceBy === "sin"}
+          onChange={(isSin) =>
+            setOptions({ ...options, resourceBy: isSin ? "sin" : "cost" })
+          }
+        />
         <FilterIconGroup
           items={resource.map((item) => ({
             name: item.name,
@@ -112,13 +104,15 @@ const EgoFilterPanel = () => {
         />
       </div>
 
-      {/* TODO(시안 확인 필요): 시안은 아이콘 4칸이나 에고 공격 유형은 3종 — 나머지 1칸 용도 확인 */}
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-[29px] lg:gap-[9px]">
         <FilterIconGroup
-          items={EGO_ATTACK_TYPES.map((name) => ({
-            name,
-            imgSrc: `/assets/attackType/${getEngName(name)}.webp`,
-          }))}
+          items={[
+            ATTACK_LEVEL_ITEM,
+            ...EGO_ATTACK_TYPES.map((name) => ({
+              name,
+              imgSrc: `/assets/attackType/${getEngName(name)}.webp`,
+            })),
+          ]}
           selected={options.types}
           onToggle={(name) => handleToggle("types", name)}
         />
@@ -129,70 +123,65 @@ const EgoFilterPanel = () => {
         />
       </div>
 
-      {/* 등급 — 아무것도 선택하지 않으면 전체. ALL은 선택 해제 */}
-      <div className="grid grid-cols-3 gap-x-2.5 gap-y-2">
-        {egoGrade.map(({ name }) => {
-          const isSelected = options.grade.includes(name);
-          return (
-            <button
-              key={name}
-              type="button"
-              aria-label={`등급 ${name}`}
-              aria-pressed={isSelected}
-              onClick={() => handleToggle("grade", name)}
-              className={cn(GRADE_CELL_CLASS, cellStateClass(isSelected))}
-            >
+      {/* 등급 — 아무것도 선택하지 않으면 전체(ALL). 셀마다 체크박스 + 등급 이미지 */}
+      <div className="mt-1 grid grid-cols-3 gap-x-[3px] gap-y-5 lg:mt-0 lg:gap-y-2.5">
+        {egoGrade.map(({ name }) => (
+          <FilterCheckbox
+            key={name}
+            label={
               <Image
                 src={`/assets/common/${name}.webp`}
-                alt=""
-                width={62}
-                height={22}
+                alt={name}
+                width={200}
+                height={75}
                 unoptimized
-                className="h-full w-auto object-contain"
+                className="h-[30px] w-auto lg:h-[18px]"
               />
-            </button>
-          );
-        })}
-        <button
-          type="button"
-          aria-label="등급 전체"
-          aria-pressed={isAllGrades}
-          onClick={() => setOptions({ ...options, grade: [] })}
-          className={cn(
-            GRADE_CELL_CLASS,
-            "text-[14px]",
-            cellStateClass(isAllGrades)
-          )}
-        >
-          ALL
-        </button>
+            }
+            checked={options.grade.includes(name)}
+            onChange={() => handleToggle("grade", name)}
+            className={GRADE_CELL_CLASS}
+          />
+        ))}
+        <FilterCheckbox
+          label={
+            <span className="w-20 text-center font-pretendard-bold leading-[30px] lg:w-12 lg:leading-[18px]">
+              ALL
+            </span>
+          }
+          checked={isAllGrades}
+          onChange={() => setOptions({ ...options, grade: [] })}
+          className={GRADE_CELL_CLASS}
+        />
       </div>
 
-      <div className="flex flex-col gap-3">
-        <FilterRange
-          title="시즌"
-          {...SEASON_RANGE}
-          min={seasonMin}
-          max={seasonMax}
-          onCommit={handleCommitSeason}
-        />
-        <FilterRange
-          title="가중치"
-          {...WEIGHT_RANGE}
-          min={options.minWeight}
-          max={options.maxWeight}
-          onCommit={(min, max) =>
-            setOptions({ ...options, minWeight: min, maxWeight: max })
-          }
-        />
+      <div className="flex flex-col gap-[35px] lg:gap-2">
+        <div className="flex flex-col gap-[25px] lg:gap-[15px]">
+          <FilterRange
+            title="시즌"
+            {...SEASON_RANGE}
+            min={seasonMin}
+            max={seasonMax}
+            onCommit={handleCommitSeason}
+          />
+          <FilterRange
+            title="가중치"
+            {...WEIGHT_RANGE}
+            min={options.minWeight}
+            max={options.maxWeight}
+            onCommit={(min, max) =>
+              setOptions({ ...options, minWeight: min, maxWeight: max })
+            }
+          />
+        </div>
         <FilterCheckbox
           label="5동기화"
-          checked={isSyncFive}
-          onChange={setIsSyncFive}
+          checked={options.hasSync5}
+          onChange={(hasSync5) => setOptions({ ...options, hasSync5 })}
         />
       </div>
 
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-[42px] lg:gap-10">
         <FilterAccordion
           title="키워드"
           options={KEYWORD_NAMES}

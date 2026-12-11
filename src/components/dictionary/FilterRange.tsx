@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { normalizeRange } from "@/lib/dictionaryFilterRange";
+import { cn } from "@/lib/utils";
 
 interface FilterRangeProps {
   title: string;
@@ -14,7 +15,7 @@ interface FilterRangeProps {
 }
 
 const INPUT_CLASS =
-  "h-[30px] w-[55px] rounded-[1px] border border-primary-200/50 bg-[#070402] text-center text-primary-100 outline-none focus:border-primary-100";
+  "h-[52px] w-[96px] rounded-[1px] border border-primary-200/50 bg-[#070402] text-center text-[48px] outline-none focus:border-primary-100 lg:h-[30px] lg:w-[55px] lg:text-[21px]";
 
 /** 시안의 `min ~ max` 숫자 입력 — blur(또는 Enter) 시점에 값을 확정해 API를 호출한다 */
 const FilterRange = ({
@@ -59,15 +60,26 @@ const FilterRange = ({
       }}
       onBlur={handleBlur}
       onKeyDown={handleKeyDown}
-      className={INPUT_CLASS}
+      // 시안: 기본값(범위 끝)이면 primary-200, 사용자가 바꾼 값이면 primary-100
+      className={cn(
+        INPUT_CLASS,
+        (index === 0 ? min === lo : max === hi)
+          ? "text-primary-200"
+          : "text-primary-100"
+      )}
     />
   );
 
   return (
     <div className="flex items-center justify-between">
-      <span className="w-[60px] shrink-0">{title}</span>
+      {/* 모바일: 62px 라벨 열 중앙 정렬 + 입력까지 31px / PC(lg): 60px 좌측 정렬 */}
+      <span className="w-[93px] shrink-0 pr-[31px] text-center lg:w-[60px] lg:pr-0 lg:text-left">
+        {title}
+      </span>
       {renderInput(0)}
-      <span className="text-primary-200">~</span>
+      <span className="w-16 text-center text-[46px] text-primary-200 lg:w-auto lg:text-[21px]">
+        ~
+      </span>
       {renderInput(1)}
     </div>
   );

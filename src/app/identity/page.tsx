@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function IdentityPage() {
   return (
-    <div className="font-sans text-primary-100 font-bold mt-4">
+    <div data-dictionary-page className="font-sans text-primary-100 font-bold mt-4">
       {/* 시안 원본은 오타(INDENTTY)라 IDENTITY로 작성 */}
       <DictionaryTitle>IDENTITY</DictionaryTitle>
       <div className="flex">

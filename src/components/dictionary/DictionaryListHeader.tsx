@@ -9,8 +9,10 @@ interface DictionaryListHeaderProps {
   searchTerm: string;
   onSearchChange: (value: string) => void;
   searchAriaLabel: string;
-  /** 모바일 필터 모달 안에 그릴 도감별 필터 (IdentityFilter·EgoFilter·PassiveFilter) */
+  /** 모바일 필터 모달 안에 그릴 도감별 필터 (IdentityFilterPanel·EgoFilter·PassiveFilter) */
   filter: React.ReactNode;
+  /** 필터 모달을 시안의 전체 화면 시트로 표시 */
+  isFilterFullScreen?: boolean;
 }
 
 /** 도감 목록 상단 — 모바일 필터 버튼(+모달) · 밑줄형 검색 바 */
@@ -19,6 +21,7 @@ const DictionaryListHeader = ({
   onSearchChange,
   searchAriaLabel,
   filter,
+  isFilterFullScreen = false,
 }: DictionaryListHeaderProps) => {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
 
@@ -40,7 +43,11 @@ const DictionaryListHeader = ({
         />
       </div>
 
-      <FilterModal isOpen={isFilterOpen} onClose={() => setIsFilterOpen(false)}>
+      <FilterModal
+        isOpen={isFilterOpen}
+        onClose={() => setIsFilterOpen(false)}
+        isFullScreen={isFilterFullScreen}
+      >
         {filter}
       </FilterModal>
     </>

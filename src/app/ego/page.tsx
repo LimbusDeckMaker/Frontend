@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function EgoPage() {
   return (
-    <div className="font-sans text-primary-100 font-bold mt-4">
+    <div data-dictionary-page className="font-sans text-primary-100 font-bold mt-4">
       <DictionaryTitle>E.G.O</DictionaryTitle>
       <div className="flex">
         <div className="w-[200px] min-w-[200px] hidden lg:block">

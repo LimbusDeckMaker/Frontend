@@ -3,7 +3,8 @@ import type { IdentityOptions } from "@/interfaces/identity";
 
 const DEFAULT_OPTIONS: IdentityOptions = {
   sinner: [],
-  season: [],
+  clashable: false,
+  clashableTypes: [],
   grade: [],
   affiliation: [],
   keyword: [],

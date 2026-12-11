@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import sinners from "@/constants/sinners.json";
 import resource from "@/constants/resource.json";
 import attackType from "@/constants/attackType.json";
@@ -13,22 +12,34 @@ import { useIdentityFilterStore } from "@/zustand/useIdentityFilterStore";
 import {
   SEASON_MAX,
   SEASON_MIN,
-  buildSeasonValues,
+  buildSeasonBounds,
   getSeasonRange,
   toggleValue,
 } from "@/lib/dictionaryFilterRange";
-import { cn } from "@/lib/utils";
 import FilterIconGroup from "../FilterIconGroup";
 import FilterRange from "../FilterRange";
 import FilterAccordion from "../FilterAccordion";
 import FilterChips from "../FilterChips";
 import FilterCheckbox from "../FilterCheckbox";
 import FilterPanelHeader from "../FilterPanelHeader";
+import FilterToggle from "../FilterToggle";
+import {
+  CLASHABLE_ICON_TYPES,
+  getSelectedAttackTypes,
+  setClashable,
+  toggleAttackType,
+} from "@/lib/clashableTypes";
+import FilterGradeButtons from "../FilterGradeButtons";
+import {
+  ATTACK_LEVEL_ITEM,
+  DEFENSE_LEVEL_ITEM,
+} from "../attackLevelItems";
 
 const SEASON_RANGE = { lo: SEASON_MIN, hi: SEASON_MAX };
 const SPEED_RANGE = { lo: 1, hi: 9 };
 const WEIGHT_RANGE = { lo: 1, hi: 9 };
-const GRADES = ["1", "2", "3"];
+/** 공격 유형 앞 3종(참격·관통·타격)이 첫 줄, 나머지(방어·회피·반격)가 둘째 줄 */
+const ATTACK_ROW_SIZE = 3;
 const KEYWORD_NAMES = keyword.map((item) => item.name);
 const AFFILIATION_NAMES = affiliation.map((item) => item.value);
 const ETC_KEYWORD_NAMES = etcKeyword.map((item) => item.name);
@@ -50,8 +61,8 @@ const IdentityFilterPanel = () => {
   const setOptions = useIdentityFilterStore((state) => state.setOptions);
   const resetOptions = useIdentityFilterStore((state) => state.resetOptions);
   const getEngName = useGetEngName();
-  // TODO(시안 확인 필요): "합가능" 필터는 백엔드 필드·스토어 옵션이 없어 UI만 구현 (API 연동 안 됨)
-  const [isCombinable, setIsCombinable] = useState(false);
+  // TODO(시안 확인 필요): "3동기화 일러스트"는 카드 이미지 전환 토글로 추정 — 카드가 identity_info 이미지 교체 대기 중(IdentityThumbnailCard TODO)이라 UI만 구현 (목록 반영 안 됨)
+  const [isSync3Illust, setIsSync3Illust] = useState(false);
 
   const handleToggle = (key: ArrayOptionKey, value: string) =>
     setOptions({ ...options, [key]: toggleValue(options[key], value) });
@@ -63,19 +74,24 @@ const IdentityFilterPanel = () => {
     max: number
   ) => setOptions({ ...options, [minKey]: min, [maxKey]: max });
 
-  // TODO(API 확인 필요): 시즌은 min~max 범위를 기존 season 배열 파라미터(연속 시즌 목록)로 변환해 전송 — 백엔드가 범위 파라미터를 지원하면 교체
+  // 시즌은 minSeason·maxSeason(포함 범위)으로 전송 — 1~8(전체)은 파라미터를 보내지 않음
   const handleCommitSeason = (min: number, max: number) =>
-    setOptions({ ...options, season: buildSeasonValues(min, max) });
+    setOptions({ ...options, ...buildSeasonBounds(min, max) });
 
-  const [seasonMin, seasonMax] = getSeasonRange(options.season);
+  const [seasonMin, seasonMax] = getSeasonRange(options);
 
   const chips = CHIP_SOURCES.flatMap((key) =>
     options[key].map((value) => ({ group: key, value }))
   );
 
   return (
-    <div className="flex w-full flex-col gap-10 font-pretendard-regular text-[18px] text-primary-100">
-      <FilterPanelHeader title="인격" onReset={resetOptions} />
+    <div className="flex w-full flex-col gap-10 font-pretendard-regular text-[21px] leading-[27px] text-primary-100">
+      {/* 시안 실측 — 모바일: 제목·필터초기화 21px / PC(lg): 제목 36px, 헤더~첫 아이콘 간격 89px(gap-10 + pb) */}
+      <FilterPanelHeader
+        title="인격"
+        onReset={resetOptions}
+        className="pt-px -mb-0.5 [&>button]:text-[21px] [&_span]:text-[21px] lg:mb-0 lg:pb-[8px] lg:pt-[5px] lg:[&_span]:text-[36px]"
+      />
 
       <FilterIconGroup
         items={sinners.map((item, index) => ({
@@ -85,6 +101,11 @@ const IdentityFilterPanel = () => {
         selected={options.sinner}
         onToggle={(name) => handleToggle("sinner", name)}
       />
+      <FilterToggle
+        label="3동기화 일러스트"
+        checked={isSync3Illust}
+        onChange={setIsSync3Illust}
+      />
       <FilterIconGroup
         items={resource.map((item) => ({
           name: item.name,
@@ -93,24 +114,37 @@ const IdentityFilterPanel = () => {
         selected={options.resources}
         onToggle={(name) => handleToggle("resources", name)}
       />
-      {/* TODO(시안 확인 필요): 시안은 아이콘 8칸(2행×4)이나 공격 유형 데이터는 6종 — 나머지 2칸 용도 확인 */}
-      <div className="flex flex-col gap-4">
+      {/* 시안 아이콘 8칸(2행×4: 공격 레벨·참격·관통·타격 / 방어 레벨·방어·회피·반격).
+          TODO(시안 확인 필요): 시안 아이콘은 갈색 틴트(회피·반격은 컬러 헥사 프레임)인데 현재 에셋(public/assets/attackType)은 흰색 단색 → 에셋 교체 필요 */}
+      <div className="flex flex-col gap-[29px] lg:gap-2">
         <FilterIconGroup
-          items={attackType.map((item) => ({
-            name: item.name,
-            imgSrc: `/assets/attackType/${getEngName(item.name)}.webp`,
-          }))}
-          selected={options.types}
-          onToggle={(name) => handleToggle("types", name)}
+          items={(() => {
+            const typeItems = attackType.map((item) => ({
+              name: item.name,
+              imgSrc: `/assets/attackType/${
+                options.clashable && CLASHABLE_ICON_TYPES.includes(item.name)
+                  ? "Clashable"
+                  : ""
+              }${getEngName(item.name)}.webp`,
+            }));
+            return [
+              ATTACK_LEVEL_ITEM,
+              ...typeItems.slice(0, ATTACK_ROW_SIZE),
+              DEFENSE_LEVEL_ITEM,
+              ...typeItems.slice(ATTACK_ROW_SIZE),
+            ];
+          })()}
+          selected={getSelectedAttackTypes(options)}
+          onToggle={(name) => setOptions(toggleAttackType(options, name))}
         />
         <FilterCheckbox
           label="합가능"
-          checked={isCombinable}
-          onChange={setIsCombinable}
+          checked={options.clashable}
+          onChange={(clashable) => setOptions(setClashable(options, clashable))}
         />
       </div>
 
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-[25px] lg:gap-[15px]">
         <FilterRange
           title="시즌"
           {...SEASON_RANGE}
@@ -138,40 +172,14 @@ const IdentityFilterPanel = () => {
         />
       </div>
 
-      <div className="flex flex-col gap-3">
-        <span>등급</span>
-        <div className="grid grid-cols-3 gap-2.5">
-          {GRADES.map((grade) => {
-            const isSelected = options.grade.includes(grade);
-            return (
-              <button
-                key={grade}
-                type="button"
-                aria-label={`등급 ${grade}`}
-                aria-pressed={isSelected}
-                onClick={() => handleToggle("grade", grade)}
-                className={cn(
-                  "flex h-[30px] items-center justify-center rounded-[1px] border",
-                  isSelected
-                    ? "border-primary-100/70 bg-primary-200/50"
-                    : "border-primary-200/50 bg-[#070402] hover:bg-primary-400"
-                )}
-              >
-                <Image
-                  src={`/assets/common/${grade}.webp`}
-                  alt=""
-                  width={40}
-                  height={22}
-                  unoptimized
-                  className="h-[20px] w-auto object-contain"
-                />
-              </button>
-            );
-          })}
-        </div>
+      <div className="mt-1 lg:mt-0">
+        <FilterGradeButtons
+          selected={options.grade}
+          onToggle={(grade) => handleToggle("grade", grade)}
+        />
       </div>
 
-      <div className="flex flex-col gap-6">
+      <div className="mt-[2px] flex flex-col gap-[42px] lg:mt-[5px] lg:gap-10">
         <FilterAccordion
           title="키워드"
           options={KEYWORD_NAMES}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  buildSeasonValues,
+  buildSeasonBounds,
   getSeasonRange,
   normalizeRange,
   toggleValue,
@@ -26,25 +26,40 @@ describe("normalizeRange", () => {
   });
 });
 
-describe("getSeasonRange / buildSeasonValues", () => {
-  it("빈 배열이면 전체 범위", () => {
-    expect(getSeasonRange([])).toEqual([1, 8]);
+describe("getSeasonRange / buildSeasonBounds", () => {
+  it("값이 없으면 전체 범위", () => {
+    expect(getSeasonRange({})).toEqual([1, 8]);
   });
 
-  it("배열의 최소·최대를 범위로", () => {
-    expect(getSeasonRange(["3", "4", "5"])).toEqual([3, 5]);
+  it("한쪽만 있으면 나머지는 경계값", () => {
+    expect(getSeasonRange({ minSeason: 3 })).toEqual([3, 8]);
+    expect(getSeasonRange({ maxSeason: 6 })).toEqual([1, 6]);
   });
 
-  it("전체 범위(1~8)는 필터 없음(빈 배열)", () => {
-    expect(buildSeasonValues(1, 8)).toEqual([]);
+  it("전체 범위(1~8)는 필터 없음(파라미터 없음)", () => {
+    expect(buildSeasonBounds(1, 8)).toEqual({
+      minSeason: undefined,
+      maxSeason: undefined,
+    });
   });
 
-  it("부분 범위는 연속 시즌 배열", () => {
-    expect(buildSeasonValues(2, 4)).toEqual(["2", "3", "4"]);
+  it("부분 범위는 min·max 포함 범위", () => {
+    expect(buildSeasonBounds(2, 4)).toEqual({ minSeason: 2, maxSeason: 4 });
+  });
+
+  it("한쪽이 경계값이면 그쪽 파라미터만 생략", () => {
+    expect(buildSeasonBounds(1, 5)).toEqual({
+      minSeason: undefined,
+      maxSeason: 5,
+    });
+    expect(buildSeasonBounds(3, 8)).toEqual({
+      minSeason: 3,
+      maxSeason: undefined,
+    });
   });
 
   it("단일 시즌", () => {
-    expect(buildSeasonValues(5, 5)).toEqual(["5"]);
+    expect(buildSeasonBounds(5, 5)).toEqual({ minSeason: 5, maxSeason: 5 });
   });
 });
 

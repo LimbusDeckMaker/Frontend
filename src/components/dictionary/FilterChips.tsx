@@ -14,11 +14,11 @@ const FilterChips = ({ chips, onRemove }: FilterChipsProps) => {
   if (chips.length === 0) return null;
 
   return (
-    <div className="flex flex-wrap gap-2 text-[14px]">
+    <div className="flex flex-wrap gap-2.5 lg:mx-1">
       {chips.map((chip) => (
         <span
           key={`${chip.group}:${chip.value}`}
-          className="flex h-[33px] items-center gap-2 bg-[#070402] px-2"
+          className="flex h-[33px] items-center gap-[19px] bg-[#070402] pl-[15px] pr-1"
         >
           {chip.value}
           <button

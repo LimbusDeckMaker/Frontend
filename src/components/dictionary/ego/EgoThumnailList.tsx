@@ -9,7 +9,8 @@ import EgoThumbnailCard from "./EgoThumbnailCard";
 import EgoThumbnailCardSkeleton from "./EgoThumbnailCardSkeleton";
 import { insertListInfeedAds } from "@/components/main/ad/ListInfeedAd";
 import ErrorMessage from "@/ui/ErrorMessage";
-import Filter from "./EgoFilter";
+import { pickMainKeywords } from "@/lib/mainKeyword";
+import EgoFilterPanel from "./EgoFilterPanel";
 import type { EgoData, EgoOptions } from "@/interfaces/ego";
 
 const PAGE_SIZE = 15;
@@ -45,7 +46,8 @@ const TopTitleAndThumnailList = () => {
         searchTerm={searchTerm}
         onSearchChange={setSearchTerm}
         searchAriaLabel="E.G.O 이름 검색"
-        filter={<Filter />}
+        filter={<EgoFilterPanel />}
+        isFilterFullScreen
       />
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-4 gap-y-8 lg:gap-x-6 lg:gap-y-10 my-8">
@@ -58,7 +60,8 @@ const TopTitleAndThumnailList = () => {
               name={item.name}
               character={item.character}
               image={item.image}
-              resources={item.resources}
+              resources={item.resources ?? []}
+              mainKeyword={pickMainKeywords(item.keyword)}
             />
           )),
           "col-span-2"

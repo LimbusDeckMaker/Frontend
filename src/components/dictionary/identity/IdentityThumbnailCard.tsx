@@ -10,9 +10,12 @@ interface IdentityThumbnailCardProps {
   name: string;
   /** 수감자 이름 — 텍스트로는 표시하지 않고 우상단 로고 선택에만 사용 */
   character: string;
+  /** identity_info 이미지 — 없으면 imageBefore → imageAfter 순으로 fallback */
+  imageZoom?: string | null;
   imageBefore: string;
   imageAfter: string;
-  resources: string[];
+  /** 7대 키워드 중 해당 인격이 가진 것 */
+  mainKeyword: string[];
 }
 
 /** 등급별 프레임 색 — Tailwind가 정적 클래스만 생성하므로 전체 클래스명을 나열 */
@@ -22,7 +25,7 @@ const BORDER_CLASS_BY_GRADE: Record<number, string> = {
   3: "border-grade-border-3",
 };
 
-const MAX_RESOURCE_BADGES = 3;
+const MAX_KEYWORD_BADGES = 3;
 /** 시안 x좌표(18/50/82px)를 프레임 폭(202px) 기준 %로 환산 */
 const RESOURCE_BADGE_LEFT = ["left-[8.7%]", "left-[24.5%]", "left-[40.3%]"];
 
@@ -32,13 +35,12 @@ const IdentityThumbnailCard = ({
   grade,
   name,
   character,
+  imageZoom,
   imageBefore,
   imageAfter,
-  resources,
+  mainKeyword,
 }: IdentityThumbnailCardProps) => {
-  // TODO(API 미반영): 카드 이미지를 identity_info 이미지로 교체 필요 — 현재는 임시로 beforeImage(없으면 afterImage, 16:9 원본을 object-cover로 크롭) 사용.
-  // API에 identity_info 이미지 필드가 반영되면 IdentityData(interfaces/identity.ts)에 필드 추가 후 이 값으로 교체
-  const imageSrc = imageBefore || imageAfter;
+  const imageSrc = imageZoom || imageBefore || imageAfter;
   // sinners.json 순서 = 로고 파일 번호
   const sinnerIndex = sinners.findIndex((sinner) => sinner.name === character);
 
@@ -82,12 +84,13 @@ const IdentityThumbnailCard = ({
           </span>
         </div>
 
-        {/* 좌상단 자원 아이콘 최대 3개 (시안 27px, 32px 간격).
-            TODO(API 확인 필요): resources는 중복 제거된 자원 목록(4개 이상일 수 있음)이라 스킬 순서와 같은지 불명 — 현재는 앞 3개 */}
-        {resources.slice(0, MAX_RESOURCE_BADGES).map((name, index) => (
+        {/* 좌상단 7대 키워드 아이콘 최대 3개 (시안 27px, 32px 간격).
+            TODO(시안 확인 필요): mainKeyword는 최대 7개가 올 수 있으나 시안 슬롯은 3개 — 현재는 keyword 순서대로 앞 3개 */}
+        {mainKeyword.slice(0, MAX_KEYWORD_BADGES).map((name, index) => (
           <ResourceBadge
             key={name}
             name={name}
+            src={`/assets/keyword/${name}.webp`}
             className={`absolute top-[5.1%] w-[13.4%] ${RESOURCE_BADGE_LEFT[index]}`}
           />
         ))}

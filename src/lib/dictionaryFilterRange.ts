@@ -22,19 +22,26 @@ export const normalizeRange = (
   return min <= max ? [min, max] : [max, min];
 };
 
-/** 스토어의 season 배열 → [min, max]. 빈 배열은 전체 범위 */
-export const getSeasonRange = (season: string[]): [number, number] => {
-  const nums = season.map(Number).filter((n) => !Number.isNaN(n));
-  return nums.length
-    ? [Math.min(...nums), Math.max(...nums)]
-    : [SEASON_MIN, SEASON_MAX];
-};
+/** 시즌 범위 필터 — 백엔드 minSeason·maxSeason(포함 범위, 한쪽만 있어도 됨) */
+export interface SeasonBounds {
+  minSeason?: number;
+  maxSeason?: number;
+}
 
-/** [min, max] → API용 season 배열. 전체 범위는 필터 없음(빈 배열) */
-export const buildSeasonValues = (min: number, max: number): string[] =>
-  min === SEASON_MIN && max === SEASON_MAX
-    ? []
-    : Array.from({ length: max - min + 1 }, (_, i) => String(min + i));
+/** 스토어의 minSeason·maxSeason → [min, max]. 없는 쪽은 경계값 */
+export const getSeasonRange = ({
+  minSeason,
+  maxSeason,
+}: SeasonBounds): [number, number] => [
+  minSeason ?? SEASON_MIN,
+  maxSeason ?? SEASON_MAX,
+];
+
+/** [min, max] → API용 시즌 범위. 경계값(1 / 8)인 쪽은 필터 없음(undefined) */
+export const buildSeasonBounds = (min: number, max: number): SeasonBounds => ({
+  minSeason: min === SEASON_MIN ? undefined : min,
+  maxSeason: max === SEASON_MAX ? undefined : max,
+});
 
 export const toggleValue = (list: string[], value: string): string[] =>
   list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
