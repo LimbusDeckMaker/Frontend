@@ -4,13 +4,13 @@ import React, { useState, useMemo } from "react";
 import DictionaryListHeader from "../DictionaryListHeader";
 import { getEgoPaginated } from "@/api/dictionaryPaginatedApi";
 import { useEgoFilterStore } from "@/zustand/useEgoFilterStore";
-import useDictionaryInfiniteList from "@/hooks/useDictionaryInfiniteList";
+import { useDictionaryInfiniteList } from "@/hooks/useDictionaryInfiniteList";
 import EgoThumbnailCard from "./EgoThumbnailCard";
 import EgoThumbnailCardSkeleton from "./EgoThumbnailCardSkeleton";
 import { insertListInfeedAds } from "@/components/main/ad/ListInfeedAd";
 import ErrorMessage from "@/ui/ErrorMessage";
 import Filter from "./EgoFilter";
-import { EgoData } from "@/interfaces/ego";
+import type { EgoData, EgoOptions } from "@/interfaces/ego";
 
 const PAGE_SIZE = 15;
 const SKELETON_COUNT = 10;
@@ -18,11 +18,17 @@ const SKELETON_COUNT = 10;
 const TopTitleAndThumnailList = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const options = useEgoFilterStore((state) => state.options);
-  const { data, isPending, error, observerRef } = useDictionaryInfiniteList(
+  const {
+    items: data,
+    isLoadingMore: isPending,
+    error,
+    sentinelRef,
+  } = useDictionaryInfiniteList<EgoData, EgoOptions>({
+    domain: "ego",
     options,
-    getEgoPaginated,
-    PAGE_SIZE
-  );
+    pageSize: PAGE_SIZE,
+    fetchPage: getEgoPaginated,
+  });
 
   // effect+state로 두면 data 반영 직후 한 렌더 동안 빈 목록이 보이므로 렌더 중 계산
   const filteredData = useMemo(
@@ -75,7 +81,7 @@ const TopTitleAndThumnailList = () => {
         </div>
       )}
 
-      <div ref={observerRef} className="h-10 w-full" />
+      <div ref={sentinelRef} className="h-10 w-full" />
     </>
   );
 };

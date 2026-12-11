@@ -4,10 +4,10 @@ import React, { useState, useMemo } from "react";
 import DictionaryListHeader from "../DictionaryListHeader";
 import { getPassivePaginated } from "@/api/dictionaryPaginatedApi";
 import { usePassiveFilterStore } from "@/zustand/usePassiveFilterStore";
-import useDictionaryInfiniteList from "@/hooks/useDictionaryInfiniteList";
+import { useDictionaryInfiniteList } from "@/hooks/useDictionaryInfiniteList";
 import ErrorMessage from "@/ui/ErrorMessage";
 import Filter from "./PassiveFilter";
-import { PassiveData } from "@/interfaces/passive";
+import type { PassiveData, PassiveOptions } from "@/interfaces/passive";
 import PassiveThumbnailCard from "./PassiveThumnailCard";
 import PassiveThumbnailCardSkeleton from "./PassiveThumbnailCardSkeleton";
 import { insertListInfeedAds } from "@/components/main/ad/ListInfeedAd";
@@ -18,11 +18,17 @@ const SKELETON_COUNT = 4;
 const PassiveThumbnailList: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const options = usePassiveFilterStore((state) => state.options);
-  const { data, isPending, error, observerRef } = useDictionaryInfiniteList(
+  const {
+    items: data,
+    isLoadingMore: isPending,
+    error,
+    sentinelRef,
+  } = useDictionaryInfiniteList<PassiveData, PassiveOptions>({
+    domain: "passive",
     options,
-    getPassivePaginated,
-    PAGE_SIZE
-  );
+    pageSize: PAGE_SIZE,
+    fetchPage: getPassivePaginated,
+  });
 
   // effect+state로 두면 data 반영 직후 한 렌더 동안 빈 목록이 보이므로 렌더 중 계산
   const filteredData = useMemo(() => {
@@ -84,7 +90,7 @@ const PassiveThumbnailList: React.FC = () => {
       )}
 
       {/* ─── 관찰 지점 ─── */}
-      <div ref={observerRef} className="h-10 w-full" />
+      <div ref={sentinelRef} className="h-10 w-full" />
     </>
   );
 };

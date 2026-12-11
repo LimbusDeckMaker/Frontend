@@ -4,14 +4,14 @@ import { useState, useMemo } from "react";
 import DictionaryListHeader from "../DictionaryListHeader";
 import { getIdentityPaginated } from "@/api/dictionaryPaginatedApi";
 import { useIdentityFilterStore } from "@/zustand/useIdentityFilterStore";
-import useDictionaryInfiniteList from "@/hooks/useDictionaryInfiniteList";
+import { useDictionaryInfiniteList } from "@/hooks/useDictionaryInfiniteList";
 import IdentityThumbnailCard from "./IdentityThumbnailCard";
 import IdentityThumbnailCardSkeleton from "./IdentityThumbnailCardSkeleton";
 import { insertListInfeedAds } from "@/components/main/ad/ListInfeedAd";
 import ErrorMessage from "@/ui/ErrorMessage";
 import nicknamesData from "@/constants/nicknames.json";
 import Filter from "./IdentityFilter";
-import { IdentityData } from "@/interfaces/identity";
+import type { IdentityData, IdentityOptions } from "@/interfaces/identity";
 
 const PAGE_SIZE = 15;
 const SKELETON_COUNT = 10;
@@ -26,11 +26,17 @@ const NICKNAMES_BY_ID: Record<string, string[]> = (
 const TopTitleAndThumnailList = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const options = useIdentityFilterStore((state) => state.options);
-  const { data, isPending, error, observerRef } = useDictionaryInfiniteList(
+  const {
+    items: data,
+    isLoadingMore: isPending,
+    error,
+    sentinelRef,
+  } = useDictionaryInfiniteList<IdentityData, IdentityOptions>({
+    domain: "identity",
     options,
-    getIdentityPaginated,
-    PAGE_SIZE
-  );
+    pageSize: PAGE_SIZE,
+    fetchPage: getIdentityPaginated,
+  });
 
   // 검색 필터링 — effect+state로 두면 data 반영 직후 한 렌더 동안 빈 목록이 보이므로 렌더 중 계산
   const filteredData = useMemo(
@@ -96,7 +102,7 @@ const TopTitleAndThumnailList = () => {
       )}
 
       {/* ─── 관찰 지점 ─── */}
-      <div ref={observerRef} className="h-10 w-full" />
+      <div ref={sentinelRef} className="h-10 w-full" />
     </>
   );
 };

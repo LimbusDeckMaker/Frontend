@@ -36,7 +36,9 @@ allowed-tools: Read, Edit, Write, Grep, Glob, Bash
 
 6. **§1 egoData.json 갱신 (append)**
    - 대상: `src/constants/egoData.json`. **기존 항목 유지**, 배열 끝에 신규 객체 추가. 같은 `name`+`character` 항목이 이미 있으면 교체 여부 `AskUserQuestion`.
-   - 최상위: `birth`, `name`(한글만), `character`, `egorank`, `resistance[7]`, `get`, `season`(숫자 문자열), `sync3`, `sync4`, `keyword`.
+   - 최상위: `birth`, `name`(한글만), `name_en`, `character`, `egorank`, `resistance[7]`, `get`, `get_type`, `season`(숫자 문자열), `sync3`, `sync4`, `keyword`.
+   - `name_en`: txt `- E.G.O명(EN): <값>` 그대로(`[汚血泣淚]` 같은 한자 부기도 유지, 가공 금지). 위치는 `name` 바로 아래.
+   - `get_type`: `get` 문자열로 판정, `get` 바로 아래. 우선순위 순서로 첫 매칭 적용 — `발푸르기스` 포함 → `WALPURGIS` / `이벤트` 포함 → `EVENT` (예: `이벤트 추출 (시즌 8)`은 `시즌`이 있어도 EVENT) / `시즌` 포함 → `SEASON` / 그 외 상시·통상 → `PERMANENT`. 판정 불가면 `AskUserQuestion`.
    - sync 블록: `cost[7]`, `skill1`(각성), `skill2`(침식), `pass1`(단일 객체).
    - **txt Lv3 → sync3, Lv4 → sync4** (텍스트·수치 모두, §0-1). 나무위키 틀은 Lv4 한 벌뿐이므로 sync3에 복제하지 않는다.
    - `prop`/`type`/`power`/`coinpower`/`coin`/`weight`/`mental`은 txt 수치 줄 사용(§1-4 표). 숫자형.

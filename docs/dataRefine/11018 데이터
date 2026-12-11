@@ -1,0 +1,149 @@
+====# 취수야객 #====
+[include(틀:Limbus Company/인격/추가스킬,
+수감자=싱클레어,
+인격=취수야객,
+획득대사=너무 아니꼽게 보진 마쇼. 잔치판에 술 한잔 얻어먹으러 온 누추한 걸뱅이가 어디 이 늙은이뿐이랴?,
+동기화대사=술병 하나 손에 쥐고 나타나\, 야음 속으로 사라지니⋯ 세간에서 이름 붙이길 취수야객이라 하더이다.,
+
+체력=268, 속도=4 - 7, 방어력=65(0),
+참격=내성, 관통=취약, 타격=보통,
+흐트러짐1=60,
+
+등급=3성, 시즌=8 [이벤트], 출시시기=2026.12.10,
+티켓인사말="[주정꾼] 처음 보시는가?",
+획득방법=이벤트 추출 (시즌 8) / 자아 파편 400 교환 (시즌 8 (2026.12.17 이후)\, 시즌 10 이후),
+@특성키워드=H사\, ~~동부십검~~\, 동부\, 스승,
+
+스킬1이름=전선참[前旋斬],
+스킬1공격레벨=67(+2),
+스킬1코인=2,
+스킬1공격유형=참격, 스킬1죄악속성=색욕,
+스킬1스킬위력=3, 스킬1코인위력=+4,
+스킬1코인효과=이 스킬이 가장 왼쪽 슬롯에서 버려지면 <span style="color: yellow">호흡</span> 2\, <span style="color: yellow">한 모금(眞)</span> 3 얻음
+<br>자신의 속도가 대상보다 2 이상 높으면\, 코인 위력 +1
+<br><span style="color: SkyBlue">[사용시]</span> 이 스킬 슬롯의 장착하지 않은 스킬 <span style="color:brown">버림</span>
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color: yellow">호흡</span> 위력과 대상의 <span style="color: red">파열</span> 위력의 합 4당 최종 위력 +1 (최대 3)
+<br>자신의 <span style="color: yellow">호흡</span> 횟수 1 증가,
+스킬1코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color: red">파열</span> 횟수 2 증가,
+스킬1코인2효과=<span style="color: LightGreen">[코인 시작 시]</span> 피해량 +(자신의 <span style="color: yellow">호흡</span> 위력 x 자신의 <span style="color: yellow">호흡</span> 횟수)% (최대 20%)
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: yellow">호흡</span> 2 얻음,
+
+스킬2이름=취[取],
+스킬2공격레벨=67(+2),
+스킬2코인=3,
+스킬2공격유형=참격, 스킬2죄악속성=탐식,
+스킬2스킬위력=4, 스킬2코인위력=+4,
+스킬2코인효과=이 스킬이 가장 왼쪽 슬롯에서 버려지면 <span style="color: yellow">한 모금(眞)</span> 4 얻고\, 다음 턴에 신속 1 얻음 (턴당 1회)
+<br>자신의 속도가 대상보다 높으면\, 합 위력 +(속도 차이) (최대 4)
+<br><span style="color: SkyBlue">[사용시]</span> 이 스킬 슬롯의 장착하지 않은 스킬 <span style="color:brown">버림</span>
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color: yellow">호흡</span> 위력과 대상의 <span style="color: red">파열</span> 위력의 합이 6 이상이면\, 코인 위력 +1
+<br><span style="color: SkyBlue">[사용시]</span> <span style="color: yellow">호흡</span> 2 얻음,
+스킬2코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color: red">파열</span> 횟수 2 증가,
+스킬2코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color: yellow">호흡</span> 2 얻음,
+스킬2코인3효과=<span style="color: LightGreen">[적중시]</span> <span style="color: red">파열</span> 1 부여
+<br><span style="color: LightGreen">[적중시]</span> 자신의 <span style="color: yellow">한 모금(眞)</span>이 4 이상이면\, 이 코인 재사용 (스킬당 1회),
+
+스킬3이름=진진종참[眞鎭終斬],
+스킬3공격레벨=68(+3),
+스킬3코인=3,
+스킬3공격유형=참격, 스킬3죄악속성=오만,
+스킬3스킬위력=5, 스킬3코인위력=+4,
+스킬3코인효과=이 스킬이 가장 왼쪽 슬롯에서 버려지면 <span style="color: yellow">위력 증가</span> 2\, <span style="color: yellow">한 모금(眞)</span> 6 얻음 (턴당 1회)
+<br>자신의 속도가 대상보다 2 이상 높으면\, 코인 위력 +1
+<br><span style="color: LightGreen">[턴 시작 시]</span> 모든 스킬 슬롯에서 '취수낭랑'이 없고\, <span style="color:brown">낭랑[浪浪]</span>과 <span style="color: yellow">정신 각성[취기]</span>가 있으면\, '취수낭랑'으로 변경됨 (턴당 1회\, 가장 왼쪽 스킬 슬롯의 아래 스킬 우선 변경)
+<br><span style="color: LightGreen">[사용전]</span> <span style="color: yellow">정신 각성[취기]</span>가 있으면\, '진 - 진진종참'으로 발동됨
+<br><span style="color: SkyBlue">[사용시]</span> 이 스킬 슬롯의 장착하지 않은 스킬 <span style="color:brown">버림</span>
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color: yellow">호흡</span> 위력과 대상의 <span style="color: red">파열</span> 위력의 합 6당 코인 위력 +1 (최대 2)
+<br><span style="color: SkyBlue">[사용시]</span> 자신에게 <span style="color: yellow">낭랑검법</span>이 있으면\, 최종 위력 +1\, 모든 코인이 <span style="color:brown">파괴 불가 코인</span>이 됨
+<br><span style="color: SkyBlue">[사용시]</span> <span style="color: yellow">호흡</span> 3 얻음,
+스킬3코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color: red">파열</span> 횟수 2 증가,
+스킬3코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color: red">파열</span> 횟수 1 증가,
+스킬3코인3효과=피해량 +40%
+<br><span style="color: LightGreen">[코인 시작 시]</span> 피해량 +(자신의 <span style="color: yellow">호흡</span> 위력 x 자신의 <span style="color: yellow">호흡</span> 횟수)% (최대 100%)
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: yellow">호흡</span> 2 얻음
+<br><span style="color: LightGreen">[적중시]</span> 이 코인 최종 피해량의 20%만큼 오만 피해,
+
+수비스킬이름=취영보[醉影步],
+수비스킬방어레벨=67(+2),
+수비스킬죄악속성=탐식,
+수비스킬코인=1,
+수비스킬유형=회피,
+수비스킬스킬위력=4,
+수비스킬코인위력=+10,
+수비스킬공격가중치=1,
+수비스킬코인효과=자신의 속도가 공격자보다 2 이상 높으면\, 코인 위력 +1
+<br><span style="color: LightGreen">[전투 시작시]</span> 이 스킬 슬롯의 장착하지 않은 스킬 <span style="color:brown">버림</span>
+<br><span style="color: LightGreen">[회피 성공시]</span> 자신의 <span style="color:yellow">신속</span> 1 얻음 (턴당 1회)
+<br><span style="color: LightGreen">[전투 종료 시]</span> 자신의 <span style="color: yellow">낭랑검법</span>을 소모하여\, 자신의 정신력 8 회복 (턴당 1회)
+<br>- 이 효과로 정신력 회복 시 자신의 정신력이 최대면\, 다음 턴에 <span style="color: yellow">참격 위력 증가</span> 1 얻음,
+
+스킬3추가1이름=진 - 진진종참[眞 - 眞鎭終斬],
+스킬3추가1코인=1,
+스킬3추가1파괴불가코인=1,
+스킬3추가1공격레벨=69(+4),
+스킬3추가1공격유형=참격,
+스킬3추가1죄악속성=오만,
+스킬3추가1스킬수량=스킬 3 참조,
+스킬3추가1스킬위력=12,
+스킬3추가1코인위력=+14,
+스킬3추가1공격가중치=3,
+스킬3추가1코인효과=이 스킬은 외부 효과로 재사용할 수 없음
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color: yellow">호흡</span> 위력과 모든 공격 대상의 <span style="color: red">파열</span> 위력의 합 6당 최종 위력 +1 (최대 4)
+<br><span style="color: SkyBlue">[사용시]</span> 이 스킬 공격 가중치보다 낮은 공격 대상 1당\, 메인 타겟에게 가하는 피해량 +50% (집중 전투면\, 부위로 판정)
+<br><span style="color: SkyBlue">[사용시]</span> <span style="color: yellow">호흡</span> 4 얻음
+<br><span style="color: LightGreen">[공격 종료시]</span> <span style="color: yellow">신속</span>\, <span style="color: yellow">낭랑검법</span>\, <span style="color: yellow">정신 각성[취기]</span> 전부 소모
+<br><span style="color: LightGreen">[공격 종료시]</span> <span style="color:brown">낭랑[浪浪]</span> 얻음,
+스킬3추가1코인1효과=<span style="color:brown">파괴 불가 코인</span>
+<br><span style="color: LightGreen">[코인 시작 시]</span> 자신에게
+<br>- 신속이 있으면\, 메인 타겟에게 가하는 피해량 +(자신의 <span style="color: yellow">신속</span> x 30)% (최대 60%)
+<br>- <span style="color: yellow">낭랑검법</span>이 있으면\, 이 코인 최종 위력 +4
+<br>- <span style="color: yellow">정신 각성[취기]</span>가 있으면\, 공격 종료 시까지 메인 타겟의 참격 내성 +0.5
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: red">파열</span> 5 부여\, <span style="color: red">파열</span> 횟수 3 증가
+<br><span style="color: LightGreen">[적중시]</span> 이 코인 최종 피해량의 20%만큼 오만 피해,
+
+스킬3추가2이름=취수낭랑[醉睡浪浪],
+스킬3추가2코인=3,
+스킬3추가2파괴불가코인=123,
+스킬3추가2공격레벨=69(+4),
+스킬3추가2공격유형=참격,
+스킬3추가2죄악속성=오만,
+스킬3추가2스킬수량=스킬 3 참조,
+스킬3추가2스킬위력=8,
+스킬3추가2코인위력=+4,
+스킬3추가2공격가중치=3,
+스킬3추가2코인효과=이 스킬은 <span style="color:brown">버림</span> 효과의 대상이 되지 않음
+<br><span style="color: LightGreen">[사용전]</span> <span style="color: yellow">정신 각성[취기]</span>가 없으면\, 대신 '진진종참'으로 발동됨
+<br><span style="color: SkyBlue">[사용시]</span> 합 위력 +(메인 타겟의 부정적인 효과 수) (최대 2)
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color: yellow">호흡</span> 위력과 모든 공격 대상의 <span style="color: red">파열</span> 위력의 합 6당 코인 위력 +1 (최대 4)
+<br><span style="color: SkyBlue">[사용시]</span> 이 스킬 공격 가중치보다 낮은 공격 대상 1당\, 메인 타겟에게 가하는 피해량 +40 (집중 전투면\, 부위로 판정)
+<br><span style="color: SkyBlue">[사용시]</span> <span style="color: yellow">호흡</span> 6 얻음
+<br><span style="color: SkyBlue">[사용시]</span> 다음 턴에 <span style="color: yellow">신속</span> 2 얻음
+<br><span style="color: LightGreen">[공격 종료시]</span> <span style="color:brown">낭랑[浪浪]</span>\, <span style="color: yellow">정신 각성[취기]</span> 전부 소모,
+스킬3추가2코인1효과=<span style="color:brown">파괴 불가 코인</span>
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: red">파열</span> 횟수 4 증가,
+스킬3추가2코인2효과=<span style="color:brown">파괴 불가 코인</span>
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: red">파열</span> 5 부여,
+스킬3추가2코인3효과=<span style="color:brown">파괴 불가 코인</span>
+<br><span style="color: LightGreen">[코인 시작 시]</span>
+<br>- 메인 타겟에게 가하는 피해량 +60
+<br>- 이 코인 최종 위력 +4
+<br>- 공격 종료 시까지 메인 타겟의 참격 내성 +0.5
+<br><span style="color: LightGreen">[적중시]</span> 이 코인 최종 피해량의20%만큼 오만 피해
+<br><span style="color: LightGreen">[적중시]</span> 다음 턴에 <span style="color: red">취약</span> 1 부여,
+
+패시브스킬이름=취수의 가르침,
+패시브탐식=,
+패시브조건=2 공명,
+패시브설명=전투 시작 시 자신과 자신을 제외한 편성 순서가 가장 빠른 <H사> 소속 아군 인격 (1 + 최대 공명 수)명에게 <span style="color: yellow">낭랑검법</span> 부여 (최대 8명)
+<br><br>전투 시작 시 모든 적에게 <span style="color: red">파주</span> 부여 (집중 전투면\, 부위로 판정),
+
+추가패시브1스킬이름=오래되어 독한 탁주에⋯ 맑은 정수가 떠오를 터.,
+추가패시브1설명=턴 시작시 자신에게 <span style="color: yellow">정신 각성[취기]</span>가 없고\, 자신의 <span style="color: yellow">한 모금(眞)</span>이 8 이상이면\, <span style="color: yellow">한 모금(眞)</span>을 8 소모하고 <span style="color: yellow">정신 각성[취기]</span> 얻음
+<br><br>대기 해제 또는 복귀로 등장한 턴에 <span style="color: yellow">한 모금(眞)</span> 4 얻음
+<br><br>홍원 군주 홍루의 '흑수군주' 패시브로 일방공격 명령받을 때 <흑수> 또는 <가씨 가문> 소속으로 간주함,
+
+서포트패시브스킬이름=만취 수행,
+서포트패시브탐식=,
+서포트패시브조건=5 보유,
+서포트패시브설명=편성 순서가 가장 빠른 아군 인격 1명이 <span style="color: red">파열</span> 위력 또는 <span style="color: red">파열</span> 횟수를 부여하는 기본 공격 스킬로 가하는 피해량 +(해당 아군의 잃은 체력 비율/2)% (최대 20%\, 소수점 버림),
+)]

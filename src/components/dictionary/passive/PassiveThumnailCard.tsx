@@ -36,15 +36,9 @@ const PassiveThumbnailCard = ({
 
   const activeCondText = skill?.activeCond ?? "";
   const effectText = skill?.effect ?? "";
-  const rawEntries = skill?.resource ? Object.entries(skill.resource) : [];
-  const firstCount = rawEntries[0]?.[1] ?? 0;
-  const shouldSplit = firstCount >= 10 && rawEntries.length > 1;
-  const resources: [string, number][] = shouldSplit
-    ? rawEntries.map(([key], i) => [
-        key,
-        i === 0 ? Math.floor(firstCount / 10) : firstCount % 10,
-      ])
-    : rawEntries;
+  const resources: [string, number][] = (skill?.resource ?? []).map(
+    (name, i) => [name, skill?.resQuantity?.[i] ?? 0]
+  );
 
   // sinners.json 순서 = 로고 파일 번호
   const sinnerIndex = sinners.findIndex((sinner) => sinner.name === sinnerName);

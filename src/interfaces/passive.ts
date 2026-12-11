@@ -7,7 +7,7 @@ export interface PassiveOptions {
   grade: string[];
   keyword: string[];
   resources: string[];
-  activeConds: string;
+  activeConds: string[];
   etcKeyword: string[];
 }
 
@@ -30,7 +30,8 @@ export interface IdentitySkillInfo {
   rownum: number;
   skillName: string;
   isMain: boolean;
-  resource: Record<string, number>;
+  resource: string[];
+  resQuantity: number[];
   activeCond: string;
   effect: string;
   skillType: string;

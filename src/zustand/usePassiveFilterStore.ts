@@ -7,7 +7,7 @@ const DEFAULT_OPTIONS: PassiveOptions = {
   grade: [],
   keyword: [],
   resources: [],
-  activeConds: "",
+  activeConds: [],
   etcKeyword: [],
 };
 

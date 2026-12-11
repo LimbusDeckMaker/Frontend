@@ -1,0 +1,149 @@
+====# 흑수 - 사 필두 #====
+[include(틀:Limbus Company/인격/추가스킬,
+수감자=뫼르소,
+인격=흑수 - 사 필두,
+획득대사=간밤. 비늘이 벌어지고\, 사독이 침상을 적셨다⋯ 흑수 선인을 찾아뵐 때가 돌아온 것 같다.,
+동기화대사=혀가 굳기 전에\, 읊어야 할 것이다. 주군께서 네 절명시를 듣고자 하셨으나.,
+
+체력=271, 속도=4 - 7, 방어력=67(+2),
+참격=내성, 관통=보통, 타격=취약,
+흐트러짐1=50,
+
+등급=3성, 시즌=8 [이벤트], 출시시기=2026.12.10,
+티켓인사말="주군께서 네 [절명시](을)를 듣고자 하셨으니.",
+획득방법=이벤트 추출 (시즌 8) / 자아 파편 400 교환 (시즌 8 (2026.12.17 이후)\, 시즌 10 이후),
+특성키워드=흑수 - 사\, H사\, 흑수\, 흑수 필두\, 동부\, 보필하는 자,
+
+스킬1이름=사모[巳募],
+스킬1공격레벨=67(+2),
+스킬1코인=2,
+스킬1공격유형=참격, 스킬1죄악속성=질투,
+스킬1스킬위력=3, 스킬1코인위력=+4,
+스킬1코인효과=<span style="color: SkyBlue">[사용시]</span> 자신에게 <span style="color: yellow">사완</span>이 있으면\, 최종 위력 +1
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color: yellow">호흡</span> 위력과 대상의 <span style="color: red">파열</span> 위력의 합 6당 코인 위력 +1 (최대 2)
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color: yellow">호흡</span> 횟수 2 증가
+<br><span style="color: SkyBlue">[사용시]</span> 자신을 제외한 편성 순서가 가장 빠른 <흑수 - 사> 소속 아군에게 아군 인격 2 명의 호흡 횟수 2 증가
+<br><span style="color: orange">[합 승리시]</span> <span style="color: red">파열</span> 횟수 1 증가,
+스킬1코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color: red">파열</span> 1 부여,
+스킬1코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color: red">파열</span> 1 부여
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: red">뱀 독</span> 1 부여
+<br><span style="color: LightGreen">[적중시]</span> 다음 턴에 <span style="color: red">합 위력 감소</span> 1 부여
+<br><span style="color: LightGreen">[크리티컬 적중 시]</span> 대상의 <span style="color: red">주살【독】</span> 1 감소,
+
+스킬2이름=뱀 송곳니,
+스킬2공격레벨=68(+3),
+스킬2코인=3,
+스킬2공격유형=참격, 스킬2죄악속성=탐식,
+스킬2스킬위력=4, 스킬2코인위력=+4,
+스킬2코인효과=<span style="color: SkyBlue">[사용시]</span> 자신에게 <span style="color: yellow">사완</span>이 있으면\, 최종 위력 +1
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color: yellow">호흡</span> 위력과 대상의 <span style="color: red">파열</span> 위력의 합 6당 코인 위력 +1 (최대 2)
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color: yellow">호흡</span> 횟수 3 증가
+<br><span style="color: orange">[합 승리시]</span> <span style="color: red">파열</span> 횟수 1 증가,
+스킬2코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color: red">파열</span> 1 부여,
+스킬2코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color: red">파열</span> 2 부여
+<br><span style="color: LightGreen">[크리티컬 적중 시]</span> 다음 턴에 <span style="color: red">방어 레벨 감소</span> 1 부여,
+스킬2코인3효과=<span style="color: LightGreen">[적중시]</span> <span style="color: red">파열</span> 1 부여
+<br><span style="color: LightGreen">[적중시]</span> 자신의 <span style="color: yellow">호흡</span> 위력이 30 이상이면\, <span style="color: yellow">호흡</span> 위력을 10 소모하여 코인 재사용
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: red">주살【독】</span> 부여
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: yellow">사완</span> 1 얻음
+<br><span style="color: LightGreen">[크리티컬 적중 시]</span> 대상의 <span style="color: red">주살【독】</span> 1 감소
+<br><span style="color: LightGreen">[크리티컬 적중 시]</span> 이 코인 최종 피해량의 10%만큼 관통 피해,
+
+스킬3이름=절사교살[絶巳絞殺],
+스킬3공격레벨=69(+4),
+스킬3코인=4,
+스킬3공격유형=참격, 스킬3죄악속성=오만,
+스킬3스킬위력=4, 스킬3코인위력=+3,
+스킬3코인효과=<span style="color: LightGreen">[사용전]</span> <span style="color: yellow">패사암야[伯巳暗夜]</span>가 15 이상이면\, '패사절명사난'으로 발동됨
+<br><span style="color: SkyBlue">[사용시]</span> 자신에게 <span style="color: yellow">사완</span>이 있으면\, 최종 위력 +2
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color: yellow">호흡</span> 위력과 대상의 <span style="color: red">파열</span> 위력의 합 6당 코인 위력 +1 (최대 2)
+<br><span style="color: SkyBlue">[사용시]</span> 피해량 +(자신의 <span style="color: yellow">호흡</span> 위력)% (최대 30%)
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color: yellow">호흡</span> 횟수 3 증가
+<br><span style="color: SkyBlue">[사용시]</span> <span style="color: yellow">사완</span> 3 얻음
+<br><span style="color: SkyBlue">[사용시]</span> 대상에게 <span style="color: red">주살【독】</span>이 있으면\, 최종 위력 +1
+<br><span style="color: orange">[합 승리시]</span> <span style="color: red">파열</span> 횟수 1 증가,
+스킬3코인1효과=<span style="color: LightGreen">[적중시]</span> <span style="color: yellow">호흡</span> 2 얻음
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: red">파열</span> 횟수 1 증가,
+스킬3코인2효과=<span style="color: LightGreen">[적중시]</span> <span style="color: yellow">호흡</span> 2 얻음,
+스킬3코인3효과=<span style="color: LightGreen">[적중시]</span> <span style="color: red">뱀 독</span> 2 부여
+<br><span style="color: LightGreen">[크리티컬 적중 시]</span> 대상의 <span style="color: red">주살【독】</span> 1 감소
+<br><span style="color: LightGreen">[크리티컬 적중 시]</span> 이 코인 최종 피해량의 10%만큼 관통 피해,
+스킬3코인4효과=<span style="color: LightGreen">[적중시]</span> <span style="color: red">파열</span> 1 부여
+<br><span style="color: LightGreen">[적중시]</span> 대상의 <span style="color: red">주살【독】</span> 1 감소
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: red">주살【독】</span> 부여
+<br><span style="color: LightGreen">[크리티컬 적중 시]</span> 대상의 <span style="color: red">주살【독】</span> 1 감소
+<br><span style="color: LightGreen">[크리티컬 적중 시]</span> 이 코인 최종 피해량의 20%만큼 관통 피해,
+
+수비스킬이름=반축[反蹴],
+수비스킬방어레벨=67(+2),
+수비스킬죄악속성=탐식,
+수비스킬파괴불가코인=1,
+수비스킬유형=강화 방어,
+수비스킬스킬위력=3,
+수비스킬코인위력=+10,
+수비스킬공격가중치=1,
+수비스킬코인효과=<span style="color: brown">합 가능 가드</span>
+<br><span style="color: LightGreen">[전투 시작시]</span> 다음 턴에 <span style="color:yellow">사완</span> 3 얻음
+<br><span style="color: LightGreen">[전투 시작시]</span> 자신의 <span style="color:yellow">호흡</span> 횟수 2 증가
+<br><span style="color: LightGreen">[전투 시작시]</span> <span style="color:yellow">호흡</span> 4 얻음
+<br><span style="color:Skyblue">[사용시]</span> 자신의 <span style="color:yellow">호흡</span>이 10 이상이면\, 코인 위력 +1,
+수비스킬코인1효과=<span style="color: brown">[파괴 불가 코인]</span>,
+
+스킬3추가1이름=패사절명사난[伯巳絶命蛇亂],
+스킬3추가1코인=5,
+스킬3추가1파괴불가코인=12345,
+스킬3추가1공격레벨=70(+5),
+스킬3추가1공격유형=참격,
+스킬3추가1죄악속성=오만,
+스킬3추가1스킬수량=스킬 3 참조,
+스킬3추가1스킬위력=5,
+스킬3추가1코인위력=+3,
+스킬3추가1공격가중치=,
+스킬3추가1코인효과=<span style="color:brown">광역 난사</span>
+<br><span style="color: SkyBlue">[사용시]</span> 자신에게 <span style="color: yellow">사완</span>이 있으면\, 피해량 +30
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color: yellow">호흡</span> 위력과 대상의 <span style="color: red">파열</span> 위력의 합 6당 코인 위력 +1 (최대 2)
+<br><span style="color: SkyBlue">[사용시]</span> 피해량 +(자신의 <span style="color: yellow">호흡</span> 위력)% (최대 30%)
+<br><span style="color: SkyBlue">[사용시]</span> 자신의 <span style="color: yellow">호흡</span> 횟수 3 증가
+<br><span style="color: SkyBlue">[사용시]</span> <span style="color: yellow">사완</span> 3 얻음
+<br><span style="color: orange">[합 승리시]</span> 모든 대상의 <span style="color: red">파열</span> 횟수 1 증가
+<br><span style="color: LightGreen">[공격 종료시]</span> <span style="color: yellow">패사암야[伯巳暗夜]</span> 15 소모
+<br><span style="color: LightGreen">[공격 종료시]</span> 공격이 적중한 모든 대상에게 <span style="color: red">뱀 독</span> 2 부여,
+스킬3추가1코인1효과=<span style="color:brown">파괴 불가 코인</span>
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: yellow">호흡</span> 2 얻음
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: red">파열</span> 횟수 2 증가,
+스킬3추가1코인2효과=<span style="color:brown">파괴 불가 코인</span>
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: red">파열</span> 4 부여,
+스킬3추가1코인3효과=<span style="color:brown">파괴 불가 코인</span>
+<br><span style="color: LightGreen">[적중시]</span> 대상의 <span style="color: red">주살【독】</span> 1 감소
+<br><span style="color: LightGreen">[적중시]</span> 대상의 <span style="color: red">주살【독】</span> 부여
+<br><span style="color: LightGreen">[크리티컬 적중 시]</span> 대상의 <span style="color: red">주살【독】</span> 1 감소
+<br><span style="color: LightGreen">[크리티컬 적중 시]</span> 이 코인 최종 피해량의 10%만큼 관통 피해,
+스킬3추가1코인4효과=<span style="color:brown">파괴 불가 코인</span>
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: red">파열</span> 횟수 1 증가
+<br><span style="color: LightGreen">[크리티컬 적중 시]</span> 대상의 <span style="color: red">주살【독】</span> 1 감소
+<br><span style="color: LightGreen">[크리티컬 적중 시]</span> 이 코인 최종 피해량의 20%만큼 관통 피해,
+스킬3추가1코인5효과=<span style="color:brown">파괴 불가 코인</span>
+<br><span style="color: LightGreen">[적중시]</span> <span style="color: red">파열</span> 횟수 1 증가
+<br><span style="color: LightGreen">[크리티컬 적중 시]</span> 대상의 <span style="color: red">주살【독】</span> 1 감소
+<br><span style="color: LightGreen">[크리티컬 적중 시]</span> 이 코인 최종 피해량의 30%만큼 관통 피해,
+
+패시브스킬이름=흑수화[사] / 사 필두,
+패시브탐식=,
+패시브조건=3 보유,
+패시브설명=자신을 포함한 아군이 대상의 <span style="color: red">주살【독】</span>을 감소시킨 만큼 <span style="color: yellow">패사암야[伯巳暗夜]</span> 얻음
+<br>전투 종료시 자신의 <span style="color: yellow">호흡</span> 횟수만큼 <span style="color: yellow">패사암야[伯巳暗夜]</span> 얻음 (최대 3)
+<br><br>자신의 <span style="color: yellow">사완</span> 당 피해량 +5 (최대 15%)
+<br>대상에게 <span style="color: red">주살【독】</span>이 있으면\, 피해량 +5,
+
+추가패시브1스킬이름=암림출야[暗林出夜],
+추가패시브1설명=홍원 군주 홍루와 <span style="color:brown">존명</span> 발동 시\, 홍원 군주 홍루가 <span style="color:yellow">흑수환염[黑獸丸染]</span>으로 아래 효과 얻음
+<br>- 기본 스킬 최종 위력 +2
+<br>- H사 소속 아군 인격에게 <span style="color:brown">존명</span>을 명령했으면\, 해당 인격에게 <span style="color:yellow">피해량 증가</span> 2 부여
+<br>- H사 소속 아군 인격이 대기 해제 또는 복귀했으면\, 해당 인격에게 <span style="color:yellow">피해량 증가</span> 2 부여
+<br><br>대기 해제 또는 복귀로 등장한 턴에 <span style="color: yellow">사완</span>3\, <span style="color: yellow">호흡</span> 횟수 3 얻음,
+
+서포트패시브스킬이름=금적금왕[擒賊擒王],
+서포트패시브탐식=,
+서포트패시브조건=2 공명,
+서포트패시브설명=전투 시작시 편성 순서가 빠른 아군 인격 1명의 <span style="color: yellow">호흡</span> 횟수 2 증가,
+)]{

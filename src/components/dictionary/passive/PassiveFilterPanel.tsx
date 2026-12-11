@@ -36,10 +36,14 @@ const PassiveFilterPanel = () => {
 
   // 라벨 클릭: 선택 ↔ 해제(전체). 스위치: 공명 ↔ 보유 전환
   // TODO(시안 확인 필요): 시안은 2단 스위치라 "전체"(미선택) 상태 표현이 없음 — 현재는 두 라벨 모두 흐리게 + 스위치 공명 쪽
+  // activeConds는 string[] (모바일 필터는 다중 선택) — 패널은 단일 선택으로 다룬다
+  const isActiveCond = (value: ActiveCond) =>
+    options.activeConds.includes(value);
+
   const handleActiveCond = (value: ActiveCond) =>
     setOptions({
       ...options,
-      activeConds: options.activeConds === value ? "" : value,
+      activeConds: isActiveCond(value) ? [] : [value],
     });
 
   const chips = CHIP_SOURCES.flatMap((key) =>
@@ -47,7 +51,7 @@ const PassiveFilterPanel = () => {
   );
 
   const activeCondLabelClass = (value: ActiveCond) =>
-    options.activeConds === value
+    isActiveCond(value)
       ? "text-primary-100"
       : "text-primary-200 hover:text-primary-100";
 
@@ -68,7 +72,7 @@ const PassiveFilterPanel = () => {
         <div className="flex items-center justify-center gap-2 text-[14px]">
           <button
             type="button"
-            aria-pressed={options.activeConds === "공명"}
+            aria-pressed={isActiveCond("공명")}
             onClick={() => handleActiveCond("공명")}
             className={activeCondLabelClass("공명")}
           >
@@ -76,15 +80,15 @@ const PassiveFilterPanel = () => {
           </button>
           <Switch
             size="sm"
-            checked={options.activeConds === "보유"}
+            checked={isActiveCond("보유")}
             onChange={(checked) =>
-              setOptions({ ...options, activeConds: checked ? "보유" : "공명" })
+              setOptions({ ...options, activeConds: [checked ? "보유" : "공명"] })
             }
             aria-label="공명 / 보유 전환"
           />
           <button
             type="button"
-            aria-pressed={options.activeConds === "보유"}
+            aria-pressed={isActiveCond("보유")}
             onClick={() => handleActiveCond("보유")}
             className={activeCondLabelClass("보유")}
           >

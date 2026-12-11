@@ -19,7 +19,6 @@ const FilterHeader = () => {
     resetIdentityOptions();
     resetEgoOptions();
     resetPassiveOptions();
-    window.location.reload();
   };
 
   return (
