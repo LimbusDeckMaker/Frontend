@@ -10,6 +10,7 @@ import {
   type UploadResponse,
 } from "./adminApi";
 import { ImageUploadSection } from "./ImageUploadSection";
+import { LatestIds } from "./LatestIds";
 
 type Tone = "success" | "warn" | "error";
 
@@ -83,6 +84,7 @@ export const UploadPanel = ({ kind }: { kind: UploadKind }) => {
   return (
     <section className="flex flex-col gap-4 rounded-lg border border-white/30 p-6">
       <h2 className="font-pretendard-bold text-xl">{TITLE[kind]}</h2>
+      <LatestIds kind={kind} />
 
       <label className="flex flex-col gap-1 text-sm">
         JSON 파일
