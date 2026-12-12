@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { NoticePanel } from "@/components/admin/NoticePanel";
+import { TierPanel } from "@/components/admin/TierPanel";
 import { UploadPanel } from "@/components/admin/UploadPanel";
 
 export const metadata: Metadata = {
@@ -12,6 +14,9 @@ const AdminPage = () => {
       <h1 className="font-pretendard-bold text-2xl">관리자</h1>
       <UploadPanel kind="identity" />
       <UploadPanel kind="ego" />
+      <TierPanel tierType="reroll" />
+      <TierPanel tierType="keyword" />
+      <NoticePanel />
     </div>
   );
 };

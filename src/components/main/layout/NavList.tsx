@@ -18,12 +18,18 @@ const CLOSE_DELAY_MS = 150;
 
 interface NavListProps {
   setIsNavOpen: Dispatch<SetStateAction<boolean>>;
+  /** 펼침 패널 열림/닫힘 알림 — 헤더가 dim 표시에 사용 */
+  onPanelOpenChange?: (isOpen: boolean) => void;
 }
 
-const NavList: React.FC<NavListProps> = ({ setIsNavOpen }) => {
+const NavList: React.FC<NavListProps> = ({ setIsNavOpen, onPanelOpenChange }) => {
   const [openCategory, setOpenCategory] = useState<string | null>(null);
   const containerRef = useRef<HTMLUListElement>(null);
   const isOpen = openCategory !== null;
+
+  useEffect(() => {
+    onPanelOpenChange?.(isOpen);
+  }, [isOpen, onPanelOpenChange]);
 
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 

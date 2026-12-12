@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
-import FilterHeader from "@/components/dictionary/FilterHeader";
-import PassiveFilter from "@/components/dictionary/passive/PassiveFilter";
+import PassiveFilterPanel from "@/components/dictionary/passive/PassiveFilterPanel";
+import DictionaryTitle from "@/components/dictionary/DictionaryTitle";
 import PassiveThumnailList from "@/components/dictionary/passive/PassiveThumnailList";
 
 export const metadata: Metadata = {
@@ -16,15 +16,17 @@ export const metadata: Metadata = {
   },
 };
 
-export default function IdentityPage() {
+export default function PassivePage() {
   return (
-    <div className="flex font-sans text-primary-100 font-bold mt-4">
-      <div className="w-[300px] min-w-[300px] hidden lg:block mt-2">
-        <FilterHeader />
-        <PassiveFilter />
-      </div>
-      <div className="flex-auto md:pl-10">
-        <PassiveThumnailList />
+    <div data-dictionary-page className="font-sans text-primary-100 font-bold mt-4">
+      <DictionaryTitle>SUPPORT PASSIVE</DictionaryTitle>
+      <div className="flex">
+        <div className="w-[200px] min-w-[200px] hidden lg:block">
+          <PassiveFilterPanel />
+        </div>
+        <div className="flex-auto min-w-0 lg:pl-12">
+          <PassiveThumnailList />
+        </div>
       </div>
     </div>
   );
