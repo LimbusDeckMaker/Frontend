@@ -1,24 +1,22 @@
 import { Skeleton } from "@/ui/Skeleton";
 
-/** PassiveThumbnailCard 로딩 자리표시 — 등급·이름 / 발동조건·자원·프로필 / 효과 텍스트 */
+/** PassiveThumbnailCard 로딩 자리표시 — 모바일: 이미지 / 이름 / 효과 텍스트 세로, PC: 이미지 · 제목·발동조건 · 효과 텍스트 가로 */
 const PassiveThumbnailCardSkeleton = () => {
   return (
-    <div className="space-y-2 rounded-lg bg-primary-500 px-10 py-4" aria-hidden="true">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-6 md:gap-10">
-          <Skeleton className="h-5 w-[30px] shrink-0" />
-          <div className="flex flex-col items-center gap-1.5">
-            <Skeleton className="h-4 w-24 md:w-32" />
-            <Skeleton className="h-3 w-14" />
-          </div>
+    <div
+      className="flex min-h-[400px] flex-col border border-primary-300 p-1 lg:min-h-[253px] lg:flex-row lg:p-2.5"
+      aria-hidden="true"
+    >
+      <Skeleton className="aspect-[162/50.5] w-full shrink-0 rounded-none bg-primary-300 lg:aspect-auto lg:w-[341px] lg:self-stretch" />
+      <div className="flex flex-1 flex-col gap-3 px-[11px] pt-5 lg:gap-5 lg:py-6 lg:pl-6 lg:pr-8">
+        <div className="flex justify-between gap-4">
+          <Skeleton className="h-5 w-1/2 lg:h-6" />
+          <Skeleton className="hidden h-5 w-10 lg:block lg:h-6" />
         </div>
-        <div className="flex items-center gap-4">
-          <Skeleton className="hidden h-4 w-24 sm:block" />
-          <Skeleton className="size-[60px] shrink-0 rounded-full bg-primary-300" />
-        </div>
+        <Skeleton className="h-3 w-full lg:h-4" />
+        <Skeleton className="h-3 w-full lg:h-4" />
+        <Skeleton className="h-3 w-3/4 lg:h-4" />
       </div>
-      <Skeleton className="h-3 w-full" />
-      <Skeleton className="h-3 w-3/4" />
     </div>
   );
 };

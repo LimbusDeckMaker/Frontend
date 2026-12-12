@@ -19,6 +19,11 @@ body:has([data-main-page]) {
   container-type: inline-size;
 }
 
+/* 도감 목록 페이지(/identity, /ego, /passive의 data-dictionary-page) 배경 primary-500 */
+body:has([data-dictionary-page]) {
+  @apply bg-primary-500;
+}
+
 @font-face {
   font-family: "KOTRA_BOLD";
   src: url("../../public/fonts/KOTRA_BOLD.woff2") format("woff2");
