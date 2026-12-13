@@ -59,7 +59,6 @@ const TopTitleAndThumnailList = () => {
 
   return (
     <>
-      {/* TODO(시안 제외): 시안에 없어 동기화(before/after 이미지 전환) 토글 제거 — 카드는 beforeImage 우선 표시. 기능 유지 여부 확인 필요 */}
       <DictionaryListHeader
         searchTerm={searchTerm}
         onSearchChange={setSearchTerm}
