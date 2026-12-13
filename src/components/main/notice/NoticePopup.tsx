@@ -89,7 +89,9 @@ const NoticePopup = () => {
     <AnimatePresence>
       {isOpen && latestNotice && (
         // z-40: 헤더(z-50)는 dim 위에 남김 (시안)
+        // data-notice-popup: 헤더 nav dim이 이 속성을 감지해 숨김 — 팝업 dim과 겹쳐 두 겹으로 어두워지지 않게
         <motion.div
+          data-notice-popup
           initial="closed"
           animate="open"
           exit="closed"
