@@ -8,6 +8,8 @@ export interface EgoOptions {
   resourceBy: "sin" | "cost";
   /** true일 때만 5동기화 보유 에고로 필터 */
   hasSync5: boolean;
+  /** true일 때만 합불가 에고로 필터 */
+  unclashable: boolean;
   grade: string[];
   keyword: string[];
   etcKeyword: string[];
@@ -33,6 +35,8 @@ export interface EgoData {
   costResources: string[];
   /** 5동기화 보유 여부 */
   hasSync5: boolean;
+  /** 합불가 에고 여부 */
+  unclashable: boolean;
   /** 공격 유형 (목록 API 응답에 포함) */
   types: string[];
 }
