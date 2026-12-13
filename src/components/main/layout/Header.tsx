@@ -62,11 +62,12 @@ const Header = () => {
 
   return (
     <>
-      {/* nav(데스크탑 펼침 패널·모바일 메뉴) 열릴 때 dim — 공지 팝업과 동일하게 헤더(z-50) 아래 z-40 */}
+      {/* nav(데스크탑 펼침 패널·모바일 메뉴) 열릴 때 dim — 공지 팝업과 동일하게 헤더(z-50) 아래 z-40.
+          공지 팝업(data-notice-popup)이 떠 있으면 팝업 dim이 이미 깔려 있으므로 숨겨 중복 방지 */}
       <div
         aria-hidden="true"
         onClick={() => setOpenNav(false)}
-        className={`fixed inset-0 z-40 bg-primary-500/70 transition-opacity duration-300 ${
+        className={`fixed inset-0 z-40 bg-primary-500/70 transition-opacity duration-300 [body:has([data-notice-popup])_&]:opacity-0 ${
           openNav || isPanelOpen ? "opacity-100" : "opacity-0"
         } ${openNav ? "pointer-events-auto" : "pointer-events-none"}`}
       />

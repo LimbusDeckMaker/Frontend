@@ -9,6 +9,7 @@ const DEFAULT_OPTIONS: EgoOptions = {
   resources: [],
   resourceBy: "cost",
   hasSync5: false,
+  unclashable: false,
   types: [],
   minWeight: 1,
   maxWeight: 7,

@@ -43,6 +43,11 @@ describe("buildDictionaryQuery", () => {
     ).toBe("resources=%EB%B6%84%EB%85%B8&resourceBy=cost&hasSync5=true&minSeason=2");
   });
 
+  it("에고 합불가: true일 때만 unclashable=true를 보낸다", () => {
+    expect(buildDictionaryQuery({ unclashable: true })).toBe("unclashable=true");
+    expect(buildDictionaryQuery({ unclashable: false })).toBe("");
+  });
+
   it("인격 기본 옵션: 합가능 미체크·전체 시즌이면 해당 파라미터 없음", () => {
     expect(
       buildDictionaryQuery({
