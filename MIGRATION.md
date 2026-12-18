@@ -148,20 +148,16 @@ docker run -p 3000:3000 -e DATABASE_URL="<값>" basl
    - Healthcheck Path: `/` (무중단 배포용)
 4. Variables: Vercel → Project → Settings → Environment Variables (Production) 값을 복사한다.
    - `NEXT_PUBLIC_CDN_URL`, `NEXT_PUBLIC_API_URL`
-   - `DATABASE_URL` (Supabase 도쿄 pooler)
-   - `AUTH_SECRET`, `AUTH_DISCORD_ID`, `AUTH_DISCORD_SECRET` (next-auth v5 + Discord 로그인)
-   - **`AUTH_TRUST_HOST=true`**: Vercel에서는 자동으로 처리되지만 Railway에서는 직접 넣어야 한다. 없으면 로그인이 `UntrustedHost` 에러로 실패한다.
-   - **`AUTH_URL`**: 필수. 없으면 standalone 서버의 요청 URL이 `0.0.0.0:8080`으로 잡혀서 Discord `redirect_uri`가 깨진다.
-     - 테스트 단계: `https://<railway 주소>`
-     - 도메인 전환(④) 때 `https://baslimbus.info`로 바꾼다.
-   - 변수 이름은 정확히 `AUTH_DISCORD_ID` / `AUTH_DISCORD_SECRET`이어야 한다. `.env`에 있는 옛 이름 `DISCORD_CLIENT_ID`는 읽지 않으므로, 그 이름으로 넣으면 `client_id=undefined`가 된다.
-   - 선택: `*.up.railway.app`에서 로그인까지 테스트하려면 Discord Developer Portal → OAuth2 → Redirects에 `https://<railway 주소>/api/auth/callback/discord`를 추가한다.
+   - **`BACKEND_URL=https://baslimbus.onrender.com`**: 로그인(`/oauth2`, `/login/oauth2`, `/auth`)과 리뷰 API(`/api/posts`)를 백엔드로 프록시하는 서버 전용 변수다. `rewrites()`는 **빌드 시점**에 확정되므로 Railway 빌드 변수로 반드시 있어야 한다(`Dockerfile`의 `ARG BACKEND_URL`). 없으면 rewrite가 비활성화되어 로그인·리뷰 요청이 404가 된다.
+   - Discord 로그인은 백엔드(Spring OAuth2)가 처리한다. 프론트의 `AUTH_*`, `DATABASE_URL` 변수는 더 이상 쓰지 않는다. 상세는 [`Login.md`](Login.md).
+   - 선택: `*.up.railway.app`에서 로그인까지 테스트하려면 백엔드 `redirect-uri` 설정과 Discord Developer Portal → OAuth2 → Redirects에 `https://<railway 주소>/login/oauth2/code/discord`를 추가한다.
 5. 배포한 뒤 Build Logs에서 성공 여부를 확인한다.
 6. Settings → Networking → **Generate Domain** → 발급된 `xxx.up.railway.app`에서 다음을 점검한다.
    - [ ] `/`, `/identity`, `/identity/[id]`, `/ego`, `/ego/[id]`, `/tier`, `/keyword`, `/passive`
    - [ ] `/deck`: 덱 저장/불러오기, 캡처
    - [ ] `/extraction`: 뽑기 연출, 사운드
-   - [ ] 게시판: `/api/posts` 조회·작성·좋아요 (DB 연결)
+   - [ ] 로그인(Discord) → 헤더에 사용자 표시 → 로그아웃
+   - [ ] 게시판: `/api/posts` 조회·작성·좋아요 (백엔드 프록시 경유)
    - [ ] `/sitemap.xml`, `/robots.txt`
 7. Workspace Settings → Usage에서 **사용량 한도**를 설정한다 (예: $15).
 
@@ -192,7 +188,7 @@ hosting.kr은 **변경하지 않는다** (네임서버는 Cloudflare 그대로 �
    - **건드리지 말 것**: `image` (R2, Proxied), `google-site-verification` TXT
    - ⚠️ **Proxied(주황 구름)로 켜지 말 것**: 한국 사용자가 댈러스를 거치게 된다 (측정값 163ms).
 3. Railway 도메인 상태가 ✅(인증서 발급 완료)가 될 때까지 기다린다. TTL이 Auto(5분)라 보통 수 분이면 끝난다.
-   - 그다음 Railway Variables에서 `AUTH_URL`을 `https://baslimbus.info`로 바꾸고 재배포한다.
+   - 그다음 백엔드 `redirect-uri`가 `https://baslimbus.info/login/oauth2/code/discord`인지, Discord Developer Portal에 등록돼 있는지 확인한다.
 4. 검증
    - 응답 헤더에 `x-vercel-id`가 없고 Railway 응답인지 확인한다: `curl -I https://baslimbus.info`
    - `https://www.baslimbus.info`가 308로 apex로 리다이렉트되는지 확인한다.

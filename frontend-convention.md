@@ -14,7 +14,7 @@
 / (Project Root)
 ├─ src/
 │ ├─ app/ # Next.js App Router (라우팅 + Route Handler)
-│ │ ├─ api/ # Route API (auth, dictionary, image-proxy, posts 등)
+│ │ ├─ api/ # Route API (dictionary, image-proxy). 인증·리뷰는 rewrites로 백엔드 프록시
 │ │ ├─ identity/ # /identity, /identity/[id]
 │ │ ├─ ego/ # /ego, /ego/[id]
 │ │ ├─ tier/ # /tier
@@ -42,16 +42,16 @@
 │ │ ├─ layout/ system/ assets/
 │ │ └─ Dialog.tsx / Slider.tsx / Tooltip.tsx / Sonner.tsx 등
 │ ├─ api/ # 백엔드 API fetch 래퍼 (엔드포인트별 캐시 튜닝)
+│ │ ├─ authApi.ts # 로그인 API (getMe, logout, LOGIN_PATH) — Login.md 참고
 │ │ └─ queryClient.ts # TanStack Query client
-│ ├─ hooks/ # 커스텀 훅
+│ ├─ hooks/ # 커스텀 훅 (useAuth.ts: 로그인 상태)
 │ ├─ zustand/ # 전역 상태 관리 (store.ts)
 │ ├─ interfaces/ # 도메인 타입 (Identity, Ego, EgoDetail, Passive 등)
-│ ├─ types/ # 비도메인 타입 (next-auth 확장 등)
+│ ├─ types/ # 비도메인 타입 (게시글 Post/Author 등)
 │ ├─ constants/ # 정적 데이터 JSON + 상수 (identityData, keyword, sinners 등)
-│ ├─ lib/ # 쿼리 빌더, DB, 유틸 (buildDictionaryQuery.ts 등)
+│ ├─ lib/ # 쿼리 빌더, 유틸 (buildDictionaryQuery.ts, backendUrl.ts 등)
 │ ├─ utils/ # 이미지 경로 헬퍼, 이름 파서 등
-│ ├─ scripts/ # 데이터 크롤링/파싱 스크립트 (번들 제외)
-│ └─ auth.ts # NextAuth 설정
+│ └─ scripts/ # 데이터 크롤링/파싱 스크립트 (번들 제외)
 ├─ public/ # static 자원
 ├─ next.config.ts
 ├─ tailwind.config.ts
