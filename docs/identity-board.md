@@ -1,7 +1,10 @@
 > ⚠️ **이 문서는 초기(인격 전용 `identity_board`) 설계 기록입니다.**
 > 현재는 인격·에고 통합 구조 **`review_board` / `review_board_report`** 로 마이그레이션되었습니다.
 > (좋아요는 별도 테이블 없이 `review_board.like_count` 컬럼으로 관리, 대상 구분은 `target_type`+`identity_id`)
-> 최신 스키마는 `docs/migrations/review_board.sql`, API 는 `src/app/api/posts/*` 를 참고하세요.
+> 최신 스키마는 `docs/migrations/review_board.sql` 을 참고하세요.
+> **API(`/api/posts/**`)는 이제 백엔드(Spring)가 처리합니다.** 프론트는 같은 경로로 호출하고 `next.config.ts` rewrites가
+> `BACKEND_URL`로 프록시합니다. 로그인도 백엔드 Discord OAuth2 + `accessToken` HttpOnly 쿠키로 바뀌었습니다 → [`Login.md`](../Login.md).
+> 아래 §2~3의 Next Route Handler · `src/auth.ts` · `src/lib/db.ts` 관련 서술은 이전 구현 기록이며 해당 파일들은 삭제되었습니다.
 
 # 인격 유저 평가 게시판 (`identity_board`) 설계 문서
 
@@ -49,7 +52,7 @@ export interface Post {
 
 ## 2. DB 구조
 
-기존 스키마(`baslimbus`)와 `"user"` 테이블(`auth.ts`의 `signIn` 콜백 참조)을 전제로 합니다.
+기존 스키마(`baslimbus`)와 `"user"` 테이블을 전제로 합니다. (사용자 upsert는 현재 백엔드 OAuth2 로그인 시 수행 — [`Login.md`](../Login.md))
 `"user"` 테이블은 `discord_id` 를 자연키로 사용합니다.
 
 ### 2.1 `identity_board` — 리뷰 본문
@@ -79,8 +82,8 @@ CREATE INDEX idx_identity_board_discord    ON baslimbus.identity_board (discord_
 > `identity_id` 에 대한 FK 는 인격 테이블 PK 명칭에 맞춰 추가하세요(예: `REFERENCES baslimbus.identity(id)`).
 >
 > **`username` / `avatar_url` 스냅샷 이유:** 기존 `"user"` 테이블에는 `discord_id`, `avatar`, `role`, `created_dt`
-> 만 있고 **`username` 컬럼이 없습니다**(`auth.ts` 의 `signIn` 콜백 참조 — 이름은 JWT 세션에만 존재).
-> 따라서 작성자 표시명은 게시 시점의 세션 값(`session.user.name` / `session.user.image`)을 행에 스냅샷으로
+> 만 있고 **`username` 컬럼이 없습니다**(설계 당시 기준 — 이름은 로그인 세션에만 존재).
+> 따라서 작성자 표시명은 게시 시점의 로그인 사용자 값(이름 / 아바타)을 행에 스냅샷으로
 > 저장합니다. JOIN 없이 목록을 조회할 수 있고, 작성 당시의 닉네임이 보존됩니다.
 
 ### 2.2 `identity_board_like` — 좋아요 (유저당 1회)
@@ -147,23 +150,19 @@ CREATE TABLE baslimbus.identity_board_report (
 
 ---
 
-## 3. API 명세 (Next.js Route Handlers)
+## 3. API 명세
 
-모든 엔드포인트는 **Next.js App Router** (`src/app/api/...`)에 구현하며,
-서버에서 `auth()` (`src/auth.ts`)로 세션을 읽고 `db`(`src/lib/db.ts`, `pg.Pool`)로 쿼리합니다.
+모든 엔드포인트는 **백엔드(Spring)** 가 구현합니다. 브라우저는 프론트 도메인의 `/api/posts/**` 로 요청하고,
+`next.config.ts` rewrites가 `BACKEND_URL`(`src/lib/backendUrl.ts`)로 프록시합니다. 백엔드는 `accessToken`
+HttpOnly 쿠키로 사용자를 식별합니다. 프론트 호출부는 `src/api/postsApi.ts` 입니다. 상세는 [`Login.md`](../Login.md).
 
-생성해야 할 파일:
-
-```
-src/app/api/posts/route.ts                 # GET(목록) / POST(작성)
-src/app/api/posts/[id]/route.ts            # PATCH(수정) / DELETE(삭제)
-src/app/api/posts/[id]/like/route.ts       # POST(좋아요 토글)
-src/app/api/posts/[id]/report/route.ts     # POST(신고)
-```
+> 이전에는 `src/app/api/posts/**` Next Route Handler에서 `auth()`(`src/auth.ts`)로 세션을 읽고
+> `src/lib/db.ts`(`pg.Pool`)로 직접 쿼리했습니다. 백엔드 이전으로 해당 파일들은 삭제되었습니다.
+> 아래 SQL은 당시 설계 기록입니다.
 
 공통 사항:
 
-- 인증이 필요한 작업(작성/수정/삭제/좋아요/신고)은 세션이 없으면 **`401 Unauthorized`** 반환.
+- 인증이 필요한 작업(작성/수정/삭제/좋아요/신고)은 로그인 쿠키가 없으면 **`401 Unauthorized`** 반환.
 - `id` 는 응답에서 문자열로 직렬화(`Post.id: string`).
 - 본문 길이는 서버에서도 `1..300자` 검증(프론트 `MAX_CONTENT_LENGTH = 300`).
 
@@ -258,8 +257,8 @@ VALUES ($1, $2, $3, $4, $5)
 RETURNING id, content, created_dt;
 ```
 
-> 실제 구현은 `src/app/api/posts/route.ts` 의 `POST` 핸들러를 참고하세요.
-> `username`/`avatar_url` 은 `session.user.name` / `session.user.image` 를 스냅샷으로 저장합니다.
+> 실제 구현은 백엔드(`Limbus-BackRepo`)의 게시판 API를 참고하세요.
+> `username`/`avatar_url` 은 게시 시점의 로그인 사용자 값을 스냅샷으로 저장합니다.
 
 ---
 
@@ -372,86 +371,100 @@ UPDATE baslimbus.identity_board
 
 ## 4. 미로그인 시 "게시하기" 동작
 
-현재 `ReviewInput.tsx` 는 로그인 여부와 무관하게 `POST /api/posts` 를 호출하며,
-미로그인이면 서버가 `401` 을 주지만 **사용자에게 아무 피드백이 없습니다.**
+설계 당시 `ReviewInput.tsx` 는 로그인 여부와 무관하게 `POST /api/posts` 를 호출했고,
+미로그인이면 서버가 `401` 을 주지만 **사용자에게 아무 피드백이 없었습니다.**
 
 ### 동작 정의
 
-1. **클릭 시점에 클라이언트에서 세션 확인** (`useSession`)
+1. **클릭 시점에 클라이언트에서 로그인 확인** (`useAuth()` 의 `isAuthenticated` — `src/hooks/useAuth.ts`, `GET /auth/me` 기반)
 2. 미로그인 → API 호출하지 않고:
    - `toast` 로 안내(`"로그인 후 이용할 수 있어요."`)
-   - 곧바로 Discord 로그인 트리거(`signIn("discord")`) — 헤더(`Header.tsx`)와 동일한 방식
-3. 로그인 상태 → 기존처럼 `POST /api/posts` 호출
+   - 곧바로 `login()` 호출 → `LOGIN_PATH`(`/oauth2/authorization/discord`)로 전체 페이지 이동 — 헤더(`Header.tsx`)와 동일한 방식
+3. 로그인 상태 → `POST /api/posts` 호출
 
-> 좋아요/신고도 동일 정책. 미로그인 시 `signIn("discord")` 유도.
+> 좋아요/신고(`UserReviewCard.tsx`)도 동일 정책. 미로그인 시 `login()` 유도, 서버 `401` 도 같은 처리.
 
-### `ReviewInput.tsx` 수정 예시
+### `ReviewInput.tsx` (현재 구현 요약)
 
 ```tsx
 "use client";
 
 import { useState } from "react";
-import { useSession, signIn } from "next-auth/react";
-import { toast } from "react-toastify";
+import { useMutation } from "@tanstack/react-query";
+import { toast } from "sonner";
+import type { Post } from "@/types/index";
+import type { ReviewTargetType } from "@/lib/boardCache";
+import { createPost } from "@/api/postsApi";
+import { ApiError } from "@/api/fetchClient";
+import { useAuth } from "@/hooks/useAuth";
 
 interface ReviewInputProps {
-  identityId: number;
-  onPosted: () => void;
+  targetType: ReviewTargetType;
+  targetId: number;
+  onPosted: (post: Post) => void;
 }
 
-const ReviewInput = ({ identityId, onPosted }: ReviewInputProps) => {
-  const { status } = useSession();
+const ReviewInput = ({ targetType, targetId, onPosted }: ReviewInputProps) => {
+  const { isAuthenticated, login } = useAuth();
   const [value, setValue] = useState("");
-  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = async () => {
-    // ── 미로그인 가드 ──
-    if (status !== "authenticated") {
-      toast.info("로그인 후 이용할 수 있어요.");
-      signIn("discord");
+  const promptLogin = () => {
+    toast.info("로그인 후 이용할 수 있어요.");
+    login();
+  };
+
+  const { mutate: submitPost, isPending: isSubmitting } = useMutation({
+    mutationFn: (content: string) =>
+      createPost({
+        content,
+        identity_id: targetId,
+        target_type: targetType,
+      }),
+    onSuccess: (post) => {
+      setValue("");
+      onPosted(post);
+      toast.success("리뷰가 등록되었습니다.");
+    },
+    onError: (error) => {
+      // 세션 만료 등으로 클라 가드를 통과한 경우의 2차 방어
+      if (error instanceof ApiError && error.status === 401) {
+        promptLogin();
+        return;
+      }
+      toast.error("게시에 실패했습니다.");
+    },
+  });
+
+  const handleSubmit = () => {
+    // 미로그인 가드: API 호출 없이 로그인 유도
+    if (!isAuthenticated) {
+      promptLogin();
       return;
     }
 
-    if (!value.trim()) return;
+    const content = value.trim();
+    if (!content || isSubmitting) return;
 
-    setSubmitting(true);
-    try {
-      const res = await fetch("/api/posts", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ content: value.trim(), identity_id: identityId }),
-      });
-      if (res.ok) {
-        setValue("");
-        onPosted();
-      } else if (res.status === 401) {
-        toast.info("로그인 후 이용할 수 있어요.");
-        signIn("discord");
-      } else {
-        toast.error("게시에 실패했습니다.");
-      }
-    } finally {
-      setSubmitting(false);
-    }
+    submitPost(content);
   };
 
-  // ...(이하 기존 JSX 동일, 버튼/인풋 disabled 처리만 유지)
+  // ...(JSX 생략 — input + 게시하기 버튼, isSubmitting 동안 disabled)
 };
 ```
 
-> 서버(`401`)와 클라이언트(세션 가드) **양쪽에서 막는 이중 방어**입니다.
-> 세션 만료 등으로 클라 가드를 통과해도 서버가 `401` 을 주면 동일하게 로그인을 유도합니다.
+> 서버(`401`)와 클라이언트(`isAuthenticated` 가드) **양쪽에서 막는 이중 방어**입니다.
+> 쿠키 만료 등으로 클라 가드를 통과해도 서버가 `401` 을 주면 동일하게 로그인을 유도합니다.
 
 ---
 
 ## 5. 구현 체크리스트
 
 - [ ] `identity_board`, `identity_board_like`, `identity_board_report` 테이블 생성 → **`docs/migrations/identity_board.sql` 을 Supabase SQL Editor 에서 실행** (수동, 1회)
-- [x] `src/app/api/posts/route.ts` — `GET`(목록) / `POST`(작성)
-- [x] `src/app/api/posts/[id]/route.ts` — `PATCH`(수정) / `DELETE`(삭제)
-- [x] `src/app/api/posts/[id]/like/route.ts` — `POST`(좋아요 토글)
-- [x] `src/app/api/posts/[id]/report/route.ts` — `POST`(신고)
-- [x] `ReviewInput.tsx` — 미로그인 가드(`useSession` + `signIn`) 추가
+- [x] `GET`/`POST /api/posts` — 목록 / 작성 (현재 백엔드 구현, rewrites 프록시)
+- [x] `PATCH`/`DELETE /api/posts/{id}` — 수정 / 삭제 (현재 백엔드 구현)
+- [x] `POST /api/posts/{id}/like` — 좋아요 토글 (현재 백엔드 구현)
+- [x] `POST /api/posts/{id}/report` — 신고 (현재 백엔드 구현)
+- [x] `ReviewInput.tsx` — 미로그인 가드(`useAuth` 의 `isAuthenticated` + `login()`) 추가
 - [x] `UserReviewCard.tsx` — 좋아요/신고도 미로그인 가드 적용
 - [ ] (선택) 정렬 파라미터(`sort=popular|recent`)를 `IdentityTabs` 의 `sortOrder` 와 연동 (현재 프론트는 `sort` 미전송 → 서버 기본 `recent`)
 - [ ] (선택) `isOwner` 기반 수정/삭제 버튼 노출 → `PATCH`/`DELETE` 연결
