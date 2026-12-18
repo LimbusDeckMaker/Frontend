@@ -41,6 +41,10 @@ module.exports = withMT({
         "grade-2": "#FF0000",
         "grade-3": "#FFEF23",
 
+        /* 인격 카드 테두리 (등급 1은 primary-200 사용) */
+        "grade-border-2": "#BE3828",
+        "grade-border-3": "#F9A32A",
+
         /* Resistance */
         "res-red": "#7A332B", // 분노
         "res-orange": "#B36A3F", // 색욕

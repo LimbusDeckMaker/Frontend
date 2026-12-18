@@ -3,11 +3,13 @@ import type { EgoOptions } from "@/interfaces/ego";
 
 const DEFAULT_OPTIONS: EgoOptions = {
   sinner: [],
-  season: [],
   grade: [],
   keyword: [],
   etcKeyword: [],
   resources: [],
+  resourceBy: "cost",
+  hasSync5: false,
+  unclashable: false,
   types: [],
   minWeight: 1,
   maxWeight: 7,

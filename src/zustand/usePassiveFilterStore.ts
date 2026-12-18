@@ -3,7 +3,6 @@ import type { PassiveOptions } from "@/interfaces/passive";
 
 const DEFAULT_OPTIONS: PassiveOptions = {
   sinner: [],
-  season: [],
   grade: [],
   keyword: [],
   resources: [],

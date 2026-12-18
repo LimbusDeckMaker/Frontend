@@ -42,7 +42,7 @@ const useIsInView = (ref: RefObject<HTMLElement | null>) => {
  * 빈 화면에서 시작해, 섹션이 화면에 보이면 추천 많은 순으로 하나씩(POPULAR_REVEAL_INTERVAL_MS 간격) 아래에서 올림.
  * 올라올 때마다 채팅창처럼 전체가 한 칸씩 위로 밀림(아래 정렬). 새 줄은 떠오르며 나타나고, 줄이 차면 맨 위 줄은 흐려지며 클립 영역 위로 밀려나감.
  * 처음 DEFAULT_POPULAR_LIMIT개가 다 올라오면 다음 DEFAULT_POPULAR_LIMIT개(offset)를 조회해 이어가고, 최대 POPULAR_MAX_PAGES번(POPULAR_TOTAL_COUNT개) 조회 후 멈춤.
- * - 모바일: 최신 리뷰 아래 사각 줄 332×47, 아래쪽 MOBILE_REVIEW_COUNT개만 노출.
+ * - 모바일: 최신 리뷰 아래 332×47, 아래쪽 MOBILE_REVIEW_COUNT개만 노출. 모양은 md 이상과 동일(높이에 맞춘 말풍선).
  * - md 이상: 오른쪽 말풍선 — 왼쪽 위 67, 오른쪽 33.5(높이 절반), 왼쪽 아래 직각. hover/focus 한 항목은 대상 이미지를 박스 왼쪽(최신 리뷰 위)에 표시.
  *   오른쪽을 rounded-full(9999px)로 주면 반지름 합이 폭을 넘어 브라우저가 전체를 축소하므로 정확한 값 사용.
  */
@@ -129,7 +129,7 @@ const PopularReviewList = () => {
             className={revealedCount > 0 ? "motion-safe:animate-review-rise" : undefined}
           >
             {status ? (
-              <li className="flex h-[calc(var(--u)*47)] items-center pl-[calc(var(--u)*14)] font-pretendard-regular text-[calc(var(--u)*17)] text-primary-100/70 md:h-[calc(var(--u)*67)] md:pl-[calc(var(--u)*55)] md:text-[calc(var(--u)*20)]">
+              <li className="flex h-[calc(var(--u)*47)] items-center pl-[calc(var(--u)*38)] font-pretendard-regular text-[calc(var(--u)*17)] text-primary-100/70 md:h-[calc(var(--u)*67)] md:pl-[calc(var(--u)*55)] md:text-[calc(var(--u)*20)]">
                 {status}
               </li>
             ) : (
@@ -152,7 +152,7 @@ const PopularReviewList = () => {
                       href={`/${review.targetType}/${review.targetId}`}
                       tabIndex={isMdOutgoing ? -1 : undefined}
                       aria-hidden={isMdOutgoing || undefined}
-                      className={`flex h-[calc(var(--u)*47)] items-center border border-primary-100 px-[calc(var(--u)*14)] font-pretendard-regular text-[calc(var(--u)*17)] transition-opacity hover:opacity-70 md:h-[calc(var(--u)*67)] md:rounded-r-[calc(var(--u)*33.5)] md:rounded-tl-[calc(var(--u)*67)] md:pl-[calc(var(--u)*55)] md:pr-[calc(var(--u)*40)] md:text-[calc(var(--u)*20)] ${PILL_GRADIENT}`}
+                      className={`flex h-[calc(var(--u)*47)] items-center rounded-r-[calc(var(--u)*23.5)] rounded-tl-[calc(var(--u)*47)] border border-primary-100 pl-[calc(var(--u)*38)] pr-[calc(var(--u)*28)] font-pretendard-regular text-[calc(var(--u)*17)] transition-opacity hover:opacity-70 md:h-[calc(var(--u)*67)] md:rounded-r-[calc(var(--u)*33.5)] md:rounded-tl-[calc(var(--u)*67)] md:pl-[calc(var(--u)*55)] md:pr-[calc(var(--u)*40)] md:text-[calc(var(--u)*20)] ${PILL_GRADIENT}`}
                       onMouseEnter={() => setActiveId(review.id)}
                       onMouseLeave={() => setActiveId(null)}
                       onFocus={() => setActiveId(review.id)}
