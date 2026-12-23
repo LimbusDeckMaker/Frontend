@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
-import { useSession, signIn } from "next-auth/react";
 import { useMutation } from "@tanstack/react-query";
 import {
   FaThumbsUp,
@@ -22,6 +21,7 @@ import {
   editPost,
 } from "@/api/postsApi";
 import { ApiError } from "@/api/fetchClient";
+import { useAuth } from "@/hooks/useAuth";
 import { Dialog, DialogContent, DialogTitle } from "@/ui/Dialog";
 
 interface UserReviewCardProps {
@@ -67,7 +67,7 @@ const UserReviewCard = ({
   onDeleted,
   onEdited,
 }: UserReviewCardProps) => {
-  const { status } = useSession();
+  const { isAuthenticated, login } = useAuth();
   const [reportDialogOpen, setReportDialogOpen] = useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -113,7 +113,7 @@ const UserReviewCard = ({
 
   const promptLogin = () => {
     toast.info("로그인 후 이용할 수 있어요.");
-    signIn("discord");
+    login();
   };
 
   const handleMutationError = (error: unknown, fallbackMessage: string) => {
@@ -169,7 +169,7 @@ const UserReviewCard = ({
   const handleLike = () => {
     if (isLiking) return;
     // 미로그인 가드
-    if (status !== "authenticated") {
+    if (!isAuthenticated) {
       promptLogin();
       return;
     }
@@ -179,7 +179,7 @@ const UserReviewCard = ({
   const handleReportClick = () => {
     setMenuOpen(false);
     // 미로그인 가드: 신고 다이얼로그를 열기 전에 로그인 유도
-    if (status !== "authenticated") {
+    if (!isAuthenticated) {
       promptLogin();
       return;
     }
