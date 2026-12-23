@@ -3,13 +3,13 @@
 import React, { useState, useEffect } from "react";
 import { Navbar, Typography, IconButton } from "@material-tailwind/react";
 import { Button } from "@/ui/Button";
-import { FaDiscord } from "react-icons/fa";
 import { HiMenuAlt3, HiOutlineX } from "react-icons/hi";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
 import NavList from "./NavList";
 import NavListMobile from "./NavListMobile";
+import UserAvatar from "./UserAvatar";
 import { useAuth } from "@/hooks/useAuth";
 
 const Header = () => {
@@ -42,19 +42,7 @@ const Header = () => {
       className="bg-primary-450 px-2 font-sansBold text-base text-primary-300 [&_svg]:size-5"
       onClick={() => logout()}
     >
-      {user.avatar ? (
-        <Image
-          src={user.avatar}
-          alt=""
-          width={20}
-          height={20}
-          className="h-5 w-5 rounded-full object-cover"
-        />
-      ) : (
-        <div className="flex h-5 w-5 items-center justify-center rounded-full bg-primary-300 text-[10px] font-bold text-primary-100">
-          {user.username[0]?.toUpperCase() ?? "?"}
-        </div>
-      )}
+      <UserAvatar user={user} />
       <span className="mt-1">로그아웃</span>
     </Button>
   );
@@ -97,21 +85,6 @@ const Header = () => {
               >
                 단테의 빵과 수프
               </Typography>
-
-              {isLoading ? (
-                <div className="h-7 w-[90px] md:hidden" aria-hidden />
-              ) : user ? (
-                <div className="md:hidden">{logoutButton}</div>
-              ) : (
-                <Button
-                  size="sm"
-                  className="bg-primary-450 px-2 font-sansBold text-base text-primary-300 md:hidden [&_svg]:size-5"
-                  onClick={login}
-                >
-                  <FaDiscord />
-                  <span className="mt-1">로그인</span>
-                </Button>
-              )}
             </div>
           </div>
           {/* 데스크탑 네비 */}
@@ -146,12 +119,8 @@ const Header = () => {
           </IconButton>
         </div>
 
-        {/* 모바일 사이드 메뉴 */}
-        {openNav && (
-          <div className="fixed inset-y-0 right-0 z-50 w-64 shadow-lg md:hidden">
-            <NavListMobile onClose={() => setOpenNav(false)} />
-          </div>
-        )}
+        {/* 모바일 드롭다운 메뉴 (로그인/로그아웃 포함) */}
+        {openNav && <NavListMobile onClose={() => setOpenNav(false)} />}
       </Navbar>
     </>
   );
