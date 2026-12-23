@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { signIn, signOut, useSession } from "next-auth/react";
+import { useAuth } from "@/hooks/useAuth";
 import navCategories from "@/constants/nav.json";
 import UserAvatar from "./UserAvatar";
 
@@ -14,20 +14,19 @@ const ROW_CLASS =
   "grid grid-cols-[143px_1fr] border-b border-primary-100/15 py-[22px] last:border-b-0";
 
 export default function NavListMobile({ onClose }: NavListMobileProps) {
-  const { data: session, status } = useSession();
-  const user = session?.user;
+  const { user, isLoading, login, logout } = useAuth();
 
   return (
     // 헤더(Navbar) 바로 아래로 펼침, 좌측 20px 여백 (높이 64는 헤더 모바일 높이)
     <aside className="absolute left-5 right-0 top-full max-h-[calc(100dvh-64px)] overflow-y-auto bg-primary-500 px-[46px] pb-[25px] pt-[15px] font-pretendard-regular text-xl leading-5 md:hidden">
       <div className={ROW_CLASS}>
-        {status === "loading" ? (
+        {isLoading ? (
           <div className="h-5" aria-hidden />
         ) : user ? (
           <button
             type="button"
             className="flex items-center gap-2 text-primary-100"
-            onClick={() => signOut()}
+            onClick={() => logout()}
           >
             <UserAvatar user={user} />
             Logout
@@ -36,7 +35,7 @@ export default function NavListMobile({ onClose }: NavListMobileProps) {
           <button
             type="button"
             className="text-left text-primary-100"
-            onClick={() => signIn("discord")}
+            onClick={login}
           >
             Login
           </button>

@@ -10,15 +10,14 @@ import Image from "next/image";
 import NavList from "./NavList";
 import NavListMobile from "./NavListMobile";
 import UserAvatar from "./UserAvatar";
-import { signIn, signOut, useSession } from "next-auth/react";
+import { useAuth } from "@/hooks/useAuth";
 
 const Header = () => {
   const [openNav, setOpenNav] = useState(false);
   const [isPanelOpen, setIsPanelOpen] = useState(false);
   const location = useRouter();
   const isMainPage = usePathname() === "/";
-  const { data: session, status } = useSession();
-  const user = session?.user;
+  const { user, isLoading, login, logout } = useAuth();
 
   // 데스크탑으로 리사이즈 시 자동 닫기
   useEffect(() => {
@@ -41,7 +40,7 @@ const Header = () => {
     <Button
       size="sm"
       className="bg-primary-450 px-2 font-sansBold text-base text-primary-300 [&_svg]:size-5"
-      onClick={() => signOut()}
+      onClick={() => logout()}
     >
       <UserAvatar user={user} />
       <span className="mt-1">로그아웃</span>
@@ -96,7 +95,7 @@ const Header = () => {
             />
           </div>
           {/* 데스크탑 로그인/로그아웃 — 우측 */}
-          {status === "loading" ? (
+          {isLoading ? (
             <div className="hidden h-8 w-[65px] md:block" aria-hidden />
           ) : user ? (
             <div className="hidden md:block">{logoutButton}</div>
@@ -104,7 +103,7 @@ const Header = () => {
             <button
               type="button"
               className="hidden font-sansBold text-base text-primary-200 transition-colors hover:text-primary-100 md:block"
-              onClick={() => signIn("discord")}
+              onClick={login}
             >
               Login
             </button>

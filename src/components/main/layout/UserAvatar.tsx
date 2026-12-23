@@ -1,14 +1,14 @@
 import Image from "next/image";
-import type { Session } from "next-auth";
+import type { AuthUser } from "@/api/authApi";
 
 interface UserAvatarProps {
-  user: NonNullable<Session["user"]>;
+  user: AuthUser;
 }
 
 export default function UserAvatar({ user }: UserAvatarProps) {
-  return user.image ? (
+  return user.avatar ? (
     <Image
-      src={user.image}
+      src={user.avatar}
       alt=""
       width={20}
       height={20}
@@ -16,7 +16,7 @@ export default function UserAvatar({ user }: UserAvatarProps) {
     />
   ) : (
     <div className="flex h-5 w-5 items-center justify-center rounded-full bg-primary-300 text-[10px] font-bold text-primary-100">
-      {user.name?.[0]?.toUpperCase() ?? "?"}
+      {user.username[0]?.toUpperCase() ?? "?"}
     </div>
   );
 }
