@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { useSession, signIn } from "next-auth/react";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import type { Post } from "@/types/index";
 import type { ReviewTargetType } from "@/lib/boardCache";
 import { createPost } from "@/api/postsApi";
 import { ApiError } from "@/api/fetchClient";
+import { useAuth } from "@/hooks/useAuth";
 
 interface ReviewInputProps {
   targetType: ReviewTargetType;
@@ -16,12 +16,12 @@ interface ReviewInputProps {
 }
 
 const ReviewInput = ({ targetType, targetId, onPosted }: ReviewInputProps) => {
-  const { status } = useSession();
+  const { isAuthenticated, login } = useAuth();
   const [value, setValue] = useState("");
 
   const promptLogin = () => {
     toast.info("로그인 후 이용할 수 있어요.");
-    signIn("discord");
+    login();
   };
 
   const { mutate: submitPost, isPending: isSubmitting } = useMutation({
@@ -50,7 +50,7 @@ const ReviewInput = ({ targetType, targetId, onPosted }: ReviewInputProps) => {
 
   const handleSubmit = () => {
     // 미로그인 가드: API 호출 없이 로그인 유도
-    if (status !== "authenticated") {
+    if (!isAuthenticated) {
       promptLogin();
       return;
     }
