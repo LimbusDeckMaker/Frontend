@@ -44,6 +44,7 @@ allowed-tools: Read, Edit, Write, Grep, Glob, Bash
    - `prop`/`type`/`power`/`coinpower`/`coin`/`weight`/`mental`은 txt 수치 줄 사용(§1-4 표). 숫자형.
    - 파괴 불가 코인: txt `[코인K] 파괴 불가 코인` 줄 → `hK` 첫 줄.
    - `keyword` 배열: HTML 색상 span(yellow/Red/brown 등, case insensitive) + 명시적 시스템 키워드 → `keyword.json` 등재된 것만. 표 밖 미등재 키워드는 7단계(`/data:keyword`) 먼저 수행 후 이 단계 재개.
+   - **특수 충전**: 수집한 키워드의 `keyword.json` `content`가 자신을 `특수 충전`으로 정의하면(예: `보존`) 바로 뒤에 `충전` 추가(중복 제외, `충전 횟수`는 추가하지 않음). 언급만 하는 키워드는 제외. 판정 기준은 identity 워크플로 §1-6.
    - JSON 파싱 검증: `node -e "JSON.parse(require('fs').readFileSync('src/constants/egoData.json','utf8'))"`.
 
 7. **§2 keyword.json 추가 (전용 키워드 표 밖 미등재분, 필요 시)**
