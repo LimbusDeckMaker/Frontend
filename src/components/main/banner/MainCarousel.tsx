@@ -21,18 +21,11 @@ const VIDEO_AFTER_SLIDE_DELAY_MS = 500;
  */
 const MAIN_BANNERS: BannerData[] = [
   {
-    imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Meursault/Identities/Heishou_Pack_-_Si_Branch_Adept/10516_gacksung.webp`,
-    title: "흑수 - 사 필두 뫼르소",
-    linkPath: "/identity/213",
+    imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Ishmael/Identities/Haute_Couture%3A%3ALe_Noir_B2F_Dyehouse/10817_gacksung.webp`,
+    title: "오트쿠튀르::르누아르 B2F 염색실 이스마엘",
+    linkPath: "/identity/215",
     linkText: "도감 바로가기",
-    emblemUrl: "/assets/profile/logo/5.webp",
-  },
-  {
-    imageUrl: `${process.env.NEXT_PUBLIC_CDN_URL}/Sinclair/Identities/Night_Drifter_of_the_Drunken_Palm/11018_gacksung.webp`,
-    title: "취수야객 싱클레어",
-    linkPath: "/identity/214",
-    linkText: "도감 바로가기",
-    emblemUrl: "/assets/profile/logo/10.webp",
+    emblemUrl: "/assets/profile/logo/8.webp",
   },
 ];
 
@@ -47,11 +40,11 @@ const APRIL_FOOL_BANNERS: BannerData[] = [
 
 /**
  * 메인 배너 영상 — videoTime[i]는 배너 i의 시작(초), 다음 값에서 끝, 마지막 배너는 영상 끝까지.
- * https://www.youtube.com/watch?v=XzPkplLg65s — 배너1 1:50~5:32, 배너2 5:32~끝
+ * https://www.youtube.com/watch?v=QWqgYER30Sc — 배너1 0:04~끝
  */
 const MAIN_BANNER_VIDEO: YoutubeVideo = {
-  videoId: "XzPkplLg65s",
-  videoTime: ["110", "332"],
+  videoId: "QWqgYER30Sc",
+  videoTime: ["4"],
 };
 
 const VIDEO_SEGMENTS = buildBannerVideoSegments(MAIN_BANNER_VIDEO, MAIN_BANNERS.length);
