@@ -39,6 +39,7 @@ allowed-tools: Read, Edit, Write, Grep, Glob, Bash
    - `sync3 == sync4` 복제, `coinpower` 숫자.
    - 스킬/패시브 객체 스키마는 §1-3 ~ §1-5.
    - `keyword` 배열: `yellow`/`Red` span 수집 → `src/constants/keyword.json`에 `name` 등재된 항목만 유지. 미등재 → `/data:keyword` 커맨드 워크플로 먼저.
+   - **특수 충전**: 수집한 키워드의 `keyword.json` `content`가 자신을 `특수 충전`으로 정의하면(예: `보존`) 바로 뒤에 `충전` 추가(중복 제외, `충전 횟수`는 추가하지 않음). 언급만 하는 키워드는 제외. 판정 기준은 워크플로 §1-6.
    - 삽입 후 JSON 파싱 검증: `node -e "JSON.parse(require('fs').readFileSync('src/constants/identityData.json','utf8'))"`.
 
 5. **§2 identityKeyword.ts 추가**
