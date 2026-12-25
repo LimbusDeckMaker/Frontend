@@ -155,6 +155,12 @@ NEXT_PUBLIC_API_URL="https://baslimbus.onrender.com"
 - DB 마이그레이션 SQL: [`docs/migrations/`](docs/migrations/)
 - 게시판 설계: [`docs/identity-board.md`](docs/identity-board.md)
 
+## 데이터 분석
+
+- GA 로그 설명서: [`docs/analytics/ga-event-guide.md`](docs/analytics/ga-event-guide.md) — 이벤트를 추가·변경하면 함께 갱신
+- GA 이벤트 수집 기획안: [`docs/analytics/ga-event-plan-v2.md`](docs/analytics/ga-event-plan-v2.md)
+- GA 상세 페이지 이벤트 기획 (미구현): [`docs/analytics/ga-event-plan-detail.md`](docs/analytics/ga-event-plan-detail.md)
+
 ## 작업 시 주의사항
 
 - **게임 데이터/저작권**: 모든 게임 데이터의 권리는 프로젝트 문 및 저작권자 소유입니다. 데이터를 임의로 변경/공개하지 마세요.

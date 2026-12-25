@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import DictionaryListHeader from "../DictionaryListHeader";
+import { useSearchTracking } from "@/hooks/useSearchTracking";
 import { getPassivePaginated } from "@/api/dictionaryPaginatedApi";
 import { usePassiveFilterStore } from "@/zustand/usePassiveFilterStore";
 import { useDictionaryInfiniteList } from "@/hooks/useDictionaryInfiniteList";
@@ -23,6 +24,8 @@ const PassiveThumbnailList: React.FC = () => {
     isLoadingMore: isPending,
     error,
     sentinelRef,
+    isSuccess,
+    hasNextPage,
   } = useDictionaryInfiniteList<PassiveData, PassiveOptions>({
     domain: "passive",
     options,
@@ -42,12 +45,27 @@ const PassiveThumbnailList: React.FC = () => {
     );
   }, [data, searchTerm]);
 
+  const searchTracking = useSearchTracking({
+    resultCount: filteredData.length,
+    loadedCount: data.length,
+    isSuccess,
+    hasNextPage,
+    error,
+    isNotFoundEmpty: true,
+  });
+  const handleSearchChange = (value: string) => {
+    searchTracking.onInput(value);
+    setSearchTerm(value);
+  };
+
   return (
     <>
       {/* 검색 (동기화 토글은 시안에 없어 제거 — 카드는 3 동기화 기준 표시) */}
       <DictionaryListHeader
         searchTerm={searchTerm}
-        onSearchChange={setSearchTerm}
+        onSearchChange={handleSearchChange}
+        onCompositionStart={searchTracking.onCompositionStart}
+        onCompositionEnd={searchTracking.onCompositionEnd}
         searchAriaLabel="패시브 검색"
         filter={<PassiveFilterPanel />}
         isFilterFullScreen

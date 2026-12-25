@@ -1,4 +1,7 @@
+"use client";
+
 import { cn } from "@/lib/utils";
+import { useSectionView } from "@/hooks/useSectionView";
 
 interface DonationBannerProps {
   className?: string;
@@ -13,8 +16,10 @@ const DONATION_LINK = "https://buymeacoffee.com/breadandsoup";
  * - md 이상: 시안 비율(460×170) 유지 — 문구 왼쪽, 버튼 오른쪽 아래.
  */
 const DonationBanner = ({ className }: DonationBannerProps) => {
+  const sectionRef = useSectionView<HTMLDivElement>("donation");
+
   return (
-    <div className={cn("w-full [container-type:inline-size]", className)}>
+    <div ref={sectionRef} className={cn("w-full [container-type:inline-size]", className)}>
       <div className="flex flex-col items-end font-pretendard-regular md:aspect-[460/170] md:items-stretch md:justify-between">
         <p className="whitespace-nowrap bg-primary-500 pl-[2.286cqw] text-[4.571cqw] leading-none tracking-[0.045em] text-primary-200 md:bg-transparent md:pl-0 md:pt-[0.87cqw] md:text-[8.04cqw]">
           단테의 빵과 수프 운영을 돕는,

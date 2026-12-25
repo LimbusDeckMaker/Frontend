@@ -1,4 +1,6 @@
 import { create } from "zustand";
+import { trackEvent } from "@/lib/analytics";
+import { trackAddedFilters } from "@/lib/filterDiff";
 import type { IdentityOptions } from "@/interfaces/identity";
 
 const DEFAULT_OPTIONS: IdentityOptions = {
@@ -30,11 +32,19 @@ interface IdentityFilterState {
 }
 
 /** 인격 도감 필터 상태 */
-export const useIdentityFilterStore = create<IdentityFilterState>((set) => ({
+export const useIdentityFilterStore = create<IdentityFilterState>((set, get) => ({
   options: DEFAULT_OPTIONS,
-  setOptions: (options) => set({ options }),
+  setOptions: (options) => {
+    trackAddedFilters(get().options, options, DEFAULT_OPTIONS);
+    set({ options });
+  },
   isClashable: false,
-  setIsClashable: (isClashable) => set({ isClashable }),
+  setIsClashable: (isClashable) => {
+    if (isClashable && !get().isClashable) {
+      trackEvent("filter_apply", { filter_name: "isClashable", filter_value: "on" });
+    }
+    set({ isClashable });
+  },
   isSync3Illust: false,
   setIsSync3Illust: (isSync3Illust) => set({ isSync3Illust }),
   // 3동기화 일러스트는 필터가 아니라 표시 설정이라 초기화하지 않는다

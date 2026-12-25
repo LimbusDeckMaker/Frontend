@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 interface BannerLinkButtonProps {
   href: string;
@@ -19,6 +20,7 @@ interface BannerLinkButtonProps {
 const BannerLinkButton = ({ href, children }: BannerLinkButtonProps) => (
   <Link
     href={href}
+    onClick={() => trackEvent("main_banner_click", { banner_link: href })}
     className="group block h-[calc(var(--u)*37)] w-[calc(var(--u)*158)] border border-primary-100/70 bg-primary-200/30 p-[calc(var(--u)*3)] transition-colors duration-200 hover:bg-primary-100/30 md:h-[calc(var(--u)*76)] md:w-[calc(var(--u)*309)] md:p-[calc(var(--u)*4)]"
   >
     <span className="flex h-full w-full items-center justify-center whitespace-nowrap border border-primary-100 bg-[#070402] text-[calc(var(--u)*16)] text-primary-100 transition-colors duration-200 group-active:bg-primary-200/50 group-active:text-[#070402] md:text-[calc(var(--u)*34)]">
