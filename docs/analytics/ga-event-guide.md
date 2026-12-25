@@ -1,6 +1,6 @@
 # GA 로그 설명서 (데이터 분석용)
 
-GA에서 보는 각 수치가 무엇을 센 것인지 정리한 문서다. 실제 구현을 기준으로 쓴다. 왜 이 이벤트를 모으는지는 [GA 이벤트 수집 기획안](ga-event-plan-v2.md)에 있다.
+GA에서 보는 각 수치가 무엇을 센 것인지 정리한 문서다. 실제 구현을 기준으로 쓴다. 왜 이 이벤트를 모으는지는 [GA 이벤트 수집 기획안](ga-event-plan-v2.md)에 있다. 도감 상세 페이지의 추가 기획은 [상세 페이지 기획](ga-event-plan-detail.md)에 있고, 아직 구현하지 않았다(8장).
 
 ## 1. 개요
 
@@ -283,3 +283,21 @@ GA 등록 상태: 2026-12-25 등록 완료. 맞춤 측정기준 10개, 맞춤 �
 4. 이 문서의 2장, 3장, 4장을 갱신한다.
 
 개인 정보, 로그인 ID, 덱 코드, 리뷰 본문, 공지 제목은 파라미터로 보내지 않는다.
+
+## 8. 미구현 (수집하지 않음)
+
+[상세 페이지 기획](ga-event-plan-detail.md)의 항목이다. 코드에 없으므로 GA에 들어오지 않는다.
+
+| 항목 | 상태 |
+|---|---|
+| `select_content` | 미구현 |
+| `detail_tab_select` | 미구현 |
+| `detail_sync_change` | 미구현 |
+| `detail_image_open` | 미구현 |
+| `detail_image_switch` | 미구현 |
+| `review_sort_change` | 미구현 |
+| `review_submit` | 미구현 |
+| `review_like` | 미구현 |
+| `review_login_required` | 미구현 |
+| `action_error`의 `action_name=review_submit` | 미구현 |
+| `search` 보완: 1초 안에 카드를 누르면 `has_result=yes`로 먼저 보내기 | 미구현. 지금은 1초가 되기 전에 카드를 누르면 `search`가 기록되지 않는다 |

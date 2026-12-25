@@ -159,6 +159,7 @@ NEXT_PUBLIC_API_URL="https://baslimbus.onrender.com"
 
 - GA 로그 설명서: [`docs/analytics/ga-event-guide.md`](docs/analytics/ga-event-guide.md) — 이벤트를 추가·변경하면 함께 갱신
 - GA 이벤트 수집 기획안: [`docs/analytics/ga-event-plan-v2.md`](docs/analytics/ga-event-plan-v2.md)
+- GA 상세 페이지 이벤트 기획 (미구현): [`docs/analytics/ga-event-plan-detail.md`](docs/analytics/ga-event-plan-detail.md)
 
 ## 작업 시 주의사항
 
