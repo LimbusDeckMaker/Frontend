@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import DictionaryListHeader from "../DictionaryListHeader";
+import { useSearchTracking } from "@/hooks/useSearchTracking";
 import { getEgoPaginated } from "@/api/dictionaryPaginatedApi";
 import { useEgoFilterStore } from "@/zustand/useEgoFilterStore";
 import { useDictionaryInfiniteList } from "@/hooks/useDictionaryInfiniteList";
@@ -24,6 +25,8 @@ const TopTitleAndThumnailList = () => {
     isLoadingMore: isPending,
     error,
     sentinelRef,
+    isSuccess,
+    hasNextPage,
   } = useDictionaryInfiniteList<EgoData, EgoOptions>({
     domain: "ego",
     options,
@@ -40,11 +43,25 @@ const TopTitleAndThumnailList = () => {
     [data, searchTerm]
   );
 
+  const searchTracking = useSearchTracking({
+    resultCount: filteredData.length,
+    loadedCount: data.length,
+    isSuccess,
+    hasNextPage,
+    error,
+  });
+  const handleSearchChange = (value: string) => {
+    searchTracking.onInput(value);
+    setSearchTerm(value);
+  };
+
   return (
     <>
       <DictionaryListHeader
         searchTerm={searchTerm}
-        onSearchChange={setSearchTerm}
+        onSearchChange={handleSearchChange}
+        onCompositionStart={searchTracking.onCompositionStart}
+        onCompositionEnd={searchTracking.onCompositionEnd}
         searchAriaLabel="E.G.O 이름 검색"
         filter={<EgoFilterPanel />}
         isFilterFullScreen

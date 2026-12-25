@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import DictionaryListHeader from "../DictionaryListHeader";
+import { useSearchTracking } from "@/hooks/useSearchTracking";
 import { getIdentityPaginated } from "@/api/dictionaryPaginatedApi";
 import { useIdentityFilterStore } from "@/zustand/useIdentityFilterStore";
 import { useDictionaryInfiniteList } from "@/hooks/useDictionaryInfiniteList";
@@ -33,6 +34,8 @@ const TopTitleAndThumnailList = () => {
     isLoadingMore: isPending,
     error,
     sentinelRef,
+    isSuccess,
+    hasNextPage,
   } = useDictionaryInfiniteList<IdentityData, IdentityOptions>({
     domain: "identity",
     options,
@@ -57,11 +60,25 @@ const TopTitleAndThumnailList = () => {
     [data, searchTerm]
   );
 
+  const searchTracking = useSearchTracking({
+    resultCount: filteredData.length,
+    loadedCount: data.length,
+    isSuccess,
+    hasNextPage,
+    error,
+  });
+  const handleSearchChange = (value: string) => {
+    searchTracking.onInput(value);
+    setSearchTerm(value);
+  };
+
   return (
     <>
       <DictionaryListHeader
         searchTerm={searchTerm}
-        onSearchChange={setSearchTerm}
+        onSearchChange={handleSearchChange}
+        onCompositionStart={searchTracking.onCompositionStart}
+        onCompositionEnd={searchTracking.onCompositionEnd}
         searchAriaLabel="인격 이름 검색"
         filter={<IdentityFilterPanel />}
         isFilterFullScreen

@@ -1,5 +1,7 @@
 "use client";
-import { useEffect, useId, useState, useSyncExternalStore } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { trackEvent } from "@/lib/analytics";
+import { useNoticePopupStore } from "@/zustand/useNoticePopupStore";
 import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion, type Variants } from "framer-motion";
 import { getNotice } from "@/api/mainApi";
@@ -66,7 +68,30 @@ const NoticePopup = () => {
     dismissedNoticeId !== undefined &&
     dismissedNoticeId !== String(latestNotice.id);
 
+  const noticeId = isOpen ? String(latestNotice.id) : null;
+  const viewedRef = useRef(false);
+  const closedRef = useRef(false);
+  const setIsPopupOpen = useNoticePopupStore((state) => state.setIsOpen);
+
+  useEffect(() => {
+    if (noticeId === null) return;
+    setIsPopupOpen(true);
+    if (!viewedRef.current) {
+      viewedRef.current = true;
+      trackEvent("notice_popup_view", { notice_id: noticeId });
+    }
+    return () => setIsPopupOpen(false);
+  }, [noticeId, setIsPopupOpen]);
+
   const handleClose = () => {
+    // 닫힘 애니메이션 중 다시 눌려도 1회만 전송
+    if (!closedRef.current && latestNotice) {
+      closedRef.current = true;
+      trackEvent("notice_popup_close", {
+        notice_id: String(latestNotice.id),
+        dont_show_again: isDontShowChecked ? "yes" : "no",
+      });
+    }
     if (isDontShowChecked && latestNotice) {
       try {
         localStorage.setItem(DISMISSED_NOTICE_ID_KEY, String(latestNotice.id));

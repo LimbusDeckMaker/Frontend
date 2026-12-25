@@ -15,6 +15,7 @@ import { useRef, useState } from "react";
 import html2canvas from "html2canvas";
 import { FaCamera, FaCheckCircle, FaRegCircle } from "react-icons/fa";
 import sinnersData from "@/constants/sinners.json";
+import { trackEvent } from "@/lib/analytics";
 
 interface ShowIdentityProps {
   identities: Identity[];
@@ -130,8 +131,10 @@ const ShowIdentity = ({ identities, mine, setIsResult }: ShowIdentityProps) => {
       link.click();
       link.remove();
       URL.revokeObjectURL(url);
+      trackEvent("collection_image_save", { identity_count: mine.length });
     } catch (error) {
       console.error("스크린샷 저장 실패:", error);
+      trackEvent("action_error", { action_name: "collection_image_save" });
       alert("스크린샷 저장에 실패했습니다. 잠시 후 다시 시도해주세요.");
     } finally {
       setIsCapturing(false);

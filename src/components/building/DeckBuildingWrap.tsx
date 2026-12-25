@@ -17,6 +17,8 @@ import {
   SkillInfo,
 } from "@/interfaces/search";
 import { Input } from "@/ui/input/Input";
+import { trackEvent } from "@/lib/analytics";
+import { isDeckCardChanged, type DeckCardSnapshot } from "@/lib/deckEdit";
 
 // 패시브 응답: resource/resQuantity 배열 → 첫 자원만 사용
 function getFirstResource(info: SkillInfo): [string, number] {
@@ -111,6 +113,11 @@ export default function DeckBuildingWrap() {
   >(() => Array(12).fill(null));
   const [isLoadingDeck, setIsLoadingDeck] = useState(false);
   const [isPostingDeck, setIsPostingDeck] = useState(false);
+  /** 카드 창을 연 시점의 선택 — 실제로 바뀌었는지 비교 */
+  const openedCardRef = useRef<DeckCardSnapshot | null>(null);
+  const hasEditedRef = useRef(false);
+  /** 마지막으로 생성한 편성코드 */
+  const generatedCodeRef = useRef("");
 
   useEffect(() => {
     setEgoCards(mapSelectionToEgoCardsArray(selectionArray));
@@ -250,6 +257,12 @@ export default function DeckBuildingWrap() {
                 ).values()
               );
 
+              openedCardRef.current = {
+                identityId: selId?.identityId,
+                egoIds: selEgos.map((e) => e.id),
+                useCase: card.useCase,
+              };
+
               setModalSelection({
                 selectedIdentity: selId,
                 selectedEgos: selEgos,
@@ -382,9 +395,16 @@ export default function DeckBuildingWrap() {
       }
       if (res.limbusDeckKeyList?.length) {
         setUuid(res.limbusDeckKeyList[0]);
+        generatedCodeRef.current = res.limbusDeckKeyList[0];
+        trackEvent("deck_code_create", {
+          member_count: cards.filter((card) => card.useCase === "편성").length,
+        });
+      } else {
+        trackEvent("action_error", { action_name: "deck_code_create" });
       }
     } catch (err) {
       console.error(err);
+      trackEvent("action_error", { action_name: "deck_code_create" });
     } finally {
       setIsPostingDeck(false);
     }
@@ -392,6 +412,7 @@ export default function DeckBuildingWrap() {
 
   const handleCopy = async () => {
     if (!uuid) return;
+    let isCopySucceeded = true;
     try {
       await navigator.clipboard.writeText(uuid);
     } catch {
@@ -399,8 +420,11 @@ export default function DeckBuildingWrap() {
       ta.value = uuid;
       document.body.appendChild(ta);
       ta.select();
-      document.execCommand("copy");
+      isCopySucceeded = document.execCommand("copy");
       document.body.removeChild(ta);
+    }
+    if (isCopySucceeded && uuid === generatedCodeRef.current) {
+      trackEvent("deck_code_copy");
     }
     setIsCopied(true);
     setTimeout(() => setIsCopied(false), 2000);
@@ -517,6 +541,18 @@ export default function DeckBuildingWrap() {
               onClose={(identityId, imgUrl, useCase, orderIndex) => {
                 setIsModalOpen(false);
                 if (!identityId) return;
+
+                if (
+                  !hasEditedRef.current &&
+                  isDeckCardChanged(openedCardRef.current, {
+                    identityId,
+                    egoIds: modalSelection.selectedEgos.map((e) => e.id),
+                    useCase,
+                  })
+                ) {
+                  hasEditedRef.current = true;
+                  trackEvent("deck_edit_start");
+                }
 
                 // 카드 정보 반영
                 setCards((prev) => {

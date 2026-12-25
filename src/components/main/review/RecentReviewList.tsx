@@ -15,6 +15,8 @@ import {
 import { formatReviewDate } from "@/utils/formatReviewDate";
 import { MD_UP_MEDIA, usePreloadImages } from "@/hooks/usePreloadImages";
 import ReviewHoverImage from "@/components/main/review/ReviewHoverImage";
+import { useSectionView } from "@/hooks/useSectionView";
+import { trackEvent } from "@/lib/analytics";
 
 /** 모바일: 날짜 위 / 본문 아래 두 줄. md 이상: 한 줄(날짜 + 본문) */
 const ROW_CLASS =
@@ -59,12 +61,16 @@ const RecentReviewList = () => {
 
   const activeReview = reviews.find((review) => review.id === activeId);
   usePreloadImages(reviews.map((review) => review.image));
+  const sectionRef = useSectionView<HTMLUListElement>(
+    "review_recent",
+    !isLoading && !error && reviews.length > 0
+  );
 
   // 최소 높이 — 모바일 3줄(항목 47.5 × 3 + 간격 20 × 2 = 182.5) / md 이상 7줄(72 × DEFAULT_RECENT_LIMIT).
   // Tailwind JIT는 상수 보간 불가 — MOBILE_REVIEW_COUNT·DEFAULT_RECENT_LIMIT 변경 시 함께 변경
   return (
     <>
-      <ul className="mt-[calc(var(--u)*46)] flex min-h-[calc(var(--u)*182.5)] flex-col gap-[calc(var(--u)*20)] md:mt-[calc(var(--u)*21)] md:block md:min-h-[calc(var(--u)*72*7)]">
+      <ul ref={sectionRef} className="mt-[calc(var(--u)*46)] flex min-h-[calc(var(--u)*182.5)] flex-col gap-[calc(var(--u)*20)] md:mt-[calc(var(--u)*21)] md:block md:min-h-[calc(var(--u)*72*7)]">
         {isLoading ? (
           <RecentReviewStatus>로딩 중...</RecentReviewStatus>
         ) : error ? (
@@ -82,6 +88,13 @@ const RecentReviewList = () => {
                 <Link
                   href={`/${review.targetType}/${review.targetId}?tab=review`}
                   className={ROW_CLASS}
+                  onClick={() =>
+                    trackEvent("review_click", {
+                      list_name: "recent",
+                      content_type: review.targetType,
+                      content_id: String(review.targetId),
+                    })
+                  }
                   onMouseEnter={() => setActiveId(review.id)}
                   onMouseLeave={() => setActiveId(null)}
                   onFocus={() => setActiveId(review.id)}

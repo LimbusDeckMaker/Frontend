@@ -70,6 +70,8 @@ export const useDictionaryInfiniteList = <T, O>({
     isLoadingMore: query.isPending || isFetchingNextPage,
     isError,
     error: query.error,
+    isSuccess: query.isSuccess,
+    hasNextPage,
     sentinelRef,
   };
 };

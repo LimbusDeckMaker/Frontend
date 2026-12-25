@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { trackAddedFilters } from "@/lib/filterDiff";
 import type { PassiveOptions } from "@/interfaces/passive";
 
 const DEFAULT_OPTIONS: PassiveOptions = {
@@ -17,8 +18,11 @@ interface PassiveFilterState {
 }
 
 /** 패시브 도감 필터 상태 */
-export const usePassiveFilterStore = create<PassiveFilterState>((set) => ({
+export const usePassiveFilterStore = create<PassiveFilterState>((set, get) => ({
   options: DEFAULT_OPTIONS,
-  setOptions: (options) => set({ options }),
+  setOptions: (options) => {
+    trackAddedFilters(get().options, options, DEFAULT_OPTIONS);
+    set({ options });
+  },
   resetOptions: () => set({ options: DEFAULT_OPTIONS }),
 }));

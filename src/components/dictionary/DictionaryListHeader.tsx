@@ -13,6 +13,8 @@ interface DictionaryListHeaderProps {
   filter: React.ReactNode;
   /** 필터 모달을 시안의 전체 화면 시트로 표시 */
   isFilterFullScreen?: boolean;
+  onCompositionStart?: () => void;
+  onCompositionEnd?: () => void;
 }
 
 /** 도감 목록 상단 — 모바일 필터 버튼(+모달) · 밑줄형 검색 바 */
@@ -22,6 +24,8 @@ const DictionaryListHeader = ({
   searchAriaLabel,
   filter,
   isFilterFullScreen = false,
+  onCompositionStart,
+  onCompositionEnd,
 }: DictionaryListHeaderProps) => {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
 
@@ -40,6 +44,8 @@ const DictionaryListHeader = ({
           value={searchTerm}
           onChange={onSearchChange}
           ariaLabel={searchAriaLabel}
+          onCompositionStart={onCompositionStart}
+          onCompositionEnd={onCompositionEnd}
         />
       </div>
 
