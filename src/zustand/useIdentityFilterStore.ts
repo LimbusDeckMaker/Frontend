@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { trackEvent } from "@/lib/analytics";
-import { trackAddedFilters } from "@/lib/filterDiff";
+import { getAddedFilters, trackAddedFilters } from "@/lib/filterDiff";
 import type { IdentityOptions } from "@/interfaces/identity";
 
 const DEFAULT_OPTIONS: IdentityOptions = {
@@ -50,3 +50,10 @@ export const useIdentityFilterStore = create<IdentityFilterState>((set, get) => 
   // 3동기화 일러스트는 필터가 아니라 표시 설정이라 초기화하지 않는다
   resetOptions: () => set({ options: DEFAULT_OPTIONS, isClashable: false }),
 }));
+
+/** 기본값과 다른 필터가 있는가. 합가능도 필터로 본다 */
+export const hasActiveIdentityFilter = ({
+  options,
+  isClashable,
+}: Pick<IdentityFilterState, "options" | "isClashable">): boolean =>
+  isClashable || getAddedFilters(DEFAULT_OPTIONS, options, DEFAULT_OPTIONS).length > 0;

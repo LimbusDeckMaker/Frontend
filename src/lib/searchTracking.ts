@@ -58,13 +58,18 @@ export const createSearchTracker = (
     else send(term, value, pageUrl);
   };
 
-  const commit = () => {
+  /** 입력된 검색어를 판정 대기로 옮긴다 */
+  const confirm = () => {
     if (!typed) return;
     const { term, pageUrl } = typed;
     typed = null;
     if (term === lastTerm) return;
     lastTerm = term;
     pending = { term, pageUrl };
+  };
+
+  const commit = () => {
+    confirm();
     if (result) emit(result);
   };
 
@@ -98,6 +103,12 @@ export const createSearchTracker = (
     setResult(next: HasResult | null) {
       result = next;
       if (result) emit(result);
+    },
+    /** 결과 카드를 누름. 아직 보내지 않은 검색어는 결과가 있었으므로 yes */
+    select() {
+      clearTimeout(timer);
+      confirm();
+      emit("yes");
     },
     /** 화면을 떠남. 1초가 안 된 입력은 버린다 */
     leave() {

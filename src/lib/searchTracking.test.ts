@@ -158,4 +158,67 @@ describe("createSearchTracker", () => {
     tracker.leave();
     expect(send).toHaveBeenCalledWith("료슈", "unknown", "https://example.com/identity");
   });
+
+  describe("select (카드 선택)", () => {
+    it("1초 전에 누르면 yes로 바로 보내고 다시 보내지 않는다", () => {
+      const tracker = setup();
+      tracker.input("료슈");
+      tracker.select();
+      vi.advanceTimersByTime(5000);
+      tracker.setResult("yes");
+      tracker.leave();
+      expect(sent()).toEqual([["료슈", "yes"]]);
+    });
+
+    it("판정을 기다리던 검색어는 yes로 보낸다", () => {
+      const tracker = setup();
+      tracker.input("료슈");
+      vi.advanceTimersByTime(1000);
+      tracker.select();
+      tracker.leave();
+      expect(sent()).toEqual([["료슈", "yes"]]);
+    });
+
+    it("한글 조합 중에 눌러도 보낸다", () => {
+      const tracker = setup();
+      tracker.compositionStart();
+      tracker.input("료");
+      tracker.select();
+      tracker.compositionEnd();
+      expect(sent()).toEqual([["료", "yes"]]);
+    });
+
+    it("이미 보낸 검색어는 다시 보내지 않는다", () => {
+      const tracker = setup();
+      tracker.setResult("yes");
+      tracker.input("료슈");
+      vi.advanceTimersByTime(1000);
+      tracker.select();
+      tracker.input("료슈 ");
+      tracker.select();
+      expect(sent()).toEqual([["료슈", "yes"]]);
+    });
+
+    it("검색어가 없거나 지웠으면 보내지 않는다", () => {
+      const tracker = setup();
+      tracker.select();
+      tracker.input("료슈");
+      tracker.input("");
+      tracker.select();
+      expect(send).not.toHaveBeenCalled();
+    });
+
+    it("다음 검색어의 판정값을 yes로 바꾸지 않는다", () => {
+      const tracker = setup();
+      tracker.input("료슈");
+      tracker.select();
+      tracker.input("zzz");
+      vi.advanceTimersByTime(1000);
+      tracker.leave();
+      expect(sent()).toEqual([
+        ["료슈", "yes"],
+        ["zzz", "unknown"],
+      ]);
+    });
+  });
 });

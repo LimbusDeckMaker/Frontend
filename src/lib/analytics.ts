@@ -8,7 +8,13 @@ export type ReviewListName = "recent" | "popular";
 export type ContentType = "identity" | "ego";
 export type MenuName = "identity" | "ego" | "deck" | "extraction" | "limbooks";
 export type HasResult = "yes" | "no" | "unknown";
-export type ActionName = "collection_image_save" | "deck_code_create";
+export type ActionName = "collection_image_save" | "deck_code_create" | "review_submit";
+export type ReviewActionName = "review_submit" | "review_like" | "review_report";
+export type ListState = "none" | "search" | "filter" | "search_filter";
+export type TabName = "skill" | "passive" | "keyword" | "review";
+export type SyncLevel = "3" | "4" | "5";
+export type ImageState = "sync_3" | "sync_4" | "awakening" | "corrosion";
+export type SortType = "latest" | "popular";
 /** store 키. 범위 필터(min·max 두 키)만 season·speed·weight로 묶는다 */
 export type FilterName =
   | "sinner"
@@ -45,6 +51,16 @@ export interface AnalyticsEvents {
   deck_code_create: { member_count: number };
   deck_code_copy: undefined;
   action_error: { action_name: ActionName };
+  /** list_state는 /identity, /ego에서만 */
+  select_content: { content_type: ContentType; content_id: string; list_state?: ListState };
+  detail_tab_select: { tab_name: TabName };
+  detail_sync_change: { sync_level: SyncLevel; tab_name: TabName };
+  detail_image_open: undefined;
+  detail_image_switch: { image_state: ImageState };
+  review_sort_change: { sort_type: SortType };
+  review_submit: undefined;
+  review_like: undefined;
+  review_login_required: { action_name: ReviewActionName };
 }
 
 export type AnalyticsEventName = keyof AnalyticsEvents;

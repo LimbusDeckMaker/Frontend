@@ -57,5 +57,6 @@ export const useSearchTracking = ({
     onInput: tracker.input,
     onCompositionStart: tracker.compositionStart,
     onCompositionEnd: tracker.compositionEnd,
+    onSelect: tracker.select,
   };
 };

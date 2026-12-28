@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { trackAddedFilters } from "@/lib/filterDiff";
+import { getAddedFilters, trackAddedFilters } from "@/lib/filterDiff";
 import type { EgoOptions } from "@/interfaces/ego";
 
 const DEFAULT_OPTIONS: EgoOptions = {
@@ -31,3 +31,7 @@ export const useEgoFilterStore = create<EgoFilterState>((set, get) => ({
   },
   resetOptions: () => set({ options: DEFAULT_OPTIONS }),
 }));
+
+/** 기본값과 다른 필터가 있는가 */
+export const hasActiveEgoFilter = ({ options }: Pick<EgoFilterState, "options">): boolean =>
+  getAddedFilters(DEFAULT_OPTIONS, options, DEFAULT_OPTIONS).length > 0;
