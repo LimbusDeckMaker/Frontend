@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { resolveEgoArtImageUrl } from "@/utils/egoCdnImage";
 import EgoDetail from "./EgoDetail";
+import { trackEvent } from "@/lib/analytics";
 
 /** 에고 상세·크게보기 — 원본이 정사각+거친 원형 알파일 때 흰 코너 숨김. 기본: 검정 패딩 링 + primary-300 테두리 + 살짝 확대 클립. modal: 패딩/배경 검정 링 없음. */
 function EgoDetailCircularArt({
@@ -106,8 +107,16 @@ const EgoInfoBox = ({
     };
   }, [profileModalOpen]);
 
+  const openProfileModal = () => {
+    // 열린 뒤에도 뒤쪽 버튼에 포커스가 남아 Enter로 다시 눌릴 수 있다
+    if (profileModalOpen) return;
+    setProfileModalOpen(true);
+    trackEvent("detail_image_open");
+  };
+
   const toggleCorrosion = () => {
-    setCorrosionSync((v) => (v === 1 ? 0 : 1));
+    setCorrosionSync(isIv ? 0 : 1);
+    trackEvent("detail_image_switch", { image_state: isIv ? "awakening" : "corrosion" });
   };
 
   return (
@@ -118,7 +127,7 @@ const EgoInfoBox = ({
             <div className="flex w-[40%] min-w-0 shrink-0 flex-col">
               <button
                 type="button"
-                onClick={() => setProfileModalOpen(true)}
+                onClick={openProfileModal}
                 className="flex w-full cursor-pointer justify-center border-0 bg-transparent p-0"
                 aria-label="Open enlarged ego art"
               >
@@ -132,7 +141,7 @@ const EgoInfoBox = ({
               </button>
               <button
                 type="button"
-                onClick={() => setProfileModalOpen(true)}
+                onClick={openProfileModal}
                 className="flex h-4 w-full cursor-pointer items-center justify-center rounded-b-md bg-primary-300 text-center font-sans text-[0.5rem] text-white"
               >
                 크게보기
@@ -186,7 +195,7 @@ const EgoInfoBox = ({
             <div className="relative w-[70%] min-w-0 overflow-hidden rounded-l-md">
               <button
                 type="button"
-                onClick={() => setProfileModalOpen(true)}
+                onClick={openProfileModal}
                 className="relative z-0 flex w-full cursor-pointer items-center justify-center border-0 bg-transparent px-4 py-6"
                 aria-label="Open enlarged ego art"
               >
@@ -219,7 +228,7 @@ const EgoInfoBox = ({
                 </button>
                 <button
                   type="button"
-                  onClick={() => setProfileModalOpen(true)}
+                  onClick={openProfileModal}
                   className="flex w-fit cursor-pointer items-center justify-center rounded-md bg-primary-300 px-2 py-1 font-sans text-xs text-primary-100 transition-opacity hover:opacity-95 sm:px-2.5 sm:py-1.5 md:px-3 md:py-2"
                 >
                   크게보기

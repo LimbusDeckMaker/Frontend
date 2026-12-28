@@ -18,6 +18,8 @@ interface EgoThumbnailCardProps {
   resources: string[];
   /** 7대 키워드 중 해당 E.G.O가 가진 것 */
   mainKeyword: string[];
+  /** 카드를 눌렀을 때 */
+  onSelect?: () => void;
 }
 
 /** 자원이 없을 때 프레임 색 */
@@ -39,6 +41,7 @@ const EgoThumbnailCard = ({
   image,
   resources,
   mainKeyword,
+  onSelect,
 }: EgoThumbnailCardProps) => {
   const getEngName = useGetEngName();
   const mainResource = resources[0];
@@ -46,7 +49,7 @@ const EgoThumbnailCard = ({
   const sinnerIndex = sinners.findIndex((sinner) => sinner.name === character);
 
   return (
-    <Link href={`ego/${id}`} className="block">
+    <Link href={`ego/${id}`} className="block" onClick={onSelect}>
       {/* 프레임 색은 자원(죄악)별 색 (시안 7색) */}
       <div
         style={{ borderColor: frameColor }}

@@ -2,14 +2,17 @@
 
 import React, { useState, useMemo } from "react";
 import DictionaryListHeader from "../DictionaryListHeader";
+import { useSearchTracking } from "@/hooks/useSearchTracking";
 import { getEgoPaginated } from "@/api/dictionaryPaginatedApi";
-import { useEgoFilterStore } from "@/zustand/useEgoFilterStore";
+import { hasActiveEgoFilter, useEgoFilterStore } from "@/zustand/useEgoFilterStore";
 import { useDictionaryInfiniteList } from "@/hooks/useDictionaryInfiniteList";
 import EgoThumbnailCard from "./EgoThumbnailCard";
 import EgoThumbnailCardSkeleton from "./EgoThumbnailCardSkeleton";
 import { insertListInfeedAds } from "@/components/main/ad/ListInfeedAd";
 import ErrorMessage from "@/ui/ErrorMessage";
 import { pickMainKeywords } from "@/lib/mainKeyword";
+import { trackEvent } from "@/lib/analytics";
+import { getListState } from "@/lib/detailTracking";
 import EgoFilterPanel from "./EgoFilterPanel";
 import type { EgoData, EgoOptions } from "@/interfaces/ego";
 
@@ -24,6 +27,8 @@ const TopTitleAndThumnailList = () => {
     isLoadingMore: isPending,
     error,
     sentinelRef,
+    isSuccess,
+    hasNextPage,
   } = useDictionaryInfiniteList<EgoData, EgoOptions>({
     domain: "ego",
     options,
@@ -40,11 +45,34 @@ const TopTitleAndThumnailList = () => {
     [data, searchTerm]
   );
 
+  const searchTracking = useSearchTracking({
+    resultCount: filteredData.length,
+    loadedCount: data.length,
+    isSuccess,
+    hasNextPage,
+    error,
+  });
+  const handleSearchChange = (value: string) => {
+    searchTracking.onInput(value);
+    setSearchTerm(value);
+  };
+  const handleCardSelect = (id: number) => {
+    // 아직 보내지 않은 search가 select_content보다 먼저 가야 한다
+    searchTracking.onSelect();
+    trackEvent("select_content", {
+      content_type: "ego",
+      content_id: String(id),
+      list_state: getListState(searchTerm, hasActiveEgoFilter(useEgoFilterStore.getState())),
+    });
+  };
+
   return (
     <>
       <DictionaryListHeader
         searchTerm={searchTerm}
-        onSearchChange={setSearchTerm}
+        onSearchChange={handleSearchChange}
+        onCompositionStart={searchTracking.onCompositionStart}
+        onCompositionEnd={searchTracking.onCompositionEnd}
         searchAriaLabel="E.G.O 이름 검색"
         filter={<EgoFilterPanel />}
         isFilterFullScreen
@@ -62,6 +90,7 @@ const TopTitleAndThumnailList = () => {
               image={item.image}
               resources={item.resources ?? []}
               mainKeyword={pickMainKeywords(item.keyword)}
+              onSelect={() => handleCardSelect(item.id)}
             />
           )),
           "col-span-2"

@@ -75,8 +75,16 @@ const PrivacyPolicy = () => {
             <ul className="list-disc ml-5">
               <li>IP 주소, 브라우저 종류 및 버전, 운영체제</li>
               <li>방문 페이지, 체류 시간, 유입 경로 (Google Analytics)</li>
+              <li>
+                도감에서 입력한 검색어, 필터 선택·버튼 클릭 등 화면 이용 기록
+                (Google Analytics)
+              </li>
               <li>광고 노출 및 클릭 데이터 (Google AdSense)</li>
             </ul>
+            <p>
+              검색어와 화면 이용 기록은 서비스 이용 분석을 위해 수집되므로,
+              검색창에는 개인정보를 입력하지 말아 주세요.
+            </p>
             <br />
             <p className="font-bold">2.2. 디스코드 로그인 시 수집 정보:</p>
             <p>

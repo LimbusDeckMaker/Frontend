@@ -5,6 +5,8 @@ import { getNotice } from "@/api/mainApi";
 import { MAIN_KEYS } from "@/constants/queryKeys";
 import { QUERY_STALE_TIME, QUERY_GC_TIME } from "@/constants/cacheTime";
 import type { Notice as NoticeItem } from "@/interfaces/main";
+import { useSectionView } from "@/hooks/useSectionView";
+import { trackEvent } from "@/lib/analytics";
 
 /** 최신 공지만 노출 — 초과분(오래된 것)은 숨김 */
 const MAX_NOTICE_COUNT = 4;
@@ -39,14 +41,22 @@ const Notice = () => {
     gcTime: QUERY_GC_TIME,
   });
 
+  const sectionRef = useSectionView<HTMLDivElement>(
+    "notice_list",
+    !isLoading && !error && notices.length > 0
+  );
+
   /** 같은 공지를 다시 누르면 접힘, 다른 공지를 누르면 그 공지만 펼침 */
   const handleNoticeClick = (notice: NoticeItem) => {
+    if (openNoticeId !== notice.id) {
+      trackEvent("notice_open", { notice_id: String(notice.id) });
+    }
     setOpenNoticeId((prev) => (prev === notice.id ? null : notice.id));
   };
 
   return (
     // --u: 시안 1px → 컴포넌트 폭 기준 길이. 모바일 시안(390px)의 콘텐츠 폭 350 기준 / md 이상 시안 1440px 기준(좁은 화면 하한 0.4px)
-    <div className="mb-4 w-full text-primary-100 [--u:calc(100cqw/350)] [container-type:inline-size] md:[--u:max(calc(100cqw/1440),0.4px)]">
+    <div ref={sectionRef} className="mb-4 w-full text-primary-100 [--u:calc(100cqw/350)] [container-type:inline-size] md:[--u:max(calc(100cqw/1440),0.4px)]">
       {/* 헤더 */}
       <h2 className="flex items-center pb-[calc(var(--u)*62)] font-pretendard-light text-[calc(var(--u)*48)] leading-none text-primary-200 md:h-[calc(var(--u)*132)] md:pb-0 md:text-[calc(var(--u)*108)] md:tracking-[0.6em]">
         Notice

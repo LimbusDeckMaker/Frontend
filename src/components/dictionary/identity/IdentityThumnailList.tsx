@@ -2,14 +2,17 @@
 
 import { useState, useMemo } from "react";
 import DictionaryListHeader from "../DictionaryListHeader";
+import { useSearchTracking } from "@/hooks/useSearchTracking";
 import { getIdentityPaginated } from "@/api/dictionaryPaginatedApi";
-import { useIdentityFilterStore } from "@/zustand/useIdentityFilterStore";
+import { hasActiveIdentityFilter, useIdentityFilterStore } from "@/zustand/useIdentityFilterStore";
 import { useDictionaryInfiniteList } from "@/hooks/useDictionaryInfiniteList";
 import IdentityThumbnailCard from "./IdentityThumbnailCard";
 import IdentityThumbnailCardSkeleton from "./IdentityThumbnailCardSkeleton";
 import { insertListInfeedAds } from "@/components/main/ad/ListInfeedAd";
 import ErrorMessage from "@/ui/ErrorMessage";
 import nicknamesData from "@/constants/nicknames.json";
+import { trackEvent } from "@/lib/analytics";
+import { getListState } from "@/lib/detailTracking";
 import { getIdentityCardImage } from "@/lib/identityCardImage";
 import IdentityFilterPanel from "./IdentityFilterPanel";
 import type { IdentityData, IdentityOptions } from "@/interfaces/identity";
@@ -33,6 +36,8 @@ const TopTitleAndThumnailList = () => {
     isLoadingMore: isPending,
     error,
     sentinelRef,
+    isSuccess,
+    hasNextPage,
   } = useDictionaryInfiniteList<IdentityData, IdentityOptions>({
     domain: "identity",
     options,
@@ -57,11 +62,34 @@ const TopTitleAndThumnailList = () => {
     [data, searchTerm]
   );
 
+  const searchTracking = useSearchTracking({
+    resultCount: filteredData.length,
+    loadedCount: data.length,
+    isSuccess,
+    hasNextPage,
+    error,
+  });
+  const handleSearchChange = (value: string) => {
+    searchTracking.onInput(value);
+    setSearchTerm(value);
+  };
+  const handleCardSelect = (id: number) => {
+    // 아직 보내지 않은 search가 select_content보다 먼저 가야 한다
+    searchTracking.onSelect();
+    trackEvent("select_content", {
+      content_type: "identity",
+      content_id: String(id),
+      list_state: getListState(searchTerm, hasActiveIdentityFilter(useIdentityFilterStore.getState())),
+    });
+  };
+
   return (
     <>
       <DictionaryListHeader
         searchTerm={searchTerm}
-        onSearchChange={setSearchTerm}
+        onSearchChange={handleSearchChange}
+        onCompositionStart={searchTracking.onCompositionStart}
+        onCompositionEnd={searchTracking.onCompositionEnd}
         searchAriaLabel="인격 이름 검색"
         filter={<IdentityFilterPanel />}
         isFilterFullScreen
@@ -85,6 +113,7 @@ const TopTitleAndThumnailList = () => {
               imageBefore={item.beforeImage}
               imageAfter={item.afterImage}
               mainKeyword={item.mainKeyword ?? []}
+              onSelect={() => handleCardSelect(item.id)}
             />
           )),
           "col-span-2"

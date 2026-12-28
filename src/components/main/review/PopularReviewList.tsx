@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { useEffect, useMemo, useState, type RefObject } from "react";
 import Link from "next/link";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { FaThumbsUp } from "react-icons/fa";
@@ -18,6 +18,8 @@ import {
 import { usePreloadImages } from "@/hooks/usePreloadImages";
 import ReviewHoverImage from "@/components/main/review/ReviewHoverImage";
 import type { PopularPost } from "@/types/index";
+import { useSectionView } from "@/hooks/useSectionView";
+import { trackEvent } from "@/lib/analytics";
 
 /** 시안 말풍선 배경 — 양 끝 밝은 금색(20%) → 가운데 갈색(30%) */
 const PILL_GRADIENT =
@@ -50,8 +52,6 @@ const PopularReviewList = () => {
   const [activeId, setActiveId] = useState<string | null>(null);
   /** 화면에 올라온 리뷰 수(추천 많은 순) */
   const [revealedCount, setRevealedCount] = useState(0);
-  const listRef = useRef<HTMLDivElement>(null);
-  const isInView = useIsInView(listRef);
   const {
     data,
     isLoading,
@@ -79,6 +79,21 @@ const PopularReviewList = () => {
     [data]
   );
 
+  const status = isLoading
+    ? "로딩 중..."
+    : error
+      ? "리뷰를 불러올 수 없습니다."
+      : sequence.length === 0
+        ? "아직 추천받은 리뷰가 없습니다."
+        : null;
+
+  // 행은 1초마다 새로 만들어지므로 고정 요소인 목록 바깥 div를 관찰
+  const listRef = useSectionView<HTMLDivElement>(
+    "review_popular",
+    status === null && revealedCount > 0
+  );
+  const isInView = useIsInView(listRef);
+
   // 받은 리뷰를 다 올렸을 때만 다음 페이지 조회 (실패 시 재시도 루프 방지)
   useEffect(() => {
     if (revealedCount < sequence.length || !hasNextPage || isFetchingNextPage || isFetchNextPageError)
@@ -104,14 +119,6 @@ const PopularReviewList = () => {
 
   const activeReview = reviews.find((review) => review.id === activeId);
   usePreloadImages(reviews.map((review) => review.image));
-
-  const status = isLoading
-    ? "로딩 중..."
-    : error
-      ? "리뷰를 불러올 수 없습니다."
-      : sequence.length === 0
-        ? "아직 추천받은 리뷰가 없습니다."
-        : null;
 
   // 클립 영역 높이 — 모바일 3줄(--slot 67 × 3 − 위쪽 간격 20 = 181) / md 이상 6줄(107 × 6 − 40 = 602). 넘친 줄은 위로 잘림.
   // --slot = 위쪽 간격 + 한 줄 높이(review-rise 키프레임이 사용). Tailwind JIT는 상수 보간 불가 — MOBILE_REVIEW_COUNT·DEFAULT_POPULAR_LIMIT 변경 시 함께 변경
@@ -153,6 +160,13 @@ const PopularReviewList = () => {
                       tabIndex={isMdOutgoing ? -1 : undefined}
                       aria-hidden={isMdOutgoing || undefined}
                       className={`flex h-[calc(var(--u)*47)] items-center rounded-r-[calc(var(--u)*23.5)] rounded-tl-[calc(var(--u)*47)] border border-primary-100 pl-[calc(var(--u)*38)] pr-[calc(var(--u)*28)] font-pretendard-regular text-[calc(var(--u)*17)] transition-opacity hover:opacity-70 md:h-[calc(var(--u)*67)] md:rounded-r-[calc(var(--u)*33.5)] md:rounded-tl-[calc(var(--u)*67)] md:pl-[calc(var(--u)*55)] md:pr-[calc(var(--u)*40)] md:text-[calc(var(--u)*20)] ${PILL_GRADIENT}`}
+                      onClick={() =>
+                        trackEvent("review_click", {
+                          list_name: "popular",
+                          content_type: review.targetType,
+                          content_id: String(review.targetId),
+                        })
+                      }
                       onMouseEnter={() => setActiveId(review.id)}
                       onMouseLeave={() => setActiveId(null)}
                       onFocus={() => setActiveId(review.id)}
