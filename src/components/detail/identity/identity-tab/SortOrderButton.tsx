@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { trackEvent } from "@/lib/analytics";
 
 export type SortOrder = "인기순" | "최신순";
 
@@ -12,10 +13,15 @@ interface SortOrderButtonProps {
 const SortOrderButton = ({ sortOrder, setSortOrder }: SortOrderButtonProps) => {
   const isLatest = sortOrder === "최신순";
 
+  const handleToggle = () => {
+    setSortOrder(isLatest ? "인기순" : "최신순");
+    trackEvent("review_sort_change", { sort_type: isLatest ? "popular" : "latest" });
+  };
+
   return (
     <button
       type="button"
-      onClick={() => setSortOrder(isLatest ? "인기순" : "최신순")}
+      onClick={handleToggle}
       aria-pressed={isLatest}
       aria-label={isLatest ? "최신순" : "인기순"}
       className="relative pt-2 sm:pt-0 flex items-center justify-end sm:justify-center w-full h-8 sm:h-14 px-2 sm:px-2 font-sansLight text-sm text-white rounded-t-lg sm:rounded-tl-lg sm:rounded-bl-lg sm:rounded-tr-none sm:rounded-br-none bg-primary-500 overflow-hidden sm:overflow-visible sm:mb-1"

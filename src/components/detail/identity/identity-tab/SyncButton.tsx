@@ -5,16 +5,20 @@ import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { useSyncStore } from "@/zustand/useSyncStore";
 import { cn } from "@/lib/utils";
 import sinnersData from "@/constants/sinners.json";
+import { trackEvent, type TabName } from "@/lib/analytics";
+import { getSyncLevel } from "@/lib/detailTracking";
 
 interface SyncButtonProps {
   character?: string;
   /** 동기화 단계 수. 3이면 III/IV/V, 그 외엔 III/IV. */
   syncCount?: number;
+  /** 버튼이 보이는 탭 */
+  tabName: TabName;
 }
 
 const SYNC_LABELS = ["III", "IV", "V"];
 
-const SyncButton = ({ character, syncCount = 2 }: SyncButtonProps) => {
+const SyncButton = ({ character, syncCount = 2, tabName }: SyncButtonProps) => {
   const synchronization = useSyncStore((state) => state.synchronization);
   const setSynchronization = useSyncStore((state) => state.setSynchronization);
 
@@ -59,16 +63,24 @@ const SyncButton = ({ character, syncCount = 2 }: SyncButtonProps) => {
     return () => cancelAnimationFrame(id);
   }, [isAnimated]);
 
+  /** 사용자가 누른 단계 변경. 값이 그대로면 보내지 않는다 */
+  const changeLevel = (next: number) => {
+    setSynchronization(next);
+    if (next !== current) {
+      trackEvent("detail_sync_change", { sync_level: getSyncLevel(next), tab_name: tabName });
+    }
+  };
+
   const handlePrev = () => {
     if (isWrapping) return;
     setTrackPos((pos) => pos - 1);
-    setSynchronization(current <= 0 ? levels - 1 : current - 1);
+    changeLevel(current <= 0 ? levels - 1 : current - 1);
   };
 
   const handleNext = () => {
     if (isWrapping) return;
     setTrackPos((pos) => pos + 1);
-    setSynchronization(current >= levels - 1 ? 0 : current + 1);
+    changeLevel(current >= levels - 1 ? 0 : current + 1);
   };
 
   const handleTrackTransitionEnd = (
@@ -82,10 +94,6 @@ const SyncButton = ({ character, syncCount = 2 }: SyncButtonProps) => {
       setIsAnimated(false);
       setTrackPos(1);
     }
-  };
-
-  const handleSelect = (index: number) => {
-    setSynchronization(index);
   };
 
   return (
@@ -172,7 +180,7 @@ const SyncButton = ({ character, syncCount = 2 }: SyncButtonProps) => {
             <button
               key={label}
               type="button"
-              onClick={() => handleSelect(index)}
+              onClick={() => changeLevel(index)}
               aria-pressed={current === index}
               aria-label={`${label}동기화`}
               className={cn(

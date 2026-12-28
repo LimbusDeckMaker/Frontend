@@ -8,6 +8,7 @@ import type { ReviewTargetType } from "@/lib/boardCache";
 import { createPost } from "@/api/postsApi";
 import { ApiError } from "@/api/fetchClient";
 import { useAuth } from "@/hooks/useAuth";
+import { trackEvent } from "@/lib/analytics";
 
 interface ReviewInputProps {
   targetType: ReviewTargetType;
@@ -16,7 +17,7 @@ interface ReviewInputProps {
 }
 
 const ReviewInput = ({ targetType, targetId, onPosted }: ReviewInputProps) => {
-  const { isAuthenticated, login } = useAuth();
+  const { isAuthenticated, isLoading, login } = useAuth();
   const [value, setValue] = useState("");
 
   const promptLogin = () => {
@@ -36,14 +37,17 @@ const ReviewInput = ({ targetType, targetId, onPosted }: ReviewInputProps) => {
       // 생성 응답(Post)을 그대로 목록에 반영해 작성자에게 바로 보이게 한다.
       setValue("");
       onPosted(post);
+      trackEvent("review_submit");
       toast.success("리뷰가 등록되었습니다.");
     },
     onError: (error) => {
       // 세션 만료 등으로 클라 가드를 통과한 경우의 2차 방어
       if (error instanceof ApiError && error.status === 401) {
+        trackEvent("review_login_required", { action_name: "review_submit" });
         promptLogin();
         return;
       }
+      trackEvent("action_error", { action_name: "review_submit" });
       toast.error("게시에 실패했습니다.");
     },
   });
@@ -51,6 +55,8 @@ const ReviewInput = ({ targetType, targetId, onPosted }: ReviewInputProps) => {
   const handleSubmit = () => {
     // 미로그인 가드: API 호출 없이 로그인 유도
     if (!isAuthenticated) {
+      // 로그인 확인 중에 누른 것은 비로그인 시도로 세지 않는다
+      if (!isLoading) trackEvent("review_login_required", { action_name: "review_submit" });
       promptLogin();
       return;
     }
