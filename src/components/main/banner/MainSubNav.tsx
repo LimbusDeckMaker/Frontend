@@ -1,7 +1,8 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { MAIN_MENU } from "@/constants/mainMenu";
 import { SCALE_STYLE } from "@/components/main/banner/BannerSection";
+import SubNavTrackedLink from "@/components/main/banner/SubNavTrackedLink";
+import type { MenuName } from "@/lib/analytics";
 
 interface SubNavIcon {
   /** 시안 좌표계 그대로의 viewBox */
@@ -93,6 +94,14 @@ const ICON_BY_LINK: Record<string, SubNavIcon> = {
   "/extraction": ROSE_ICON,
 };
 
+/** GA main_menu_click의 menu_name */
+const MENU_NAME_BY_LINK: Record<string, MenuName> = {
+  "/identity": "identity",
+  "/ego": "ego",
+  "/deck": "deck",
+  "/extraction": "extraction",
+};
+
 const PILL_MENUS = MAIN_MENU.filter((menu) => menu.isNew);
 const LIMBOOKS_MENU = MAIN_MENU.find((menu) => menu.isLimBooks);
 
@@ -167,6 +176,7 @@ interface SubNavLinkProps {
   icon: SubNavIcon;
   panel: LabelPanel;
   variant: SubNavVariant;
+  menuName: MenuName;
 }
 
 /**
@@ -182,11 +192,13 @@ const SubNavLink = ({
   icon,
   panel,
   variant,
+  menuName,
 }: SubNavLinkProps) => {
   const isFloating = variant === "floating";
   const height = (isFloating && icon.floatingHeight) || icon.height;
   return (
-    <Link
+    <SubNavTrackedLink
+      menuName={menuName}
       href={link}
       aria-label={name}
       title={isFloating ? undefined : name}
@@ -222,7 +234,7 @@ const SubNavLink = ({
       >
         {icon.paths}
       </svg>
-    </Link>
+    </SubNavTrackedLink>
   );
 };
 
@@ -243,7 +255,8 @@ const MainSubNav = ({ variant = "floating" }: MainSubNavProps) => {
         )}
         {PILL_MENUS.map((menu) => {
           const icon = ICON_BY_LINK[menu.link];
-          if (!icon) return null;
+          const menuName = MENU_NAME_BY_LINK[menu.link];
+          if (!icon || !menuName) return null;
           return (
             <div key={menu.link} className={classes.item}>
               <SubNavLink
@@ -253,6 +266,7 @@ const MainSubNav = ({ variant = "floating" }: MainSubNavProps) => {
                 icon={icon}
                 panel={PILL_PANEL}
                 variant={variant}
+                menuName={menuName}
               />
             </div>
           );
@@ -267,6 +281,7 @@ const MainSubNav = ({ variant = "floating" }: MainSubNavProps) => {
             icon={BOOK_ICON}
             panel={LIMBOOKS_PANEL}
             variant={variant}
+            menuName="limbooks"
           />
         </div>
       )}

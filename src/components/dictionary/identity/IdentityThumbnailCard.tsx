@@ -16,6 +16,8 @@ interface IdentityThumbnailCardProps {
   imageAfter: string;
   /** 7대 키워드 중 해당 인격이 가진 것 */
   mainKeyword: string[];
+  /** 카드를 눌렀을 때 */
+  onSelect?: () => void;
 }
 
 /** 등급별 프레임 색 — Tailwind가 정적 클래스만 생성하므로 전체 클래스명을 나열 */
@@ -39,13 +41,14 @@ const IdentityThumbnailCard = ({
   imageBefore,
   imageAfter,
   mainKeyword,
+  onSelect,
 }: IdentityThumbnailCardProps) => {
   const imageSrc = imageZoom || imageBefore || imageAfter;
   // sinners.json 순서 = 로고 파일 번호
   const sinnerIndex = sinners.findIndex((sinner) => sinner.name === character);
 
   return (
-    <Link href={`/identity/${id}`} className="block">
+    <Link href={`/identity/${id}`} className="block" onClick={onSelect}>
       <div
         className={`relative aspect-[202/284] border ${
           BORDER_CLASS_BY_GRADE[grade] ?? BORDER_CLASS_BY_GRADE[1]

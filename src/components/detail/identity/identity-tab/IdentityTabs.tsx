@@ -18,6 +18,8 @@ import Keyword from "@/components/detail/Keyword";
 import DetailTabsSkeleton from "@/components/detail/DetailTabsSkeleton";
 // import DetailImage from "@/components/detail/DetailImage";
 import keyword_data from "@/constants/keyword.json";
+import { trackEvent } from "@/lib/analytics";
+import { DETAIL_TAB_NAMES } from "@/lib/detailTracking";
 import sinnersData from "@/constants/sinners.json";
 import { cn } from "@/lib/utils";
 import { normalizeKeyword } from "@/utils/keywordHighlight";
@@ -31,6 +33,12 @@ const IdentityTabs = () => {
   // 메인 "New Review"에서 `?tab=review`로 진입 시 유저 평가 탭부터 노출
   const isReviewEntry = useSearchParams().get("tab") === "review";
   const [activeTab, setActiveTab] = useState(isReviewEntry ? "유저 평가" : "스킬");
+
+  // 사용자가 탭을 바꿨을 때만 호출된다(처음 열린 탭과 ?tab=review 진입은 제외)
+  const handleTabChange = (value: string) => {
+    setActiveTab(value);
+    trackEvent("detail_tab_select", { tab_name: DETAIL_TAB_NAMES[value] });
+  };
 
   useEffect(() => {
     return () => {
@@ -96,7 +104,7 @@ const IdentityTabs = () => {
     <div className="mb-8 overflow-visible">
       <Tabs
         value={activeTab}
-        onValueChange={setActiveTab}
+        onValueChange={handleTabChange}
         className="flex flex-col w-full gap-2 sm:gap-4 overflow-visible"
       >
         <div className="flex flex-col lg:items-start items-center gap-2 mt-4">
@@ -265,7 +273,7 @@ const TabsHeaderRow = ({
       {showSync && (
         <>
           <div className="flex justify-end w-full min-w-0">
-            <SyncButton character={character} />
+            <SyncButton character={character} tabName={DETAIL_TAB_NAMES[active]} />
           </div>
           <div className="h-0 sm:h-[4px] w-[10px] sm:bg-primary-500 self-end" />
         </>

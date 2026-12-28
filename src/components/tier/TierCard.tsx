@@ -1,6 +1,7 @@
 import { TierData } from "@/interfaces/identity";
 import Link from "next/link";
 import Image from "next/image";
+import { trackEvent } from "@/lib/analytics";
 
 const TierCard = ({ data, isSync }: { data: TierData; isSync: boolean }) => {
   const SEASON = 7;
@@ -22,7 +23,13 @@ const TierCard = ({ data, isSync }: { data: TierData; isSync: boolean }) => {
   };
 
   return (
-    <Link key={data.id} href={`/identity/${data.id}`}>
+    <Link
+      key={data.id}
+      href={`/identity/${data.id}`}
+      onClick={() =>
+        trackEvent("select_content", { content_type: "identity", content_id: String(data.id) })
+      }
+    >
       <li className="relative aspect-[5/7] w-full overflow-hidden">
         {/* 배경 이미지 */}
         <div className="absolute inset-0 z-0 h-full w-full">

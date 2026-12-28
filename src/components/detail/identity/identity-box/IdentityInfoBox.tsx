@@ -7,6 +7,7 @@ import {
   resolveIdentityModalEnlargedImageUrl,
 } from "@/utils/identityCdnImage";
 import IdentityDetail from "./IdentityDetail";
+import { trackEvent } from "@/lib/analytics";
 
 interface IdentityInfoBoxProps {
   character: string;
@@ -73,12 +74,19 @@ const IdentityInfoBox = ({
   /** 모달 확대 이미지 전용 0=III, 1=IV — 인포·탭과 독립 */
   const [modalImageSync, setModalImageSync] = useState(0);
 
-  const toggleInfoImageSync = () => {
-    setInfoImageSync((v) => (v === 1 ? 0 : 1));
+  const openProfileModal = () => {
+    // 열린 뒤에도 뒤쪽 버튼에 포커스가 남아 Enter로 다시 눌릴 수 있다
+    if (profileModalOpen) return;
+    setProfileModalOpen(true);
+    trackEvent("detail_image_open");
   };
-  const toggleModalImageSync = () => {
-    setModalImageSync((v) => (v === 1 ? 0 : 1));
+  // updater 안에서 보내면 StrictMode에서 두 번 실행되므로 다음 값을 밖에서 계산
+  const switchImage = (next: number, setImageSync: (value: number) => void) => {
+    setImageSync(next);
+    trackEvent("detail_image_switch", { image_state: next === 1 ? "sync_4" : "sync_3" });
   };
+  const toggleInfoImageSync = () => switchImage(infoImageSync === 1 ? 0 : 1, setInfoImageSync);
+  const toggleModalImageSync = () => switchImage(modalImageSync === 1 ? 0 : 1, setModalImageSync);
 
   const infoBoxEnlargedSrc = resolveIdentityModalEnlargedImageUrl({
     synchronizationIsIV: infoImageSync === 1,
@@ -131,7 +139,7 @@ const IdentityInfoBox = ({
             <div className="flex w-[40%] min-w-0 shrink-0 flex-col">
               <button
                 type="button"
-                onClick={() => setProfileModalOpen(true)}
+                onClick={openProfileModal}
                 className="block w-full cursor-pointer border-0 bg-transparent p-0 text-left"
                 aria-label="프로필 크게 보기"
               >
@@ -152,7 +160,7 @@ const IdentityInfoBox = ({
               </button>
               <button
                 type="button"
-                onClick={() => setProfileModalOpen(true)}
+                onClick={openProfileModal}
                 className="flex h-4 w-full cursor-pointer items-center justify-center rounded-b-md bg-primary-300 text-center font-sans text-[0.5rem] text-white"
               >
                 크게보기
@@ -206,7 +214,7 @@ const IdentityInfoBox = ({
             <div className="relative min-w-0 w-[70%] overflow-hidden rounded-l-md">
               <button
                 type="button"
-                onClick={() => setProfileModalOpen(true)}
+                onClick={openProfileModal}
                 className="relative z-0 block w-full cursor-pointer border-0 bg-transparent p-0 text-left"
                 aria-label="프로필 크게 보기"
               >
@@ -246,7 +254,7 @@ const IdentityInfoBox = ({
                 </button>
                 <button
                   type="button"
-                  onClick={() => setProfileModalOpen(true)}
+                  onClick={openProfileModal}
                   className="flex w-fit cursor-pointer items-center justify-center rounded-md bg-primary-300 px-2 py-1 font-sans text-xs text-primary-100 transition-opacity hover:opacity-95 sm:px-2.5 sm:py-1.5 md:px-3 md:py-2 lg:px-3 lg:py-2 xl:px-3.5 xl:py-2"
                 >
                   크게보기

@@ -14,6 +14,8 @@ import Keyword from "@/components/detail/Keyword";
 import DetailTabsSkeleton from "@/components/detail/DetailTabsSkeleton";
 import { useSyncStore } from "@/zustand/useSyncStore";
 import keyword_data from "@/constants/keyword.json";
+import { trackEvent } from "@/lib/analytics";
+import { DETAIL_TAB_NAMES } from "@/lib/detailTracking";
 import sinnersData from "@/constants/sinners.json";
 import { cn } from "@/lib/utils";
 import SyncButton from "@/components/detail/identity/identity-tab/SyncButton";
@@ -34,6 +36,12 @@ const EgoTabs = () => {
   // 메인 "New Review"에서 `?tab=review`로 진입 시 유저 평가 탭부터 노출
   const isReviewEntry = useSearchParams().get("tab") === "review";
   const [activeTab, setActiveTab] = useState<string>(isReviewEntry ? menu[3] : menu[0]);
+
+  // 사용자가 탭을 바꿨을 때만 호출된다(처음 열린 탭과 ?tab=review 진입은 제외)
+  const handleTabChange = (value: string) => {
+    setActiveTab(value);
+    trackEvent("detail_tab_select", { tab_name: DETAIL_TAB_NAMES[value] });
+  };
 
   useEffect(() => {
     return () => {
@@ -96,7 +104,7 @@ const EgoTabs = () => {
     <div className="mb-8 overflow-visible">
       <Tabs
         value={activeTab}
-        onValueChange={setActiveTab}
+        onValueChange={handleTabChange}
         className="flex w-full flex-col gap-2 overflow-visible sm:gap-4"
       >
         <div className="mt-4 flex flex-col items-center gap-2 lg:items-start">
@@ -258,7 +266,11 @@ const EgoTabsHeaderRow = ({
       {showSync && (
         <>
           <div className="flex w-full min-w-0 justify-end">
-            <SyncButton character={character} syncCount={syncCount} />
+            <SyncButton
+              character={character}
+              syncCount={syncCount}
+              tabName={DETAIL_TAB_NAMES[active]}
+            />
           </div>
           <div className="h-0 w-[10px] self-end sm:h-[4px] sm:bg-primary-500" />
         </>

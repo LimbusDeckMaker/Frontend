@@ -22,6 +22,7 @@ import {
 } from "@/api/postsApi";
 import { ApiError } from "@/api/fetchClient";
 import { useAuth } from "@/hooks/useAuth";
+import { trackEvent, type ReviewActionName } from "@/lib/analytics";
 import { Dialog, DialogContent, DialogTitle } from "@/ui/Dialog";
 
 interface UserReviewCardProps {
@@ -67,7 +68,7 @@ const UserReviewCard = ({
   onDeleted,
   onEdited,
 }: UserReviewCardProps) => {
-  const { isAuthenticated, login } = useAuth();
+  const { isAuthenticated, isLoading, login } = useAuth();
   const [reportDialogOpen, setReportDialogOpen] = useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -116,6 +117,12 @@ const UserReviewCard = ({
     login();
   };
 
+  const requireLogin = (action_name: ReviewActionName) => {
+    // 로그인 확인 중에 누른 것은 비로그인 시도로 세지 않는다
+    if (!isLoading) trackEvent("review_login_required", { action_name });
+    promptLogin();
+  };
+
   const handleMutationError = (error: unknown, fallbackMessage: string) => {
     if (error instanceof ApiError && error.status === 401) {
       promptLogin();
@@ -131,6 +138,7 @@ const UserReviewCard = ({
       setLiked(like);
       setLikes(newLikes);
       onLikeToggle?.(post.id, newLikes, like);
+      if (like) trackEvent("review_like");
       toast.success(like ? "추천했어요!" : "추천을 취소했어요.");
     },
     onError: (error) => handleMutationError(error, "추천 처리에 실패했습니다."),
@@ -170,7 +178,7 @@ const UserReviewCard = ({
     if (isLiking) return;
     // 미로그인 가드
     if (!isAuthenticated) {
-      promptLogin();
+      requireLogin("review_like");
       return;
     }
     mutateLike(!liked);
@@ -180,7 +188,7 @@ const UserReviewCard = ({
     setMenuOpen(false);
     // 미로그인 가드: 신고 다이얼로그를 열기 전에 로그인 유도
     if (!isAuthenticated) {
-      promptLogin();
+      requireLogin("review_report");
       return;
     }
     setReportDialogOpen(true);

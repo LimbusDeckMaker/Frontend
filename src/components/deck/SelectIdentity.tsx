@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Identity } from "@/interfaces/identity";
 import { FaCheckCircle, FaRegCircle } from "react-icons/fa";
 import SinnerTypeSection from "./SinnerTypeSection"; // Import the new component
+import { trackEvent } from "@/lib/analytics";
 
 interface Props {
   identities: Identity[];
@@ -75,6 +76,9 @@ const SelectIdentity = ({
     // 1) 로컬스토리지에 영구 저장
     if (typeof window !== "undefined") {
       localStorage.setItem("selectedIdentities", JSON.stringify(myList));
+      if (myList.length > 0) {
+        trackEvent("collection_save", { identity_count: myList.length });
+      }
     }
     // 2) 기존 로직: 상위로 상태 전달
     setMine(myList);

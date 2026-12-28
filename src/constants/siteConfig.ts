@@ -2,6 +2,9 @@
 export const SITE_URL = "https://baslimbus.info";
 export const SITE_NAME = "단빵숲";
 
+/** GA4 측정 ID. GA는 SITE_URL의 호스트에서만 로드한다 */
+export const GA_MEASUREMENT_ID = "G-SZT3Y0FH40";
+
 export const ADSENSE_CLIENT_ID = "ca-pub-8452935038479537";
 /** 160px 사이드 광고가 콘텐츠(max-w-7xl=1280px) 바깥 여백에 들어가는 최소 화면 너비 */
 export const SIDE_AD_MIN_WIDTH = 1700;

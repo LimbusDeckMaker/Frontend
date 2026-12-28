@@ -73,6 +73,7 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
+        <GoogleAnalytics />
       </head>
       <body className={` bg-primary-450 overflow-x-clip`}>
         {/* Header(useAuth)도 TanStack Query를 쓰므로 QueryProvider가 전체를 감싼다 */}
@@ -85,7 +86,6 @@ export default function RootLayout({
         </QueryProvider>
       </body>
       <GoogleAdSense />
-      <GoogleAnalytics />
     </html >
   );
 }
