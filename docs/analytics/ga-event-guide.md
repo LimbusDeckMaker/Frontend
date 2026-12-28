@@ -1,6 +1,6 @@
 # GA 로그 설명서 (데이터 분석용)
 
-GA에서 보는 각 수치가 무엇을 센 것인지 정리한 문서다. 실제 구현을 기준으로 쓴다. 왜 이 이벤트를 모으는지는 [GA 이벤트 수집 기획안](ga-event-plan-v2.md)에 있다. 도감 상세 페이지의 추가 기획은 [상세 페이지 기획](ga-event-plan-detail.md)에 있고, 아직 구현하지 않았다(8장).
+GA에서 보는 각 수치가 무엇을 센 것인지 정리한 문서다. 실제 구현을 기준으로 쓴다. 왜 이 이벤트를 모으는지는 [GA 이벤트 수집 기획안](ga-event-plan-v2.md)에 있다. 도감 상세 페이지의 이벤트를 모으는 이유는 [상세 페이지 기획](ga-event-plan-detail.md)에 있다.
 
 ## 1. 개요
 
@@ -10,7 +10,7 @@ GA에서 보는 각 수치가 무엇을 센 것인지 정리한 문서다. 실�
 | 전송 환경 | 운영 도메인 `baslimbus.info`의 프로덕션 빌드에서만. 로컬, 개발 서버, 미리보기 주소에서는 GA를 아예 불러오지 않는다 |
 | 수집 시작일 | 배포 후 기입 |
 | 자동 이벤트 | `page_view`, `scroll`, `click`(외부 링크) 등 GA가 스스로 만드는 것. 코드로 만들지 않는다 |
-| 직접 만든 이벤트 | 아래 15개 |
+| 직접 만든 이벤트 | 아래 24개 |
 
 - `www.baslimbus.info`는 `baslimbus.info`로 옮겨진 뒤에 화면이 뜨므로 함께 집계된다.
 - 이 배포 전에는 로컬과 개발 서버의 프로덕션 빌드도 같은 GA 속성으로 전송했다. 배포 전후의 자동 이벤트 수를 비교할 때 참고한다.
@@ -34,7 +34,16 @@ GA에서 보는 각 수치가 무엇을 센 것인지 정리한 문서다. 실�
 | `deck_edit_start` | 덱 편성 `/building` | 편성을 처음 바꿨다 |
 | `deck_code_create` | 덱 편성 `/building` | 편성 코드를 만들었다 |
 | `deck_code_copy` | 덱 편성 `/building` | 방금 만든 코드를 복사했다 |
-| `action_error` | `/deck`, `/building` | 이미지 저장이나 코드 생성이 실패했다 |
+| `action_error` | `/deck`, `/building`, 상세 | 이미지 저장, 코드 생성, 평가 작성이 실패했다 |
+| `select_content` | `/identity`, `/ego`, `/tier`, `/keyword` | 상세로 가는 카드를 눌렀다 |
+| `detail_tab_select` | 상세 `/identity/[id]`, `/ego/[id]` | 탭을 바꿨다 |
+| `detail_sync_change` | 상세 | 동기화 단계를 바꿨다 |
+| `detail_image_open` | 상세 | 그림 확대 창을 열었다 |
+| `detail_image_switch` | 상세 | 그림을 바꿨다 |
+| `review_sort_change` | 상세 | 평가 정렬을 바꿨다 |
+| `review_submit` | 상세 | 평가를 작성했다 |
+| `review_like` | 상세 | 평가에 좋아요를 눌렀다 |
+| `review_login_required` | 상세 | 로그인하지 않고 작성, 좋아요, 신고를 시도했다 |
 
 ## 3. 이벤트별 설명
 
@@ -112,12 +121,12 @@ GA에서 보는 각 수치가 무엇을 센 것인지 정리한 문서다. 실�
 
 ### search
 
-- **발생**: 검색창 입력을 멈추고 1초 뒤. 한글을 조합하는 중이면 조합이 끝날 때 보낸다. 결과가 아직 판정되지 않았으면 판정될 때 보낸다.
-- **보내지 않는 경우**: 빈 값, 직전에 보낸 것과 같은 검색어, 1초가 되기 전에 지우거나 바꾸거나 떠난 입력. 한글 조합을 끝내지 않은 채 검색어를 고친 경우(단어 전체를 한 번에 조합하는 일부 모바일 키보드에서 생길 수 있다)의 고치기 전 검색어.
+- **발생**: 검색창 입력을 멈추고 1초 뒤. 한글을 조합하는 중이면 조합이 끝날 때 보낸다. 결과가 아직 판정되지 않았으면 판정될 때 보낸다. 인격, E.G.O 도감에서 아직 보내지 않은 검색어가 있는 채로 카드를 누르면 기다리지 않고 `has_result=yes`로 먼저 보낸다.
+- **보내지 않는 경우**: 빈 값, 직전에 보낸 것과 같은 검색어, 1초가 되기 전에 지우거나 바꾸거나 (카드를 누르지 않고) 떠난 입력. 한글 조합을 끝내지 않은 채 검색어를 고친 경우(단어 전체를 한 번에 조합하는 일부 모바일 키보드에서 생길 수 있다)의 고치기 전 검색어.
 - **횟수**: 검색어마다 1회. 화면을 다시 들어와 같은 말을 입력하면 다시 센다.
 - **파라미터**
   - `search_term`: 입력한 검색어. 앞뒤 공백을 지우고 100자까지만 보낸다.
-  - `has_result`: `yes`(결과가 1개 이상 보임), `no`(끝까지 불러왔는데 0개, 패시브의 "해당하는 패시브가 없습니다" 포함), `unknown`(판정 전에 검색어를 바꾸거나 화면을 떠남. 네트워크 오류로 판정하지 못한 경우 포함)
+  - `has_result`: `yes`(결과가 1개 이상 보임, 또는 결과 카드를 누름), `no`(끝까지 불러왔는데 0개, 패시브의 "해당하는 패시브가 없습니다" 포함), `unknown`(판정 전에 검색어를 바꾸거나 화면을 떠남. 네트워크 오류로 판정하지 못한 경우 포함)
 - **예시**: `search { search_term: "파우스트", has_result: "yes" }`
 - **주의**
   - 어느 도감인지는 페이지 경로로 구분한다. 화면을 떠난 뒤 보내는 건도 검색한 화면의 경로로 기록된다.
@@ -188,13 +197,103 @@ GA에서 보는 각 수치가 무엇을 센 것인지 정리한 문서다. 실�
 
 ### action_error
 
-- **발생**: 이미지 저장 또는 코드 생성이 실패했을 때.
-- **보내지 않는 경우**: 그 밖의 오류(복사 실패, 목록 불러오기 실패 등).
+- **발생**: 이미지 저장, 코드 생성, 평가 작성이 실패했을 때.
+- **보내지 않는 경우**: 그 밖의 오류(복사 실패, 목록 불러오기 실패, 좋아요·신고·수정·삭제 실패 등). 로그인이 풀려(401) 실패한 평가 작성은 `review_login_required`로 보낸다.
 - **횟수**: 실패할 때마다.
-- **파라미터**: `action_name` = `collection_image_save`, `deck_code_create`
+- **파라미터**: `action_name` = `collection_image_save`, `deck_code_create`, `review_submit`
 - **예시**: `action_error { action_name: "deck_code_create" }`
 - **주의**: 실패 원인은 보내지 않는다. 코드 생성은 서버가 코드를 주지 않은 경우도 실패로 센다.
-- **코드**: `ShowIdentity.tsx`의 `downloadScreenshot`, `DeckBuildingWrap.tsx`의 `handleExtract`
+- **코드**: `ShowIdentity.tsx`의 `downloadScreenshot`, `DeckBuildingWrap.tsx`의 `handleExtract`, `ReviewInput.tsx`의 `onError`
+
+### select_content
+
+- **발생**: `/identity`, `/ego`, `/tier`, `/keyword`에서 상세로 가는 카드를 눌렀을 때. Ctrl, Cmd, Shift를 누른 클릭도 포함한다.
+- **보내지 않는 경우**: 가운데 버튼 클릭, 우클릭 메뉴로 연 새 탭. 메인의 리뷰(`review_click`)와 배너(`main_banner_click`)는 따로 센다. 패시브 도감의 카드는 상세로 가지 않는다.
+- **횟수**: 누를 때마다.
+- **파라미터**
+  - `content_type`: `identity`, `ego`
+  - `content_id`: 누른 인격 또는 E.G.O의 번호
+  - `list_state`: `/identity`, `/ego`에서만. 누른 순간의 상태 `none`, `search`(검색어 있음), `filter`(기본값과 다른 필터 있음), `search_filter`
+- **예시**: `select_content { content_type: "identity", content_id: "215", list_state: "search" }`
+- **주의**: 어느 화면에서 눌렀는지는 페이지 경로로 구분한다. 인격의 "합가능" 체크는 필터로 보고, "3동기화 일러스트"는 필터가 아니다.
+- **코드**: `IdentityThumnailList.tsx`, `EgoThumnailList.tsx`의 `handleCardSelect`, `TierCard.tsx`
+
+### detail_tab_select
+
+- **발생**: 상세에서 다른 탭(스킬, 패시브, 키워드, 유저 평가)으로 바꿨을 때. 키보드로 바꾼 것도 포함한다.
+- **보내지 않는 경우**: 처음에 열려 있는 탭, `?tab=review`로 들어온 경우, 선택된 탭을 다시 누른 경우.
+- **횟수**: 바꿀 때마다.
+- **파라미터**: `tab_name` = `skill`, `passive`, `keyword`, `review`
+- **예시**: `detail_tab_select { tab_name: "review" }`
+- **주의**: 탭 내용은 페이지를 열 때 모두 만들어지므로, 이 이벤트만 "탭을 열었다"는 뜻이다.
+- **코드**: `IdentityTabs.tsx`, `EgoTabs.tsx`의 `handleTabChange`
+
+### detail_sync_change
+
+- **발생**: 동기화 III·IV 버튼 또는 에고의 ◀ ▶로 단계가 실제로 바뀌었을 때.
+- **보내지 않는 경우**: 선택된 단계를 다시 누른 경우, 페이지를 떠날 때 자동 초기화.
+- **횟수**: 바꿀 때마다.
+- **파라미터**: `sync_level` = `3`, `4`, `5`(바꾼 뒤의 단계), `tab_name` = 누를 때 보던 탭
+- **예시**: `detail_sync_change { sync_level: "4", tab_name: "skill" }`
+- **주의**: 버튼이 보여도 내용이 바뀌지 않는 탭이 있다(에고의 패시브·키워드, 인격의 키워드). V에서 ▶를 눌러 III으로 돌아가면 `3`이다.
+- **코드**: `SyncButton.tsx`의 `changeLevel`
+
+### detail_image_open
+
+- **발생**: 프로필 그림이나 "크게보기"를 눌러 확대 창이 열렸을 때.
+- **보내지 않는 경우**: 이미 열려 있을 때, 창을 닫을 때.
+- **횟수**: 열 때마다.
+- **파라미터**: 없음
+- **예시**: `detail_image_open`
+- **코드**: `IdentityInfoBox.tsx`, `EgoInfoBox.tsx`의 `openProfileModal`
+
+### detail_image_switch
+
+- **발생**: "동기화"·"침식" 점 버튼, 확대 창의 "동기화 전환"·"전환"으로 그림을 바꿨을 때.
+- **보내지 않는 경우**: 화면에 들어올 때.
+- **횟수**: 누를 때마다.
+- **파라미터**: `image_state` = 바꾼 뒤의 그림. 인격 `sync_3`, `sync_4` / 에고 `awakening`, `corrosion`
+- **예시**: `detail_image_switch { image_state: "corrosion" }`
+- **주의**: 해당 그림이 없는 대상도 버튼은 눌리고 센다. 점 버튼은 PC 화면에만 있다.
+- **코드**: `IdentityInfoBox.tsx`의 `switchImage`, `EgoInfoBox.tsx`의 `toggleCorrosion`
+
+### review_sort_change
+
+- **발생**: 유저 평가 탭의 최신순·인기순 버튼을 눌렀을 때. 버튼 하나라 어느 글자를 눌러도 반대 값으로 바뀐다.
+- **보내지 않는 경우**: 처음의 최신순.
+- **횟수**: 누를 때마다.
+- **파라미터**: `sort_type` = `latest`, `popular`(바꾼 뒤의 값)
+- **예시**: `review_sort_change { sort_type: "popular" }`
+- **코드**: `SortOrderButton.tsx`의 `handleToggle`
+
+### review_submit
+
+- **발생**: 평가 작성에 성공했을 때.
+- **보내지 않는 경우**: 빈 입력, 실패(`action_error` 또는 `review_login_required`).
+- **횟수**: 성공할 때마다.
+- **파라미터**: 없음
+- **예시**: `review_submit`
+- **주의**: 평가 내용은 보내지 않는다. 주요 이벤트로 등록했다.
+- **코드**: `ReviewInput.tsx`의 `onSuccess`
+
+### review_like
+
+- **발생**: 좋아요에 성공했을 때.
+- **보내지 않는 경우**: 좋아요 취소, 실패.
+- **횟수**: 성공할 때마다. 취소 후 다시 누르면 다시 센다.
+- **파라미터**: 없음
+- **예시**: `review_like`
+- **코드**: `UserReviewCard.tsx`의 `mutateLike`
+
+### review_login_required
+
+- **발생**: 로그인하지 않은 사용자가 작성, 좋아요, 신고를 시도했을 때. 평가 작성이 401로 실패했을 때.
+- **보내지 않는 경우**: 로그인 여부를 확인하는 중에 누른 경우(화면은 그대로 로그인으로 이동한다). 좋아요·신고가 401로 실패한 경우.
+- **횟수**: 시도할 때마다.
+- **파라미터**: `action_name` = `review_submit`, `review_like`, `review_report`
+- **예시**: `review_login_required { action_name: "review_like" }`
+- **주의**: 보낸 직후 로그인 페이지로 이동한다. 이동 중 실제로 GA에 도착하는지는 DebugView로 확인한다.
+- **코드**: `ReviewInput.tsx`, `UserReviewCard.tsx`의 `requireLogin`
 
 ## 4. 파라미터 사전
 
@@ -209,7 +308,12 @@ GA에서 보는 각 수치가 무엇을 센 것인지 정리한 문서다. 실�
 | `filter_name` | 필터 종류 | 아래 표 | 맞춤 측정기준 |
 | `filter_value` | 켠 값 | 아래 표 | 맞춤 측정기준 |
 | `has_result` | 검색 결과 유무 | `yes`, `no`, `unknown` | 맞춤 측정기준 |
-| `action_name` | 실패한 동작 | `collection_image_save`, `deck_code_create` | 맞춤 측정기준 |
+| `action_name` | 실패했거나 로그인이 필요했던 동작 | `collection_image_save`, `deck_code_create`, `review_submit`, `review_like`, `review_report` | 맞춤 측정기준 |
+| `list_state` | 카드를 누를 때의 목록 상태 | `none`, `search`, `filter`, `search_filter` | 맞춤 측정기준 |
+| `tab_name` | 상세의 탭 | `skill`, `passive`, `keyword`, `review` | 맞춤 측정기준 |
+| `sync_level` | 바꾼 뒤의 동기화 단계 | `3`, `4`, `5` | 맞춤 측정기준 |
+| `image_state` | 바꾼 뒤의 그림 | `sync_3`, `sync_4`, `awakening`, `corrosion` | 맞춤 측정기준 |
+| `sort_type` | 평가 정렬 | `latest`, `popular` | 맞춤 측정기준 |
 | `identity_count` | 선택한 인격 수 | 숫자 | 맞춤 측정항목 |
 | `member_count` | 편성 인원 | 숫자 | 맞춤 측정항목 |
 | `search_term` | 검색어 | 최대 100자 | 기본 측정기준 (등록 불필요) |
@@ -218,7 +322,7 @@ GA에서 보는 각 수치가 무엇을 센 것인지 정리한 문서다. 실�
 
 `search`를 화면을 떠난 뒤 보낼 때만 GA 표준 필드 `page_location`(검색한 도감의 전체 URL)이 함께 간다. 다른 이벤트에는 넣지 않는다. 등록할 필요 없다.
 
-GA 등록 상태: 2026-12-25 등록 완료. 맞춤 측정기준 10개, 맞춤 측정항목 2개(`identity_count`, `member_count`), 주요 이벤트 2개(`collection_save`, `deck_code_create`).
+GA 등록 상태: 2026-12-25 등록 완료. 맞춤 측정기준 15개, 맞춤 측정항목 2개(`identity_count`, `member_count`), 주요 이벤트 3개(`collection_save`, `deck_code_create`, `review_submit`, 금액 값 없음).
 
 ### filter_name별 값
 
@@ -260,6 +364,12 @@ GA 등록 상태: 2026-12-25 등록 완료. 맞춤 측정기준 10개, 맞춤 �
 | 보유 인격 저장률 | `collection_save` | `/deck` `page_view` | 사용자 |
 | 편성 완료율 | `/building` `page_view`, `deck_edit_start`, `deck_code_create`, `deck_code_copy` | 앞 단계 | 사용자 (유입경로 탐색) |
 | 실패율 | `action_error` (`action_name`별) | 성공 이벤트 + `action_error` | 횟수 |
+| 탭별 이용률 | `detail_tab_select` (`tab_name`별) | 상세 `page_view` | 사용자 |
+| 평가를 본 사용자 | `detail_tab_select` (`review`) 또는 `?tab=review` `page_view` | - | 사용자 (세그먼트로 묶음) |
+| IV 단계 전환율 | `detail_sync_change` (`sync_level=4`) | 상세 `page_view` | 사용자 |
+| 평가 참여율 | `review_submit` 또는 `review_like` | 평가를 본 사용자 | 사용자 |
+| 로그인 장벽 | `review_login_required` | 평가를 본 사용자 | 사용자 |
+| 검색·필터 기여도 | `select_content` (`list_state`별) | `select_content` 중 `list_state`가 있는 것 | 횟수 |
 
 목표 수치는 배포 후 2주를 모은 뒤 정한다.
 
@@ -269,6 +379,10 @@ GA 등록 상태: 2026-12-25 등록 완료. 맞춤 측정기준 10개, 맞춤 �
 - 배너 노출 이벤트는 없다. 메인 페이지뷰를 배너 노출로 쓴다.
 - 림북스는 `click`과 `main_menu_click`에 모두 남는다. 두 수치를 더하지 않는다. 후원 버튼은 `click`에만 남는다.
 - `has_result`의 `unknown`은 비율 계산에서 뺀다.
+- 카드를 누를 때 `search`를 `yes`로 보내는 처리가 들어가기 전의 데이터는, 1초 안에 카드를 누른 검색이 빠져 "결과 없는 검색 비율"이 높게 나올 수 있다.
+- `select_content`는 새 탭으로 연 일부 클릭이 빠진다.
+- 스킬은 처음 열리는 탭이라 `detail_tab_select`의 `skill`은 다른 탭에서 돌아온 경우만이다.
+- 상세의 대상 번호는 파라미터로 보내지 않는다. 페이지 경로(`/identity/212`)로 구분한다.
 - `/deck`은 보유 인격 체크이고, `/building`이 덱 편성이다. 이벤트 이름의 `collection_`은 `/deck`, `deck_`은 `/building`이다.
 - 2026-12-25에 향상된 측정의 "동영상에 호응"을 껐다. 그 전 기간과 전체 이벤트 수를 비교하면 약 13% 줄어 보인다. 비교할 때 동영상 이벤트를 뺀다.
 - 2026-12-25에 이벤트 데이터 보관 기간을 2개월에서 14개월로 바꿨다.
@@ -283,21 +397,3 @@ GA 등록 상태: 2026-12-25 등록 완료. 맞춤 측정기준 10개, 맞춤 �
 4. 이 문서의 2장, 3장, 4장을 갱신한다.
 
 개인 정보, 로그인 ID, 덱 코드, 리뷰 본문, 공지 제목은 파라미터로 보내지 않는다.
-
-## 8. 미구현 (수집하지 않음)
-
-[상세 페이지 기획](ga-event-plan-detail.md)의 항목이다. 코드에 없으므로 GA에 들어오지 않는다.
-
-| 항목 | 상태 |
-|---|---|
-| `select_content` | 미구현 |
-| `detail_tab_select` | 미구현 |
-| `detail_sync_change` | 미구현 |
-| `detail_image_open` | 미구현 |
-| `detail_image_switch` | 미구현 |
-| `review_sort_change` | 미구현 |
-| `review_submit` | 미구현 |
-| `review_like` | 미구현 |
-| `review_login_required` | 미구현 |
-| `action_error`의 `action_name=review_submit` | 미구현 |
-| `search` 보완: 1초 안에 카드를 누르면 `has_result=yes`로 먼저 보내기 | 미구현. 지금은 1초가 되기 전에 카드를 누르면 `search`가 기록되지 않는다 |
