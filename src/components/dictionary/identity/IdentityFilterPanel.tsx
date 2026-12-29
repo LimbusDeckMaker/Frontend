@@ -22,6 +22,7 @@ import FilterChips from "../FilterChips";
 import FilterCheckbox from "../FilterCheckbox";
 import FilterPanelHeader from "../FilterPanelHeader";
 import FilterToggle from "../FilterToggle";
+import FilterMainKeywords from "../FilterMainKeywords";
 import {
   CLASHABLE_ICON_TYPES,
   getSelectedAttackTypes,
@@ -122,6 +123,10 @@ const IdentityFilterPanel = () => {
         label="3동기화 일러스트"
         checked={isSync3Illust}
         onChange={setIsSync3Illust}
+      />
+      <FilterMainKeywords
+        selected={options.keyword}
+        onToggle={(name) => handleToggle("keyword", name)}
       />
       <FilterIconGroup
         items={resource.map((item) => ({

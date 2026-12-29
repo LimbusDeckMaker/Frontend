@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { pickMainKeywords } from "./mainKeyword";
+import keywordData from "@/constants/keyword.json";
+import { MAIN_KEYWORDS, pickMainKeywords } from "./mainKeyword";
+
+describe("MAIN_KEYWORDS", () => {
+  it("필터 아이콘으로 고른 값이 드롭다운에 선택 표시되도록 모두 목록에 있다", () => {
+    const names = new Set(keywordData.map((item) => item.name));
+
+    expect(MAIN_KEYWORDS.filter((name) => !names.has(name))).toEqual([]);
+  });
+});
 
 describe("pickMainKeywords", () => {
   it("7대 키워드만 남기고 keyword 순서를 유지한다", () => {

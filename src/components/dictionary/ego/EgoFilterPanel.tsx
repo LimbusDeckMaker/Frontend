@@ -22,6 +22,7 @@ import FilterChips from "../FilterChips";
 import FilterCheckbox from "../FilterCheckbox";
 import FilterPanelHeader from "../FilterPanelHeader";
 import FilterSwitchRow from "../FilterSwitchRow";
+import FilterMainKeywords from "../FilterMainKeywords";
 import { ATTACK_LEVEL_ITEM } from "../attackLevelItems";
 
 const SEASON_RANGE = { lo: SEASON_MIN, hi: SEASON_MAX };
@@ -81,6 +82,11 @@ const EgoFilterPanel = () => {
         }))}
         selected={options.sinner}
         onToggle={(name) => handleToggle("sinner", name)}
+      />
+
+      <FilterMainKeywords
+        selected={options.keyword}
+        onToggle={(name) => handleToggle("keyword", name)}
       />
 
       <div className="flex flex-col gap-10 lg:gap-[19px]">

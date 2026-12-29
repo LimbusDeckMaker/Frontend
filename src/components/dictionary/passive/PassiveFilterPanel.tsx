@@ -20,6 +20,7 @@ import FilterChips from "../FilterChips";
 import FilterGradeButtons from "../FilterGradeButtons";
 import FilterPanelHeader from "../FilterPanelHeader";
 import FilterSwitchRow from "../FilterSwitchRow";
+import FilterMainKeywords from "../FilterMainKeywords";
 
 const SEASON_RANGE = { lo: SEASON_MIN, hi: SEASON_MAX };
 const KEYWORD_NAMES = keyword.map((item) => item.name);
@@ -63,6 +64,11 @@ const PassiveFilterPanel = () => {
         }))}
         selected={options.sinner}
         onToggle={(name) => handleToggle("sinner", name)}
+      />
+
+      <FilterMainKeywords
+        selected={options.keyword}
+        onToggle={(name) => handleToggle("keyword", name)}
       />
 
       <div className="flex flex-col gap-10 lg:gap-[19px]">
