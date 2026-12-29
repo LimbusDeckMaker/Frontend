@@ -30,7 +30,7 @@ export const getPassivePaginated = (
 ): Promise<PaginatedResult<PassiveData>> => {
   const query = buildDictionaryQuery(options);
   const path = query
-    ? `/api/dictionary/paginated/new/passive?${query}`
-    : `/api/dictionary/paginated/new/passive`;
+    ? `/api/dictionary/paginated/new/passive?${query}&type=and`
+    : `/api/dictionary/paginated/new/passive?type=and`;
   return fetchInternal.get<PaginatedResult<PassiveData>>(path);
 };

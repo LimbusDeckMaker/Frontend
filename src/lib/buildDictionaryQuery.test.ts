@@ -25,10 +25,10 @@ describe("buildDictionaryQuery", () => {
     expect(buildDictionaryQuery({ minSeason: 0 })).toBe("minSeason=0");
   });
 
-  it("배열은 콤마로 잇고 etcKeyword는 keyword로 보낸다", () => {
-    expect(
-      buildDictionaryQuery({ etcKeyword: ["a b", "c"], minSeason: 2 })
-    ).toBe("keyword=a%20b,c&minSeason=2");
+  it("배열은 콤마로 잇는다", () => {
+    expect(buildDictionaryQuery({ sinner: ["a b", "c"], minSeason: 2 })).toBe(
+      "sinner=a%20b,c&minSeason=2"
+    );
   });
 
   it("에고 옵션: resourceBy는 항상, hasSync5·시즌은 값이 있을 때만", () => {
@@ -58,6 +58,36 @@ describe("buildDictionaryQuery", () => {
         maxSpeed: 9,
       })
     ).toBe("minSpeed=1&maxSpeed=9");
+  });
+});
+
+describe("buildDictionaryQuery keyword", () => {
+  const getKeywords = (options: Parameters<typeof buildDictionaryQuery>[0]) =>
+    new URLSearchParams(buildDictionaryQuery(options)).getAll("keyword");
+
+  it("키워드는 콤마로 잇지 않고 값마다 따로 보낸다", () => {
+    expect(buildDictionaryQuery({ keyword: ["a b", "c"], minSeason: 2 })).toBe(
+      "keyword=a%20b&keyword=c&minSeason=2"
+    );
+  });
+
+  it("그 외 효과(etcKeyword)도 keyword로 합쳐 값마다 따로 보낸다", () => {
+    expect(
+      getKeywords({
+        keyword: ["호흡", "출혈"],
+        etcKeyword: ["정신력 회복", "코인 재사용/추가"],
+      })
+    ).toEqual(["호흡", "출혈", "정신력 회복", "코인 재사용/추가"]);
+    expect(getKeywords({ keyword: [], etcKeyword: ["공명"] })).toEqual(["공명"]);
+  });
+
+  it("콤마·+가 든 키워드도 값 하나로 유지한다", () => {
+    expect(
+      getKeywords({
+        keyword: ["뜻에 따라, 베겠습니다.", "E.G.O 자원 획득량+"],
+        etcKeyword: ["공명"],
+      })
+    ).toEqual(["뜻에 따라, 베겠습니다.", "E.G.O 자원 획득량+", "공명"]);
   });
 });
 
