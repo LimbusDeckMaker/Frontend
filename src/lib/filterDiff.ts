@@ -1,4 +1,9 @@
-import { trackEvent, type AnalyticsEvents, type FilterName } from "./analytics";
+import {
+  trackEvent,
+  type AnalyticsEvents,
+  type FilterName,
+  type FilterSource,
+} from "./analytics";
 import { SEASON_MAX, SEASON_MIN } from "./dictionaryFilterRange";
 
 type Options = Record<string, unknown>;
@@ -16,7 +21,12 @@ const toRange = (options: Options, { min, max, fallback }: (typeof RANGES)[numbe
   `${options[min] ?? fallback?.[0]}-${options[max] ?? fallback?.[1]}`;
 
 /** 이전 옵션에서 새 옵션으로 가며 "새로 켠" 값. 해제·초기화(기본값 복귀)는 제외 */
-export const getAddedFilters = (prev: Options, next: Options, defaults: Options): AddedFilter[] => {
+export const getAddedFilters = (
+  prev: Options,
+  next: Options,
+  defaults: Options,
+  source?: FilterSource
+): AddedFilter[] => {
   const added: AddedFilter[] = [];
 
   for (const [key, value] of Object.entries(next)) {
@@ -25,7 +35,12 @@ export const getAddedFilters = (prev: Options, next: Options, defaults: Options)
     if (Array.isArray(value)) {
       const before = Array.isArray(prev[key]) ? (prev[key] as unknown[]) : [];
       for (const item of value) {
-        if (!before.includes(item)) added.push({ filter_name, filter_value: String(item) });
+        if (before.includes(item)) continue;
+        added.push({
+          filter_name,
+          filter_value: String(item),
+          ...(filter_name === "keyword" && source && { filter_source: source }),
+        });
       }
     } else if (value !== prev[key] && value !== defaults[key]) {
       added.push({ filter_name, filter_value: value === true ? "on" : String(value) });
@@ -43,6 +58,13 @@ export const getAddedFilters = (prev: Options, next: Options, defaults: Options)
   return added;
 };
 
-export const trackAddedFilters = (prev: Options, next: Options, defaults: Options): void => {
-  getAddedFilters(prev, next, defaults).forEach((params) => trackEvent("filter_apply", params));
+export const trackAddedFilters = (
+  prev: Options,
+  next: Options,
+  defaults: Options,
+  source?: FilterSource
+): void => {
+  getAddedFilters(prev, next, defaults, source).forEach((params) =>
+    trackEvent("filter_apply", params)
+  );
 };

@@ -16,12 +16,14 @@ import {
   toggleValue,
 } from "@/lib/dictionaryFilterRange";
 import FilterIconGroup from "../FilterIconGroup";
+import type { FilterSource } from "@/lib/analytics";
 import FilterRange from "../FilterRange";
 import FilterAccordion from "../FilterAccordion";
 import FilterChips from "../FilterChips";
 import FilterCheckbox from "../FilterCheckbox";
 import FilterPanelHeader from "../FilterPanelHeader";
 import FilterToggle from "../FilterToggle";
+import FilterMainKeywords from "../FilterMainKeywords";
 import {
   CLASHABLE_ICON_TYPES,
   getSelectedAttackTypes,
@@ -81,8 +83,8 @@ const IdentityFilterPanel = () => {
     });
   };
 
-  const handleToggle = (key: ArrayOptionKey, value: string) =>
-    setOptions({ ...options, [key]: toggleValue(options[key], value) });
+  const handleToggle = (key: ArrayOptionKey, value: string, source?: FilterSource) =>
+    setOptions({ ...options, [key]: toggleValue(options[key], value) }, source);
 
   const handleCommitRange = (
     minKey: "minSpeed" | "minWeight",
@@ -122,6 +124,10 @@ const IdentityFilterPanel = () => {
         label="3동기화 일러스트"
         checked={isSync3Illust}
         onChange={setIsSync3Illust}
+      />
+      <FilterMainKeywords
+        selected={options.keyword}
+        onToggle={(name) => handleToggle("keyword", name, "icon")}
       />
       <FilterIconGroup
         items={resource.map((item) => ({
@@ -203,7 +209,7 @@ const IdentityFilterPanel = () => {
           title="키워드"
           options={KEYWORD_NAMES}
           selected={options.keyword}
-          onToggle={(value) => handleToggle("keyword", value)}
+          onToggle={(value) => handleToggle("keyword", value, "dropdown")}
         />
         <FilterAccordion
           title="소속"

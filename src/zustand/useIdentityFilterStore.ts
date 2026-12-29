@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { trackEvent } from "@/lib/analytics";
 import { getAddedFilters, trackAddedFilters } from "@/lib/filterDiff";
+import type { FilterSource } from "@/lib/analytics";
 import type { IdentityOptions } from "@/interfaces/identity";
 
 const DEFAULT_OPTIONS: IdentityOptions = {
@@ -21,7 +22,7 @@ const DEFAULT_OPTIONS: IdentityOptions = {
 interface IdentityFilterState {
   /** API 쿼리로 전송되는 필터 */
   options: IdentityOptions;
-  setOptions: (options: IdentityOptions) => void;
+  setOptions: (options: IdentityOptions, source?: FilterSource) => void;
   /** 합가능 체크 — 방어·반격 아이콘 이미지만 바꾸고 쿼리에는 반영되지 않는다 */
   isClashable: boolean;
   setIsClashable: (isClashable: boolean) => void;
@@ -34,8 +35,8 @@ interface IdentityFilterState {
 /** 인격 도감 필터 상태 */
 export const useIdentityFilterStore = create<IdentityFilterState>((set, get) => ({
   options: DEFAULT_OPTIONS,
-  setOptions: (options) => {
-    trackAddedFilters(get().options, options, DEFAULT_OPTIONS);
+  setOptions: (options, source) => {
+    trackAddedFilters(get().options, options, DEFAULT_OPTIONS, source);
     set({ options });
   },
   isClashable: false,

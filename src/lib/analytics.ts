@@ -15,6 +15,8 @@ export type TabName = "skill" | "passive" | "keyword" | "review";
 export type SyncLevel = "3" | "4" | "5";
 export type ImageState = "sync_3" | "sync_4" | "awakening" | "corrosion";
 export type SortType = "latest" | "popular";
+/** 키워드를 고른 곳 */
+export type FilterSource = "icon" | "dropdown";
 /** store 키. 범위 필터(min·max 두 키)만 season·speed·weight로 묶는다 */
 export type FilterName =
   | "sinner"
@@ -44,7 +46,8 @@ export interface AnalyticsEvents {
   main_menu_click: { menu_name: MenuName };
   /** page_location(GA 표준 필드): 화면을 떠난 뒤 보낼 때 검색한 화면의 주소 */
   search: { search_term: string; has_result: HasResult; page_location?: string };
-  filter_apply: { filter_name: FilterName; filter_value: string };
+  /** filter_source는 filter_name이 keyword일 때만 */
+  filter_apply: { filter_name: FilterName; filter_value: string; filter_source?: FilterSource };
   collection_save: { identity_count: number };
   collection_image_save: { identity_count: number };
   deck_edit_start: undefined;
