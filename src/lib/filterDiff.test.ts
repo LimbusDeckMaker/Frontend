@@ -80,3 +80,19 @@ describe("getAddedFilters", () => {
     expect(diff(options(picked), options(setClashable(picked, false)))).toEqual([]);
   });
 });
+
+describe("getAddedFilters filter_source", () => {
+  const defaults = { keyword: [] as string[], etcKeyword: [] as string[] };
+
+  it.each(["icon", "dropdown"] as const)("키워드는 고른 곳(%s)을 함께 보낸다", (source) => {
+    expect(getAddedFilters(defaults, { ...defaults, keyword: ["화상"] }, defaults, source)).toEqual([
+      { filter_name: "keyword", filter_value: "화상", filter_source: source },
+    ]);
+  });
+
+  it("키워드가 아닌 필터에는 붙이지 않는다", () => {
+    expect(getAddedFilters(defaults, { ...defaults, etcKeyword: ["공명"] }, defaults, "dropdown")).toEqual([
+      { filter_name: "etcKeyword", filter_value: "공명" },
+    ]);
+  });
+});

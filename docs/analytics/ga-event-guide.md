@@ -140,7 +140,7 @@ GA에서 보는 각 수치가 무엇을 센 것인지 정리한 문서다. 실�
 - **발생**: 필터 값을 새로 켰을 때. 추가된 값마다 1건.
 - **보내지 않는 경우**: 해제, "필터초기화", 기본값으로 되돌리기, 화면에 들어오거나 돌아왔을 때 유지되는 필터, "3동기화 일러스트" 스위치.
 - **횟수**: 켤 때마다. 껐다가 다시 켜면 다시 센다.
-- **파라미터**: `filter_name`, `filter_value` (4장의 표)
+- **파라미터**: `filter_name`, `filter_value` (4장의 표). `filter_name`이 `keyword`면 `filter_source`도 보낸다
 - **예시**: `filter_apply { filter_name: "speed", filter_value: "3-7" }`
 - **주의**: 범위 필터는 값을 바꿀 때마다 센다. 범위를 넓혀도(전체 범위가 아니면) 1건이다. 최소와 최대를 차례로 입력하면 2건이 된다.
 - **코드**: `src/lib/filterDiff.ts`의 `getAddedFilters`, 세 필터 store(`src/zustand/use*FilterStore.ts`)의 `setOptions`, `setIsClashable`
@@ -307,6 +307,7 @@ GA에서 보는 각 수치가 무엇을 센 것인지 정리한 문서다. 실�
 | `menu_name` | 메인 메뉴 항목 | `identity`, `ego`, `deck`, `extraction`, `limbooks` | 맞춤 측정기준 |
 | `filter_name` | 필터 종류 | 아래 표 | 맞춤 측정기준 |
 | `filter_value` | 켠 값 | 아래 표 | 맞춤 측정기준 |
+| `filter_source` | 키워드를 고른 곳 | `icon`(7대 키워드 아이콘), `dropdown`(키워드 목록) | 맞춤 측정기준 (GA 등록 필요) |
 | `has_result` | 검색 결과 유무 | `yes`, `no`, `unknown` | 맞춤 측정기준 |
 | `action_name` | 실패했거나 로그인이 필요했던 동작 | `collection_image_save`, `deck_code_create`, `review_submit`, `review_like`, `review_report` | 맞춤 측정기준 |
 | `list_state` | 카드를 누를 때의 목록 상태 | `none`, `search`, `filter`, `search_filter` | 맞춤 측정기준 |

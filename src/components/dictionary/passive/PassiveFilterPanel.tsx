@@ -14,6 +14,7 @@ import {
   toggleValue,
 } from "@/lib/dictionaryFilterRange";
 import FilterIconGroup from "../FilterIconGroup";
+import type { FilterSource } from "@/lib/analytics";
 import FilterRange from "../FilterRange";
 import FilterAccordion from "../FilterAccordion";
 import FilterChips from "../FilterChips";
@@ -36,8 +37,8 @@ const PassiveFilterPanel = () => {
   const setOptions = usePassiveFilterStore((state) => state.setOptions);
   const resetOptions = usePassiveFilterStore((state) => state.resetOptions);
   const getEngName = useGetEngName();
-  const handleToggle = (key: ArrayOptionKey, value: string) =>
-    setOptions({ ...options, [key]: toggleValue(options[key], value) });
+  const handleToggle = (key: ArrayOptionKey, value: string, source?: FilterSource) =>
+    setOptions({ ...options, [key]: toggleValue(options[key], value) }, source);
 
   // 시즌은 minSeason·maxSeason(포함 범위)으로 전송 — 1~8(전체)은 파라미터를 보내지 않음
   const handleCommitSeason = (min: number, max: number) =>
@@ -68,7 +69,7 @@ const PassiveFilterPanel = () => {
 
       <FilterMainKeywords
         selected={options.keyword}
-        onToggle={(name) => handleToggle("keyword", name)}
+        onToggle={(name) => handleToggle("keyword", name, "icon")}
       />
 
       <div className="flex flex-col gap-10 lg:gap-[19px]">
@@ -113,7 +114,7 @@ const PassiveFilterPanel = () => {
           title="키워드"
           options={KEYWORD_NAMES}
           selected={options.keyword}
-          onToggle={(value) => handleToggle("keyword", value)}
+          onToggle={(value) => handleToggle("keyword", value, "dropdown")}
         />
         <FilterAccordion
           title="그 외 효과"

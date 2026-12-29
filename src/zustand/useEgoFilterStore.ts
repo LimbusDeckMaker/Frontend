@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { getAddedFilters, trackAddedFilters } from "@/lib/filterDiff";
+import type { FilterSource } from "@/lib/analytics";
 import type { EgoOptions } from "@/interfaces/ego";
 
 const DEFAULT_OPTIONS: EgoOptions = {
@@ -18,15 +19,15 @@ const DEFAULT_OPTIONS: EgoOptions = {
 
 interface EgoFilterState {
   options: EgoOptions;
-  setOptions: (options: EgoOptions) => void;
+  setOptions: (options: EgoOptions, source?: FilterSource) => void;
   resetOptions: () => void;
 }
 
 /** 에고 도감 필터 상태 */
 export const useEgoFilterStore = create<EgoFilterState>((set, get) => ({
   options: DEFAULT_OPTIONS,
-  setOptions: (options) => {
-    trackAddedFilters(get().options, options, DEFAULT_OPTIONS);
+  setOptions: (options, source) => {
+    trackAddedFilters(get().options, options, DEFAULT_OPTIONS, source);
     set({ options });
   },
   resetOptions: () => set({ options: DEFAULT_OPTIONS }),
